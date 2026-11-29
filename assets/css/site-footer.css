@@ -1,0 +1,138 @@
+.site-footer {
+  color: var(--md-sys-color-on-primary);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--md-sys-color-on-primary);
+}
+
+.site-footer .site-footer__main {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  margin-inline: auto;
+  padding: var(--md-sys-space-section-y) 0;
+  gap: var(--md-sys-layout-gutter);
+}
+
+.site-footer__identity {
+  flex: 1 1 15rem;
+}
+
+.site-footer__wordmark {
+  margin-block: 0 var(--md-sys-space-alice-compact);
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-headline-medium-font);
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  line-height: var(--md-sys-typescale-headline-medium-line-height);
+  font-weight: var(--md-sys-typescale-headline-medium-weight);
+  letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+}
+
+.site-footer__wordmark a,
+.site-footer__copyright .wp-block-site-title a {
+  display: inline-flex;
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+  color: var(--md-sys-color-on-primary);
+  text-decoration: none;
+}
+
+.site-footer__identity p {
+  max-width: 24rem;
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+}
+
+.site-footer__identity h2 {
+  margin-block: var(--md-sys-space-md) var(--md-sys-space-xs);
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-emphasized-weight);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  text-transform: uppercase;
+}
+
+.site-footer__identity p:empty,
+.site-footer__social:empty {
+  display: none;
+}
+
+.site-footer__links {
+  flex: 0 1 12rem;
+}
+
+.site-footer__links h2 {
+  margin-block: 0 var(--md-sys-space-sm);
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-title-small-font);
+  font-size: var(--md-sys-typescale-title-small-size);
+  line-height: var(--md-sys-typescale-title-small-line-height);
+  font-weight: var(--md-sys-typescale-title-small-emphasized-weight);
+  letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  text-transform: uppercase;
+}
+
+.site-footer__navigation .wp-block-navigation__container {
+  align-items: flex-start;
+  gap: var(--md-sys-space-alice-compact);
+}
+
+.site-footer .wp-block-navigation-item__content,
+.site-footer__social .wp-block-social-link-anchor {
+  display: inline-flex;
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-label-medium-font);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  line-height: var(--md-sys-typescale-label-medium-line-height);
+  font-weight: var(--md-sys-typescale-label-medium-weight);
+  letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  text-decoration: none;
+}
+
+.site-footer .wp-block-navigation-item__content:hover {
+  color: var(--md-sys-color-inverse-primary);
+}
+
+.site-footer__social {
+  flex: 0 1 10rem;
+}
+
+.site-footer__divider {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  margin: 0 auto;
+  border: 0;
+  border-block-start: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+}
+
+.site-footer .site-footer__bottom {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  margin-inline: auto;
+  padding: var(--md-sys-space-sm) 0 var(--md-sys-space-md);
+  gap: var(--md-sys-space-sm);
+}
+
+.site-footer__copyright,
+.site-footer__legal .wp-block-navigation-item__content {
+  margin: 0;
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  font-weight: var(--md-sys-typescale-body-small-weight);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+.site-footer__copyright .wp-block-site-title {
+  margin: 0;
+  color: var(--md-sys-color-on-primary);
+}
+
+.site-footer__legal .wp-block-navigation__container {
+  gap: var(--md-sys-space-sm);
+}

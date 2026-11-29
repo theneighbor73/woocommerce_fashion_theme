@@ -15,7 +15,7 @@ Use this skill for theme stylesheets, `theme.json` styles, responsive presentati
 ## Design tokens and custom properties
 
 - Treat `assets/css/variables.css` as the single source of truth for concrete reference values. Define raw/base reference tokens there, including palette, typeface, and any underlying primitive required by an Alice system extension.
-- Define semantic system tokens and downstream system/component aliases in `theme.css` or the appropriate token layer by referencing `--md-ref-*` tokens from `variables.css`; do not duplicate raw reference values in those layers.
+- Define semantic system tokens and downstream system/component aliases in `assets/css/theme.css` or the appropriate token layer by referencing `--md-ref-*` tokens from `variables.css`; do not duplicate raw reference values in those layers.
 - Use the canonical `--md-ref-*` and `--md-sys-*` names in CSS and in JavaScript/PHP that read, pass, or consume CSS custom properties. Keep the names and roles aligned with `docs/frontend/08.ui-tokens.md`.
 - Prefer design tokens for colors, typography, spacing scales, radii, and recurring component states.
 - One-off custom CSS values are permitted for optical alignment, `aspect-ratio`, viewport and safe-area units (`dvh`, `svh`, `env(safe-area-inset-*)`), `calc()`/`clamp()` expressions, specific WordPress or WooCommerce block overrides where core/block specificity requires them, and other sparse edge cases where tokens are unavailable or ineffective.
@@ -27,10 +27,10 @@ When refactoring or implementing, check whether a non-token literal appears at l
 
 ## Conventions
 
-- Read the existing `assets/css/theme.css` before adding or changing styles.
-- Follow the established stylesheet organization. Keep each component's styles grouped together, update existing rules in place, and avoid duplicate or competing selectors.
-- Keep frontend styles and WordPress editor-specific overrides clearly distinguishable while maintaining consistent presentation where the same blocks appear.
-- Reuse WordPress preset variables or documented semantic tokens, and avoid repeated literals or one-off tokens. The palette's documented shade ramps are approved WordPress presets for any appropriate design-system role; semantic base tokens do not limit shade use to component states or to a single role.
+- Read `assets/css/variables.css`, `assets/css/theme.css`, and the stylesheet for the component being changed.
+- Keep semantic tokens and global foundations in `assets/css/theme.css`. Group component styles, responsive rules, and interaction states in the relevant responsibility-focused stylesheet; keep editor-only overrides in `assets/css/editor.css`.
+- Add a stylesheet only when it gives a cohesive responsibility a useful home. Keep frontend and editor styles clearly distinguishable while maintaining consistent presentation where the same blocks appear.
+- Reuse WordPress preset variables and documented semantic tokens. Use only colors and presets approved in UI Tokens; do not assume unlisted color ramps are available or approved.
 - Apply the established design context across color, typography, spacing, layout, and component states: prefer semantic tokens, WordPress presets, and inherited container styles. Avoid one-off hard-coded values or block attributes that bypass that context. Use explicit block attributes for intentional merchant-editable choices, and preserve merchant overrides of theme defaults.
 - Before introducing a token, check whether an existing token serves the same purpose. Add tokens for meaningful design choices that should be changed consistently; prioritize colors, typography, spacing, layout dimensions, and common component dimensions. Keep one-off adjustments, resets, and positioning values in CSS.
 - Scope component styles to their block or theme component. Avoid broad selectors that alter unrelated WordPress or WooCommerce controls.
