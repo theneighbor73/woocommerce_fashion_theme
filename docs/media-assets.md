@@ -1,12 +1,14 @@
-# Media Asset Inventory
+# Media Assets
 
-This inventory covers all media files currently stored under `assets/images/`. The project owner confirmed that each listed asset is owner-created or rights-cleared and approved for inclusion in theme distribution. Keep the original files unchanged; use native blocks and CSS to control their presentation.
+Agent must not independently create media. Use these supplied assets when implementing the matching UI.
 
-| Asset                                                                | Format | Purpose and use                                                                                                | Source and rights                                                                                                         |
-| -------------------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `assets/images/editorial-hero-image-gallery/desktop-hero-image2.jpg` | JPEG   | First supplied slide in the Editorial Hero Image Gallery pattern. Merchants can replace it in the Gallery.     | Project owner confirmed owner-created or rights-cleared and approved for theme distribution.                              |
-| `assets/images/editorial-hero-image-gallery/desktop-hero-image1.jpg` | JPEG   | Second supplied slide in the Editorial Hero Image Gallery pattern. Merchants can replace it in the Gallery.    | Project owner confirmed owner-created or rights-cleared and approved for theme distribution.                              |
-| `assets/images/logo/fallback-site-logo.png`                          | PNG    | Header fallback shown when the merchant has not set a Site Logo. The merchant's Site Logo takes precedence.    | Project owner provided the asset and confirmed it is owner-created or rights-cleared and approved for theme distribution. |
-| `assets/images/site-icon/fallback-favicon.png`                       | PNG    | Site Icon fallback shown when the merchant has not set a Site Icon. The merchant's Site Icon takes precedence. | Project owner provided the asset and confirmed it is owner-created or rights-cleared and approved for theme distribution. |
+## Images (`assets/images/`)
 
-The hero gallery uses centered positioning and CSS cropping; the source images are not altered. The fallback logo uses its supplied file and is sized by the existing header presentation. Record source and rights details for any future theme-bundled media here before distribution.
+- `editorial-hero-image-gallery/desktop-hero-image1.jpg` and `desktop-hero-image2.jpg` — supplied images for the Editorial Hero Image Gallery.
+- `logo/fallback-site-logo.png` — header fallback when no Site Logo is set.
+- `site-icon/fallback-favicon.png` — fallback when no Site Icon is set.
+
+## SVG Icons (`assets/svg/icons/`)
+
+- `light/` — light icon variants; use where the design calls for light icons.
+- `dark/` — dark icon variants; use where the design calls for dark icons.

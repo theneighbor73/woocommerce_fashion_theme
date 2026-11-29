@@ -16,10 +16,10 @@ This document lists tools and capabilities approved for use throughout the proje
 
 ## Project media and icon assets
 
-- Use only project-owner-provided assets, as supplied. Do not create, generate, draw, source, download, crop, resize, compress, convert, or otherwise edit media files.
-- Use native blocks and CSS to control media presentation. If a required asset is missing, ask the owner to provide or approve it.
-- Record supplied source and license details before shipping theme-bundled media. The current inventory is in [Media Asset Inventory](docs/media-assets.md).
-- Use supplied SVG icons from `assets/svg/icons/`. If a needed icon is missing, request its slug and usage context; do not create or source artwork.
+Use only project-owner-provided assets, as supplied. The current inventory is in [Media Asset Inventory](docs/media-assets.md). Do not create, generate, draw, source, download, crop, resize, compress, convert, or otherwise edit media files. If needed media assets (eg. images, videos, svg icons, etc.) are not currently available, flag the project owner to provide them instead of creating media assets independently.
+
+- Use native blocks and CSS to control media presentation.
+- Record supplied source and license details before shipping theme-bundled media.
 
 ## Live-site browser inspection
 
