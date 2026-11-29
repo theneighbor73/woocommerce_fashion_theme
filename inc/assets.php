@@ -1,0 +1,69 @@
+<?php
+/**
+ * Theme asset versioning and enqueueing.
+ *
+ * @package Alice
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Get a theme asset version from its modification time, with a theme-version fallback.
+ *
+ * @param string $relative_path Theme-relative asset path.
+ * @return string
+ */
+function alice_theme_get_asset_version( $relative_path ) {
+	$filepath = get_theme_file_path( $relative_path );
+
+	if ( file_exists( $filepath ) ) {
+		$modified = filemtime( $filepath );
+		if ( false !== $modified ) {
+			return (string) $modified;
+		}
+	}
+
+	$theme_version = wp_get_theme()->get( 'Version' );
+
+	return is_string( $theme_version ) && '' !== $theme_version ? $theme_version : '0.1.0';
+}
+
+/**
+ * Enqueue theme styles and progressive visual enhancements.
+ *
+ * @return void
+ */
+function alice_theme_enqueue_assets() {
+	wp_enqueue_style(
+		'alice-reference-tokens',
+		get_theme_file_uri( '/assets/css/variables.css' ),
+		array(),
+		alice_theme_get_asset_version( 'assets/css/variables.css' )
+	);
+
+	wp_enqueue_style(
+		'alice-theme',
+		get_theme_file_uri( '/assets/css/theme.css' ),
+		array( 'alice-reference-tokens' ),
+		alice_theme_get_asset_version( 'assets/css/theme.css' )
+	);
+
+	wp_enqueue_script_module(
+		'alice-theme-header-interactivity',
+		get_theme_file_uri( '/assets/js/header-interactivity.js' ),
+		array( '@wordpress/interactivity' ),
+		alice_theme_get_asset_version( 'assets/js/header-interactivity.js' )
+	);
+
+	if ( alice_theme_view_contains_editorial_hero_image_gallery() ) {
+		wp_enqueue_script_module(
+			'alice-theme-editorial-hero-image-gallery-interactivity',
+			get_theme_file_uri( '/assets/js/editorial-hero-image-gallery-interactivity.js' ),
+			array( '@wordpress/interactivity' ),
+			alice_theme_get_asset_version( 'assets/js/editorial-hero-image-gallery-interactivity.js' )
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'alice_theme_enqueue_assets' );
