@@ -36,7 +36,7 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 - Limit WP-CLI to targeted, theme-related checks and read-only database queries. Do not dump the database, query customer/order data, or make database, site-setting, or Docker configuration changes without separate authorization.
 - Do not browse or edit the surrounding WordPress installation, Docker configuration, database files, or other plugins/themes. Do not request or store database credentials or inspect credential-bearing configuration files.
 - If Redis prevents a read-only WP-CLI query from bootstrapping, the documented one-invocation workaround is `wp --exec='define("WP_REDIS_DISABLED", true);' <command>`. Do not change persistent Redis or WordPress settings as a workaround.
-- The documented local CLI versions are environment details, not the project's minimum supported versions; use the compatibility baseline in the Project Overview for support decisions.
+- The documented local CLI versions are environment details, not the project's minimum supported versions; use the compatibility baseline in Technical Constraints for support decisions.
 
 ## Local PHP and debug diagnostics
 

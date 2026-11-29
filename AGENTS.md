@@ -2,8 +2,7 @@
 
 ## Project-wide guidance
 
-- Alice is a reusable WordPress Block Theme for WooCommerce fashion stores. The [Project Overview](docs/00.project-overview.md) is the source of truth for product purpose, approved scope, and visual direction.
-- [Technical Constraints](docs/constraints/05.technical-constraints.md) is the source of truth for implementation boundaries, required WordPress/WooCommerce mechanisms, compatibility, and technical quality requirements.
+- [Technical Constraints](docs/constraints/05.technical-constraints.md) is the source of truth for Alice's purpose and scope, implementation boundaries, required WordPress/WooCommerce mechanisms, compatibility, and technical quality requirements.
 - The [Agent Toolkit](toolkit.md) is the source of truth for approved tools, tool use, access, and approval limits. If a listed tool fails or is unavailable, report the tool and error to the owner.
 - Follow the [Toolkit's media rules](toolkit.md#project-media-and-icon-assets) for asset use and the design system's [Icons](docs/frontend/design-system-reference.html#icons) guidance for icon use. Request owner-provided assets when something is missing.
 
