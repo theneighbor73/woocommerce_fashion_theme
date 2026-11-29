@@ -1,6 +1,9 @@
 import { store } from '@wordpress/interactivity';
 
 const heroStates = new WeakMap();
+const reducedMotionQuery = window.matchMedia
+	? window.matchMedia( '(prefers-reduced-motion: reduce)' )
+	: null;
 let frameRequested = false;
 let resizeFrameRequested = false;
 
@@ -85,6 +88,10 @@ function queueHeroResize() {
 }
 
 function initializeHeroes() {
+	if ( reducedMotionQuery?.matches ) {
+		return;
+	}
+
 	let initializedHero = false;
 
 	document.querySelectorAll( '.editorial-hero-image-gallery' ).forEach( ( hero ) => {
@@ -114,6 +121,36 @@ function initializeHeroes() {
 	if ( initializedHero ) {
 		resizeHeroes();
 	}
+}
+
+function disableHeroEnhancements() {
+	document.querySelectorAll( '.editorial-hero-image-gallery' ).forEach( ( hero ) => {
+		const heroState = heroStates.get( hero );
+
+		if ( ! heroState ) {
+			return;
+		}
+
+		hero.classList.remove( 'is-enhanced' );
+		hero.style.removeProperty( '--editorial-hero-image-gallery-stage-height' );
+		hero.style.removeProperty( '--editorial-hero-image-gallery-scroll-height' );
+		heroState.slides.forEach( ( slide ) => {
+			slide.classList.remove( 'is-active' );
+			slide.removeAttribute( 'aria-hidden' );
+		} );
+		heroStates.delete( hero );
+	} );
+}
+
+if ( reducedMotionQuery ) {
+	reducedMotionQuery.addEventListener( 'change', ( event ) => {
+		if ( event.matches ) {
+			disableHeroEnhancements();
+			return;
+		}
+
+		initializeHeroes();
+	} );
 }
 
 store( 'alice/editorial-hero-image-gallery', {

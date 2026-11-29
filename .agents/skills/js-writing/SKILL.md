@@ -5,7 +5,7 @@ description: Project JavaScript constraints for the Alice WordPress Block Theme.
 
 # JavaScript Writing
 
-Use JavaScript only for progressive visual/interface enhancements. Follow the project boundary in `docs/00.project-overview.md` and the interaction behavior specified in `docs/frontend/09.ui-registry.md`.
+Use JavaScript only for progressive visual/interface enhancements. Follow the project boundary in `docs/00.project-overview.md`, shared interaction rules in `docs/frontend/design-system-reference.html`, and slice-specific decisions or exceptions in `docs/frontend/09.ui-registry.md`.
 
 ## Decision order
 

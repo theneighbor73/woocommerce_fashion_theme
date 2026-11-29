@@ -9,7 +9,7 @@ Use this skill for theme setup, guarded presentation hooks, block patterns, and 
 
 ## Project constraints
 
-- Follow the presentation-only project boundary in `docs/00.project-overview.md` and the relevant specification in `docs/frontend/09.ui-registry.md`.
+- Follow the presentation-only project boundary in `docs/00.project-overview.md`, shared visual and component rules in `docs/frontend/design-system-reference.html` and `docs/frontend/08.ui-tokens.md`, and any slice-specific decision in `docs/frontend/09.ui-registry.md`.
 - Check WooCommerce APIs and hooks before use. When WooCommerce is inactive, do not fatal; keep general WordPress pages usable.
 - Follow WordPress APIs; use `alice-theme` for WordPress slugs/handles and `alice_theme_` for PHP identifiers.
 
@@ -19,7 +19,7 @@ Use this skill for theme setup, guarded presentation hooks, block patterns, and 
 - Use native core and WooCommerce blocks. Keep block comment attributes consistent with the saved HTML markup.
 - Use template parts for recurring structural regions and patterns for reusable native block compositions.
 - Use semantic landmarks and native controls. Keep nesting purposeful and manageable; follow the accessibility guidance in `docs/frontend/design-system-reference.html`.
-- Match template locking to the UI specification: preserve fixed composition while allowing intended content and navigation editing.
+- Follow the shared composition and locking policy; use the UI Registry only for a slice-specific exception.
 
 ## PHP safety
 
