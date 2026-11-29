@@ -53,5 +53,6 @@ This document lists tools and capabilities approved for use throughout the proje
 
 ## Git and release
 
-- Before running any Git status, diff, log, or other Git check through `wsl.exe`, ask the owner for permission for that specific check. This applies to read-only checks too.
+- Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Do not expose other `.env.local` values in command output.
+- Before running any Git status, diff, log, or other Git check, ask the owner for permission for that specific check. This applies to read-only checks too. Once approved, run the requested check through `wsl.exe` from `GIT_DIR` and report the exact command and result.
 - The owner performs final validation and pushes changes to Git manually.
