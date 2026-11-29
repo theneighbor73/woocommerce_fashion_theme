@@ -1,0 +1,109 @@
+/* Shared native Button block styles. */
+.wp-block-button .wp-block-button__link {
+  display: inline-flex;
+  min-height: var(--md-sys-control-height);
+  align-items: center;
+  justify-content: center;
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-alice-small);
+  padding-block: calc((var(--md-sys-control-height) - var(--md-sys-typescale-label-large-line-height)) / 2);
+  padding-inline: var(--md-sys-control-padding-button-inline);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  text-align: center;
+  text-decoration: none;
+  transform: translateY(0);
+  transition:
+    background-color var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard);
+}
+
+/* Primary: hover and press invert the dark surface and light label. */
+.wp-block-button.is-style-alice-primary .wp-block-button__link {
+  border-radius: var(--md-sys-shape-corner-none);
+}
+
+.wp-block-button.is-style-alice-primary .wp-block-button__link:hover,
+.wp-block-button.is-style-fill .wp-block-button__link:hover,
+.wp-block-button:not(.is-style-alice-primary):not(
+    .is-style-alice-secondary
+  ):not(.is-style-outline)
+  .wp-block-button__link:hover {
+  background-color: var(--md-sys-color-inverse-on-surface);
+  border-color: var(--md-sys-color-inverse-on-surface);
+  color: var(--md-sys-color-primary);
+}
+
+/* Secondary: outlined at rest, filled with the inverse pair on interaction. */
+.wp-block-button.is-style-alice-secondary .wp-block-button__link {
+  background-color: transparent;
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-none);
+}
+
+.wp-block-button.is-style-outline .wp-block-button__link,
+.wp-block-button .wp-block-button__link.is-style-outline {
+  background-color: transparent;
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
+  border-radius: var(--md-sys-shape-corner-alice-small);
+}
+
+.wp-block-button.is-style-alice-secondary .wp-block-button__link:hover,
+.wp-block-button.is-style-outline .wp-block-button__link:hover,
+.wp-block-button .wp-block-button__link.is-style-outline:hover {
+  background-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.wp-block-button.is-style-alice-primary .wp-block-button__link:active,
+.wp-block-button.is-style-fill .wp-block-button__link:active,
+.wp-block-button:not(.is-style-alice-primary):not(
+    .is-style-alice-secondary
+  ):not(.is-style-outline)
+  .wp-block-button__link:active {
+  background-color: var(--md-sys-color-inverse-on-surface);
+  border-color: var(--md-sys-color-inverse-on-surface);
+  color: var(--md-sys-color-primary);
+  transform: translateY(1px);
+}
+
+.wp-block-button.is-style-alice-secondary .wp-block-button__link:active,
+.wp-block-button.is-style-outline .wp-block-button__link:active,
+.wp-block-button .wp-block-button__link.is-style-outline:active {
+  background-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: translateY(1px);
+}
+
+/* Accessible keyboard focus and native disabled state. */
+.wp-block-button .wp-block-button__link:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+}
+
+.wp-block-button .wp-block-button__link:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-block-button .wp-block-button__link {
+    transition: none;
+  }
+}

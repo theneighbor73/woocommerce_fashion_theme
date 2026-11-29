@@ -30,6 +30,17 @@ function alice_theme_setup() {
 		)
 	);
 
-	add_editor_style( array( 'assets/css/variables.css', 'assets/css/theme.css' ) );
+	add_editor_style(
+		array(
+			'assets/css/variables.css',
+			'assets/css/theme.css',
+			'assets/css/site-header.css',
+			'assets/css/buttons.css',
+			'assets/css/editorial-hero-image-gallery.css',
+			'assets/css/content.css',
+			'assets/css/site-footer.css',
+			'assets/css/editor.css',
+		)
+	);
 }
 add_action( 'after_setup_theme', 'alice_theme_setup' );

@@ -50,6 +50,41 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/theme.css' )
 	);
 
+	wp_enqueue_style(
+		'alice-theme-site-header',
+		get_theme_file_uri( '/assets/css/site-header.css' ),
+		array( 'alice-theme' ),
+		alice_theme_get_asset_version( 'assets/css/site-header.css' )
+	);
+
+	wp_enqueue_style(
+		'alice-theme-buttons',
+		get_theme_file_uri( '/assets/css/buttons.css' ),
+		array( 'alice-theme-site-header' ),
+		alice_theme_get_asset_version( 'assets/css/buttons.css' )
+	);
+
+	wp_enqueue_style(
+		'alice-theme-editorial-hero-image-gallery',
+		get_theme_file_uri( '/assets/css/editorial-hero-image-gallery.css' ),
+		array( 'alice-theme-buttons' ),
+		alice_theme_get_asset_version( 'assets/css/editorial-hero-image-gallery.css' )
+	);
+
+	wp_enqueue_style(
+		'alice-theme-content',
+		get_theme_file_uri( '/assets/css/content.css' ),
+		array( 'alice-theme-editorial-hero-image-gallery' ),
+		alice_theme_get_asset_version( 'assets/css/content.css' )
+	);
+
+	wp_enqueue_style(
+		'alice-theme-site-footer',
+		get_theme_file_uri( '/assets/css/site-footer.css' ),
+		array( 'alice-theme-content' ),
+		alice_theme_get_asset_version( 'assets/css/site-footer.css' )
+	);
+
 	wp_enqueue_script_module(
 		'alice-theme-header-interactivity',
 		get_theme_file_uri( '/assets/js/header-interactivity.js' ),
