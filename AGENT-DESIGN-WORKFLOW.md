@@ -12,7 +12,7 @@ This is the operational workflow for researching, proposing, and implementing Al
 
 ### Phase 2 — Research and sketch options
 
-1. The owner may provide three to five inspiration URLs. Inspect and research references using the approved tools and access rules in [the Agent Toolkit](toolkit.md).
+1. The owner may provide three to five inspiration URLs. Inspect them at compact, medium, and expanded widths using the approved tools and access rules in [the Agent Toolkit](toolkit.md).
 2. Treat observations and measurements from reference sites as research evidence only; do not use their dimensions as Alice's implementation specifications.
 3. If inspiration URLs are not provided, research current UX conventions and relevant examples online. Include links, concise findings, and why a pattern may suit Alice, following the Toolkit's research guidance.
 4. Every proposed layout option must comply with Technical Constraints, Sitemap, User Journeys, the relevant Registry decisions, Design Foundations, UI Tokens, media policy, and owner instructions. If a necessary foundation is missing, flag it before presenting the layout as implementation-ready.
@@ -23,7 +23,7 @@ This is the operational workflow for researching, proposing, and implementing Al
 
 ### Phase 3 — Apply the shared foundations
 
-After a direction is selected, derive Alice's actual layout from Design Foundations and UI Tokens, not from inspiration-site dimensions. Work through the relevant layout, responsive, component, accessibility, state, and editing needs using those shared rules.
+After a direction is selected, derive Alice's actual layout from Design Foundations and UI Tokens, not from inspiration-site dimensions. Work through the relevant layout, responsive, component, accessibility, state, and editing needs using those shared rules. If a shared component needed by the slice is not yet specified, define it in Design Foundations before preparing the refined proposal; add component tokens only when existing system tokens cannot express a recurring role.
 
 - Viewport examples and compact/medium/expanded behavior.
 - Content max width, container margins/padding, grid columns/gutters, and component gaps.
@@ -41,7 +41,7 @@ Record in the UI Registry only decisions, exceptions, or unresolved choices uniq
 1. Prepare the proposal from the shared foundations and any unique Registry decisions. Keep the Registry concise; it is not a detailed specification or implementation handoff.
 2. Create a refined, responsive prototype following the Toolkit's prototype and artifact rules. Keep it separate from the Phase 2 sketches and identify which selected or combined sketch informed it.
 3. Show compact/mobile, medium/tablet, and expanded/desktop contexts, component composition, and important interaction states. Check the proposal against the shared foundations and resolve mismatches before presenting it.
-4. For major or distinctive layouts—including catalog, product detail, and single post—present the proposal for owner approval before implementation. For simple templates already supported by the design system, such as a basic standard content page or functional 404, separate design approval is not required.
+4. For major or distinctive layouts—including the homepage, catalog, product detail, and single post—present the proposal for owner approval before implementation. For simple templates already supported by the design system, such as a basic standard content page or functional 404, separate design approval is not required.
 
 ### Phase 5 — Implement and maintain slice decisions
 
@@ -61,9 +61,9 @@ Record in the UI Registry only decisions, exceptions, or unresolved choices uniq
 
 ## Slice order
 
-Use the Project Tracker for current progress and next work; use the UI Registry for the complete slice list and each slice's status. Follow that order unless dependencies or customer journeys call for an adjustment. The current next slice is Catalog and product archives.
+Use the Project Tracker for current progress and next work; use the UI Registry for the complete slice list and each slice's status. Follow that order unless dependencies or customer journeys call for an adjustment.
 
-The shared header and footer are established. Recheck them in context during relevant reviews; treat them as separate slices only if they need substantive redesign.
+Reassess shared header and footer components in the context of each relevant template. If they need substantive redesign, track their status in the Registry and include them in the active shell work.
 
 ## General guardrails and principles
 

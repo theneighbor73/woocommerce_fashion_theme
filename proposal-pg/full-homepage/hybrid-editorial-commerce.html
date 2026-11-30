@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alice · Full Homepage · Hybrid Direction Sketch</title>
+    <link rel="stylesheet" href="../../assets/css/variables.css" />
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--md-sys-color-on-surface); background: var(--md-sys-color-surface); font: var(--md-sys-typescale-body-medium-weight) var(--md-sys-typescale-body-medium-size)/var(--md-sys-typescale-body-medium-line-height) var(--md-sys-typescale-body-medium-font); }
+      a { color: inherit; }
+      .wrap { width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max)); margin-inline: auto; }
+      .phase-note { padding: .65rem 1rem; color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); text-align: center; font: var(--md-sys-typescale-label-small-weight) var(--md-sys-typescale-label-small-size)/var(--md-sys-typescale-label-small-line-height) var(--md-sys-typescale-label-small-font); letter-spacing: .04em; }
+      .site-header { border-block-end: 1px solid var(--md-sys-color-outline-variant); background: var(--md-sys-color-surface); }
+      .header-inner { min-height: 5rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--md-sys-layout-gutter); }
+      .wordmark { margin: 0; font-family: var(--md-sys-typescale-headline-medium-font); font-size: var(--md-sys-typescale-headline-medium-size); font-weight: var(--md-sys-typescale-headline-medium-weight); line-height: var(--md-sys-typescale-headline-medium-line-height); letter-spacing: .12em; }
+      .primary-nav, .utilities { display: flex; align-items: center; gap: var(--md-sys-space-md); }
+      .primary-nav { justify-content: center; }
+      .primary-nav a, .utilities a { min-height: var(--md-sys-layout-target-min); display: inline-flex; align-items: center; text-decoration: none; font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size)/var(--md-sys-typescale-label-large-line-height) var(--md-sys-typescale-label-large-font); }
+      .utilities { justify-content: flex-end; }
+      .menu-toggle { display: none; }
+      .hero { min-height: min(68svh, 48rem); display: grid; align-items: end; padding: var(--md-sys-space-xl) var(--md-sys-layout-margin-expanded); color: var(--md-sys-color-on-primary); position: relative; isolation: isolate; }
+      .hero::before { content: "OWNER MEDIA PLACEHOLDER · campaign / lifestyle image"; position: absolute; inset: 0; display: grid; place-items: center; z-index: -1; color: rgb(255 255 255 / .8); background: linear-gradient(110deg, #34332f, #857e72 56%, #c7b9a5); font: var(--md-sys-typescale-label-medium-weight) var(--md-sys-typescale-label-medium-size)/var(--md-sys-typescale-label-medium-line-height) var(--md-sys-typescale-label-medium-font); letter-spacing: .08em; }
+      .hero-copy { max-width: 38rem; position: relative; }
+      .eyebrow { margin: 0 0 var(--md-sys-space-xs); letter-spacing: .08em; text-transform: uppercase; }
+      h1, h2, h3 { margin-block: 0; }
+      h1, h2 { font-family: var(--md-sys-typescale-headline-large-font); font-weight: var(--md-sys-typescale-headline-large-weight); }
+      h1 { max-width: 12ch; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 1.02; }
+      h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.1; }
+      .hero-copy p:not(.eyebrow) { max-width: 38ch; margin-block: var(--md-sys-space-md); }
+      .actions { display: flex; flex-wrap: wrap; gap: var(--md-sys-space-sm); }
+      .button { min-height: var(--md-sys-control-height); display: inline-flex; align-items: center; justify-content: center; padding: .75rem var(--md-sys-control-padding-button-inline); border: 1px solid currentColor; color: inherit; text-decoration: none; font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size)/var(--md-sys-typescale-label-large-line-height) var(--md-sys-typescale-label-large-font); }
+      .button.primary { color: var(--md-sys-color-primary); background: var(--md-sys-color-on-primary); }
+      .button.secondary { background: transparent; }
+      .section { padding-block: var(--md-sys-space-section-y); }
+      .section-heading { display: flex; align-items: end; justify-content: space-between; gap: var(--md-sys-space-md); margin-block-end: var(--md-sys-space-lg); }
+      .section-heading p { max-width: 42ch; margin: 0; }
+      .category-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--md-sys-layout-gutter); }
+      .category-card { min-width: 0; position: relative; }
+      .category-card .placeholder { aspect-ratio: 4 / 3; }
+      .category-card h3 { margin-block-start: var(--md-sys-space-sm); font-size: 1.1rem; font-weight: 500; }
+      .category-card a { text-decoration-thickness: 1px; text-underline-offset: .25em; }
+      .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--md-sys-layout-gutter); }
+      .product-card { min-width: 0; }
+      .product-card .placeholder { aspect-ratio: var(--md-sys-media-product-ratio); }
+      .product-card h3 { margin-block: var(--md-sys-space-sm) .25rem; font-size: .95rem; font-weight: 500; }
+      .product-card p { margin: 0; }
+      .brand-story { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: var(--md-sys-layout-gutter); }
+      .brand-story .placeholder { min-height: 28rem; }
+      .story-copy { max-width: 34rem; padding: var(--md-sys-space-lg); }
+      .story-copy p { margin-block: var(--md-sys-space-md); }
+      .journal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--md-sys-layout-gutter); }
+      .journal-card .placeholder { aspect-ratio: 16 / 10; }
+      .journal-card h3 { margin-block: var(--md-sys-space-sm); font-family: var(--md-sys-typescale-headline-small-font); font-size: 1.35rem; font-weight: 400; }
+      .journal-card a { text-decoration: none; }
+      .placeholder { display: grid; place-items: center; overflow: hidden; color: #514d47; background: linear-gradient(135deg, #e5e2dc, #c9c3b8 52%, #f0ede7); text-align: center; font: var(--md-sys-typescale-label-medium-weight) var(--md-sys-typescale-label-medium-size)/var(--md-sys-typescale-label-medium-line-height) var(--md-sys-typescale-label-medium-font); letter-spacing: .08em; }
+      .site-footer { color: var(--md-sys-color-on-primary); background: var(--md-sys-color-primary); }
+      .footer-inner { display: grid; grid-template-columns: 1.4fr repeat(2, 1fr); gap: var(--md-sys-layout-gutter); padding-block: var(--md-sys-space-xl); }
+      .footer-inner h2 { margin-block-end: var(--md-sys-space-sm); font: var(--md-sys-typescale-label-large-weight) var(--md-sys-typescale-label-large-size)/var(--md-sys-typescale-label-large-line-height) var(--md-sys-typescale-label-large-font); }
+      .footer-inner p, .footer-inner li { margin-block: .25rem; }
+      .footer-inner ul { margin: 0; padding: 0; list-style: none; }
+      .footer-inner a { min-height: var(--md-sys-layout-target-min); display: inline-flex; align-items: center; text-decoration: none; }
+      .copyright { border-block-start: 1px solid rgb(249 248 246 / .35); padding-block: var(--md-sys-space-sm); }
+      .copyright p { margin: 0; }
+      :focus-visible { outline: 3px solid var(--md-sys-color-focus); outline-offset: 3px; }
+      @media (max-width: 839px) {
+        .header-inner { grid-template-columns: 1fr auto; min-height: 4.5rem; }
+        .primary-nav { display: none; }
+        .menu-toggle { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+        .hero { min-height: 65svh; padding: var(--md-sys-space-xl) var(--md-sys-layout-margin-medium); }
+        .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .brand-story { grid-template-columns: 1fr 1fr; }
+        .story-copy { padding: var(--md-sys-space-md); }
+        .footer-inner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 599px) {
+        .header-inner { gap: var(--md-sys-space-xs); }
+        .wordmark { font-size: 1.4rem; }
+        .utilities { gap: .25rem; }
+        .utilities a { font-size: .72rem; }
+        .hero { min-height: 72svh; padding: var(--md-sys-space-lg) var(--md-sys-layout-margin-compact); }
+        .hero-copy { max-width: 30rem; }
+        .section-heading { display: block; }
+        .section-heading p { margin-block-start: var(--md-sys-space-sm); }
+        .category-grid, .journal-grid { grid-template-columns: 1fr; }
+        .brand-story { grid-template-columns: 1fr; }
+        .brand-story .placeholder { min-height: 18rem; }
+        .story-copy { padding: var(--md-sys-space-md) 0 0; }
+        .footer-inner { grid-template-columns: 1fr 1fr; }
+        .footer-brand { grid-column: 1 / -1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="phase-note">PHASE 2 DIRECTION SKETCH · HYBRID EDITORIAL COMMERCE · PLACEHOLDERS ONLY</div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <p class="wordmark"><a href="#home" aria-label="Alice home">ALICE</a></p>
+        <nav class="primary-nav" aria-label="Primary"><a href="#collections">Shop</a><a href="#story">Our approach</a><a href="#journal">Journal</a></nav>
+        <div class="utilities"><a href="#search">Search</a><a href="#account">Account</a><a href="#cart">Bag</a><button class="menu-toggle" type="button" aria-label="Open menu">Menu</button></div>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy"><p class="eyebrow">Considered everyday dressing</p><h1 id="hero-title">Thoughtful pieces. Made to live in.</h1><p>Placeholder brand introduction that tells visitors what Alice offers and the feeling behind the collection.</p><div class="actions"><a class="button primary" href="#new-arrivals">Shop the collection</a><a class="button secondary" href="#story">Discover our approach</a></div></div>
+      </section>
+      <section class="section wrap" id="collections" aria-labelledby="collections-title">
+        <div class="section-heading"><div><p class="eyebrow">Find your everyday</p><h2 id="collections-title">Explore the collection</h2></div><p>Two focused routes introduce the range before product cards.</p></div>
+        <div class="category-grid"><article class="category-card"><a href="#new-arrivals"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided collection photograph">COLLECTION IMAGE PLACEHOLDER</div><h3>Everyday layers →</h3></a></article><article class="category-card"><a href="#new-arrivals"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided collection photograph">COLLECTION IMAGE PLACEHOLDER</div><h3>New season →</h3></a></article></div>
+      </section>
+      <section class="section wrap" id="new-arrivals" aria-labelledby="products-title">
+        <div class="section-heading"><div><p class="eyebrow">A considered edit</p><h2 id="products-title">Selected for everyday</h2></div><a href="#shop">Shop all products →</a></div>
+        <div class="product-grid"><article class="product-card"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided product photograph">PRODUCT IMAGE</div><h3>Product name</h3><p>Price placeholder</p></article><article class="product-card"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided product photograph">PRODUCT IMAGE</div><h3>Product name</h3><p>Price placeholder</p></article><article class="product-card"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided product photograph">PRODUCT IMAGE</div><h3>Product name</h3><p>Price placeholder</p></article><article class="product-card"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided product photograph">PRODUCT IMAGE</div><h3>Product name</h3><p>Price placeholder</p></article></div>
+      </section>
+      <section class="section wrap" id="story" aria-labelledby="story-title">
+        <div class="brand-story"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided brand story photograph">BRAND STORY IMAGE PLACEHOLDER</div><div class="story-copy"><p class="eyebrow">Designed with intention</p><h2 id="story-title">A little more about how we make and choose.</h2><p>Short placeholder copy explains the brand's point of view and gives customers another reason to explore.</p><a class="button secondary" href="#about">Our story</a></div></div>
+      </section>
+      <section class="section wrap" id="journal" aria-labelledby="journal-title">
+        <div class="section-heading"><div><p class="eyebrow">From the journal</p><h2 id="journal-title">Notes on getting dressed</h2></div><a href="#blog">Read all stories →</a></div>
+        <div class="journal-grid"><article class="journal-card"><a href="#post"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided journal photograph">EDITORIAL IMAGE</div><h3>Article title placeholder</h3></a><p>Recent post · Short preview</p></article><article class="journal-card"><a href="#post"><div class="placeholder" role="img" aria-label="Placeholder for owner-provided journal photograph">EDITORIAL IMAGE</div><h3>Article title placeholder</h3></a><p>Recent post · Short preview</p></article></div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner"><div class="footer-brand"><p class="wordmark">ALICE</p><p>Editable brand statement or contact detail.</p><p>Social links</p></div><div><h2>Explore</h2><ul><li><a href="#shop">Shop</a></li><li><a href="#story">Our story</a></li><li><a href="#journal">Journal</a></li></ul></div><div><h2>Customer care</h2><ul><li><a href="#shipping">Shipping</a></li><li><a href="#returns">Returns</a></li><li><a href="#contact">Contact</a></li></ul></div></div>
+      <div class="wrap copyright"><p>© Alice · Privacy · Terms</p></div>
+    </footer>
+  </body>
+</html>
