@@ -1,43 +1,29 @@
-# Agent Instructions
+# Agent Resources
 
-## Project-wide guidance
+Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify the active and next UI slices, then read the relevant entry in the [UI Registry](docs/frontend/09.ui-registry.md) and the applicable foundations before changing a slice. Flag missing or conflicting guidance before implementation.
 
-- [Technical Constraints](docs/constraints/05.technical-constraints.md) is the source of truth for Alice's purpose and scope, implementation boundaries, required WordPress/WooCommerce mechanisms, compatibility, and technical quality requirements.
-- The [Agent Toolkit](toolkit.md) is the source of truth for approved tools, tool use, access, and approval limits. If a listed tool fails or is unavailable, report the tool and error to the owner.
-- Follow the [Toolkit's media rules](toolkit.md#project-media-and-icon-assets) for asset use and the design system's [Icons](docs/frontend/design-system-reference.html#icons) guidance for icon use. Request owner-provided assets when something is missing.
+## Project-wide resources
 
-## Find slice-specific guidance
+- [Technical Constraints](docs/constraints/05.technical-constraints.md) — project scope, implementation boundaries, required WordPress/WooCommerce mechanisms, compatibility, and technical quality.
+- [Agent Toolkit](toolkit.md) — approved tools, access, and approval limits.
+- [Design Foundations](docs/frontend/design-system-reference.html) — shared visual and component rules.
+- [UI Tokens](docs/frontend/08.ui-tokens.md) — approved design values and token relationships.
+- [Sitemap](docs/constraints/02-sitemap.md) — pages, relationships, and template mapping.
+- [User Journeys](docs/constraints/03-user-journeys.md) — customer goals and experience needs.
+- [Media Asset Inventory](docs/media-assets.md) — supplied media and source/license details.
 
-- [Sitemap](docs/constraints/02-sitemap.md): pages, page relationships, and template mapping.
-- [User Journeys](docs/constraints/03-user-journeys.md): customer goals and experience needs.
-- [UI Registry](docs/frontend/09.ui-registry.md): slice-level UI specifications, editing requirements, and implementation status.
-- [Design foundations](docs/frontend/design-system-reference.html) and [UI Tokens](docs/frontend/08.ui-tokens.md): visual rules and approved values. The HTML reference is the design-system source of truth; UI Tokens defines approved values.
-- [Project Tracker](docs/07.project-tracker.md): implementation progress.
-- [Media Asset Inventory](docs/media-assets.md): supplied media and source/license details.
+## UI planning and progress
 
-For a task, read the project-wide sources that apply and the specific slice guidance relevant to the change. Do not read every slice document by default.
+- [UI Registry](docs/frontend/09.ui-registry.md) — status for each slice and only slice-specific decisions, exceptions, or unresolved questions not covered by shared foundations.
+- [Project Tracker](docs/07.project-tracker.md) — at-a-glance status across all slices, with completed and next work for the active slice.
 
-## Relevant authored skills
+## Project skills
 
-Read the applicable project skill before coding:
+Read the applicable authored skill when coding in its area:
 
-- [CSS](.agents/skills/css-writing/SKILL.md) for CSS changes.
-- [JavaScript](.agents/skills/js-writing/SKILL.md) for JavaScript changes.
-- [PHP and HTML](.agents/skills/php-html-writing/SKILL.md) for PHP, templates, patterns, and block markup.
-- [WordPress asset versioning and cache busting](.agents/skills/wordpress-asset-versioning-cache-busting/SKILL.md) when adding or changing CSS/JavaScript assets or their PHP registrations.
+- [CSS](.agents/skills/css-writing/SKILL.md)
+- [JavaScript](.agents/skills/js-writing/SKILL.md)
+- [PHP and HTML](.agents/skills/php-html-writing/SKILL.md)
+- [WordPress asset versioning and cache busting](.agents/skills/wordpress-asset-versioning-cache-busting/SKILL.md)
 
 Installed WordPress skills under `.agents/skills/` provide technical guidance. Project documentation is authoritative if a skill conflicts with an agreed project decision.
-
-## Workflow
-
-1. Read applicable project-wide and slice-specific sources, then inspect the implementation and relevant authored skills.
-2. If requirements conflict or are unclear, stop and ask the project owner.
-3. Before UI implementation, create or confirm its specification in the UI Registry.
-4. Propose and implement the smallest change that meets the approved specification and Technical Constraints.
-5. Run relevant existing checks by default. For behavior requiring WordPress, provide manual review steps. Do not create a new test suite without approval.
-6. Update the Project Tracker when implementation progress changes.
-7. Report changes, verification, incomplete work, and deviations.
-
-## Tool permissions
-
-Follow the [Agent Toolkit](toolkit.md) for tool availability, invocation, approval, Git-check, and live-review rules.

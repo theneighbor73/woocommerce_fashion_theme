@@ -20,7 +20,7 @@ These journeys describe customer goals and the presentation needed to support th
 - Make important actions and product information easy to find.
 - Design essential tasks for mobile, tablet, and desktop.
 - Preserve keyboard operation, accessible names, focus visibility, semantic structure, and reduced-motion preferences.
-- Consider default, hover, focus, active, selected, disabled, loading, success, error, and empty states when the native control provides them. Shared component-state rules are in [Design Foundations](../frontend/design-system-reference.html); the UI Registry records only slice-specific state exceptions or decisions.
+- Consider default, hover, focus, active, selected, disabled, loading, success, error, and empty states when the native control provides them. Shared component-state rules are in [Design Foundations](../frontend/design-system-reference.html); the UI Registry records only slice-specific state exceptions, decisions, or unresolved questions.
 - Do not add visual interactions that hide content, interfere with shopping, or replace native navigation and form behavior.
 
 ## Manual review scenarios
@@ -35,4 +35,4 @@ The project owner can review representative journeys after implementation:
 6. Search for a product and review results, including empty results where available.
 7. Repeat essential navigation and shopping steps on mobile.
 
-Check that theme presentation does not interfere with WordPress or WooCommerce behavior. Use the UI Registry to find slice status and any unique state decisions.
+Check that theme presentation does not interfere with WordPress or WooCommerce behavior. Use the [Project Tracker](../07.project-tracker.md) for overall slice status and the [UI Registry](../frontend/09.ui-registry.md) for slice-specific exceptions or decisions.
