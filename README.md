@@ -4,4 +4,4 @@ Alice is a lifestyle-editorial WordPress Block Theme for fashion stores. It prov
 
 The theme uses native blocks, templates, template parts, patterns, `theme.json`, and CSS. It does not add custom blocks, business logic, or external-service integrations.
 
-See [the project overview](docs/00.project-overview.md) for scope and design decisions, and [AGENTS.md](AGENTS.md) for implementation guidance.
+See [Technical Constraints](docs/constraints/05.technical-constraints.md) for project purpose and implementation boundaries, [Design Foundations](docs/frontend/design-system-reference.html) and [UI Tokens](docs/frontend/08.ui-tokens.md) for visual decisions, and [AGENTS.md](AGENTS.md) for implementation guidance.

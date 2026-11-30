@@ -112,4 +112,4 @@ Implementation constraints for WordPress and WooCommerce templates, including Ca
 | Search               | Search template                                        |
 | Invalid URL          | 404 template                                           |
 
-Template structure, pattern/template-part responsibilities, and merchant editing constraints are defined in [Technical Constraints](05.technical-constraints.md). The [UI Registry](../frontend/09.ui-registry.md) records each slice's specific composition and editing requirements.
+Template structure, pattern/template-part responsibilities, and merchant editing constraints are defined in [Technical Constraints](05.technical-constraints.md). The [UI Registry](../frontend/09.ui-registry.md) records each UI slice's status and only decisions, exceptions, or unresolved questions unique to that slice; the [Project Tracker](../07.project-tracker.md) gives the at-a-glance status overview and active-slice progress.
