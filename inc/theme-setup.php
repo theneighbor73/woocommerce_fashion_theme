@@ -39,6 +39,7 @@ function alice_theme_setup() {
 			'assets/css/editorial-hero-image-gallery.css',
 			'assets/css/content.css',
 			'assets/css/site-footer.css',
+			'assets/css/front-page.css',
 			'assets/css/editor.css',
 		)
 	);

@@ -6,26 +6,66 @@
 
 .editorial-hero-image-gallery__stage {
   position: relative;
-  min-height: min(100vh, 46rem);
-  min-height: min(100svh, 46rem);
+  min-height: calc(100vh - 5.5rem);
+  min-height: calc(100svh - 5.5rem);
   padding: 0;
+  overflow: hidden;
   background: var(--md-sys-color-surface);
 }
 
 .editorial-hero-image-gallery__slides {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   margin: 0;
+  padding: 0;
+}
+
+.editorial-hero-image-gallery__slides.wp-block-gallery.has-nested-images {
+  display: block;
+  flex-wrap: initial;
 }
 
 .editorial-hero-image-gallery__slides .wp-block-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
   margin: 0;
+  opacity: 0;
+  transition: opacity var(--md-sys-motion-duration-long) var(--md-sys-motion-easing-standard);
+}
+
+.editorial-hero-image-gallery__slides .wp-block-image:first-child {
+  opacity: 1;
+}
+
+.editorial-hero-image-gallery__slides.wp-block-gallery.has-nested-images
+  > .wp-block-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
 }
 
 .editorial-hero-image-gallery__slides img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: 100%;
+  aspect-ratio: auto;
   object-fit: cover;
   object-position: center;
+}
+
+.editorial-hero-image-gallery__slides.wp-block-gallery.has-nested-images
+  > .wp-block-image
+  img {
+  height: 100%;
+  aspect-ratio: auto;
 }
 
 .editorial-hero-image-gallery__tint {
@@ -135,6 +175,13 @@
   .editorial-hero-image-gallery__slides.wp-block-gallery.has-nested-images {
   display: block;
   flex-wrap: initial;
+}
+
+@media (max-width: 839px) {
+  .editorial-hero-image-gallery__stage {
+    min-height: calc(100vh - 4.75rem);
+    min-height: calc(100svh - 4.75rem);
+  }
 }
 
 .editorial-hero-image-gallery.is-enhanced

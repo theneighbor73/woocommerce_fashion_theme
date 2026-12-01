@@ -8,7 +8,7 @@ This is the operational workflow for researching, proposing, and implementing Al
 
 1. Identify the page/template group and customer goal. Use the Project Tracker for current and next slices.
 2. Read the relevant UI Registry entry, then applicable Technical Constraints, Sitemap, User Journeys, Design Foundations, and UI Tokens. Inspect the implementation and relevant authored skills before coding.
-3. Use the Registry for slice status and only unique decisions, exceptions, and unresolved choices. Infer shared component and implementation rules from their source documents.
+3. Use the Registry for slice status, shared WordPress implementation mappings, and slice-specific decisions, exceptions, and unresolved choices. Use Design Foundations for universal rules, the Component Design System for shared component appearance, and UI Tokens for shared values.
 
 ### Phase 2 — Research and sketch options
 
@@ -23,7 +23,7 @@ This is the operational workflow for researching, proposing, and implementing Al
 
 ### Phase 3 — Apply the shared foundations
 
-After a direction is selected, derive Alice's actual layout from Design Foundations and UI Tokens, not from inspiration-site dimensions. Work through the relevant layout, responsive, component, accessibility, state, and editing needs using those shared rules. If a shared component needed by the slice is not yet specified, define it in Design Foundations before preparing the refined proposal; add component tokens only when existing system tokens cannot express a recurring role.
+After a direction is selected, derive Alice's actual layout from Design Foundations and UI Tokens, not from inspiration-site dimensions. Work through the relevant layout, responsive, component, accessibility, state, and editing needs using those shared rules. If a shared component needed by the slice is not yet specified, define its appearance in the Component Design System before preparing the refined proposal; document native WordPress implementation mappings in the UI Registry. Add component tokens only when existing system tokens cannot express a recurring role.
 
 - Viewport examples and compact/medium/expanded behavior.
 - Content max width, container margins/padding, grid columns/gutters, and component gaps.
@@ -38,7 +38,7 @@ Record in the UI Registry only decisions, exceptions, or unresolved choices uniq
 
 ### Phase 4 — Propose the responsive UI
 
-1. Prepare the proposal from the shared foundations and any unique Registry decisions. Keep the Registry concise; it is not a detailed specification or implementation handoff.
+1. Prepare the proposal from Design Foundations, the Component Design System, UI Tokens, and relevant Registry decisions and implementation mappings.
 2. Create a refined, responsive prototype following the Toolkit's prototype and artifact rules. Keep it separate from the Phase 2 sketches and identify which selected or combined sketch informed it.
 3. Show compact/mobile, medium/tablet, and expanded/desktop contexts, component composition, and important interaction states. Check the proposal against the shared foundations and resolve mismatches before presenting it.
 4. For major or distinctive layouts—including the homepage, catalog, product detail, and single post—present the proposal for owner approval before implementation. For simple templates already supported by the design system, such as a basic standard content page or functional 404, separate design approval is not required.
@@ -71,5 +71,5 @@ Reassess shared header and footer components in the context of each relevant tem
 - **No out-of-scope implementation:** Do not add custom blocks, business logic, persistent data, external services, or plugins. Research patterns beyond the boundary as findings only. Explain a native fallback and a suitable existing-plugin option when one exists; the owner decides whether to preserve the pattern's essence in the final direction. Discard options requiring custom blocks/plugins or prohibited behavior.
 - **Reusable merchant UI:** Treat portability as a design principle. Use inserter patterns for reusable merchant-facing compositions that produce independent editable copies. Use template parts for recurring site structure. Do not duplicate pattern markup when the pattern is the source composition.
 - **Media:** Follow the approved asset and icon rules in the Toolkit.
-- **Sources of truth:** Technical Constraints defines scope and implementation boundaries; Design Foundations and UI Tokens define shared visual rules and values; the UI Registry records slice status and unique exceptions; the Project Tracker summarizes status and active-slice progress. Consult the other project documents and skills named in `AGENTS.md` for each task.
+- **Sources of truth:** Technical Constraints defines scope and implementation boundaries; Design Foundations defines universal visual rules; the Component Design System defines shared component appearance; UI Tokens define shared values; the UI Registry records slice status, WordPress implementation mappings, and unique exceptions; the Project Tracker summarizes status and active-slice progress. Consult the other project documents and skills named in `AGENTS.md` for each task.
 - **Tool permissions:** The Toolkit is the single source for tool access, invocation, approval, and review rules. The agent handles research through implementation and technical verification; the owner provides design direction where requested, validates in the Site Editor, and approves the result.
