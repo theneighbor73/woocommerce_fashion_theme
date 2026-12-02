@@ -40,9 +40,9 @@ const { state, actions } = store('alice/header', {
 
 const compactViewport = window.matchMedia('(max-width: 599px)');
 const mediumTouchViewport = window.matchMedia(
-	'(min-width: 600px) and (max-width: 839px) and (pointer: coarse)'
+	'(min-width: 600px) and (any-pointer: coarse)'
 );
-const quickTapWindow = 350;
+const quickTapWindow = 250;
 
 function syncCategoryDisclosure() {
 	document.querySelectorAll('.site-header__categories.is-enhanced').forEach((menu) => {
@@ -70,37 +70,57 @@ store('alice/header-categories', {
 		},
 	},
 	actions: {
+		handlePointerDown(event) {
+			getContext().lastPointerType = event.pointerType;
+		},
 		handleClick(event) {
 			const menu = getCategoryMenu();
+			const context = getContext();
 			const link = event.target.closest(
 				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item > a'
 			);
 
-			if (!link || !mediumTouchViewport.matches || 0 === event.detail) {
+			const pointerType = event.pointerType || context.lastPointerType;
+			context.lastPointerType = '';
+
+			if (
+				!link ||
+				!mediumTouchViewport.matches ||
+				'touch' !== pointerType ||
+				0 === event.detail
+			) {
+				context.lastTopLevelHref = '';
+				context.lastTopLevelTap = 0;
 				return;
 			}
 
 			const item = link.parentElement;
 			if (!item.querySelector(':scope > .wc-block-product-categories-list')) {
+				context.lastTopLevelHref = '';
+				context.lastTopLevelTap = 0;
 				return;
 			}
 
-			const context = getContext();
-			const now = Date.now();
-
+			const now = performance.now();
 			if (context.lastTopLevelHref === link.href) {
-				if (now - context.lastTopLevelTap <= quickTapWindow) {
-					// A quick second tap follows the category's native destination.
-					context.lastTopLevelHref = '';
-					context.lastTopLevelTap = 0;
+				const isQuickSecondTap = now - context.lastTopLevelTap <= quickTapWindow;
+				context.lastTopLevelHref = '';
+				context.lastTopLevelTap = 0;
+
+				if (isQuickSecondTap) {
 					return;
 				}
 
 				event.preventDefault();
 				item.classList.remove('is-expanded');
 				item.classList.add('is-collapsed');
-				context.lastTopLevelHref = '';
-				context.lastTopLevelTap = 0;
+				return;
+			}
+
+			if (item.classList.contains('is-expanded')) {
+				event.preventDefault();
+				item.classList.remove('is-expanded');
+				item.classList.add('is-collapsed');
 				return;
 			}
 
@@ -118,6 +138,17 @@ store('alice/header-categories', {
 		handleDocumentClick(event) {
 			const menu = getCategoryMenu();
 
+			if (!menu.contains(event.target)) {
+				const context = getContext();
+				context.lastTopLevelHref = '';
+				context.lastTopLevelTap = 0;
+				context.lastPointerType = '';
+				menu.querySelector('.is-expanded > a, .is-collapsed > a')?.blur();
+				menu.querySelectorAll('.is-expanded, .is-collapsed').forEach((item) => {
+					item.classList.remove('is-expanded', 'is-collapsed');
+				});
+			}
+
 			if (compactViewport.matches && menu.open && !menu.contains(event.target)) {
 				menu.open = false;
 			}
@@ -132,11 +163,13 @@ store('alice/header-categories', {
 			}
 		},
 		handlePointerOver(event) {
-			const collapsedItem = event.target.closest(
-				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item.is-collapsed'
-			);
+			if (mediumTouchViewport.matches || 'mouse' !== event.pointerType) {
+				return;
+			}
 
-			collapsedItem?.classList.remove('is-collapsed');
+			getCategoryMenu()
+				.querySelectorAll('.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item.is-collapsed')
+				.forEach((collapsedItem) => collapsedItem.classList.remove('is-collapsed'));
 		},
 		handleDocumentKeydown(event) {
 			if ('Escape' !== event.key) {
@@ -144,6 +177,9 @@ store('alice/header-categories', {
 			}
 
 			const menu = getCategoryMenu();
+			const context = getContext();
+			context.lastTopLevelHref = '';
+			context.lastTopLevelTap = 0;
 			if (compactViewport.matches && menu.open) {
 				menu.open = false;
 				menu.querySelector('.site-header__categories-toggle')?.focus();
@@ -155,6 +191,7 @@ store('alice/header-categories', {
 			);
 			menu.querySelectorAll('.is-expanded').forEach((expandedItem) => {
 				expandedItem.classList.remove('is-expanded');
+				expandedItem.classList.add('is-collapsed');
 			});
 			focusedItem?.classList.add('is-collapsed');
 			focusedItem?.querySelector(':scope > a')?.focus();

@@ -166,13 +166,18 @@ function alice_theme_wrap_header_product_categories( $block_content, $block ) {
 			array(
 				'lastTopLevelHref' => '',
 				'lastTopLevelTap'  => 0,
+				'lastPointerType'  => '',
 			)
 		)
 	);
 	$label    = esc_html__( 'Product categories', 'alice-theme' );
 
 	return sprintf(
-		'<details class="site-header__categories" open data-wp-interactive="alice/header-categories" data-wp-context="%1$s" data-wp-init="callbacks.initialize" data-wp-on--click="actions.handleClick" data-wp-on--focusout="actions.handleFocusOut" data-wp-on--pointerover="actions.handlePointerOver" data-wp-on-document--click="actions.handleDocumentClick" data-wp-on-document--keydown="actions.handleDocumentKeydown">' .
+		'<details class="site-header__categories" open data-wp-interactive="alice/header-categories" ' .
+			'data-wp-context="%1$s" data-wp-init="callbacks.initialize" ' .
+			'data-wp-on--pointerdown="actions.handlePointerDown" data-wp-on--click="actions.handleClick" ' .
+			'data-wp-on--focusout="actions.handleFocusOut" data-wp-on--pointerover="actions.handlePointerOver" ' .
+			'data-wp-on-document--click="actions.handleDocumentClick" data-wp-on-document--keydown="actions.handleDocumentKeydown">' .
 			'<summary class="site-header__categories-toggle" aria-controls="%2$s"><span class="screen-reader-text">%3$s</span></summary>' .
 			'<nav class="site-header__category-navigation" id="%2$s" aria-label="%3$s">%4$s</nav>' .
 		'</details>',
