@@ -80,7 +80,9 @@ store('alice/header-categories', {
 				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item > a'
 			);
 
-			const pointerType = event.pointerType || context.lastPointerType;
+			// Trust the preceding pointerdown: some mobile browsers expose a
+			// synthesized click as a mouse click even when the user tapped.
+			const pointerType = context.lastPointerType || event.pointerType;
 			context.lastPointerType = '';
 
 			if (
