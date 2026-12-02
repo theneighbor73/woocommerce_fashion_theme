@@ -10,16 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Return the current URL for a saved Alice theme image URL.
+ * Return the current URL for a saved Alice theme asset URL.
  *
  * Unsynced patterns store absolute image URLs in the page content when inserted.
- * Rebuild only Alice's bundled image URLs so saved content follows the active
+ * Rebuild only Alice's bundled image and icon URLs so saved content follows the active
  * site URL after a local or tunnel hostname changes.
  *
- * @param string $url Saved image URL.
+ * @param string $url Saved theme asset URL.
  * @return string
  */
-function alice_theme_get_current_image_url( $url ) {
+function alice_theme_get_current_asset_url( $url ) {
 	if ( ! is_string( $url ) || '' === $url ) {
 		return $url;
 	}
@@ -37,7 +37,7 @@ function alice_theme_get_current_image_url( $url ) {
 	}
 
 	$relative_path = substr( $parsed_url['path'], strlen( $theme_path ) );
-	if ( 0 !== strpos( $relative_path, 'assets/images/' ) ) {
+	if ( 0 !== strpos( $relative_path, 'assets/images/' ) && 0 !== strpos( $relative_path, 'assets/svg/icons/' ) ) {
 		return $url;
 	}
 
@@ -53,7 +53,7 @@ function alice_theme_get_current_image_url( $url ) {
 }
 
 /**
- * Correct stale absolute URLs for Alice images in saved Image blocks.
+ * Correct stale absolute URLs for Alice bundled images and SVG icons in saved Image blocks.
  *
  * @param string $block_content Rendered block markup.
  * @return string
@@ -67,7 +67,7 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 	while ( $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
 		$src = $processor->get_attribute( 'src' );
 		if ( is_string( $src ) ) {
-			$current_src = alice_theme_get_current_image_url( $src );
+			$current_src = alice_theme_get_current_asset_url( $src );
 			if ( $current_src !== $src ) {
 				$processor->set_attribute( 'src', esc_url( $current_src ) );
 			}
@@ -85,7 +85,7 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 					continue;
 				}
 
-				$current_src = alice_theme_get_current_image_url( $parts[0] );
+				$current_src = alice_theme_get_current_asset_url( $parts[0] );
 				if ( $current_src !== $parts[0] ) {
 					$parts[0]        = esc_url( $current_src );
 					$srcset_modified = true;
