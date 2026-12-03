@@ -1,0 +1,105 @@
+<?php
+/**
+ * Theme-owned block rendering compatibility.
+ *
+ * @package Alice
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Return the current URL for a saved Alice theme asset URL.
+ *
+ * Unsynced patterns store absolute image URLs in the page content when inserted.
+ * Rebuild only Alice's bundled image and icon URLs so saved content follows the active
+ * site URL after a local or tunnel hostname changes.
+ *
+ * @param string $url Saved theme asset URL.
+ * @return string
+ */
+function alice_theme_get_current_asset_url( $url ) {
+	if ( ! is_string( $url ) || '' === $url ) {
+		return $url;
+	}
+
+	$parsed_url = wp_parse_url( $url );
+	$theme_url  = wp_parse_url( get_theme_file_uri( '/' ) );
+
+	if ( ! is_array( $parsed_url ) || empty( $parsed_url['path'] ) || ! is_array( $theme_url ) || empty( $theme_url['path'] ) ) {
+		return $url;
+	}
+
+	$theme_path = trailingslashit( untrailingslashit( $theme_url['path'] ) );
+	if ( 0 !== strpos( $parsed_url['path'], $theme_path ) ) {
+		return $url;
+	}
+
+	$relative_path = substr( $parsed_url['path'], strlen( $theme_path ) );
+	if ( 0 !== strpos( $relative_path, 'assets/images/' ) && 0 !== strpos( $relative_path, 'assets/svg/icons/' ) ) {
+		return $url;
+	}
+
+	$current_url = get_theme_file_uri( '/' . $relative_path );
+	if ( isset( $parsed_url['query'] ) ) {
+		$current_url .= '?' . $parsed_url['query'];
+	}
+	if ( isset( $parsed_url['fragment'] ) ) {
+		$current_url .= '#' . $parsed_url['fragment'];
+	}
+
+	return $current_url;
+}
+
+/**
+ * Correct stale absolute URLs for Alice bundled images and SVG icons in saved Image blocks.
+ *
+ * @param string $block_content Rendered block markup.
+ * @return string
+ */
+function alice_theme_normalize_saved_image_urls( $block_content ) {
+	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $block_content );
+	while ( $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
+		$src = $processor->get_attribute( 'src' );
+		if ( is_string( $src ) ) {
+			$current_src = alice_theme_get_current_asset_url( $src );
+			if ( $current_src !== $src ) {
+				$processor->set_attribute( 'src', esc_url( $current_src ) );
+			}
+		}
+
+		$srcset = $processor->get_attribute( 'srcset' );
+		if ( is_string( $srcset ) ) {
+			$sources         = explode( ',', $srcset );
+			$normalized      = array();
+			$srcset_modified = false;
+
+			foreach ( $sources as $source ) {
+				$parts = preg_split( '/\s+/', trim( $source ), 2 );
+				if ( empty( $parts[0] ) ) {
+					continue;
+				}
+
+				$current_src = alice_theme_get_current_asset_url( $parts[0] );
+				if ( $current_src !== $parts[0] ) {
+					$parts[0]        = esc_url( $current_src );
+					$srcset_modified = true;
+				}
+
+				$normalized[] = implode( ' ', $parts );
+			}
+
+			if ( $srcset_modified ) {
+				$processor->set_attribute( 'srcset', implode( ', ', $normalized ) );
+			}
+		}
+	}
+
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'alice_theme_normalize_saved_image_urls', 10, 1 );

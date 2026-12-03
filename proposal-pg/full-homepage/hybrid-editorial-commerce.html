@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alice · Full Homepage · Hybrid Direction Sketch</title>
+    <link rel="stylesheet" href="../../assets/css/variables.css" />
+    <link rel="stylesheet" href="../../assets/css/theme.css" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--md-sys-color-on-surface);
+        background: var(--md-sys-color-surface);
+        font: var(--md-sys-typescale-body-medium-weight)
+          var(--md-sys-typescale-body-medium-size)/var(
+            --md-sys-typescale-body-medium-line-height
+          )
+          var(--md-sys-typescale-body-medium-font);
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(
+          calc(100% - 2 * var(--md-sys-layout-margin)),
+          var(--md-sys-layout-container-max)
+        );
+        margin-inline: auto;
+      }
+      .reference-note {
+        width: min(
+          calc(100% - 2 * var(--md-sys-layout-margin)),
+          var(--md-sys-layout-container-max)
+        );
+        margin: var(--md-sys-space-section-y) auto;
+        padding: var(--md-sys-space-lg);
+        border: 1px solid var(--md-sys-color-outline-variant);
+        color: var(--md-sys-color-on-surface-variant);
+        font-size: 0.9rem;
+      }
+      .reference-note h2 {
+        margin-block-end: var(--md-sys-space-md);
+      }
+      .reference-note li + li {
+        margin-block-start: var(--md-sys-space-sm);
+      }
+      .reference-note p {
+        max-width: 75ch;
+      }
+      .site-header {
+        border-block-end: 1px solid var(--md-sys-color-outline-variant);
+        background: var(--md-sys-color-surface);
+      }
+      .header-inner {
+        min-height: 5rem;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: var(--md-sys-layout-gutter);
+      }
+      .wordmark {
+        margin: 0;
+      }
+      .site-logo {
+        display: block;
+        width: 5.25rem;
+        height: auto;
+      }
+      .wordmark a {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .primary-nav,
+      .utilities {
+        display: flex;
+        align-items: center;
+        gap: var(--md-sys-space-md);
+      }
+      .primary-nav {
+        justify-content: center;
+      }
+      .primary-nav a,
+      .utilities a {
+        min-height: var(--md-sys-layout-target-min);
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+        font: var(--md-sys-typescale-label-large-weight)
+          var(--md-sys-typescale-label-large-size)/var(
+            --md-sys-typescale-label-large-line-height
+          )
+          var(--md-sys-typescale-label-large-font);
+      }
+      .utilities {
+        justify-content: flex-end;
+        min-width: 0;
+      }
+      .search {
+        min-width: 8rem;
+        flex: 1 1 13rem;
+        position: relative;
+      }
+      .search input {
+        width: 100%;
+        min-height: var(--md-sys-control-height);
+        padding: 0.75rem 2.75rem 0.75rem 0.75rem;
+        border: 1px solid var(--md-sys-color-outline);
+        font: inherit;
+      }
+      .search-submit {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: 2.75rem;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--md-sys-color-on-surface);
+        cursor: pointer;
+      }
+      .search-submit svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+      }
+      .utility-link {
+        min-width: var(--md-sys-layout-target-min);
+        justify-content: center;
+        position: relative;
+      }
+      .utility-icon {
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .menu-toggle {
+        display: none;
+        border: 0;
+        background: transparent;
+        font-size: 1.35rem;
+      }
+      .hero {
+        min-height: calc(100vh - 5rem - 1px);
+        min-height: calc(100svh - 5rem - 1px);
+        display: grid;
+        align-items: end;
+        padding: var(--md-sys-space-xl) var(--md-sys-layout-margin-expanded);
+        color: var(--md-sys-color-on-primary);
+        position: relative;
+        isolation: isolate;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          linear-gradient(90deg, rgb(0 0 0 / 0.46), transparent 72%),
+          url("../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.jpg")
+            center 42% / cover no-repeat;
+      }
+      .hero-copy {
+        max-width: 38rem;
+        position: relative;
+      }
+      .eyebrow {
+        margin: 0 0 var(--md-sys-space-xs);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1,
+      h2,
+      h3 {
+        margin-block: 0;
+      }
+      h1,
+      h2 {
+        font-family: var(--md-sys-typescale-headline-large-font);
+        font-weight: var(--md-sys-typescale-headline-large-weight);
+      }
+      h1 {
+        max-width: 12ch;
+        font-size: clamp(2.5rem, 6vw, 5rem);
+        line-height: 1.02;
+      }
+      h2 {
+        font-size: clamp(1.8rem, 3vw, 2.7rem);
+        line-height: 1.1;
+      }
+      .hero-copy p:not(.eyebrow) {
+        max-width: 38ch;
+        margin-block: var(--md-sys-space-md);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--md-sys-space-sm);
+      }
+      .button {
+        min-height: var(--md-sys-control-height);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem var(--md-sys-control-padding-button-inline);
+        border: 1px solid currentColor;
+        color: inherit;
+        text-decoration: none;
+        font: var(--md-sys-typescale-label-large-weight)
+          var(--md-sys-typescale-label-large-size)/var(
+            --md-sys-typescale-label-large-line-height
+          )
+          var(--md-sys-typescale-label-large-font);
+      }
+      .button.primary {
+        color: var(--md-sys-color-on-primary);
+        background: var(--md-sys-color-primary);
+      }
+      .button.secondary {
+        background: transparent;
+      }
+      .section {
+        padding-block: var(--md-sys-space-section-y);
+      }
+      .section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: var(--md-sys-space-md);
+        margin-block-end: var(--md-sys-space-lg);
+      }
+      .section-heading p {
+        max-width: 42ch;
+        margin: 0;
+      }
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--md-sys-layout-gutter);
+      }
+      .category-card {
+        min-width: 0;
+        position: relative;
+      }
+      .category-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+      }
+      .category-card h3 {
+        margin-block-start: var(--md-sys-space-sm);
+        font-size: 1.1rem;
+        font-weight: 500;
+      }
+      .category-card a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: var(--md-sys-layout-gutter);
+      }
+      .product-card {
+        min-width: 0;
+      }
+      .product-card .placeholder {
+        aspect-ratio: var(--md-sys-media-product-ratio);
+      }
+      .product-card h3 {
+        margin-block: var(--md-sys-space-sm) 0.25rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+      .product-card p {
+        margin: 0;
+      }
+      .brand-story {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: var(--md-sys-layout-gutter);
+      }
+      .brand-story img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+      }
+      .story-copy {
+        max-width: 34rem;
+        padding: var(--md-sys-space-lg);
+      }
+      .story-copy p {
+        margin-block: var(--md-sys-space-md);
+      }
+      .journal-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--md-sys-layout-gutter);
+      }
+      .journal-card .placeholder {
+        aspect-ratio: 16 / 10;
+      }
+      .journal-card h3 {
+        margin-block: var(--md-sys-space-sm);
+        font-family: var(--md-sys-typescale-headline-small-font);
+        font-size: 1.35rem;
+        font-weight: 400;
+      }
+      .journal-card a {
+        text-decoration: none;
+      }
+      .placeholder {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: #514d47;
+        background: linear-gradient(135deg, #e5e2dc, #c9c3b8 52%, #f0ede7);
+        text-align: center;
+        font: var(--md-sys-typescale-label-medium-weight)
+          var(--md-sys-typescale-label-medium-size)/var(
+            --md-sys-typescale-label-medium-line-height
+          )
+          var(--md-sys-typescale-label-medium-font);
+        letter-spacing: 0.08em;
+      }
+      .site-footer {
+        color: var(--md-sys-color-on-primary);
+        background: var(--md-sys-color-primary);
+      }
+      .footer-inner {
+        display: grid;
+        grid-template-columns: 1.4fr repeat(2, 1fr);
+        gap: var(--md-sys-layout-gutter);
+        padding-block: var(--md-sys-space-xl);
+      }
+      .footer-inner h2 {
+        margin-block-end: var(--md-sys-space-sm);
+        font: var(--md-sys-typescale-label-large-weight)
+          var(--md-sys-typescale-label-large-size)/var(
+            --md-sys-typescale-label-large-line-height
+          )
+          var(--md-sys-typescale-label-large-font);
+      }
+      .footer-inner p,
+      .footer-inner li {
+        margin-block: 0.25rem;
+      }
+      .footer-inner ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .footer-inner a {
+        min-height: var(--md-sys-layout-target-min);
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+      }
+      .copyright {
+        border-block-start: 1px solid rgb(249 248 246 / 0.35);
+        padding-block: var(--md-sys-space-sm);
+      }
+      .copyright p {
+        margin: 0;
+      }
+      :focus-visible {
+        outline: 3px solid var(--md-sys-color-focus);
+        outline-offset: 3px;
+      }
+      @media (max-width: 839px) {
+        .header-inner {
+          grid-template-columns: auto minmax(0, 1fr);
+          min-height: 4.5rem;
+        }
+        .primary-nav {
+          display: none;
+        }
+        .utilities {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .menu-toggle {
+          order: -1;
+          min-width: var(--md-sys-layout-target-min);
+          min-height: var(--md-sys-layout-target-min);
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .search {
+          min-width: 7rem;
+          flex-basis: 0;
+        }
+        .utility-link {
+          min-width: var(--md-sys-layout-target-min);
+        }
+        .hero {
+          min-height: calc(100vh - 4.5rem - 1px);
+          min-height: calc(100svh - 4.5rem - 1px);
+          padding: var(--md-sys-space-xl) var(--md-sys-layout-margin-medium);
+        }
+        .product-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .category-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .brand-story {
+          grid-template-columns: 1fr 1fr;
+        }
+        .story-copy {
+          padding: var(--md-sys-space-md);
+        }
+        .footer-inner {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 599px) {
+        .header-inner {
+          gap: var(--md-sys-space-xs);
+        }
+        .site-logo {
+          width: 4.5rem;
+        }
+        .utilities {
+          gap: 0.25rem;
+        }
+        .hero {
+          min-height: calc(100vh - 4.5rem - 1px);
+          min-height: calc(100svh - 4.5rem - 1px);
+          padding: var(--md-sys-space-lg) var(--md-sys-layout-margin-compact);
+        }
+        .hero-copy {
+          max-width: 30rem;
+        }
+        .section-heading {
+          display: block;
+        }
+        .section-heading p {
+          margin-block-start: var(--md-sys-space-sm);
+        }
+        .category-grid,
+        .journal-grid {
+          grid-template-columns: 1fr;
+        }
+        .brand-story {
+          grid-template-columns: 1fr;
+        }
+        .brand-story img {
+          min-height: 18rem;
+        }
+        .story-copy {
+          padding: var(--md-sys-space-md) 0 0;
+        }
+        .footer-inner {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-brand {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <p class="wordmark">
+          <a href="#home" aria-label="Alice home"
+            ><img
+              class="site-logo"
+              src="../../assets/images/logo/fallback-site-logo.png"
+              alt=""
+          /></a>
+        </p>
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="#collections">Shop</a><a href="#story">Our approach</a
+          ><a href="#journal">Journal</a>
+        </nav>
+        <div class="utilities">
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <img
+              class="utility-icon"
+              src="../../assets/svg/icons/light/menu-light.svg"
+              alt=""
+            />
+          </button>
+          <form class="search" role="search">
+            <label class="visually-hidden" for="product-search"
+              >Search products</label
+            ><input
+              id="product-search"
+              type="search"
+              placeholder="Search"
+            /><button
+              class="search-submit"
+              type="submit"
+              aria-label="Search products"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10.75" cy="10.75" r="6.75"></circle>
+                <path d="m16 16 5 5"></path>
+              </svg>
+            </button>
+          </form>
+          <a class="utility-link" href="#account"
+            ><img
+              class="utility-icon"
+              src="../../assets/svg/icons/light/user.svg"
+              alt=""
+            /><span class="visually-hidden">Account</span></a
+          ><a class="utility-link" href="#cart"
+            ><img
+              class="utility-icon"
+              src="../../assets/svg/icons/light/shopping-cart.svg"
+              alt=""
+            /><span class="visually-hidden">Cart</span></a
+          >
+        </div>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Considered everyday dressing</p>
+          <h1 id="hero-title">Thoughtful pieces. Made to live in.</h1>
+          <p>
+            Placeholder brand introduction that tells visitors what Alice offers
+            and the feeling behind the collection.
+          </p>
+          <div class="actions">
+            <a class="button primary" href="#new-arrivals"
+              >Shop the collection</a
+            ><a class="button secondary" href="#story">Discover our approach</a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section wrap"
+        id="collections"
+        aria-labelledby="collections-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find your everyday</p>
+            <h2 id="collections-title">Explore the collection</h2>
+          </div>
+          <p>Three focused routes introduce the range before product cards.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card">
+            <a href="#new-arrivals"
+              ><img
+                src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                alt="Two models wearing neutral knitwear"
+              />
+              <h3>Everyday layers →</h3></a
+            >
+          </article>
+          <article class="category-card">
+            <a href="#new-arrivals"
+              ><img
+                src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg"
+                alt="Model wearing a dark knit top indoors"
+              />
+              <h3>New season →</h3></a
+            >
+          </article>
+          <article class="category-card">
+            <a href="#new-arrivals"
+              ><img
+                src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg"
+                alt="Model wearing a teal jacket and sunglasses"
+              />
+              <h3>Made for every day →</h3></a
+            >
+          </article>
+        </div>
+      </section>
+      <section
+        class="section wrap"
+        id="new-arrivals"
+        aria-labelledby="products-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">A considered edit</p>
+            <h2 id="products-title">Selected for everyday</h2>
+          </div>
+          <a href="#shop">Shop all products →</a>
+        </div>
+        <div class="product-grid">
+          <article class="product-card">
+            <div
+              class="placeholder"
+              role="img"
+              aria-label="Placeholder for owner-provided product photograph"
+            >
+              PRODUCT IMAGE
+            </div>
+            <h3>Product name</h3>
+            <p>Price placeholder</p>
+          </article>
+          <article class="product-card">
+            <div
+              class="placeholder"
+              role="img"
+              aria-label="Placeholder for owner-provided product photograph"
+            >
+              PRODUCT IMAGE
+            </div>
+            <h3>Product name</h3>
+            <p>Price placeholder</p>
+          </article>
+          <article class="product-card">
+            <div
+              class="placeholder"
+              role="img"
+              aria-label="Placeholder for owner-provided product photograph"
+            >
+              PRODUCT IMAGE
+            </div>
+            <h3>Product name</h3>
+            <p>Price placeholder</p>
+          </article>
+          <article class="product-card">
+            <div
+              class="placeholder"
+              role="img"
+              aria-label="Placeholder for owner-provided product photograph"
+            >
+              PRODUCT IMAGE
+            </div>
+            <h3>Product name</h3>
+            <p>Price placeholder</p>
+          </article>
+        </div>
+      </section>
+      <section class="section wrap" id="story" aria-labelledby="story-title">
+        <div class="brand-story">
+          <img
+            src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.jpg"
+            alt="Model wearing a taupe outfit in warm natural light"
+          />
+          <div class="story-copy">
+            <p class="eyebrow">Designed with intention</p>
+            <h2 id="story-title">
+              A little more about how we make and choose.
+            </h2>
+            <p>
+              Short placeholder copy explains the brand's point of view and
+              gives customers another reason to explore.
+            </p>
+            <a class="button secondary" href="#about">Our story</a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section wrap"
+        id="journal"
+        aria-labelledby="journal-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">From the journal</p>
+            <h2 id="journal-title">Notes on getting dressed</h2>
+          </div>
+          <a href="#blog">Read all stories →</a>
+        </div>
+        <div class="journal-grid">
+          <article class="journal-card">
+            <a href="#post"
+              ><div
+                class="placeholder"
+                role="img"
+                aria-label="Placeholder for owner-provided journal photograph"
+              >
+                EDITORIAL IMAGE
+              </div>
+              <h3>Article title placeholder</h3></a
+            >
+            <p>Recent post · Short preview</p>
+          </article>
+          <article class="journal-card">
+            <a href="#post"
+              ><div
+                class="placeholder"
+                role="img"
+                aria-label="Placeholder for owner-provided journal photograph"
+              >
+                EDITORIAL IMAGE
+              </div>
+              <h3>Article title placeholder</h3></a
+            >
+            <p>Recent post · Short preview</p>
+          </article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <p class="wordmark">ALICE</p>
+          <p>Editable brand statement or contact detail.</p>
+          <p>Social links</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="#shop">Shop</a></li>
+            <li><a href="#story">Our story</a></li>
+            <li><a href="#journal">Journal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Customer care</h2>
+          <ul>
+            <li><a href="#shipping">Shipping</a></li>
+            <li><a href="#returns">Returns</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap copyright"><p>© Alice · Privacy · Terms</p></div>
+    </footer>
+    <aside class="reference-note" aria-labelledby="reference-review-title">
+      <h2 id="reference-review-title">
+        Responsive references and review notes
+      </h2>
+      <p>
+        Reviewed at 390 × 844 (compact), 768 × 1024 (medium), and 1440 × 900
+        (expanded). These are inspiration sources, not Alice layout
+        specifications.
+      </p>
+      <ul>
+        <li>
+          <a href="https://deadlyponies.com/">Deadly Ponies</a> uses image-led
+          shopping panels with concise collection destinations. Its compact
+          drawer groups shopping and service links. At 768 px the two-panel hero
+          remains side by side and the document overflows horizontally to 1094
+          px; that behavior is not a model for Alice.
+        </li>
+        <li>
+          <a href="https://almadalabel.com/">ALMADA LABEL</a> keeps compact and
+          medium views centered on one campaign image with restrained controls.
+          At expanded width, paired editorial panels balance campaign and
+          collection discovery. Its compact menu opens a named drawer with
+          expandable shopping groups.
+        </li>
+        <li>
+          <a href="https://www.uniqlo.com/vn/en/">UNIQLO Vietnam</a> makes
+          product and category discovery direct at each width. Its promotional
+          content is much denser than Alice’s approved editorial-commerce
+          direction, so use its clarity without copying its density.
+        </li>
+      </ul>
+      <p>
+        The hero image shown is the existing sequence’s representative first
+        frame. Retain the scroll-driven image sequence when multiple images are
+        present; a single image remains static. Continue to use native account
+        and cart controls in the theme. The supplied account/cart SVGs are
+        visual references for this proposal only.
+      </p>
+      <p>
+        <strong>Owner review:</strong> confirm the compact header keeps search
+        on one row with the hamburger and account/cart controls; the native
+        Navigation drawer opens and handles nested menus; saved button radius,
+        shadow, shadow color, and fill choices persist to the frontend; and the
+        hero remains full-screen below the header with editable overlay copy and
+        the approved single/multiple-image behavior.
+      </p>
+      <p>
+        Shared component guidance lives in
+        <a href="../../docs/frontend/design-system-reference.html"
+          >Design Foundations</a
+        >
+        and <a href="../../docs/frontend/08.ui-tokens.md">UI Tokens</a>.
+        Homepage-specific decisions live in the
+        <a href="../../docs/frontend/09.ui-registry.md">UI Registry</a>;
+        progress is summarized in the
+        <a href="../../docs/07.project-tracker.md">Project Tracker</a>.
+      </p>
+    </aside>
+  </body>
+</html>

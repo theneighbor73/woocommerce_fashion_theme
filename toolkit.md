@@ -7,7 +7,7 @@ This document lists tools and capabilities approved for use throughout the proje
 
 ## Browser research and design prototypes
 
-- Inspect owner-provided inspiration URLs in the authorized Chrome browser at compact, medium, and expanded widths. Use DevTools to understand rendered dimensions, responsive behavior, and interactions where useful.
+- Use the side tab to browse our site and reference sites, interact with the frontend, and inspect responsive layouts at compact, medium, and expanded widths.
 - Treat reference-site observations as research evidence, not Alice specifications. If no inspiration URLs are provided, research current UX conventions and relevant examples online; include links, concise findings, and why a pattern may suit Alice.
 - Figma subscription or Figma MCP is not required or assumed available.
 - Create directional sketches as lightweight HTML/CSS prototypes, wireframes, or diagrams. Use JavaScript only when needed to demonstrate a visual interaction. Use placeholder content or project-owner-provided assets from `/assets` only.
@@ -24,8 +24,9 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Live-site browser inspection
 
-- Review major completed UI slices by default. Review small changes only when requested. The owner authorized Chrome browser control and DevTools inspection at `http://localhost:8080/`; use the connected Chrome because that address resolves on the owner's machine.
-- For an authorized review, use Chrome DevTools Protocol network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
+- Use the side tab for frontend browsing, interaction, and responsive layout review.
+- Take over the authorized browser when a task needs DevTools details, Site Editor access that requires logging in, or device and browser emulation controls. - Review major completed UI slices by default. Review small changes only when requested. The owner authorized Chrome browser control and DevTools inspection at `http://localhost:8080/`; use the connected Chrome because that address resolves on the owner's machine.
+- When browser takeover is needed, use DevTools details such as network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
 - Do not use TinyFish for live-site verification.
 - The owner performs Site Editor usability, visual, and end-to-end review and gives final approval. The agent may provide manual review steps for WordPress behavior that cannot be verified by code checks.
 - For checkout review, use a non-production payment gateway; do not run test purchases through a production gateway.

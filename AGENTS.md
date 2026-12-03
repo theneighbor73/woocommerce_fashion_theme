@@ -1,12 +1,13 @@
 # Agent Resources
 
-Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify the active and next UI slices, then read the relevant entry in the [UI Registry](docs/frontend/09.ui-registry.md) and the applicable foundations before changing a slice. Flag missing or conflicting guidance before implementation.
+Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify the active and next UI slices, then read the relevant [UI Registry](docs/frontend/09.ui-registry.md) implementation guidance and the applicable foundations before changing a slice. Flag missing or conflicting guidance before implementation.
 
 ## Project-wide resources
 
 - [Technical Constraints](docs/constraints/05.technical-constraints.md) — project scope, implementation boundaries, required WordPress/WooCommerce mechanisms, compatibility, and technical quality.
 - [Agent Toolkit](toolkit.md) — approved tools, access, and approval limits.
-- [Design Foundations](docs/frontend/design-system-reference.html) — shared visual and component rules.
+- [Design Foundations](docs/frontend/design-system-reference.html) — universal visual foundations and shared design rules.
+- [Component Design System](docs/frontend/component-design-system.html) — shared component appearance, anatomy, configuration, and states.
 - [UI Tokens](docs/frontend/08.ui-tokens.md) — approved design values and token relationships.
 - [Sitemap](docs/constraints/02-sitemap.md) — pages, relationships, and template mapping.
 - [User Journeys](docs/constraints/03-user-journeys.md) — customer goals and experience needs.
@@ -14,7 +15,7 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 
 ## UI planning and progress
 
-- [UI Registry](docs/frontend/09.ui-registry.md) — status for each slice and only slice-specific decisions, exceptions, or unresolved questions not covered by shared foundations.
+- [UI Registry](docs/frontend/09.ui-registry.md) — slice status, shared WordPress implementation mappings, and slice-specific decisions, exceptions, or unresolved questions.
 - [Project Tracker](docs/07.project-tracker.md) — at-a-glance status across all slices, with completed and next work for the active slice.
 
 ## Project skills

@@ -10,13 +10,11 @@
 
   <!-- wp:group {"className":"site-header__right","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center","justifyContent":"right"}} -->
   <div class="wp-block-group site-header__right">
-    <!-- wp:navigation {"metadata":{"ignoredHookedBlocks":["woocommerce/customer-account"]},"overlayMenu":"mobile","className":"site-header__navigation","ariaLabel":"Primary","layout":{"type":"flex","justifyContent":"right"}} -->
-    <!-- wp:home-link {"label":"Home"} /-->
-    <!-- wp:navigation-link {"label":"Shop","url":"/shop/","kind":"custom","isTopLevelLink":true} /-->
-    <!-- /wp:navigation -->
+    <!-- wp:woocommerce/product-categories {"hasCount":false,"showChildrenOnly":true,"className":"site-header__categories-block"} /-->
 
-    <!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon"} /-->
-    <!-- wp:woocommerce/mini-cart /-->
+    <!-- wp:woocommerce/customer-account {"displayStyle":"icon_only","iconStyle":"line","iconClass":"wc-block-customer-account__account-icon","className":"site-header__account"} /-->
+
+    <!-- wp:woocommerce/mini-cart {"className":"site-header__cart"} /-->
   </div>
   <!-- /wp:group -->
 </div>

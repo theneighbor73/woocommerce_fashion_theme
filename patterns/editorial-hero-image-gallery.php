@@ -12,11 +12,11 @@
 $hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image2.jpg'));
 $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image1.jpg'));
 ?>
-<!-- wp:group {"align":"full","tagName":"section","className":"editorial-hero-image-gallery","layout":{"type":"default"}} -->
-<section class="wp-block-group alignfull editorial-hero-image-gallery">
-  <!-- wp:group {"className":"editorial-hero-image-gallery__stage","layout":{"type":"default"},"lock":{"move":true,"remove":true}} -->
+<!-- wp:group {"align":"full","tagName":"section","className":"editorial-hero-image-gallery is-style-hero-overlay-bottom-left","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull editorial-hero-image-gallery is-style-hero-overlay-bottom-left">
+  <!-- wp:group {"className":"editorial-hero-image-gallery__stage","layout":{"type":"default"}} -->
   <div class="wp-block-group editorial-hero-image-gallery__stage">
-    <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides","lock":{"move":true,"remove":true}} -->
+    <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides"} -->
     <figure class="wp-block-gallery has-nested-images columns-1 is-cropped editorial-hero-image-gallery__slides">
       <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'alice-theme'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
@@ -31,23 +31,23 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
     </figure>
     <!-- /wp:gallery -->
 
-    <!-- wp:group {"className":"editorial-hero-image-gallery__overlay is-style-hero-overlay-bottom-left","layout":{"type":"constrained"},"lock":{"move":true,"remove":true}} -->
-    <div class="wp-block-group editorial-hero-image-gallery__overlay is-style-hero-overlay-bottom-left">
-      <!-- wp:paragraph {"className":"editorial-hero-image-gallery__eyebrow","lock":{"move":true,"remove":true}} -->
+    <!-- wp:group {"className":"editorial-hero-image-gallery__overlay","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group editorial-hero-image-gallery__overlay">
+      <!-- wp:paragraph {"className":"editorial-hero-image-gallery__eyebrow"} -->
       <p class="editorial-hero-image-gallery__eyebrow"><?php esc_html_e('The new season', 'alice-theme'); ?></p>
       <!-- /wp:paragraph -->
 
-      <!-- wp:heading {"level":1,"className":"editorial-hero-image-gallery__title","lock":{"move":true,"remove":true}} -->
+      <!-- wp:heading {"level":1,"className":"editorial-hero-image-gallery__title"} -->
       <h1 class="wp-block-heading editorial-hero-image-gallery__title"><?php esc_html_e('A quieter kind of statement.', 'alice-theme'); ?></h1>
       <!-- /wp:heading -->
 
-      <!-- wp:paragraph {"className":"editorial-hero-image-gallery__description","lock":{"move":true,"remove":true}} -->
+      <!-- wp:paragraph {"className":"editorial-hero-image-gallery__description"} -->
       <p class="editorial-hero-image-gallery__description"><?php esc_html_e('Thoughtful silhouettes and considered details for everyday dressing.', 'alice-theme'); ?></p>
       <!-- /wp:paragraph -->
 
-      <!-- wp:buttons {"className":"editorial-hero-image-gallery__actions","lock":{"move":true,"remove":true}} -->
+      <!-- wp:buttons {"className":"editorial-hero-image-gallery__actions"} -->
       <div class="wp-block-buttons editorial-hero-image-gallery__actions">
-        <!-- wp:button {"className":"is-style-alice-primary","lock":{"move":true,"remove":true}} -->
+        <!-- wp:button {"className":"is-style-alice-primary"} -->
         <div class="wp-block-button is-style-alice-primary">
           <a class="wp-block-button__link wp-element-button" href="/shop/"><?php esc_html_e('Shop the collection', 'alice-theme'); ?></a>
         </div>

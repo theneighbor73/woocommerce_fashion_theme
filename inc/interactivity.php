@@ -136,3 +136,55 @@ function alice_theme_add_header_interactivity( $block_content, $block ) {
 	return $processor->get_updated_html();
 }
 add_filter( 'render_block_core/template-part', 'alice_theme_add_header_interactivity', 10, 2 );
+
+/**
+ * Wrap the header's native WooCommerce category list in its menu controls.
+ *
+ * The class check keeps the header presentation enhancement from affecting
+ * Product Categories blocks used elsewhere on the site.
+ *
+ * @param string $block_content Rendered block markup.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function alice_theme_wrap_header_product_categories( $block_content, $block ) {
+	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+
+	if (
+		'woocommerce/product-categories' !== $block['blockName'] ||
+		! in_array( 'site-header__categories-block', $class_names, true )
+	) {
+		return $block_content;
+	}
+	if ( false === strpos( $block_content, 'wc-block-product-categories-list--depth-0' ) ) {
+		return $block_content;
+	}
+
+	$panel_id = wp_unique_id( 'site-header-category-panel-' );
+	$context  = esc_attr(
+		wp_json_encode(
+			array(
+				'lastTopLevelHref' => '',
+				'lastTopLevelTap'  => 0,
+				'lastPointerType'  => '',
+			)
+		)
+	);
+	$label    = esc_html__( 'Product categories', 'alice-theme' );
+
+	return sprintf(
+		'<details class="site-header__categories" open data-wp-interactive="alice/header-categories" ' .
+			'data-wp-context="%1$s" data-wp-init="callbacks.initialize" ' .
+			'data-wp-on--pointerdown="actions.handlePointerDown" data-wp-on--click="actions.handleClick" ' .
+			'data-wp-on--focusout="actions.handleFocusOut" data-wp-on--pointerover="actions.handlePointerOver" ' .
+			'data-wp-on-document--click="actions.handleDocumentClick" data-wp-on-document--keydown="actions.handleDocumentKeydown">' .
+			'<summary class="site-header__categories-toggle" aria-controls="%2$s"><span class="screen-reader-text">%3$s</span></summary>' .
+			'<nav class="site-header__category-navigation" id="%2$s" aria-label="%3$s">%4$s</nav>' .
+		'</details>',
+		$context,
+		esc_attr( $panel_id ),
+		$label,
+		$block_content
+	);
+}
+add_filter( 'render_block', 'alice_theme_wrap_header_product_categories', 10, 2 );
