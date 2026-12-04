@@ -13,9 +13,9 @@ Read the Project Tracker, relevant UI Registry entries, and User Journeys from t
 
 Use [workflow.md](workflow.md), [capture.md](capture.md), and all thirteen groups in [dimensions.md](dimensions.md). For each relevant group record observed evidence, not verified, or not applicable. Never mark an untested state clean. Generic checklist numbers are heuristics unless Alice or the applicable WCAG criterion requires them. Use WCAG 2.2 AA contrast, not APCA as a substitute.
 
-Preserve approved fonts, palette, 44px control targets, native WooCommerce behavior, and reviewed menu decisions. Do not propose new assets, dark mode, rails, or business logic solely to satisfy generic patterns.
+Preserve approved fonts, palette, 44px control targets, native WooCommerce behavior, and reviewed menu decisions during audit-only work. Reassess owner-reviewed components against their intended results; retain manual approval as history and give new defects or proposed visual refinements separate findings. Do not propose new assets, dark mode, rails, or business logic solely to satisfy generic patterns.
 
-Audit-only requests report findings. During authorized implementation, verify findings, fix within the authorized scope, and self-review the rendered result before handoff. New enhancements follow the tracker approval workflow.
+Audit-only requests report findings. During authorized implementation, verify findings, fix within the authorized scope, and self-review the rendered result before handoff. New enhancements follow the finding approval workflow documented in the Project Tracker and their audit report.
 
 ## Evidence and self-review
 
@@ -23,6 +23,6 @@ Capture the same surface, viewport, and state before and after corrections. Insp
 
 Challenge serious findings: rule out incomplete loading, capture artifacts, intentional scrollers, and approved exceptions. Confirm causes in source when available. Screenshots cannot prove keyboard order, gestures, exact contrast, or motion; verify live or mark unverified.
 
-Use [report-template.md](report-template.md). Findings need viewport dimensions, orientation, state, screenshot, impact, evidence, and a specific proposed correction. Use Alice P1/P2/P3 and existing tracker statuses. Upstream S0-S4 may describe report impact but does not replace tracker priority. Accepted trade-offs and rejected findings belong in the existing tracker/registry with rationale; create no separate findings database.
+Use [report-template.md](report-template.md). Findings need viewport dimensions, orientation, state, screenshot, impact, evidence, and a specific proposed correction. Track Markdown reports under docs/frontend/audits/; keep screenshots/raw logs in local artifact folders linked by absolute path. Reports are the authoritative finding records. Use stable IDs, Alice P1/P2/P3 and the finding statuses documented in the Project Tracker. Preserve observations and append implementation/recheck outcomes. Reuse IDs for persistent findings and link their originating record. Accepted trade-offs and rejections stay with findings; lasting approved design decisions belong in the UI Registry. The Project Tracker contains only progress, remaining coverage and report links.
 
 Hand off verified results, coverage gaps, and unresolved choices needing owner judgment. Perform the first critique yourself instead of relying on the owner to discover routine defects. Regression tests are optional, only when requested; [regression-guards.md](regression-guards.md) is reference material for that case.

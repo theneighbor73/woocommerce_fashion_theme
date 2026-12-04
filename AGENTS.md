@@ -20,7 +20,7 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 
 ## Frontend review
 
-Use [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for rendered frontend reviews and self-review after authorized UI changes, alongside the applicable Material 3 guidance.
+Use [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for rendered frontend reviews and self-review after authorized UI changes, alongside the applicable Material 3 guidance. Detailed findings and outcomes live in tracked reports under docs/frontend/audits/; the Project Tracker links active reports and summarizes progress.
 
 ## Project skills
 

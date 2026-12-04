@@ -1,6 +1,6 @@
 # Alice capture defaults
 
-Prefer the configured Playwright MCP visible isolated Chrome session. Use localhost:8080 only. Save captures/reports outside production theme assets, under C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/<run>/.
+Prefer the configured Playwright MCP visible isolated Chrome session. Use localhost:8080 only. Track Markdown reports in docs/frontend/audits/. Save screenshots and raw logs outside production theme assets, under C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/<run>/.
 
 For major responsive audits use 320x568, 390x844, 844x390, 768x1024, and 1440x900. Probe immediately below/at/above 600px and 840px where behavior changes. Scale coverage to the change. Record exact size, orientation, input mode and state. Resizing a desktop context is not touch-device emulation; use a touch context/device profile when verifying touch behavior.
 

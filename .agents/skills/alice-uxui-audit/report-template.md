@@ -1,107 +1,49 @@
-# Report template
+# <Slice> UX/UI audit — <date>
 
-The Report phase output. Triageable, screenshot-anchored, honest. Adapt the
-shape, keep the discipline: every finding has a **severity**, a **screenshot**,
-and a **concrete fix**; strengths are listed too; coverage gaps are stated.
-
----
-
-```markdown
-# UX/UI audit — <app / surface set> (<date>)
-
-**Scope**: <N> surfaces × <M> viewports (<list>). Language yardstick: <e.g. "IT
-end-to-end">. Capture: <Playwright | MCP | provided>. Not covered: <skipped
-surfaces; a11y deferred to axe; states not reachable>.
-
-## Verdict
-<2–3 sentences: overall impression + the single most important thing to fix.>
+**Scope:** URLs/components, audience/language, browser/input mode, exact viewports and states.
+**Specification:** Applicable intended results, historical approvals and project references.
+**Evidence directory:** Absolute local artifact path. Markdown is tracked in Git; screenshots/logs must be shared separately for another checkout.
 
 ## Summary
-| Severity | Count |
-|---|---|
-| 4 catastrophic | 0 |
-| 3 major | 3 |
-| 2 minor | 5 |
-| 1 cosmetic | 2 |
 
-By dimension:
+State the most consequential verified result, findings by P1/P2/P3, and the remaining owner decisions. A clean sampled state is not proof of untested states.
 
-| Dimension | Findings |
-|---|---|
-| Usability | ·· |
-| Accessibility | ·· |
-| Visual Design | ·· |
-| Content & Language | ·· |
-| State & Data | ·· |
-| Responsive | ·· |
-| Information Architecture | ·· |
-| Interaction Design | ·· |
-| User Journey / Flow | ·· |
-| Cognitive Load & Onboarding | ·· |
-| Trust & Credibility | ·· |
-| Error Prevention & Recovery | ·· |
-| Performance Perception | ·· |
+## Strengths and prior approvals
 
-## ✅ Strengths (don't touch)
-- <what already works — calibrates the review>
+Identify what works. Link historical manual approvals and distinguish fresh observations from prior acceptance. Reassess approved components against intended results; preserve approval history.
 
-## Findings (sorted by severity)
+## Findings
 
-### 🔴 [S4] <title> — <surface> · <dimension>
-- **Screenshot**: `dashboard-desktop.png`
-- **Issue**: <what's wrong, concretely>
-- **Fix**: <the specific change>
-- **Verified**: <how the refutation attempt failed — workflow.md Analyze>
+### <Stable ID> — <One specific issue>
 
-### 🟡 [S3] <title> — <surface> · <dimension>
-- **Screenshot**: `users-desktop.png`
-- **Issue**: the page title shows the class name "Users Page"; the nav says
-  "Utenti" → mixed language + leaked internal name (Content & Language).
-- **Fix**: set an Italian page title "Utenti".
+- **Priority:** P1 / P2 / P3.
+- **Status:** Not reviewed / Needs clarification / Ready to implement / Implemented / Owner recheck / Reviewed.
+- **Type:** Usability/accessibility defect, implementation mismatch, or proposed visual refinement.
+- **Dimension:** Relevant checklist group.
+- **Viewport / state:** Width × height, orientation, input mode and reproducible state.
+- **Intended result:** User goal and applicable approved requirement.
+- **Observed evidence:** Exact measurement/behavior and screenshot or recording/log link. Label estimates and hypotheses.
+- **Impact:** What the user experiences and why the priority fits.
+- **Proposed correction:** Concrete remedy within theme boundaries; identify any design choice needing owner input.
+- **Review outcome:** Owner decision or explicitly pending. Include source file/line when verified.
+- **Implementation and recheck:** Append dated changes, same-state before/after evidence and remaining limitations. Do not erase original observations.
 
-### 🟢 [S2] <title> — <surface> · <dimension>
-- ...
+Assign IDs once at the originating finding. Later reports reference the ID, anchor and originating report; append rechecks there and link supporting evidence in later reports. Reproduction in a new run is not a new finding. New issues in an accepted component get new IDs. Keep accepted trade-offs/rejections with rationale in the finding record; put lasting approved design decisions in the UI Registry.
 
-## Needs a live / automated check (not provable from a screenshot)
-- <contrast ratio on X → run axe-core>
-- <focus order / keyboard nav on the form → live pass>
-- <gesture fluidity on mobile → live pass>
-- <hover state transitions → live pass>
-- <LCP/CLS/INP metrics → run Lighthouse / PageSpeed Insights>
+## Rechecks of existing findings
 
-## Suggested next step
-- <e.g. "fix the S3/S4 set, then add the regression guards in
-  regression-guards.md", or "hand this list to /forge-flow TDD">
-```
+Link originating records and provide fresh evidence and result. Keep workflow status authoritative at the origin; avoid duplicate status fields here.
 
----
+## Coverage
 
-## Conventions
+Record all thirteen audit dimensions with what was observed, not verified, or not applicable. Record viewport/state coverage and exclude artifacts only after checking them. Separate screenshots from live/DOM verification. Never infer exact contrast, full keyboard access, gesture behavior or motion from a still.
 
-- **Sort by severity** (4 → 1); within a severity, group by surface or dimension.
-- **One finding = one issue.** Don't bundle "fix the whole page".
-- **Screenshot ref is mandatory** — name the exact file.
-- **Dimension tag is mandatory** — findings can span multiple dimensions; list
-  the primary one.
-- **Fix is mandatory and specific** — a reviewer who can't say the fix hasn't
-  finished analysing.
-- **Strengths are mandatory** — an all-red report is not trustworthy.
-- **Every S4 carries a Verified line** — how the refutation attempt failed
-  (workflow.md Analyze). No Verified line → not provable from pixels: cap at S3
-  and list it under "Needs a live / automated check".
+## Remaining decisions and next work
 
-## Handoff protocol (for whoever fixes)
+List only decisions needed to make a correction concrete, and checks requiring another environment/device. Keep the Project Tracker to report links, progress and remaining coverage.
 
-Findings are hypotheses, not directives. Verify each against the live app
-before changing code. Fix **one at a time**; after each fix, re-capture the
-same `<surface>-<viewport>[-<state>]` shot and compare — the visual
-red→green (workflow.md Guard). Disagreement → reject **with evidence** (cite
-the screenshot or live behavior), never skip silently. Record every
-outcome: accepted trade-offs and rejections go to
-`the existing Project Tracker / UI Registry` (workflow.md Analyze) so the next audit doesn't
-resurface them.
-- **State coverage gaps** — what you didn't review, and what needs axe/live.
-- Use the severity emoji set 🔴 S4 / 🟡 S3 / 🟢 S2 / 🟢 S1 (the rubric in
-  `dimensions.md`); the `[S*]` label keeps S2/S1 distinct.
+## Rules for ongoing review
 
-Alice findings also include viewport width x height, orientation, state, user impact and P1/P2/P3 priority. Use existing tracker statuses. Do not infer accessibility passes from screenshots or axe alone.
+P1 blocks use or causes a serious issue; P2 is a noticeable refinement; P3 is polish. Optional S0–S4 impact labels do not replace P1/P2/P3. Verify serious claims by actively trying to disprove them. Report observations that remain hypotheses as such.
+
+New corrections require an owner implementation instruction. During authorized implementation, self-review the affected layout and interactions before owner recheck. Mark Reviewed after the applicable verification and owner acceptance. An audit-only request makes no frontend changes.

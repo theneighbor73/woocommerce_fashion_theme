@@ -126,7 +126,7 @@ triage can usually verify).
 
 ### Alice decisions
 
-Use existing Project Tracker / UI Registry records for accepted decisions and rejected findings, with rationale. Create no accepted.tsv database. Do not spawn agents without explicit authorization.
+Use reports as authoritative finding records. Preserve owner manual approvals as history and reassess intended results. Record new findings separately; append accepted trade-offs, rejected hypotheses and recheck evidence to their records. Durable approved decisions remain in the UI Registry. The Project Tracker contains progress and report links only. Create no accepted.tsv database. Do not spawn agents without explicit authorization.
 
 ## 4 · Report
 
@@ -142,7 +142,7 @@ Goal: a report the user can act on immediately.
 - Be honest about coverage: list what was NOT reviewed (surfaces skipped,
   a11y deferred to axe, states not reachable, live-only checks).
 
-Output: the markdown report (and the screenshots it references).
+Output: a tracked report under docs/frontend/audits/ with stable IDs, P1/P2/P3, status, intended result, evidence, proposed correction and review outcome. Screenshots/raw logs stay in external artifact folders. Keep original evidence; append implementation/recheck notes with viewport/state. Later reports link existing IDs to originating records. Update only progress and links in the Project Tracker.
 
 ## 5 · Guard *(optional, on request)*
 
