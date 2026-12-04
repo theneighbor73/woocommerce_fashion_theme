@@ -25,7 +25,7 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 ## Live-site browser inspection
 
 - Use the side tab for frontend browsing, interaction, and responsive layout review.
-- Take over the authorized browser when a task needs DevTools details, Site Editor access that requires logging in, or device and browser emulation controls. - Review major completed UI slices by default. Review small changes only when requested. The owner authorized Chrome browser control and DevTools inspection at `http://localhost:8080/`; use the connected Chrome because that address resolves on the owner's machine.
+- Take over the authorized browser when a task needs DevTools details, Site Editor access that requires logging in, or device and browser emulation controls. For live-site browsing, read `SITE_ADDRESS` from the WordPress root `.env.local` and use that AWS-hosted address. Read only this setting; do not print it or copy it into project documentation, and do not inspect unrelated `.env.local` values. If `SITE_ADDRESS` is unset, ask the owner for the current address. Review major completed UI slices by default; review small changes only when requested.
 - When browser takeover is needed, use DevTools details such as network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
 - Do not use TinyFish for live-site verification.
 - The owner performs Site Editor usability, visual, and end-to-end review and gives final approval. The agent may provide manual review steps for WordPress behavior that cannot be verified by code checks.
