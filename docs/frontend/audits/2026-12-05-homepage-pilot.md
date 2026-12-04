@@ -23,7 +23,7 @@ Scope: read-only localhost homepage, anonymous session, visible isolated Chrome 
 
 **Intended result:** The authored compact single-column editorial layout presents a prominent supplied 3:2 image and readable copy.
 
-**Review outcome:** Awaiting owner implementation decision; no correction authorized by this audit.
+**Review outcome:** At audit time, awaiting owner implementation decision; no correction was authorized by the audit.
 Dimension: responsive / visual design. State: loaded homepage editorial section, 390×844 portrait; also visible at 320×568.
 Evidence: [fresh viewport capture](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-pilot/verified-390-editorial.png), verified-live-checks.json, home-320x568.png.
 The editorial image is about 113px wide, alongside a 206px copy column, within a 343px content row. The image cannot serve as the intended prominent editorial feature.
@@ -31,8 +31,10 @@ Source: assets/css/front-page.css:217 defines a grid and :335 specifies one comp
 Proposed correction: resolve the native flex/grid cascade for this section (homepage-brand-editorial__inner), ensuring computed grid display and one compact column; retain the supplied 3:2 image. The exact winning declaration still needs inspection before editing.
 Migrated from the Editorial feature queue entry. No frontend change made.
 
-<a id="home-002"></a>
-**2026-12-05 fresh agent recheck:** Reproduced in a fresh run: the image remains beside the copy at approximately 122px wide at 390×844 and 83px at 320×568. See the [reassessment evidence](2026-12-05-homepage-reassessment.md#home-001). Status remains Needs clarification; no implementation performed.
+<a id="home-001-recheck"></a>
+**2026-12-05 fresh agent recheck:** Reproduced in a fresh run: the image remains beside the copy at approximately 122px wide at 390×844 and 83px at 320×568. See the [reassessment evidence](2026-12-05-homepage-reassessment.md#home-001).
+
+**2026-12-05 implementation update:** The owner authorized this correction. A homepage-scoped direct-child grid selector now targets the rendered native group, including the compact single-column layout. Current status: Owner recheck. The rendered result passed at 320×568 and 390×844; rendered details are appended to the reassessment report at finding HOME-001.
 
 <a id="home-002"></a>
 
@@ -42,7 +44,7 @@ Migrated from the Editorial feature queue entry. No frontend change made.
 
 **Intended result:** Each native post card fills its allocated responsive grid track with readable titles.
 
-**Review outcome:** Awaiting owner implementation decision; no correction authorized by this audit.
+**Review outcome:** At audit time, awaiting owner implementation decision; no correction was authorized by the audit.
 Dimension: visual design / content readability. State: loaded journal, 1440×900 landscape.
 Evidence: [fresh viewport capture](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-pilot/verified-1440-journal.png), verified-live-checks.json.
 The three cards each measure 64px wide inside a 760px list, causing the longer title to wrap almost one word per line.
@@ -50,7 +52,9 @@ Source: assets/css/front-page.css:251 defines three grid tracks; native list mar
 Proposed correction: inspect and override native flex-item width constraints only within homepage-recent-posts so each item fills its intended grid track; retain the native Query Loop and its content.
 Migrated from the Recent posts / cards queue entry. No frontend change made.
 
-**2026-12-05 fresh agent recheck:** Reproduced in a fresh run: desktop card widths remain 64px; tablet cards are also undersized. See the [reassessment evidence](2026-12-05-homepage-reassessment.md#home-002). Status remains Needs clarification; no implementation performed.
+**2026-12-05 fresh agent recheck:** Reproduced in a fresh run: desktop card widths remain 64px; tablet cards are also undersized. See the [reassessment evidence](2026-12-05-homepage-reassessment.md#home-002).
+
+**2026-12-05 implementation update:** The owner authorized this correction. Homepage journal items now reset the native width, maximum width and flex basis that made cards shrink inside their grid tracks. Current status: Owner recheck. The rendered result passed at 320×568, 390×844, 768×1024, 844×390 and 1440×900; rendered details are appended to the reassessment report at finding HOME-002.
 
 ## Observations requiring no automatic redesign
 

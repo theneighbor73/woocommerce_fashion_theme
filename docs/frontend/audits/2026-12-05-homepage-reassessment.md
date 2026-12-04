@@ -7,9 +7,9 @@
 
 ## Summary
 
-Seven findings need an owner decision: five P2 presentation/usability findings and two P3 proposed refinements. Two are persistent pilot findings, HOME-001 and HOME-002; their original records remain authoritative. There are no verified P1 findings in this scope. No frontend corrections were made.
+Four findings remain for owner decisions: two P2 presentation/usability findings and two P3 proposed refinements. Three findings (HOME-001, HOME-002 and HOME-003) have authorized CSS corrections and passed the rendered Playwright recheck; their status is Owner recheck. Initial observations and prior approvals remain recorded. No P1 findings were verified in this scope.
 
-The accepted header composition, footer columns, native category hierarchy, product column counts and sale-badge suppression remain useful foundations. The most direct implementation work is restoring editorial stacking, journal card sizing and product-card information order. The dead footer destinations need an owner content/destination decision. Logo hit areas can grow without enlarging the accepted logo artwork.
+The accepted header composition, footer columns, native category hierarchy, product column counts and sale-badge suppression remain useful foundations. The implemented corrections restore the compact editorial stack, journal card track sizing and product-card information order. The dead footer destinations need an owner content/destination decision. Logo hit areas can grow without enlarging the accepted logo artwork.
 
 ## Prior acceptance and fresh strengths
 
@@ -42,46 +42,46 @@ Boundary requests: 599/600/601 and 839/840/841px, all 900px tall. Native Chrome/
 
 <a id="home-001"></a>
 
-### HOME-001 — Compact editorial stacking remains unresolved
+### HOME-001 — Compact editorial image collapsed beside copy on phones
 
 Origin/status/intended result: [HOME-001](2026-12-05-homepage-pilot.md#home-001). Fresh evidence: [phone editorial](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/390x844-editorial.png) and [DOM measurements](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-matrix-data.json).
 
-At 390×844 the editorial inner container still computes to flex, and the image is approximately 122px wide; at 320×568 it is approximately 83px. The pilot's earlier 113px measurement was a different scrollbar/layout state; both runs confirm the same side-by-side shrinkage. The authored compact grid rule in [front-page.css](../../../assets/css/front-page.css) does not produce a stacked rendered layout. Resolve the WordPress flex/grid cascade while retaining the native blocks and supplied 3:2 image.
+Before the correction, at 390×844 the editorial inner container computed to flex, and the image was approximately 122px wide; at 320×568 it was approximately 83px. The pilot's earlier 113px measurement was a different scrollbar/layout state; both runs confirm the same side-by-side shrinkage. The authored compact grid rule in [front-page.css](../../../assets/css/front-page.css) did not produce a stacked rendered layout. The original proposed correction was to resolve the WordPress flex/grid cascade while retaining the native blocks and supplied 3:2 image; implementation is recorded below.
 
-**Recheck outcome:** Reproduced; no correction made. Original workflow status remains in the pilot record.
+**Implementation:** Scoped the authored grid selector to the native editorial inner group and kept its compact single-column rule on that same group. This overrides the native flex layout without changing the pattern markup. **Rendered recheck:** PASS at 320×568 and 390×844: computed display is grid, the image fills the content width (272.8px and 343.2px respectively), and the copy follows it. The 390×844 screenshot was visually inspected: [editorial stack](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-390x844-editorial.png). **Status:** Owner recheck.
 
 <a id="home-002"></a>
 
-### HOME-002 — Journal cards still collapse within grid tracks
+### HOME-002 — Journal cards collapsed within grid tracks
 
 Origin/status/intended result: [HOME-002](2026-12-05-homepage-pilot.md#home-002). Fresh evidence: [desktop journal](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/1440x900-journal.png) and [DOM measurements](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-matrix-data.json).
 
-At 1440×900 the three card widths remain 64px inside the approximately 760px list, causing word-by-word title wrapping. At tablet they are also narrower than their available tracks (approximately 100px in this run). Compact cards fill their tracks. Inspect native is-flex-container/columns-* child width constraints alongside the authored grid before correcting the scoped journal layout.
+Before the correction, at 1440×900 the three card widths were 64px inside the approximately 760px list, causing word-by-word title wrapping. At tablet they were also narrower than their available tracks (approximately 100px in this run). Compact cards filled their tracks. The original proposed correction was to override native is-flex-container/columns-* child width constraints within the scoped journal layout; implementation is recorded below.
 
-**Recheck outcome:** Reproduced; no correction made. Original workflow status remains in the pilot record.
+**Implementation:** Reset the native Query Loop card width, maximum width and flex basis only within the homepage journal grid so each item fills its assigned track. **Rendered recheck:** PASS at 320×568 (one 272.8px card per row), 390×844 (one 343.2px card per row), 768×1024 (two 340.4px tracks), 844×390 and 1440×900 (three 232px tracks in the 760px list). The desktop screenshot was visually inspected; all three images and titles align as cards, without word-by-word title wrapping: [journal grid](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-journal.png). **Status:** Owner recheck.
 
 ## New presentation and usability findings
 <a id="home-003"></a>
 ### HOME-003 — Product prices render above the image
 
-**Priority:** P2 · **Status:** Needs clarification · **Type:** Implementation mismatch
+**Priority:** P2 · **Status:** Owner recheck · **Type:** Implementation mismatch
 **Dimension:** Visual design / recognition / consistency
 **Viewport / state:** 1440×900 landscape and both portrait phone captures; loaded product collection
 
 **Intended result:** The accepted product-card design presents the image before its price/name information, with native price semantics retained.
 
-**Observed evidence:** The first card price has order:0 and y≈329px; its image has order:1 and y≈365px; its title has order:3. The actual price block has wp-block-woocommerce-product-price, while the ordering rule targets wc-block-components-product-price. The price therefore renders above the image despite the authored order:2 intent.
+**Observed evidence before correction:** The first card price had order:0 and y≈329px; its image has order:1 and y≈365px; its title has order:3. The actual price block has wp-block-woocommerce-product-price, while the ordering rule targets wc-block-components-product-price. The price therefore renders above the image despite the authored order:2 intent.
 
 **Evidence:** [product-card-desktop.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/product-card-desktop.png); [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
 
 **Impact:** A price floats above its image and is easier to associate with the preceding card on a long phone page. The accepted card anatomy is not reflected in the current runtime.
 
-**Proposed correction:** Target the rendered native price block in the homepage-scoped ordering and information-spacing rules; retain native sale price semantics and recheck image → information order across all five sizes. Source: assets/css/front-page.css:132 and :198.
+**Correction applied:** The homepage-scoped ordering and information-spacing rules now target the rendered native price block while retaining native sale price semantics. Source: assets/css/front-page.css:132 and :198.
 
 **Prior review relationship:** Fresh finding following HIST-008, the owner-approved product-card refinement. The prior approval remains historical.
 
-**Review outcome:** Awaiting owner implementation decision. This audit does not approve a correction.
-**Implementation and recheck:** No frontend change made. Append correction and same-state verification here after implementation.
+**Review outcome:** The owner authorized correction of this finding.
+**Implementation and recheck:** Updated the homepage-scoped order and price-style selectors to include the rendered .wp-block-woocommerce-product-price wrapper while retaining support for .wc-block-components-product-price. **Rendered recheck:** PASS at all five representative sizes (320×568, 390×844, 844×390, 768×1024 and 1440×900): computed order is image 1 → price 2 → title 3. The desktop screenshot was visually inspected: [product cards](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-products.png). **Status:** Owner recheck.
 
 <a id="home-004"></a>
 ### HOME-004 — Small logo artwork also has a short link hit area
@@ -204,12 +204,11 @@ These are recommendations for owner consideration, not newly proven accessibilit
 
 ## Recommended next work
 
-1. Decide whether to implement HOME-001 through HOME-004, which have concrete presentation corrections.
+1. Owner-review the rendered recheck for HOME-001, HOME-002 and HOME-003; keep them at Owner recheck until accepted. Physical-device verification remains pending.
 2. Confirm the intended destinations/content for HOME-005.
-3. Consider HOME-006 and HOME-007 as optional refinements.
-4. After authorized corrections, append same-state recheck evidence to each originating finding before owner recheck. Keep physical-phone verification pending until actually performed.
+3. Decide whether to implement HOME-004; consider HOME-006 and HOME-007 as optional refinements.
 
-Shared shell and homepage remain Building. Site Editor review is deferred. No permanent test suite or frontend implementation changes were added.
+Shared shell and homepage remain Building. Site Editor review is deferred. No permanent test suite was added. The rendered recheck used a visible isolated Chrome session through Playwright MCP at localhost:8080. The refreshed minified front-page stylesheet returned HTTP 200; the browser console had zero errors.
 
 ## Raw run records
 
@@ -217,3 +216,7 @@ Shared shell and homepage remain Building. Site Editor review is deferred. No pe
 - [fresh-interactions-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-interactions-data.json)
 - [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
 - [fresh-states-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-states-data.json)
+- [Playwright implementation recheck data](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-playwright-recheck.json)
+- [390×844 editorial screenshot](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-390x844-editorial.png)
+- [1440×900 journal screenshot](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-journal.png)
+- [1440×900 product screenshot](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-products.png)

@@ -129,7 +129,7 @@ body.home .wc-block-product-template > * > .wc-block-components-product-image {
   order: 1;
 }
 
-body.home .wc-block-product-template > * > .wc-block-components-product-price {
+body.home .wc-block-product-template > * > :is(.wc-block-components-product-price, .wp-block-woocommerce-product-price) {
   order: 2;
 }
 
@@ -195,7 +195,7 @@ body.home .wc-block-product-template :is(.wp-block-post-title, .wc-block-compone
   text-underline-offset: 0.2em;
 }
 
-body.home .wc-block-product-template .wc-block-components-product-price {
+body.home .wc-block-product-template :is(.wc-block-components-product-price, .wp-block-woocommerce-product-price) {
   margin: var(--md-sys-space-xs) var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-label-medium-font);
@@ -205,7 +205,7 @@ body.home .wc-block-product-template .wc-block-components-product-price {
   letter-spacing: var(--md-sys-typescale-label-small-tracking);
 }
 
-body.home .wc-block-product-template .wc-block-components-product-price del {
+body.home .wc-block-product-template :is(.wc-block-components-product-price, .wp-block-woocommerce-product-price) del {
   color: var(--md-sys-color-on-surface-variant);
   font-weight: var(--md-sys-typescale-label-medium-weight);
 }
@@ -214,7 +214,7 @@ body.home .wc-block-product-template .wc-block-components-product-price del {
   padding-block: var(--md-sys-space-section-y);
 }
 
-.homepage-brand-editorial__inner {
+body.home .homepage-brand-editorial > .homepage-brand-editorial__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   align-items: center;
@@ -258,6 +258,13 @@ body.home .wc-block-product-template .wc-block-components-product-price del {
 
 .homepage-recent-posts .wp-block-post {
   min-width: 0;
+}
+
+/* Native Query Loop flex sizing must not shrink cards inside the authored grid. */
+body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp-block-post {
+  width: auto;
+  max-width: none;
+  flex-basis: auto;
 }
 
 .homepage-recent-posts .wp-block-post-featured-image {
@@ -332,7 +339,7 @@ body.home .wc-block-product-template .wc-block-components-product-price del {
     gap: var(--md-sys-space-md);
   }
 
-  .homepage-brand-editorial__inner {
+  body.home .homepage-brand-editorial > .homepage-brand-editorial__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--md-sys-space-md);
   }
