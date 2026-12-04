@@ -3,7 +3,7 @@
 This document lists tools and capabilities approved for use throughout the project, when to use them, and the permissions or limits that apply. These approvals are project-wide; they do not depend on which task introduced the tool.
 
 - If an approved tool or capability fails, is unavailable, or returns an access error, report the tool and error to the owner so its setup or access can be resolved. Do not silently work around the failure by using a restricted path or an unapproved substitute.
-- Commands launched from Windows into the owner's Ubuntu WSL environment (including Git checks and WP-CLI via Docker) require the project owner's approval before each run. The command guidance below identifies when this applies; don't repeat this approval request for commands that stay in the Windows environment.
+- Use the command instructions below for the environment where the agent is running. Commands run directly in WSL do not need a `wsl.exe` bridge. If an operation must be launched from Windows into Ubuntu WSL, get the project owner's approval before each run.
 
 ## Browser research and design prototypes
 
@@ -33,7 +33,9 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## WordPress runtime and WP-CLI
 
-- Invoke WP-CLI through `wsl.exe` from the Docker Compose directory configured by `DOCKER_COMPILE_DIR` in the root `.env.local`. Use that directory only to reach the `wpcli` service.
+- **Approval:** Get the project owner's approval before every WP-CLI command, regardless of whether the agent is running in Windows or WSL/Linux.
+- **When running in Windows:** Invoke WP-CLI through `wsl.exe` from the Docker Compose directory configured by `DOCKER_COMPILE_DIR` in the root `.env.local`. Use that directory only to reach the `wpcli` service (for example, `docker compose run --rm wpcli wp --info`).
+- **When running in WSL/Linux:** After approval, invoke WP-CLI with `docker exec wp_woocommerce-wpcli-1 <wp-cli arguments>` (for example, `docker exec wp_woocommerce-wpcli-1 wp --info`). Do not use `docker compose run`, `wsl.exe`, a TCP Docker endpoint, or another container/access path for WP-CLI.
 - Limit WP-CLI to targeted, theme-related checks and read-only database queries. Do not dump the database, query customer/order data, or make database, site-setting, or Docker configuration changes without separate authorization.
 - Do not browse or edit the surrounding WordPress installation, Docker configuration, database files, or other plugins/themes. Do not request or store database credentials or inspect credential-bearing configuration files.
 - If Redis prevents a read-only WP-CLI query from bootstrapping, the documented one-invocation workaround is `wp --exec='define("WP_REDIS_DISABLED", true);' <command>`. Do not change persistent Redis or WordPress settings as a workaround.
@@ -41,7 +43,8 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Local PHP and debug diagnostics
 
-- Run PHP lint on changed PHP files when relevant, using `PHP_EXECUTABLE` from the root `.env.local`. If the executable or check is unavailable or fails to launch, report that clearly.
+- **When running in Windows:** Run PHP lint on changed PHP files when relevant, using `PHP_EXECUTABLE` from the root `.env.local`.
+- **When running in WSL/Linux:** Use the installed Linux `php` command (`php -l <file>`) for changed PHP files; for a theme-wide syntax pass, use `find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -r php -l`. If the Linux PHP executable or check is unavailable or fails to launch, report that clearly.
 - `debug.log` is available in this workspace root directory and granted read access for troubleshooting when relevant. Read only the excerpts needed for the task; do not expose secrets or personal data.
 
 ## Lint, build, accessibility, and performance tools
@@ -54,5 +57,6 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Git and release
 
-- Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. After approval, report the exact command and result.
+- **When running in Windows:** Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Get the project owner's approval before each command launched into WSL.
+- **When running in WSL/Linux:** Run Git commands directly in the checked-out repository (for example, `git status --short`, `git diff`, and `git diff --check`).
 - The owner performs final validation and pushes changes to Git manually.
