@@ -18,6 +18,10 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 - [UI Registry](docs/frontend/09.ui-registry.md) — slice status, shared WordPress implementation mappings, and slice-specific decisions, exceptions, or unresolved questions.
 - [Project Tracker](docs/07.project-tracker.md) — at-a-glance status across all slices, with completed and next work for the active slice.
 
+## Frontend review
+
+Use [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for rendered frontend reviews and self-review after authorized UI changes, alongside the applicable Material 3 guidance.
+
 ## Project skills
 
 Read the applicable authored skill when coding in its area:
