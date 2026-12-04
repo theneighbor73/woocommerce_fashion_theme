@@ -16,7 +16,7 @@
 
 .site-header .site-header__inner {
   display: grid;
-  grid-template-columns: minmax(9rem, auto) minmax(0, 19rem) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   grid-template-areas: "brand search actions";
   align-items: center;
   width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
@@ -35,8 +35,8 @@
 .site-header__logo img {
   display: block;
   width: auto;
-  max-width: 9rem;
-  max-height: var(--md-sys-control-height);
+  max-width: 7rem;
+  max-height: 2.5rem;
   object-fit: contain;
 }
 
@@ -53,7 +53,7 @@
   align-items: center;
   justify-self: end;
   justify-content: flex-end;
-  gap: clamp(0.25rem, 1vw, 0.75rem);
+  gap: clamp(var(--md-sys-space-xs), 1vw, var(--md-sys-space-md));
 }
 
 /* The header-scoped WooCommerce category block is the source for this menu. */
@@ -437,13 +437,13 @@
   }
 
   .site-header .site-header__inner {
-    grid-template-columns: minmax(0, auto) minmax(7rem, min(19rem, 28vw)) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(7rem, 1fr) max-content;
     min-height: 4.75rem;
     gap: clamp(var(--md-sys-space-xs), 2vw, var(--md-sys-space-md));
   }
 
   .site-header__right {
-    gap: clamp(0.375rem, 1vw, 0.75rem);
+    gap: clamp(var(--md-sys-space-xs), 1vw, var(--md-sys-space-sm));
   }
 
   .site-header__category-navigation .wc-block-product-categories-list--depth-0 {
@@ -451,8 +451,8 @@
   }
 
   .site-header__logo img {
-    max-width: 6rem;
-    max-height: 2.75rem;
+    max-width: 5rem;
+    max-height: 2.25rem;
   }
 
   .site-header__navigation .wp-block-navigation__container {
@@ -529,10 +529,12 @@
   .site-header__categories-toggle::before,
   .site-header__categories-toggle::after {
     position: absolute;
-    width: 1.25rem;
+    inset-inline-start: 50%;
+    width: 2rem;
     height: 1px;
     background: currentColor;
     content: "";
+    transform: translateX(-50%);
     transition: transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
   }
 
@@ -542,11 +544,11 @@
 
   .site-header__categories[open] .site-header__categories-toggle::before {
     box-shadow: none;
-    transform: rotate(45deg);
+    transform: translateX(-50%) rotate(45deg);
   }
 
   .site-header__categories[open] .site-header__categories-toggle::after {
-    transform: rotate(-45deg);
+    transform: translateX(-50%) rotate(-45deg);
   }
 
   .site-header__category-navigation {
@@ -653,12 +655,13 @@
   }
 
   .site-header__logo img {
-    max-width: 5.5rem;
-    max-height: 2.5rem;
+    max-width: 4rem;
+    max-height: 2rem;
   }
 
-  .site-header__search {
+  .site-header .site-header__inner > .site-header__search {
     width: 100%;
+    margin-inline-start: 0.5rem;
     justify-self: stretch;
   }
 
@@ -696,6 +699,53 @@
   }
 }
 
+@media (max-width: 359px) {
+  .site-header .site-header__inner {
+    column-gap: 0.125rem;
+  }
+
+  .site-header .site-header__inner > .site-header__search {
+    margin-inline-start: 0.25rem;
+  }
+
+  .site-header__logo img {
+    max-width: 3rem;
+    max-height: 1.5rem;
+  }
+}
+
+/* Portrait artwork gaps follow the visible SVG bounds, not the full icon buttons. */
+@media (max-width: 599px) and (orientation: portrait) {
+  .site-header__categories-toggle::before,
+  .site-header__categories-toggle::after {
+    width: 1.25rem;
+  }
+
+  .site-header__categories-toggle::before {
+    box-shadow: 0 -0.4375rem currentColor, 0 0.4375rem currentColor;
+  }
+
+  .site-header .site-header__inner > .site-header__search {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    margin-inline-start: 0.5rem;
+  }
+
+  .site-header .site-header__account .wc-block-customer-account__link svg {
+    position: relative;
+    inset-inline-start: 0.375rem;
+    transform: scale(1.1);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 359px) and (orientation: portrait) {
+  .site-header .site-header__inner > .site-header__search {
+    margin-inline-start: 0.25rem;
+  }
+}
+
 /* A short landscape viewport uses the balanced horizontal header composition. */
 @media (min-width: 600px) and (orientation: landscape) and (max-height: 479px) {
   .site-header {
@@ -703,13 +753,18 @@
   }
 
   .site-header .site-header__inner {
-    grid-template-columns: minmax(0, auto) minmax(7rem, min(19rem, 28vw)) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(7rem, 1fr) max-content;
     min-height: 4.75rem;
     gap: clamp(var(--md-sys-space-xs), 2vw, var(--md-sys-space-md));
   }
 
   .site-header__right {
-    gap: clamp(0.375rem, 1vw, 0.75rem);
+    gap: clamp(var(--md-sys-space-xs), 1vw, var(--md-sys-space-sm));
+  }
+
+  .site-header__logo img {
+    max-width: 5rem;
+    max-height: 2.25rem;
   }
 }
 
