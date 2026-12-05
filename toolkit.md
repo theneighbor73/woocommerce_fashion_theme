@@ -24,8 +24,8 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Live-site browser inspection
 
-- Use the local Docker WordPress site at `http://localhost:8080/` for frontend browsing, interaction, DevTools inspection, and responsive layout review. The AWS-hosted site is for the owner's own remote/device checks; agent audits do not need to visit it.
-- Take over the authorized browser when a task needs DevTools details, Site Editor access that requires logging in, or device and browser emulation controls. Review major completed UI slices by default; review small changes only when requested.
+- Use the local Docker WordPress site at `http://localhost:8080/` for live frontend checks. Use Playwright MCP for quick localhost testing, including UX/UI review, layout and responsive checks, and interaction states. The AWS-hosted site is for the owner's own remote/device checks; agent audits do not need to visit it.
+- Reserve taking over the authorized browser for debugging that needs direct DevTools or browser interaction, authenticated Site Editor access, device/browser emulation controls, or final rendered frontend testing of a completed UI slice. Review major completed UI slices by default; review small changes only when requested.
 - When browser takeover is needed, use DevTools details such as network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
 - Playwright MCP is approved for localhost audits with an isolated, visible Chrome session. The Windows Codex server uses @playwright/mcp@0.0.86 through npx.cmd; Node.js 20+ is required. Store screenshots and raw logs under C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/, outside theme production assets; track Markdown audit reports in docs/frontend/audits/. Keep browser profiles/auth state out of Git. Use the Alice UX/UI audit skill for review procedures.
 - Do not use TinyFish for live-site verification.
