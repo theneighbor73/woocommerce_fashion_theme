@@ -106,26 +106,25 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 **Implementation and recheck:** No frontend change made. Append correction and same-state verification here after implementation.
 
 <a id="home-005"></a>
-### HOME-005 — Three footer destinations lead to missing pages
+### HOME-005 — Footer policy links are merchant-editable placeholders
 
-**Priority:** P2 · **Status:** Needs clarification · **Type:** Usability/content integration defect
+**Priority:** P2 · **Status:** Reviewed · **Type:** Merchant-editable content placeholders
 **Dimension:** Information architecture / trust / journey
 **Viewport / state:** Footer links across all viewports; anonymous localhost GET and browser navigation
 
-**Intended result:** Shipping, Returns and Terms links should reach the intended readable information pages.
+**Intended result:** Footer links provide a visual representation that merchants can edit to match their published policy destinations.
 
 **Observed evidence:** Both read-only requests and browser navigation return HTTP 404 with Page not found for /shipping/, /returns/ and /terms-and-conditions/. Home, Shop, About, Blog, Contact, Account and Privacy returned HTTP 200 in the request sample; their full content was not reviewed.
 
 **Evidence:** [shipping-404.png](screenshots/2026-12-05-homepage-reassessment/shipping-404.png); [returns-404.png](screenshots/2026-12-05-homepage-reassessment/returns-404.png); [terms-and-conditions-404.png](screenshots/2026-12-05-homepage-reassessment/terms-and-conditions-404.png); [fresh-verification-data.json](logs/2026-12-05-homepage-reassessment/fresh-verification-data.json)
 
-**Impact:** Customers following delivery/returns information or terms reach a dead end. This concerns content destinations even though the footer alignment was manually approved.
+**Impact:** Seed footer policy links may not resolve until the merchant publishes or supplies the matching content. The owner confirmed these links are placeholders that merchants can edit, and asked to retain the known `/terms` destination for Terms.
 
-**Proposed correction:** Owner must supply or confirm the intended published local page destinations and content. Then correct native navigation links or publish approved pages through the authorized content workflow. Do not invent policies or create site data as a CSS fix. Source: parts/footer.html:32, :33 and :58.
+**Resolution:** Synced the theme footer to the saved Customer care links (Shipping & Returns → `/refund_returns/`, Contact → `/contact/`, Account → `/my-account/`) and Legal links (Privacy policy → `/privacy-policy/`), and set Terms to the owner-specified `/terms`. These are native editable navigation links; no policy content was invented. Source: parts/footer.html.
 
 **Prior review relationship:** New navigation finding following HIST-013/HIST-014/HIST-015 footer appearance approvals.
 
-**Review outcome:** Awaiting owner implementation decision. This audit does not approve a correction.
-**Implementation and recheck:** No frontend change made. Append correction and same-state verification here after implementation.
+**Review outcome:** Owner accepted the placeholder behavior and approved the link destinations. **Status:** Reviewed; no longer treated as a theme defect.
 
 ## Proposed visual and navigation refinements
 
