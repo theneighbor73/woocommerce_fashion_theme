@@ -10,7 +10,7 @@
  * Text Domain: alice-theme
  */
 $hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png'));
-$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png'));
+$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image2.png'));
 ?>
 <!-- wp:group {"align":"full","tagName":"section","className":"editorial-hero-image-gallery is-style-hero-overlay-bottom-left","layout":{"type":"default"}} -->
 <section class="wp-block-group alignfull editorial-hero-image-gallery is-style-hero-overlay-bottom-left">
