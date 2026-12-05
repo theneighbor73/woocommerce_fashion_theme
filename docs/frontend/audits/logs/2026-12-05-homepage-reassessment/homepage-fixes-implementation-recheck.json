@@ -1,0 +1,72 @@
+{
+  "capturedAt": "2026-12-05T04:36:33Z",
+  "url": "http://localhost:8080/",
+  "browser": "Playwright MCP visible isolated Chromium session",
+  "console": {
+    "errors": 0,
+    "warnings": 0,
+    "messages": 2
+  },
+  "home004": {
+    "result": "pass",
+    "viewports": [
+      {
+        "viewport": [320, 568],
+        "logoLink": {"x": 62, "y": 16, "width": 48, "height": 44},
+        "logoImage": {"x": 62, "y": 30.5, "width": 48, "height": 14.984},
+        "categoryToggle": {"x": 16, "y": 16, "width": 44, "height": 44},
+        "search": {"x": 116, "y": 15, "width": 96, "height": 46},
+        "smallestAdjacentGap": 2,
+        "screenshot": "../../screenshots/2026-12-05-homepage-reassessment/home-320x568.png"
+      },
+      {
+        "viewport": [390, 844],
+        "logoLink": {"x": 64, "y": 16, "width": 64, "height": 44},
+        "logoImage": {"x": 64, "y": 28, "width": 64, "height": 19.984},
+        "categoryToggle": {"x": 16, "y": 16, "width": 44, "height": 44},
+        "search": {"x": 140, "y": 15, "width": 138, "height": 46},
+        "smallestAdjacentGap": 4,
+        "screenshot": "../../screenshots/2026-12-05-homepage-reassessment/home-390x844.png"
+      },
+      {
+        "viewport": [768, 1024],
+        "logoLink": {"x": 24, "y": 16, "width": 80, "height": 44},
+        "logoImage": {"x": 24, "y": 25.5, "width": 80, "height": 24.984},
+        "search": {"x": 160.812, "y": 15, "width": 304, "height": 46},
+        "actions": {"x": 521.641, "y": 16, "width": 222.359, "height": 44},
+        "smallestAdjacentGap": 56,
+        "screenshot": "../../screenshots/2026-12-05-homepage-reassessment/home-768x1024.png"
+      },
+      {
+        "viewport": [1440, 900],
+        "logoLink": {"x": 40, "y": 22, "width": 112, "height": 44},
+        "logoImage": {"x": 40, "y": 26.516, "width": 112, "height": 34.969},
+        "search": {"x": 498.188, "y": 21, "width": 304, "height": 46},
+        "actions": {"x": 1148.391, "y": 22, "width": 251.609, "height": 44},
+        "smallestAdjacentGap": 346.188,
+        "screenshot": "../../screenshots/2026-12-05-homepage-reassessment/home-1440x900.png"
+      }
+    ],
+    "keyboardFocus": {
+      "viewport": [1440, 900],
+      "method": "Tab from fresh page load to skip link, then Tab to logo link",
+      "focusVisible": true,
+      "target": {"width": 112, "height": 44},
+      "outline": "rgb(17, 17, 17) solid 2px",
+      "outlineOffset": "3px",
+      "screenshot": "../../screenshots/2026-12-05-homepage-reassessment/1440x900-home-004-focus-recheck.png"
+    }
+  },
+  "home006": {
+    "result": "pass",
+    "viewport": [1440, 900],
+    "bottomLeft": {"overlayX": 32, "titleX": 32, "titleMarginLeft": "0px", "titleWidth": 380.641},
+    "simulatedStyleClasses": {
+      "method": "Temporarily switched the rendered hero root style class and restored the saved class after each measurement",
+      "centerLeft": {"titleX": 145.672, "titleMarginLeft": "113.672px", "titleWidth": 380.641},
+      "centerRight": {"titleX": 913.672, "titleMarginLeft": "113.672px", "titleWidth": 380.641},
+      "bottomRight": {"titleX": 913.672, "titleMarginLeft": "113.672px", "titleWidth": 380.641}
+    },
+    "screenshot": "../../screenshots/2026-12-05-homepage-reassessment/1440x900-home-006-recheck.png"
+  }
+}

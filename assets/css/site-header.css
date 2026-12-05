@@ -40,6 +40,12 @@
   object-fit: contain;
 }
 
+.site-header__logo .custom-logo-link {
+  display: inline-flex;
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+}
+
 .site-header__navigation {
   flex: 0 1 auto;
   min-width: 0;

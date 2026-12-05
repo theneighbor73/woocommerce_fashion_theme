@@ -7,9 +7,9 @@
 
 ## Summary
 
-Four findings remain for owner decisions: two P2 presentation/usability findings and two P3 proposed refinements. Three findings (HOME-001, HOME-002 and HOME-003) have authorized CSS corrections and passed the rendered Playwright recheck; their status is Owner recheck. Initial observations and prior approvals remain recorded. No P1 findings were verified in this scope.
+HOME-001, HOME-004 and HOME-006 have passing rendered rechecks and owner acceptance. HOME-002 and HOME-003 have passing rendered rechecks and remain at Owner recheck. HOME-005 is resolved as merchant-editable footer placeholders. HOME-007 was rejected by the owner because phone keyboard-order refinement does not match the intended touch-first phone use. No P1 findings were verified in this scope.
 
-The accepted header composition, footer columns, native category hierarchy, product column counts and sale-badge suppression remain useful foundations. The implemented corrections restore the compact editorial stack, journal card track sizing and product-card information order. The dead footer destinations need an owner content/destination decision. Logo hit areas can grow without enlarging the accepted logo artwork.
+The accepted header composition, footer columns, native category hierarchy, product column counts and sale-badge suppression remain useful foundations. The implemented corrections restore the compact editorial stack, journal card track sizing, product-card information order, logo hit-area height and left-aligned hero title. HOME-005's editable footer destinations are resolved; Site Editor review and physical-device verification remain outstanding.
 
 ## Prior acceptance and fresh strengths
 
@@ -48,7 +48,7 @@ Origin/status/intended result: [HOME-001](2026-12-05-homepage-pilot.md#home-001)
 
 Before the correction, at 390×844 the editorial inner container computed to flex, and the image was approximately 122px wide; at 320×568 it was approximately 83px. The pilot's earlier 113px measurement was a different scrollbar/layout state; both runs confirm the same side-by-side shrinkage. The authored compact grid rule in [front-page.css](../../../assets/css/front-page.css) did not produce a stacked rendered layout. The original proposed correction was to resolve the WordPress flex/grid cascade while retaining the native blocks and supplied 3:2 image; implementation is recorded below.
 
-**Implementation:** Scoped the authored grid selector to the native editorial inner group and kept its compact single-column rule on that same group. This overrides the native flex layout without changing the pattern markup. **Rendered recheck:** PASS at 320×568 and 390×844: computed display is grid, the image fills the content width (272.8px and 343.2px respectively), and the copy follows it. The 390×844 screenshot was visually inspected: [editorial stack](screenshots/2026-12-05-homepage-fixes/homepage-fixes-390x844-editorial.png). **Status:** Owner recheck.
+**Implementation:** Scoped the authored grid selector to the native editorial inner group and kept its compact single-column rule on that same group. This overrides the native flex layout without changing the pattern markup. **Rendered recheck:** PASS at 320×568 and 390×844: computed display is grid, the image fills the content width (272.8px and 343.2px respectively), and the copy follows it. The 390×844 screenshot was visually inspected: [editorial stack](screenshots/2026-12-05-homepage-fixes/homepage-fixes-390x844-editorial.png). **Status:** Reviewed; owner accepted.
 
 <a id="home-002"></a>
 
@@ -86,7 +86,7 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 <a id="home-004"></a>
 ### HOME-004 — Small logo artwork also has a short link hit area
 
-**Priority:** P2 · **Status:** Needs clarification · **Type:** Project target-size mismatch
+**Priority:** P2 · **Status:** Reviewed · **Type:** Project target-size mismatch
 **Dimension:** Interaction design / accessibility
 **Viewport / state:** 320×568, 390×844, 768×1024 and 1440×900; logo link
 
@@ -102,8 +102,11 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 
 **Prior review relationship:** New hit-area finding following HIST-004/HIST-005; the accepted visual logo size is retained.
 
-**Review outcome:** Awaiting owner implementation decision. This audit does not approve a correction.
-**Implementation and recheck:** No frontend change made. Append correction and same-state verification here after implementation.
+**Review outcome:** The owner authorized the correction while adding the CSS change.
+**Implementation:** The native custom-logo link uses an inline-flex box with the approved minimum target height token and vertical centering; the logo image dimensions remain unchanged. Source: [site-header.css](../../../assets/css/site-header.css).
+**Rendered recheck:** PASS at 320×568, 390×844, 768×1024 and 1440×900. The link measures 44px high at all four sizes; the artwork remains 48×14.98px, 64×19.98px, 80×24.98px and 112×34.97px respectively. The smallest observed adjacent gap is 2px at 320px; no overlap was observed. Keyboard Tab focus at 1440×900 shows a 2px outline with 3px offset around the full 112×44px link. Screenshots: [320×568](screenshots/2026-12-05-homepage-reassessment/home-320x568.png), [390×844](screenshots/2026-12-05-homepage-reassessment/home-390x844.png), [768×1024](screenshots/2026-12-05-homepage-reassessment/home-768x1024.png), [1440×900](screenshots/2026-12-05-homepage-reassessment/home-1440x900.png), and [keyboard focus](screenshots/2026-12-05-homepage-reassessment/1440x900-home-004-focus-recheck.png). Measurements: [implementation recheck data](logs/2026-12-05-homepage-reassessment/homepage-fixes-implementation-recheck.json).
+**Owner review:** Accepted on 2026-12-05.
+**Status:** Reviewed.
 
 <a id="home-005"></a>
 ### HOME-005 — Footer policy links are merchant-editable placeholders
@@ -133,7 +136,7 @@ These are recommendations for owner consideration, not newly proven accessibilit
 <a id="home-006"></a>
 ### HOME-006 — Align the hero title with its overlay copy
 
-**Priority:** P3 · **Status:** Needs clarification · **Type:** Proposed visual refinement
+**Priority:** P3 · **Status:** Reviewed · **Type:** Proposed visual refinement
 **Dimension:** Visual hierarchy / alignment
 **Viewport / state:** 1440×900 landscape; bottom-left hero overlay
 
@@ -149,8 +152,11 @@ These are recommendations for owner consideration, not newly proven accessibilit
 
 **Prior review relationship:** Fresh refinement for the selected hero composition; other overlay variants were not audited.
 
-**Review outcome:** Awaiting owner implementation decision. This audit does not approve a correction.
-**Implementation and recheck:** No frontend change made. Append correction and same-state verification here after implementation.
+**Review outcome:** The owner authorized the correction while adding the CSS change.
+**Implementation:** The selected homepage style is applied to the hero root as `is-style-hero-overlay-bottom-left`, rather than as an `--left` modifier on the overlay. The title rule now targets that root style and explicitly overrides WordPress constrained-layout auto margins; its 14ch measure and typography remain unchanged. Other overlay styles are not targeted. Source: [editorial-hero-image-gallery.css](../../../assets/css/editorial-hero-image-gallery.css).
+**Rendered recheck:** PASS at 1440×900. The title's left edge now aligns with the overlay copy at x=32px, its margin-left is 0px and its width remains 380.64px. Temporary rendered class switches to center-left, center-right and bottom-right retained their prior 113.67px title margin and width, confirming those variants are unaffected. Screenshot: [1440×900 hero recheck](screenshots/2026-12-05-homepage-reassessment/1440x900-home-006-recheck.png). Measurements: [implementation recheck data](logs/2026-12-05-homepage-reassessment/homepage-fixes-implementation-recheck.json).
+**Owner review:** Accepted on 2026-12-05.
+**Status:** Reviewed.
 
 <a id="home-007"></a>
 ### HOME-007 — Consider matching portrait keyboard order to the visual grouping
@@ -203,11 +209,10 @@ These are recommendations for owner consideration, not newly proven accessibilit
 
 ## Recommended next work
 
-1. Owner-review the rendered recheck for HOME-001, HOME-002 and HOME-003; keep them at Owner recheck until accepted. Physical-device verification remains pending.
-2. Confirm the intended destinations/content for HOME-005.
-3. Decide whether to implement HOME-004; consider HOME-006 and HOME-007 as optional refinements.
+1. Owner review of HOME-002 and HOME-003 after their passing rendered checks; HOME-001, HOME-004 and HOME-006 are accepted. Physical-device verification remains pending.
+2. Physical-device verification, full accessibility/customer journeys and Site Editor review remain outstanding or deferred as described in coverage. HOME-005 is resolved and HOME-007 is rejected; neither needs another implementation decision.
 
-Shared shell and homepage remain Building. Site Editor review is deferred. No permanent test suite was added. The rendered recheck used a visible isolated Chrome session through Playwright MCP at localhost:8080. The refreshed minified front-page stylesheet returned HTTP 200; the browser console had zero errors.
+Shared shell and homepage remain Building. Site Editor review is deferred. No permanent test suite was added. The HOME-004 and HOME-006 rendered rechecks used the visible isolated Playwright MCP browser at localhost:8080. Two console messages were recorded, with zero errors and zero warnings. The 1440×900 keyboard-focus capture is a desktop keyboard check; mobile keyboard behavior and physical-device hit testing were not verified.
 
 ## Raw run records
 

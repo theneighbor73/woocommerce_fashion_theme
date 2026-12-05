@@ -121,6 +121,13 @@
   letter-spacing: var(--md-sys-typescale-display-large-tracking);
 }
 
+.editorial-hero-image-gallery.is-style-hero-overlay-bottom-left
+  .editorial-hero-image-gallery__title,
+.editorial-hero-image-gallery__overlay--left
+  .editorial-hero-image-gallery__title {
+  margin-inline: 0 !important;
+}
+
 .editorial-hero-image-gallery__description {
   max-width: 42rem;
   margin-block: 0 var(--md-sys-space-md);
