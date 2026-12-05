@@ -145,6 +145,12 @@ Review the same surfaces at each viewport (mobile / tablet / desktop):
 
 - No horizontal overflow or clipped content; layout reflows (no fixed desktop
   widths forcing a tiny mobile zoom).
+- For every repeated card grid, inspect the actual item count and final row at
+  each breakpoint. At phone widths, odd counts use one column; even counts may
+  use two. At wider widths, choose columns that fill rows or deliberately stack
+  the group rather than strand a lone item beside an empty track. Treat
+  asymmetric partial rows as intentional only when the composition supports
+  them.
 - Nav collapses sensibly (hamburger/drawer) and is reachable.
 - Touch targets and spacing comfortable on mobile (≥ ~44px, no crowding).
 - Tables become cards/scrollers rather than overflowing.

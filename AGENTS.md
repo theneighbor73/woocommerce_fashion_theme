@@ -22,6 +22,8 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 
 Use [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for rendered frontend reviews and self-review after authorized UI changes, alongside the applicable Material 3 guidance. Detailed findings and outcomes live in tracked reports under docs/frontend/audits/; the Project Tracker links active reports and summarizes progress.
 
+Use [UI Visual Composition](.agents/skills/ui-visual-composition/SKILL.md) when creating, critiquing, or refining page-level visual hierarchy, spacing, media scale, or layout. Compare adjacent sections as a whole; propose changes to approved design rules for owner review before replacing them.
+
 ## Project skills
 
 Read the applicable authored skill when coding in its area:

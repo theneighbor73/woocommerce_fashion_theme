@@ -19,7 +19,7 @@ Audit-only requests report findings. During authorized implementation, verify fi
 
 ## Evidence and self-review
 
-Capture the same surface, viewport, and state before and after corrections. Inspect screenshots yourself alongside DOM measurements and actual interactions. For spacing, compare visible glyph/artwork bounds as well as control boxes, internal asset whitespace, optical balance, flexible content, and real hit areas. Keep hit areas usable when artwork shrinks.
+Capture the same surface, viewport, and state before and after corrections. Inspect screenshots yourself alongside DOM measurements and actual interactions. For spacing, compare visible glyph/artwork bounds as well as control boxes, internal asset whitespace, optical balance, flexible content, and real hit areas. Keep hit areas usable when artwork shrinks. For repeated card grids, inspect the actual item count at every breakpoint and check the final row. On phones, odd item counts should use one column; even counts may use two. At wider widths, select a column count that fills rows or deliberately stack the group rather than strand a lone card beside an empty track.
 
 Challenge serious findings: rule out incomplete loading, capture artifacts, intentional scrollers, and approved exceptions. Confirm causes in source when available. Screenshots cannot prove keyboard order, gestures, exact contrast, or motion; verify live or mark unverified.
 

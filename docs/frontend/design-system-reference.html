@@ -337,8 +337,9 @@
 
       <div class="space-block">
         <h3>Universal layout rulers</h3>
+        <p class="small">Review page composition across adjacent sections: compare media area, content width, whitespace, alignment, and visual emphasis together. Keep prose at its own readable measure even when related media grids share a wider ruler.</p>
         <div class="ruler-compare">
-          <div class="ruler-card"><strong>Container and prose are separate</strong><div class="container-diagram" role="img" aria-label="Responsive outer margins surround a capped container; a narrower 68 character prose measure sits independently inside"><div class="container-margin">class margin</div><div class="container-inner"><div class="container-prose">Readable prose · <code>--md-sys-layout-measure-prose: 68ch</code></div></div><div class="container-margin">class margin</div></div><p class="small">Container cap: <code>--md-sys-layout-container-max · 85rem</code>. Prose stays in the 60ch–72ch range rather than spanning the grid.</p></div>
+          <div class="ruler-card"><strong>Container, media, and prose are separate</strong><div class="container-diagram" role="img" aria-label="Responsive outer margins surround an 85rem container; related media can use a 70rem cap while a narrower 68 character prose measure sits independently inside"><div class="container-margin">class margin</div><div class="container-inner"><div class="container-prose">Readable prose · <code>--md-sys-layout-measure-prose: 68ch</code></div></div><div class="container-margin">class margin</div></div><p class="small">Standard container cap: <code>--md-sys-layout-container-max · 85rem</code>. Related media may use the optional <code>--md-sys-layout-media-section-max · 70rem</code> ruler. Prose stays in the 60ch–72ch range, independent of both.</p></div>
           <div class="ruler-card"><strong>Padding contains the internal gap</strong><div class="gap-demo" role="img" aria-label="Container padding is at least as large as the internal component gap"><span>Container edge</span><span>Container edge</span><div class="gap-space">padding ≥ gap</div><div class="gap-space">padding ≥ gap</div></div><p class="small">The perimeter breathing room is never tighter than the grid/flex gap inside it.</p></div>
         </div>
         <div class="section-rhythm" role="img" aria-label="Section vertical rhythm grows from 56 pixels compact to 64 medium and 80 expanded, and is at least twice internal component spacing">
@@ -401,6 +402,7 @@
           <div class="reflow-item"><strong>200% text zoom</strong><br>Reflow labels and controls; keep sticky top-bar content accessible.</div>
           <div class="reflow-item"><strong>Touch interaction</strong><br>Keep every interactive target at least 44px square.</div>
           <div class="reflow-item"><strong>Intermediate widths</strong><br>Reflow between class thresholds; column counts alone are not enough.</div>
+          <div class="reflow-item"><strong>Count-aware card grids</strong><br>Choose columns from the actual item count at each breakpoint. On phones, odd counts stack in one column; even counts may use two. At wider widths, fill rows or deliberately stack rather than strand a lone card.</div>
         </div>
         <p class="note">WCAG 2.2 Reflow evaluates vertical-reading content at 320 CSS pixels. Alice’s system rule is stricter: no page-level overflow. Any required two-dimensional content stays in an isolated horizontal scroller.</p>
       </div>
