@@ -2,7 +2,8 @@
 
 **Scope:** URLs/components, audience/language, browser/input mode, exact viewports and states.
 **Specification:** Applicable intended results, historical approvals and project references.
-**Evidence directory:** Absolute local artifact path. Markdown is tracked in Git; screenshots/logs must be shared separately for another checkout.
+**Screenshot directory:** `docs/frontend/audits/screenshots/<report-or-run>/` (tracked; link screenshots with repository-relative paths).
+**Raw log directory:** `docs/frontend/audits/logs/<report-or-run>/` (tracked; link raw measurement and verification logs with repository-relative paths).
 
 ## Summary
 

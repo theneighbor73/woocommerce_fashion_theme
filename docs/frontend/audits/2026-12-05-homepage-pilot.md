@@ -2,7 +2,9 @@
 
 Historical initial audit. Canonical finding records: HOME-001 and HOME-002 below. Fresh rechecks are in the [reassessment](2026-12-05-homepage-reassessment.md).
 
-Scope: read-only localhost homepage, anonymous session, visible isolated Chrome via pinned @playwright/mcp@0.0.86. Captures and measurement logs are local at C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-pilot. Markdown is tracked; screenshots/logs need sharing separately for another checkout. This pilot verifies the workflow; it is not full store or WCAG certification.
+Scope: read-only localhost homepage, anonymous session, visible isolated Chrome via pinned @playwright/mcp@0.0.86. Screenshots are tracked in `screenshots/2026-12-05-homepage-pilot/`; raw measurements are tracked in `logs/2026-12-05-homepage-pilot/`. This pilot verifies the workflow; it is not full store or WCAG certification.
+
+Raw capture bundle: [pilot logs](logs/2026-12-05-homepage-pilot/), including viewport metrics, interaction snapshots, console/network records, and the original capture report.
 
 ## Coverage and strengths
 
@@ -25,7 +27,7 @@ Scope: read-only localhost homepage, anonymous session, visible isolated Chrome 
 
 **Review outcome:** At audit time, awaiting owner implementation decision; no correction was authorized by the audit.
 Dimension: responsive / visual design. State: loaded homepage editorial section, 390×844 portrait; also visible at 320×568.
-Evidence: [fresh viewport capture](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-pilot/verified-390-editorial.png), verified-live-checks.json, home-320x568.png.
+Evidence: [fresh viewport capture](screenshots/2026-12-05-homepage-pilot/verified-390-editorial.png), [verified live checks](logs/2026-12-05-homepage-pilot/verified-live-checks.json), [320×568 capture](screenshots/2026-12-05-homepage-pilot/home-320x568.png).
 The editorial image is about 113px wide, alongside a 206px copy column, within a 343px content row. The image cannot serve as the intended prominent editorial feature.
 Source: assets/css/front-page.css:217 defines a grid and :335 specifies one compact column, while rendered markup includes native is-layout-flex/is-nowrap classes.
 Proposed correction: resolve the native flex/grid cascade for this section (homepage-brand-editorial__inner), ensuring computed grid display and one compact column; retain the supplied 3:2 image. The exact winning declaration still needs inspection before editing.
@@ -46,7 +48,7 @@ Migrated from the Editorial feature queue entry. No frontend change made.
 
 **Review outcome:** At audit time, awaiting owner implementation decision; no correction was authorized by the audit.
 Dimension: visual design / content readability. State: loaded journal, 1440×900 landscape.
-Evidence: [fresh viewport capture](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-pilot/verified-1440-journal.png), verified-live-checks.json.
+Evidence: [fresh viewport capture](screenshots/2026-12-05-homepage-pilot/verified-1440-journal.png), [verified live checks](logs/2026-12-05-homepage-pilot/verified-live-checks.json).
 The three cards each measure 64px wide inside a 760px list, causing the longer title to wrap almost one word per line.
 Source: assets/css/front-page.css:251 defines three grid tracks; native list markup also carries is-flex-container/columns-3. The observed narrow cards contradict the intended full-track layout.
 Proposed correction: inspect and override native flex-item width constraints only within homepage-recent-posts so each item fills its intended grid track; retain the native Query Loop and its content.

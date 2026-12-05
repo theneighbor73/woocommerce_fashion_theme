@@ -142,7 +142,7 @@ Goal: a report the user can act on immediately.
 - Be honest about coverage: list what was NOT reviewed (surfaces skipped,
   a11y deferred to axe, states not reachable, live-only checks).
 
-Output: a tracked report under docs/frontend/audits/ with stable IDs, P1/P2/P3, status, intended result, evidence, proposed correction and review outcome. Screenshots/raw logs stay in external artifact folders. Keep original evidence; append implementation/recheck notes with viewport/state. Later reports link existing IDs to originating records. Update only progress and links in the Project Tracker.
+Output: a tracked report under docs/frontend/audits/ with stable IDs, P1/P2/P3, status, intended result, evidence, proposed correction and review outcome. Commit report screenshots under docs/frontend/audits/screenshots/<report-or-run>/ and raw measurement/verification logs under docs/frontend/audits/logs/<report-or-run>/; link both with repository-relative paths. Keep original evidence; append implementation/recheck notes with viewport/state. Later reports link existing IDs to originating records. Update only progress and links in the Project Tracker.
 
 ## 5 · Guard *(optional, on request)*
 

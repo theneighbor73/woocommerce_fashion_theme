@@ -3,7 +3,7 @@
 **Scope:** Anonymous localhost homepage, shared header/footer, category menu, hero, collections, native products, editorial and recent posts. Native empty mini-cart and no-result search were sampled; purchases, account data and Site Editor were excluded.
 **Method:** Pinned Playwright MCP 0.0.86 with visible isolated Chrome on Windows; DOM/computed styles, screenshots, pointer/keyboard and separate touch-emulation contexts. Five representative viewports plus breakpoint probes. This is a fresh agent review, not a replacement for prior owner approvals or physical-device testing.
 **Specification:** [User Journeys](../../constraints/03-user-journeys.md), [UI Registry](../09.ui-registry.md), [UI Tokens](../08.ui-tokens.md), [Component Design System](../component-design-system.html), [Design Foundations](../design-system-reference.html), and [manual intended results/history](2026-12-05-manual-review-history.md).
-**Evidence:** Local artifacts at C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05. Markdown reports are tracked; screenshots/raw logs must be shared separately for another checkout. Full-page stills contain sticky/hover capture artifacts; settled viewport and element captures take precedence.
+**Evidence:** Screenshots are tracked in `screenshots/2026-12-05-homepage-reassessment/`; raw logs are tracked in `logs/2026-12-05-homepage-reassessment/`. Full-page stills contain sticky/hover capture artifacts; settled viewport and element captures take precedence.
 
 ## Summary
 
@@ -44,21 +44,21 @@ Boundary requests: 599/600/601 and 839/840/841px, all 900px tall. Native Chrome/
 
 ### HOME-001 — Compact editorial image collapsed beside copy on phones
 
-Origin/status/intended result: [HOME-001](2026-12-05-homepage-pilot.md#home-001). Fresh evidence: [phone editorial](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/390x844-editorial.png) and [DOM measurements](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-matrix-data.json).
+Origin/status/intended result: [HOME-001](2026-12-05-homepage-pilot.md#home-001). Fresh evidence: [phone editorial](screenshots/2026-12-05-homepage-reassessment/390x844-editorial.png) and [DOM measurements](logs/2026-12-05-homepage-reassessment/fresh-matrix-data.json).
 
 Before the correction, at 390×844 the editorial inner container computed to flex, and the image was approximately 122px wide; at 320×568 it was approximately 83px. The pilot's earlier 113px measurement was a different scrollbar/layout state; both runs confirm the same side-by-side shrinkage. The authored compact grid rule in [front-page.css](../../../assets/css/front-page.css) did not produce a stacked rendered layout. The original proposed correction was to resolve the WordPress flex/grid cascade while retaining the native blocks and supplied 3:2 image; implementation is recorded below.
 
-**Implementation:** Scoped the authored grid selector to the native editorial inner group and kept its compact single-column rule on that same group. This overrides the native flex layout without changing the pattern markup. **Rendered recheck:** PASS at 320×568 and 390×844: computed display is grid, the image fills the content width (272.8px and 343.2px respectively), and the copy follows it. The 390×844 screenshot was visually inspected: [editorial stack](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-390x844-editorial.png). **Status:** Owner recheck.
+**Implementation:** Scoped the authored grid selector to the native editorial inner group and kept its compact single-column rule on that same group. This overrides the native flex layout without changing the pattern markup. **Rendered recheck:** PASS at 320×568 and 390×844: computed display is grid, the image fills the content width (272.8px and 343.2px respectively), and the copy follows it. The 390×844 screenshot was visually inspected: [editorial stack](screenshots/2026-12-05-homepage-fixes/homepage-fixes-390x844-editorial.png). **Status:** Owner recheck.
 
 <a id="home-002"></a>
 
 ### HOME-002 — Journal cards collapsed within grid tracks
 
-Origin/status/intended result: [HOME-002](2026-12-05-homepage-pilot.md#home-002). Fresh evidence: [desktop journal](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/1440x900-journal.png) and [DOM measurements](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-matrix-data.json).
+Origin/status/intended result: [HOME-002](2026-12-05-homepage-pilot.md#home-002). Fresh evidence: [desktop journal](screenshots/2026-12-05-homepage-reassessment/1440x900-journal.png) and [DOM measurements](logs/2026-12-05-homepage-reassessment/fresh-matrix-data.json).
 
 Before the correction, at 1440×900 the three card widths were 64px inside the approximately 760px list, causing word-by-word title wrapping. At tablet they were also narrower than their available tracks (approximately 100px in this run). Compact cards filled their tracks. The original proposed correction was to override native is-flex-container/columns-* child width constraints within the scoped journal layout; implementation is recorded below.
 
-**Implementation:** Reset the native Query Loop card width, maximum width and flex basis only within the homepage journal grid so each item fills its assigned track. **Rendered recheck:** PASS at 320×568 (one 272.8px card per row), 390×844 (one 343.2px card per row), 768×1024 (two 340.4px tracks), 844×390 and 1440×900 (three 232px tracks in the 760px list). The desktop screenshot was visually inspected; all three images and titles align as cards, without word-by-word title wrapping: [journal grid](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-journal.png). **Status:** Owner recheck.
+**Implementation:** Reset the native Query Loop card width, maximum width and flex basis only within the homepage journal grid so each item fills its assigned track. **Rendered recheck:** PASS at 320×568 (one 272.8px card per row), 390×844 (one 343.2px card per row), 768×1024 (two 340.4px tracks), 844×390 and 1440×900 (three 232px tracks in the 760px list). The desktop screenshot was visually inspected; all three images and titles align as cards, without word-by-word title wrapping: [journal grid](screenshots/2026-12-05-homepage-fixes/homepage-fixes-1440x900-journal.png). **Status:** Owner recheck.
 
 ## New presentation and usability findings
 <a id="home-003"></a>
@@ -72,7 +72,7 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 
 **Observed evidence before correction:** The first card price had order:0 and y≈329px; its image has order:1 and y≈365px; its title has order:3. The actual price block has wp-block-woocommerce-product-price, while the ordering rule targets wc-block-components-product-price. The price therefore renders above the image despite the authored order:2 intent.
 
-**Evidence:** [product-card-desktop.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/product-card-desktop.png); [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
+**Evidence:** [product-card-desktop.png](screenshots/2026-12-05-homepage-reassessment/product-card-desktop.png); [fresh-verification-data.json](logs/2026-12-05-homepage-reassessment/fresh-verification-data.json)
 
 **Impact:** A price floats above its image and is easier to associate with the preceding card on a long phone page. The accepted card anatomy is not reflected in the current runtime.
 
@@ -81,7 +81,7 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 **Prior review relationship:** Fresh finding following HIST-008, the owner-approved product-card refinement. The prior approval remains historical.
 
 **Review outcome:** The owner authorized correction of this finding.
-**Implementation and recheck:** Updated the homepage-scoped order and price-style selectors to include the rendered .wp-block-woocommerce-product-price wrapper while retaining support for .wc-block-components-product-price. **Rendered recheck:** PASS at all five representative sizes (320×568, 390×844, 844×390, 768×1024 and 1440×900): computed order is image 1 → price 2 → title 3. The desktop screenshot was visually inspected: [product cards](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-products.png). **Status:** Owner recheck.
+**Implementation and recheck:** Updated the homepage-scoped order and price-style selectors to include the rendered .wp-block-woocommerce-product-price wrapper while retaining support for .wc-block-components-product-price. **Rendered recheck:** PASS at all five representative sizes (320×568, 390×844, 844×390, 768×1024 and 1440×900): computed order is image 1 → price 2 → title 3. The desktop screenshot was visually inspected: [product cards](screenshots/2026-12-05-homepage-fixes/homepage-fixes-1440x900-products.png). **Status:** Owner recheck.
 
 <a id="home-004"></a>
 ### HOME-004 — Small logo artwork also has a short link hit area
@@ -94,7 +94,7 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 
 **Observed evidence:** The real custom-logo-link measures 48×14.99px at 320px, 64×19.99px at 390px, 80×24.98px at tablet, and 112×34.98px at desktop. It has zero padding and no before/after generated hit-area content. Its visible focus outline follows the short artwork-height box.
 
-**Evidence:** [portrait-logo-focus.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/portrait-logo-focus.png); [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
+**Evidence:** [portrait-logo-focus.png](screenshots/2026-12-05-homepage-reassessment/portrait-logo-focus.png); [fresh-verification-data.json](logs/2026-12-05-homepage-reassessment/fresh-verification-data.json)
 
 **Impact:** The home link is harder to hit vertically, especially on phones. This is measured against Alice’s 44px rule, not a blanket WCAG failure claim; target-spacing exceptions were not assessed.
 
@@ -116,7 +116,7 @@ Before the correction, at 1440×900 the three card widths were 64px inside the a
 
 **Observed evidence:** Both read-only requests and browser navigation return HTTP 404 with Page not found for /shipping/, /returns/ and /terms-and-conditions/. Home, Shop, About, Blog, Contact, Account and Privacy returned HTTP 200 in the request sample; their full content was not reviewed.
 
-**Evidence:** [shipping-404.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/shipping-404.png); [returns-404.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/returns-404.png); [terms-and-conditions-404.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/terms-and-conditions-404.png); [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
+**Evidence:** [shipping-404.png](screenshots/2026-12-05-homepage-reassessment/shipping-404.png); [returns-404.png](screenshots/2026-12-05-homepage-reassessment/returns-404.png); [terms-and-conditions-404.png](screenshots/2026-12-05-homepage-reassessment/terms-and-conditions-404.png); [fresh-verification-data.json](logs/2026-12-05-homepage-reassessment/fresh-verification-data.json)
 
 **Impact:** Customers following delivery/returns information or terms reach a dead end. This concerns content destinations even though the footer alignment was manually approved.
 
@@ -142,7 +142,7 @@ These are recommendations for owner consideration, not newly proven accessibilit
 
 **Observed evidence:** Eyebrow, description and action start at x=32px; the heading starts at x≈145.68px, with margin-left≈113.68px within the same 608px overlay. Its constrained width is approximately 381px.
 
-**Evidence:** [1440x900-top.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/1440x900-top.png); [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
+**Evidence:** [1440x900-top.png](screenshots/2026-12-05-homepage-reassessment/1440x900-top.png); [fresh-verification-data.json](logs/2026-12-05-homepage-reassessment/fresh-verification-data.json)
 
 **Impact:** The title’s inset weakens the shared left edge and makes the group feel less coherent. The copy remains readable; this is a polish recommendation.
 
@@ -164,7 +164,7 @@ These are recommendations for owner consideration, not newly proven accessibilit
 
 **Observed evidence:** After Skip to content, Tab visits logo → search input → search button → category summary → account → cart. Visually the summary is first, left of the logo. Sampled focus outlines are visible.
 
-**Evidence:** [390x844-header.png](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/390x844-header.png); [fresh-interactions-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-interactions-data.json)
+**Evidence:** [390x844-header.png](screenshots/2026-12-05-homepage-reassessment/390x844-header.png); [fresh-interactions-data.json](logs/2026-12-05-homepage-reassessment/fresh-interactions-data.json)
 
 **Impact:** Focus jumps back left after search. All sampled controls remain reachable, so this is an ordering refinement rather than proof of a WCAG focus-order failure.
 
@@ -212,11 +212,13 @@ Shared shell and homepage remain Building. Site Editor review is deferred. No pe
 
 ## Raw run records
 
-- [fresh-matrix-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-matrix-data.json)
-- [fresh-interactions-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-interactions-data.json)
-- [fresh-verification-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-verification-data.json)
-- [fresh-states-data.json](C:/Users/theneighbor73/.codex/visualizations/2026/12/04/01a23f97-1f07-7e10-bcfa-278e4f705abc/alice-reassessment-2026-12-05/fresh-states-data.json)
-- [Playwright implementation recheck data](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-playwright-recheck.json)
-- [390×844 editorial screenshot](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-390x844-editorial.png)
-- [1440×900 journal screenshot](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-journal.png)
-- [1440×900 product screenshot](C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/homepage-fixes-1440x900-products.png)
+All raw records from this run are in the [reassessment log bundle](logs/2026-12-05-homepage-reassessment/).
+
+- [fresh-matrix-data.json](logs/2026-12-05-homepage-reassessment/fresh-matrix-data.json)
+- [fresh-interactions-data.json](logs/2026-12-05-homepage-reassessment/fresh-interactions-data.json)
+- [fresh-verification-data.json](logs/2026-12-05-homepage-reassessment/fresh-verification-data.json)
+- [fresh-states-data.json](logs/2026-12-05-homepage-reassessment/fresh-states-data.json)
+- [Playwright implementation recheck data](logs/2026-12-05-homepage-fixes/homepage-fixes-playwright-recheck.json)
+- [390×844 editorial screenshot](screenshots/2026-12-05-homepage-fixes/homepage-fixes-390x844-editorial.png)
+- [1440×900 journal screenshot](screenshots/2026-12-05-homepage-fixes/homepage-fixes-1440x900-journal.png)
+- [1440×900 product screenshot](screenshots/2026-12-05-homepage-fixes/homepage-fixes-1440x900-products.png)

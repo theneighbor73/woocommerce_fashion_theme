@@ -1,3 +1,4 @@
-/docs/reference
 .env.local
 debug.log
+/docs/frontend/audits/logs
+/docs/frontend/audits/screenshots

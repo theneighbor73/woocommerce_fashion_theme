@@ -1,6 +1,6 @@
 # Alice capture defaults
 
-Prefer the configured Playwright MCP visible isolated Chrome session. Use localhost:8080 only. Track Markdown reports in docs/frontend/audits/. Save screenshots and raw logs outside production theme assets, under C:/Users/theneighbor73/.codex/visualizations/alice-uxui-audits/<run>/.
+Prefer the configured Playwright MCP visible isolated Chrome session. Use localhost:8080 only. Track Markdown reports in docs/frontend/audits/. Save screenshots in docs/frontend/audits/screenshots/<report-or-run>/ and raw measurement/verification logs in docs/frontend/audits/logs/<report-or-run>/ so all evidence is available in the Linux checkout and committed with its report. Temporary captures may be staged locally, then copy the evidence needed to reproduce findings into these directories. Never store persistent audit evidence in a Windows-only directory; never commit browser profiles, authentication state, or secrets.
 
 For major responsive audits use 320x568, 390x844, 844x390, 768x1024, and 1440x900. Probe immediately below/at/above 600px and 840px where behavior changes. Scale coverage to the change. Record exact size, orientation, input mode and state. Resizing a desktop context is not touch-device emulation; use a touch context/device profile when verifying touch behavior.
 
@@ -32,7 +32,8 @@ npx playwright install chromium
 cp scripts/capture.config.example.json uxui-audit.config.json
 # edit uxui-audit.config.json — baseUrl, routes, viewports, (optional) auth
 node scripts/capture.mjs uxui-audit.config.json
-# → screenshots in ./.uxui-audit-runs/<timestamp>/
+# → temporary screenshots in ./.uxui-audit-runs/<timestamp>/
+# Copy report screenshots to docs/frontend/audits/screenshots/<report-or-run>/ and useful raw logs to docs/frontend/audits/logs/<report-or-run>/ before handoff
 ```
 
 Config keys:
