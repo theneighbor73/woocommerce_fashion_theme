@@ -11,6 +11,8 @@ HOME-001, HOME-004 and HOME-006 have passing rendered rechecks and owner accepta
 
 The accepted header composition, footer columns, native category hierarchy, product column counts and sale-badge suppression remain useful foundations. The implemented corrections restore the compact editorial stack, journal card track sizing, product-card information order, logo hit-area height and left-aligned hero title. HOME-005's editable footer destinations are resolved; Site Editor review and physical-device verification remain outstanding.
 
+A later UI Visual Composition skill test identified HOME-008, a P2 issue with the relative scale of the four desktop homepage sections. Live measurements at 1440px and 1920px supported a temporary 70rem preview; a tablet-width review identified HOME-009. The owner accepted both directions on 2026-12-05, and both corrections are implemented. A portrait-phone screenshot exposed HOME-010 in the collection grid, and a 768px review found the same stranded final card in Recent Posts. The owner directed a reusable item-count rule and approved implementing it across both grids.
+
 ## Prior acceptance and fresh strengths
 
 The [historical report](2026-12-05-manual-review-history.md) preserves all 16 queue entries, including 11 owner manual approvals. Those approvals describe the owner's acceptance at the time. New findings below have their own evidence and pending status; none silently revokes that history.
@@ -180,6 +182,75 @@ These are recommendations for owner consideration, not newly proven accessibilit
 **Review outcome:** Awaiting owner implementation decision. This audit does not approve a correction.
 **Implementation and recheck:** No frontend change made. Append correction and same-state verification here after implementation.
 
+<a id="home-008"></a>
+### HOME-008 — Balance the four desktop homepage sections as one composition
+
+**Priority:** P2 · **Status:** Owner recheck · **Type:** Visual composition correction
+**Dimension:** Visual hierarchy / grouping and layout / imagery
+**Viewport / state:** Loaded homepage at 1440×900 and 1920×1080; 768×1024 and 390×844 used for responsive checks. Live Playwright MCP, desktop pointer.
+
+**Intended result:** The collection, product, brand/editorial, and journal sections should have a deliberate page-level rhythm. The editorial feature may lead, while the other image-led sections should remain substantial enough to be read as peers on a desktop viewport.
+
+**Observed evidence:** In the live 1440px render, each section's outer inner group is 1360px wide, but WordPress's constrained child layout limits the collection, product and journal content to 760px. The collection and journal images are 232px wide; the four product images are 166px wide. The authored editorial grid uses all 1360px, with a 768×512px image and 512px copy column. The same 760px-versus-1360px split persists at 1920px. The editorial section is therefore about 1.8 times the width of its neighbors. This is a page-composition issue, not an accessibility failure or a demand for equal-sized cards.
+
+**Live evidence:** [Collection](screenshots/2026-12-05-homepage-composition-live/1440-collection.png), [products](screenshots/2026-12-05-homepage-composition-live/1440-products.png), [editorial](screenshots/2026-12-05-homepage-composition-live/1440-editorial.png), [journal](screenshots/2026-12-05-homepage-composition-live/1440-journal.png), and [1440px measurements](logs/2026-12-05-homepage-composition-live/1440-metrics.json). [1920px product](screenshots/2026-12-05-homepage-composition-live/1920-products.png), [editorial](screenshots/2026-12-05-homepage-composition-live/1920-editorial.png), and [measurements](logs/2026-12-05-homepage-composition-live/1920-metrics.json) confirm the wide-view behavior. The earlier archived run measured the editorial image at ≈877×584px; that is not the current live size and is superseded by the 768×512px measurement here.
+
+**Impact:** The editorial image becomes the only substantial image-led section after the hero. The collection, product and journal sections read as small islands in a wide viewport, reducing the apparent importance of shopping and recent content. The visual jump is especially strong between the 760px product grid and the following 1360px editorial grid.
+
+**Design proposal and browser preview:** Use a shared media-section width of about 70rem (1120px) at expanded widths for collection, product, journal and editorial content, while keeping prose at its independent readable measure. A temporary browser-only style rendered this proposal at 1440px: collection and journal images grew from 232px to 352px, product images from 166px to 256px, and the editorial image narrowed from 768px to 624px. The four sections read more evenly in the inspected [collection](screenshots/2026-12-05-homepage-composition-live/1440-collection-preview.png), [product](screenshots/2026-12-05-homepage-composition-live/1440-products-preview.png), [editorial](screenshots/2026-12-05-homepage-composition-live/1440-editorial-preview.png), and [journal](screenshots/2026-12-05-homepage-composition-live/1440-journal-preview.png) captures. [Baseline](logs/2026-12-05-homepage-composition-live/1440-metrics.json) and [preview](logs/2026-12-05-homepage-composition-live/1440-preview-metrics.json) measurements show no page-level horizontal overflow. The preview also measured 1120px at 1920px and left the 768px and 390px layouts unchanged; compare the [1920px](logs/2026-12-05-homepage-composition-live/1920-preview-metrics.json), [768px](logs/2026-12-05-homepage-composition-live/768-preview-metrics.json), and [390px](logs/2026-12-05-homepage-composition-live/390-preview-metrics.json) logs with their baseline counterparts. The preview style was removed after capture. This is directional evidence, not a production implementation or a check of merchant-customized content and image quality.
+
+**Approved implementation direction:** Scope a homepage media-width rule to the non-editorial constrained media and heading regions plus the editorial inner grid, rather than changing global `theme.json` contentSize (47.5rem) or wideSize (85rem). Preserve native product/post queries, four product columns, three journal cards, supplied media, and readable prose measure.
+
+**Approved design-guidance revision:** Design Foundations and UI Tokens now state that adjacent image-led sections should be compared as a page composition, may share an optional 70rem media ruler when that improves balance, and must retain an independent readable prose measure. The homepage registry applies that ruler to its collection, product, editorial and journal media.
+
+**Prior review relationship:** New visual-composition finding after the earlier component-level homepage audit. Existing approvals remain history; this finding does not reverse them.
+
+**Review outcome:** Owner accepted the proposed guidance revision and implementation direction on 2026-12-05.
+**Implementation:** Added the `--md-sys-layout-media-section-max` 70rem token and applied it to the four homepage media areas and their headings at expanded widths. The copy beside the editorial image keeps its existing readable measure.
+**Rendered recheck:** At 1440px and 1920px, collection, product, editorial, and journal media regions each measure 1120px; their headings share the same left edge. Collection and journal cards are 352px, product cards are 256px, and the editorial image is 624px wide. At 840px the media regions fit the 776px content area. At 390px the prior compact layout remains: two collection columns, one product and journal column, and a stacked editorial feature. No page-level horizontal overflow was measured at 390, 600, 768, 839, 840, 1440, or 1920px. Captures: [collection](screenshots/2026-12-05-homepage-composition-live/homepage-approved-1440-collection.png), [products](screenshots/2026-12-05-homepage-composition-live/homepage-approved-1440-products.png), [editorial](screenshots/2026-12-05-homepage-composition-live/homepage-approved-1440-editorial.png), and [journal](screenshots/2026-12-05-homepage-composition-live/homepage-approved-1440-journal.png).
+
+<a id="home-009"></a>
+### HOME-009 — Collection portraits dominate the medium-width page
+
+**Priority:** P2 · **Status:** Owner recheck · **Type:** Responsive composition correction
+**Dimension:** Responsive composition / imagery
+**Viewport / state:** 768×1024 portrait, loaded homepage; live Playwright MCP desktop pointer
+
+**Observed evidence:** The native Columns layout stacks all three collection cards at medium width. Each image measures 720×960px, making the collection section about 3200px tall. The adjacent product cards use two 348px tracks, and the editorial image is about 398px wide. The result reverses the desktop imbalance: collection imagery is much larger than neighboring content. There is no page-level horizontal overflow.
+
+**Evidence:** [Tablet collection capture](screenshots/2026-12-05-homepage-composition-live/768-collection-unobstructed.png) and [768px measurements](logs/2026-12-05-homepage-composition-live/768-metrics.json). The sticky header was temporarily hidden for this element capture to avoid a screenshot-only overlay; it was restored immediately afterward. The measured card widths and section height came from the unmodified live layout.
+
+**Impact:** Three nearly viewport-width portraits create a long interruption between the hero and shopping content on tablet.
+
+**Proposed correction:** Test a tablet-specific collection grid that keeps the three cards in one row where their imagery and titles remain readable, then compare at 600px, 768px, 839px and 840px. Use a selector that wins over WordPress Columns' generated flex layout. Keep the native pattern and compact phone stack. Do not include this change in HOME-008's desktop-only width treatment without a separate rendered check.
+
+**Review outcome:** Owner accepted the proposed correction on 2026-12-05.
+**Implementation:** At medium widths, the homepage collection cards use a three-column grid that overrides WordPress Columns' generated flex layout. The compact two-column phone rule remains in place.
+**Rendered recheck:** At 600, 768 and 839px, the collection renders three columns measuring 168px, 224px and approximately 237px respectively; titles wrap naturally and remain visible. At 840px the native three-column layout remains; at 390px the authored two-column compact grid is retained. There is no page-level horizontal overflow at these widths. Tablet capture: [768px collection row](screenshots/2026-12-05-homepage-composition-live/homepage-approved-768-collection.png); [600px collection row](screenshots/2026-12-05-homepage-composition-live/homepage-approved-600-collection.png).
+
+<a id="home-010"></a>
+### HOME-010 — Count-aware card grids prevent orphaned final rows
+
+**Priority:** P2 · **Status:** Owner recheck · **Type:** Responsive composition refinement
+
+**Dimension:** Visual hierarchy / responsive composition
+
+**Viewport / state:** Loaded homepage at 390×844 portrait phone and 768×1024 tablet; live Playwright MCP with versioned theme stylesheets loaded and cache disabled.
+
+**Observed evidence:** The collection grid contains three features. At 390px, two 171px columns left “Made for every day” alone on row two. Recent Posts also contains three cards; at 768px its two-column layout placed the third post alone on row two. There was no page-level horizontal overflow in either case.
+
+**Evidence:** [Owner-provided phone screenshot](screenshots/2026-12-05-homepage-composition-live/homepage-390-collection-orphan-row.png) shows the original collection issue. The rendered correction is shown in [390px collection features](screenshots/2026-12-05-homepage-composition-live/homepage-390-collection-count-aware.png) and [768px recent posts](screenshots/2026-12-05-homepage-composition-live/homepage-768-recent-posts-count-aware.png).
+
+**Impact:** The unbalanced second row leaves a conspicuous blank beside the final card and makes the collection group feel unfinished on a phone.
+
+**Owner direction:** Inspect the actual item count in each repeated card grid. At phone widths, odd counts use one column and even counts may use two. At wider widths, select columns that fill rows or deliberately stack the group. Apply the principle to similar sections, including Recent Posts.
+
+**Review outcome:** Owner approved the count-aware correction on 2026-12-05.
+
+**Implementation:** Updated the collection and recent-post grids to choose columns from their live child count. Three collection features stack below 600px and use three columns from 600px upward. Three recent posts stack below 600px and use three columns from 600–839px. Even counts use two columns where the compact pattern applies. Recorded the reusable count/final-row rule in [Design Foundations](../design-system-reference.html), the [Alice UX/UI audit](../../../.agents/skills/alice-uxui-audit/SKILL.md), and the [UI Visual Composition skill](../../../.agents/skills/ui-visual-composition/SKILL.md).
+
+**Rendered recheck:** Both grids showed three complete rows at 320px and 390px (one column), one complete row at 600px, 768px and 839px (three columns), and one complete row at 840px, 1440px and 1920px (three columns). No horizontal overflow was measured. Count-selector simulations also confirmed phone behavior for two, three, four and five cards: even counts use two columns; odd counts stack. Captures: [390px collection](screenshots/2026-12-05-homepage-composition-live/homepage-390-collection-count-aware.png) and [768px recent posts](screenshots/2026-12-05-homepage-composition-live/homepage-768-recent-posts-count-aware.png). Awaiting owner recheck.
+
 ## Evidence quality and checks not promoted to findings
 
 - Full-page screenshots can trigger hover/transition artifacts and cannot faithfully depict a sticky scroll sequence. Settled menu captures show one subtree at a time; immediate transition samples showing both were excluded.
@@ -188,6 +259,8 @@ These are recommendations for owner consideration, not newly proven accessibilit
 - Local fixture identity and pet-related journal content were noted without inventing merchant copy or changing content.
 - No exact text-over-image contrast pass is claimed. The hero imagery changes and requires separate contrast sampling.
 - Fractional breakpoint-class gaps are recorded in coverage, not presented as a verified device-wide failure. The nominal integer boundary requests did not all resolve to exact CSS integers.
+- WP-Optimize initially served a stale combined CSS bundle during implementation review. After the owner disabled cache, a fresh localhost navigation loaded the versioned theme source stylesheets normally, with the 70rem token and homepage rules present and no browser-injected preview links. The desktop and tablet screenshots linked above were refreshed from that page load.
+- HOME-008 initially used archived evidence because the local browser profile was held by an older Playwright server. After the owner directed closure of that session, an unsandboxed localhost check returned HTTP 200 and the current Playwright server navigated successfully. The later live measurements and browser-only preview above supersede the earlier capture limitation. The local HTTP refusal came from the restricted shell network, not from a stopped Docker site.
 
 ## Thirteen-dimension coverage
 
@@ -211,6 +284,8 @@ These are recommendations for owner consideration, not newly proven accessibilit
 
 1. Owner review of HOME-002 and HOME-003 after their passing rendered checks; HOME-001, HOME-004 and HOME-006 are accepted. Physical-device verification remains pending.
 2. Physical-device verification, full accessibility/customer journeys and Site Editor review remain outstanding or deferred as described in coverage. HOME-005 is resolved and HOME-007 is rejected; neither needs another implementation decision.
+3. Owner recheck HOME-008 and HOME-009 against the refreshed rendered evidence. Review merchant-customized content and Site Editor behavior separately.
+4. Owner recheck HOME-010's count-aware collection and Recent Posts layouts against the rendered captures.
 
 Shared shell and homepage remain Building. Site Editor review is deferred. No permanent test suite was added. The HOME-004 and HOME-006 rendered rechecks used the visible isolated Playwright MCP browser at localhost:8080. Two console messages were recorded, with zero errors and zero warnings. The 1440×900 keyboard-focus capture is a desktop keyboard check; mobile keyboard behavior and physical-device hit testing were not verified.
 

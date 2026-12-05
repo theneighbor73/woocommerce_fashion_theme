@@ -61,10 +61,24 @@
 }
 
 .homepage-collection-grid {
-  display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--md-sys-layout-gutter);
   margin-block: 0;
+}
+
+body.home .homepage-collection-grid {
+  display: grid;
+}
+
+/* On medium/expanded widths, choose a column count that fits the actual card count. */
+@media (min-width: 600px) {
+  body.home .homepage-collection-grid:has(> :nth-child(2n):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.home .homepage-collection-grid:not(:has(> :nth-child(2n):last-child)):not(:has(> :nth-child(3n):last-child)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .homepage-collection-grid > .wp-block-column {
@@ -248,12 +262,35 @@ body.home .homepage-brand-editorial > .homepage-brand-editorial__inner {
   background: var(--md-sys-color-surface-container-low);
 }
 
+/* Keep the homepage media sections balanced within a shared expanded-width measure. */
+@media (min-width: 840px) {
+  .homepage-collection-features .homepage-collection-grid,
+  .homepage-collection-features .homepage-section__inner > :is(.homepage-eyebrow, .homepage-section__title),
+  body.home .homepage-featured-products .wc-block-product-template,
+  .homepage-featured-products .homepage-section__heading-row,
+  .homepage-recent-posts .wp-block-post-template,
+  .homepage-recent-posts .homepage-section__heading-row,
+  body.home .homepage-brand-editorial > .homepage-brand-editorial__inner {
+    width: 100%;
+    max-width: var(--md-sys-layout-media-section-max);
+    margin-inline: auto;
+  }
+}
+
 .homepage-recent-posts .wp-block-post-template {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--md-sys-layout-gutter);
   padding: 0;
   list-style: none;
+}
+
+.homepage-recent-posts .wp-block-post-template:has(> :nth-child(2n):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.homepage-recent-posts .wp-block-post-template:not(:has(> :nth-child(2n):last-child)):not(:has(> :nth-child(3n):last-child)) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .homepage-recent-posts .wp-block-post {
@@ -309,9 +346,30 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
 }
 
 @media (max-width: 839px) {
+  body.home .homepage-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.home .homepage-collection-grid:has(> :nth-child(2n):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.home .homepage-collection-grid:not(:has(> :nth-child(2n):last-child)):not(:has(> :nth-child(3n):last-child)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   body.home .wc-block-product-template,
   .homepage-recent-posts .wp-block-post-template {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .homepage-recent-posts .wp-block-post-template:has(> :nth-child(3n):last-child) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .homepage-recent-posts .wp-block-post-template:not(:has(> :nth-child(2n):last-child)):not(:has(> :nth-child(3n):last-child)) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .homepage-brand-editorial__inner {
@@ -324,9 +382,13 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
     padding-block: var(--md-sys-space-section-y-compact);
   }
 
-  .homepage-collection-grid {
+  body.home .homepage-collection-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--md-sys-space-sm);
+  }
+
+  body.home .homepage-collection-grid:not(:has(> :nth-child(2n):last-child)) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .homepage-collection-title {
@@ -345,8 +407,16 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
   }
 
   .homepage-recent-posts .wp-block-post-template {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--md-sys-space-md);
+  }
+
+  .homepage-recent-posts .wp-block-post-template:not(:has(> :nth-child(2n):last-child)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homepage-recent-posts .wp-block-post-template:has(> :nth-child(2n):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
