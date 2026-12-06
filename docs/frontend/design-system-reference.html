@@ -158,7 +158,8 @@
     .demo-button { justify-self: start; cursor: pointer; }
     .demo-button.pressed, .demo-button.loading { cursor: auto; }
     .demo-button.hover, .demo-button.pressed { background: var(--canvas); color: var(--strong); }
-    .demo-button.pressed { transform: translateY(1px); }
+    .demo-button.pressed { transform: translateY(1px); border-color: #E5E5E5; border-width: 1px; }
+    .demo-button.pressed { box-shadow: none; }
     .demo-button:focus-visible, .demo-option:focus-visible, .demo-input:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
     .demo-button.disabled { border-color: #666; background: #E5E5E5; color: #666; cursor: not-allowed; }
     .demo-option { min-width: 2.75rem; background: white; color: var(--strong); }
