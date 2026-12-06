@@ -101,6 +101,13 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/js/header-interactivity.js' )
 	);
 
+	wp_enqueue_script_module(
+		'alice-theme-scroll-card-interactions',
+		get_theme_file_uri( '/assets/js/scroll-card-interactions.js' ),
+		array(),
+		alice_theme_get_asset_version( 'assets/js/scroll-card-interactions.js' )
+	);
+
 	if ( alice_theme_view_contains_editorial_hero_image_gallery() ) {
 		wp_enqueue_script_module(
 			'alice-theme-editorial-hero-image-gallery-interactivity',

@@ -33,7 +33,7 @@
 		<!-- /wp:group -->
 		<!-- wp:query {"queryId":0,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
 		<div class="wp-block-query">
-			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3},"className":"alice-scroll-card-list"} -->
 			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","scale":"cover"} /-->
 			<!-- wp:post-title {"isLink":true,"level":3} /-->
 			<!-- wp:post-date {"fontSize":"xs"} /-->

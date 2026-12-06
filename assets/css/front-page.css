@@ -140,10 +140,23 @@ body.home .wc-block-product-template > * > .wc-block-components-product-image > 
   }
 }
 
-.homepage-collection-image a:active img,
-body.home .wc-block-product-template > * > .wc-block-components-product-image > a:active img,
-.homepage-recent-posts .wp-block-post-featured-image a:active img {
+.homepage-collection-image.is-touch-pressed a img,
+body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components-product-image img,
+.homepage-recent-posts .wp-block-post.is-touch-pressed .wp-block-post-featured-image img {
   filter: brightness(0.94);
+}
+
+.homepage-collection-image.is-touch-scroll-hover a img,
+.homepage-recent-posts .wp-block-post.is-touch-scroll-hover .wp-block-post-featured-image a img {
+  transform: scale(1.025);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage-collection-image a:active img,
+  body.home .wc-block-product-template > * > .wc-block-components-product-image > a:active img,
+  .homepage-recent-posts .wp-block-post-featured-image a:active img {
+    filter: brightness(0.94);
+  }
 }
 
 .homepage-collection-title {
@@ -191,11 +204,24 @@ body.home .wc-block-product-template > * {
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  body.home .wc-block-product-template > *:has(a:active) {
+    box-shadow: 0 0 0 var(--md-sys-border-width-thin) var(--md-sys-color-outline-variant);
+    transition: none;
+  }
+}
+
+body.home .wc-block-product-template > *.is-touch-scroll-hover {
+  box-shadow:
+    0 0 0 var(--md-sys-border-width-thin) var(--md-sys-color-outline-variant),
+    0 3px 12px color-mix(in srgb, var(--md-sys-color-shadow) 10%, transparent);
+}
+
 body.home .wc-block-product-template > *:focus-within {
   box-shadow: 0 0 0 var(--md-sys-border-width-thin) var(--md-sys-color-outline);
 }
 
-body.home .wc-block-product-template > *:has(a:active) {
+body.home .wc-block-product-template > *.is-touch-pressed {
   box-shadow: 0 0 0 var(--md-sys-border-width-thin) var(--md-sys-color-outline-variant);
   transition: none;
 }
@@ -268,7 +294,22 @@ body.home .wc-block-product-template :is(.wp-block-post-title, .wc-block-compone
   text-decoration: none;
 }
 
-body.home .wc-block-product-template :is(.wp-block-post-title, .wc-block-components-product-title) a:is(:hover, :active) {
+@media (hover: hover) {
+  body.home .wc-block-product-template :is(.wp-block-post-title, .wc-block-components-product-title) a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.home .wc-block-product-template :is(.wp-block-post-title, .wc-block-components-product-title) a:active {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+body.home .wc-block-product-template > *.is-touch-pressed :is(.wp-block-post-title, .wc-block-components-product-title) a,
+body.home .wc-block-product-template > *.is-touch-scroll-hover :is(.wp-block-post-title, .wc-block-components-product-title) a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -413,7 +454,22 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
   text-decoration: none;
 }
 
-.homepage-recent-posts .wp-block-post-title a:is(:hover, :active) {
+@media (hover: hover) {
+  .homepage-recent-posts .wp-block-post-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .homepage-recent-posts .wp-block-post-title a:active {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.homepage-recent-posts .wp-block-post.is-touch-pressed .wp-block-post-title a,
+.homepage-recent-posts .wp-block-post.is-touch-scroll-hover .wp-block-post-title a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
@@ -511,7 +567,9 @@ body.home .site-main--home > .homepage-featured-products {
   }
 
   .homepage-collection-image a:hover img,
-  .homepage-recent-posts .wp-block-post-featured-image a:hover img {
+  .homepage-recent-posts .wp-block-post-featured-image a:hover img,
+  .homepage-collection-image.is-touch-scroll-hover a img,
+  .homepage-recent-posts .wp-block-post.is-touch-scroll-hover .wp-block-post-featured-image a img {
     transform: none;
   }
 }

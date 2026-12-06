@@ -343,6 +343,10 @@
         border-color: var(--line);
         box-shadow: 0 3px 12px rgb(17 17 17 / 10%);
       }
+      .product-card.is-touch-scroll-hover {
+        border-color: var(--line);
+        box-shadow: 0 3px 12px rgb(17 17 17 / 10%);
+      }
       .product-card:focus-within {
         border-color: var(--strong);
       }
@@ -425,15 +429,17 @@
         object-position: center;
       }
       .post-image.is-hovered img { transform: scale(1.015); }
+      .post-image.is-touch-scroll-hover img { transform: scale(1.015); }
       .post-image.is-pressed img { filter: brightness(.92); }
       .post-image.focus-demo { outline-offset: -3px; }
-      .post-title.is-hovered, .post-title.is-pressed { text-decoration: underline; text-underline-offset: .2em; }
+      .post-title.is-hovered, .post-title.is-pressed, .post-title.is-touch-scroll-hover { text-decoration: underline; text-underline-offset: .2em; }
       .post-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
       .post-states .post-image { aspect-ratio: 3 / 2; }
       .collection-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
       .collection-image { aspect-ratio: 3 / 4; overflow: hidden; }
       .collection-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
       .collection-image.is-hovered img { transform: scale(1.015); }
+      .collection-image.is-touch-scroll-hover img { transform: scale(1.015); }
       .collection-image.is-pressed img { filter: brightness(.92); }
       .card-title {
         margin: 0 0 0.35rem;
@@ -903,8 +909,8 @@
                 </article>
               </div>
               <div>
-                <p class="eyebrow">Pointer hover · sale</p>
-                <article class="product-card is-hovered">
+                <p class="eyebrow">Hover / scroll · sale</p>
+                <article class="product-card is-touch-scroll-hover">
                   <div class="product-image">
                     <img
                       src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
@@ -951,11 +957,12 @@
                 accent color alone.
               </li>
               <li>
-                Default is flat and quiet. On the homepage, hovering a product
-                link adds a restrained card outline and low shadow. Pressing
-                uses a thin 1px outline in the quiet outline-variant tone.
-                Keyboard focus remains visible. Blank card space does not imply
-                a link.
+                Default is flat and quiet. Pointer hover adds a restrained card
+                outline and low shadow; a touch drag beyond the movement
+                threshold uses that same hover treatment on the card beneath
+                the finger, in any scroll direction. A deliberate tap uses a
+                thin 1px outline in the quiet outline-variant tone. Keyboard
+                focus remains visible. Blank card space does not imply a link.
               </li>
               <li>
                 Sale shows the current price first and the former price with a
@@ -990,26 +997,37 @@
               </div>
             </div>
             <div class="post-states" aria-label="Editorial image and title state examples">
-              <div><p class="eyebrow">Hover</p><div class="post-image is-hovered"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title is-hovered">A slower approach</span></div>
+              <div><p class="eyebrow">Hover / scroll</p><div class="post-image is-touch-scroll-hover"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title is-touch-scroll-hover">A slower approach</span></div>
               <div><p class="eyebrow">Pressed</p><div class="post-image is-pressed"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title is-pressed">A slower approach</span></div>
               <div><p class="eyebrow">Keyboard focus</p><div class="post-image focus-demo"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title">A slower approach</span></div>
             </div>
             <p style="margin-top: 1rem">
               Featured image leads; title is the destination. The linked image
-              has a restrained hover crop and immediate pressed feedback; the
-              linked title underlines on hover or press. Add date, category, or
-              excerpt only when it helps the reader choose.
+              has a restrained hover crop. Touch movement beyond the scroll
+              threshold switches from pressed feedback to that hover treatment
+              and follows the card under the finger; a deliberate tap keeps
+              pressed feedback. The linked title underlines on hover, scroll,
+              or tap.
+              Add date, category, or excerpt only when it helps the reader choose.
             </p>
           </article>
           <article class="card">
             <h3>Shared visual principles</h3>
-            <p>Collection image links use the same restrained crop and immediate pressed feedback as editorial images.</p>
-            <div class="collection-states" aria-label="Collection image state examples"><div><p class="eyebrow">Hover</p><div class="collection-image is-hovered"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div><div><p class="eyebrow">Pressed</p><div class="collection-image is-pressed"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div><div><p class="eyebrow">Keyboard focus</p><div class="collection-image is-focused"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div></div>
+            <p>Large collection image links use the same scroll-safe touch distinction: a drag shows the restrained crop treatment, while a deliberate tap shows pressed feedback.</p>
+            <div class="collection-states" aria-label="Collection image state examples"><div><p class="eyebrow">Hover / scroll</p><div class="collection-image is-touch-scroll-hover"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div><div><p class="eyebrow">Tap pressed</p><div class="collection-image is-pressed"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div><div><p class="eyebrow">Keyboard focus</p><div class="collection-image is-focused"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div></div>
             <ul>
               <li>
                 Keep product and editorial cards flat and image-led; use borders
                 sparingly. Image links need a visible keyboard focus ring inside
                 any cropped frame, and linked titles need a 44px minimum hit height.
+              </li>
+              <li>
+                Mark large scrollable cards with <code>alice-scroll-card</code>,
+                or repeated-card lists with <code>alice-scroll-card-list</code>.
+                Map <code>is-touch-pressed</code> to tap feedback and
+                <code>is-touch-scroll-hover</code> to the card’s hover treatment.
+                Touch drags in any direction switch between them; nested
+                controls keep their own states.
               </li>
               <li>
                 Maintain readable image crops and a clear title-to-action
