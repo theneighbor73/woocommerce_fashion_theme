@@ -24,6 +24,8 @@ Use [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for rendered f
 
 Use [UI Visual Composition](.agents/skills/ui-visual-composition/SKILL.md) when creating, critiquing, or refining page-level visual hierarchy, spacing, media scale, or layout. Compare adjacent sections as a whole; propose changes to approved design rules for owner review before replacing them.
 
+Use [Illustrative Alice design guides](.agents/skills/alice-illustrative-design-guides/SKILL.md) whenever updating Design Foundations or the Component Design System, so changed guidance is explained through accurate visual examples as well as concise text.
+
 ## Project skills
 
 Read the applicable authored skill when coding in its area:
