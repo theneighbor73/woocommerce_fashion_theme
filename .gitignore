@@ -1,3 +1,5 @@
-/docs/reference
 .env.local
 debug.log
+.playwright-mcp
+docs/frontend/audits/logs/
+docs/frontend/audits/screenshots/

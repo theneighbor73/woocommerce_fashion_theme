@@ -101,7 +101,7 @@ If no independent button override is needed, use `--md-sys-color-primary` and `-
 - Map WordPress preset variables to the Material reference layer in the theme’s semantic CSS layer.
 - Have patterns and component CSS consume Material system roles rather than raw hex values or WordPress preset names directly.
 - Keep token definitions in one shared layer and component-specific styling near the styles that consume them.
-- Update `docs/frontend/08.ui-tokens.md` and affected UI Registry entries when approved token roles or values change.
+- Update `docs/frontend/08.ui-tokens.md` when approved token roles or values change; update the UI Implementation Guide only if the implementation mapping changes.
 
 ## Official references
 

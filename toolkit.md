@@ -3,7 +3,7 @@
 This document lists tools and capabilities approved for use throughout the project, when to use them, and the permissions or limits that apply. These approvals are project-wide; they do not depend on which task introduced the tool.
 
 - If an approved tool or capability fails, is unavailable, or returns an access error, report the tool and error to the owner so its setup or access can be resolved. Do not silently work around the failure by using a restricted path or an unapproved substitute.
-- Commands launched from Windows into the owner's Ubuntu WSL environment (including Git checks and WP-CLI via Docker) require the project owner's approval before each run. The command guidance below identifies when this applies; don't repeat this approval request for commands that stay in the Windows environment.
+- Use the command instructions below for the environment where the agent is running. Commands run directly in WSL do not need a `wsl.exe` bridge. If an operation must be launched from Windows into Ubuntu WSL, get the project owner's approval before each run.
 
 ## Browser research and design prototypes
 
@@ -24,16 +24,31 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Live-site browser inspection
 
-- Use the side tab for frontend browsing, interaction, and responsive layout review.
-- Take over the authorized browser when a task needs DevTools details, Site Editor access that requires logging in, or device and browser emulation controls. For live-site browsing, read `SITE_ADDRESS` from the WordPress root `.env.local` and use that AWS-hosted address. Read only this setting; do not print it or copy it into project documentation, and do not inspect unrelated `.env.local` values. If `SITE_ADDRESS` is unset, ask the owner for the current address. Review major completed UI slices by default; review small changes only when requested.
+- Use the local Docker WordPress site at `http://localhost:8080/` for live frontend checks. Use Playwright MCP for quick localhost testing, including UX/UI review, layout and responsive checks, and interaction states. The AWS-hosted site is for the owner's own remote/device checks; agent audits do not need to visit it.
+- Reserve taking over the authorized browser for debugging that needs direct DevTools or browser interaction, authenticated Site Editor access, device/browser emulation controls, or final rendered frontend testing of a completed UI slice. Review major completed UI slices by default; review small changes only when requested.
 - When browser takeover is needed, use DevTools details such as network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
+- Playwright MCP is approved for localhost audits with an isolated, visible Chromium-based browser session. The Windows Codex server uses @playwright/mcp@0.0.86 through npx.cmd; Node.js 20+ is required. Track Markdown reports in `docs/frontend/audits/`, screenshots in `docs/frontend/audits/screenshots/`, and raw measurement/verification logs in `docs/frontend/audits/logs/`, grouped by report. Keep browser profiles/auth state out of Git. Use the Alice UX/UI audit skill for review procedures.
+- In WSL, the separate Codex MCP configuration uses `npx -y @playwright/mcp@0.0.86` with `--executable-path /home/theneighbor73/.cache/ms-playwright/chromium-1194/chrome-linux/chrome`. Its `LD_LIBRARY_PATH` points to `/home/theneighbor73/.local/share/playwright-linux-libs/usr/lib/x86_64-linux-gnu` for user-installed Chromium dependencies. Check `codex mcp list` in the same environment as the chat. A listed server confirms registration, not that its browser can launch; verify by calling `browser_navigate` on `http://localhost:8080/`. The default MCP browser launch seeks Google Chrome at `/opt/google/chrome/chrome`, which is absent in this WSL environment. Keep the executable path current if the Playwright browser revision changes.
+- Agents should find the `playwright` MCP tools in the chat's available tools and call them directly for navigation, resizing, snapshots, interaction and DOM checks. If the tools are absent from that chat, inspect the WSL `codex mcp list` entry and start a new chat in the same environment so the tool catalog can refresh. Do not claim an audit passed from registration alone. If browser launch fails, report the exact MCP error and use the configured executable path above; do not switch to TinyFish for localhost testing.
+- If a WSL chat has no Playwright tools, or its registered server cannot launch because another chat holds the shared browser profile, use the approved local MCP bridge at `.agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py`. It starts the same pinned server with `--isolated`, giving the call its own in-memory browser profile, then sends MCP `initialize`, `notifications/initialized`, and `tools/call`. Run from the theme root, for example: `python3 .agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py --actions '[{"name":"browser_navigate","arguments":{"url":"http://localhost:8080/"}}]'`. Pass several action objects in the same JSON array to keep one browser session for navigation, resizing, DOM evaluation and screenshots. Use `--output-dir` for temporary MCP artifacts; move audit evidence into the tracked audit folders above. A successful call returns the page URL/title and `isError` is absent. The bridge exits nonzero on an MCP error. This fallback works within the current chat without closing another session's browser.
+
 - Do not use TinyFish for live-site verification.
 - The owner performs Site Editor usability, visual, and end-to-end review and gives final approval. The agent may provide manual review steps for WordPress behavior that cannot be verified by code checks.
 - For checkout review, use a non-production payment gateway; do not run test purchases through a production gateway.
 
+### Playwright profile contention across chats
+
+The error `Browser is already in use for .../mcp-chrome-...` means two Playwright MCP servers tried to use the same browser profile. It does not establish that Docker or `http://localhost:8080/` is down. First, verify the site independently with `curl -I --max-time 5 http://localhost:8080/` in an environment that can reach the host. If a restricted shell refuses the connection, repeat the check through the approved host access path before diagnosing the site. Then use the isolated bridge above and continue the review; its `--isolated` mode was verified to navigate localhost while the normal MCP browser was active.
+
+If the owner asks to release the older session's browser, inspect before terminating anything: `pgrep -af 'playwright-mcp|@playwright/mcp'` lists server candidates, and `ps -eo pid,ppid,etime,args | rg 'playwright-mcp|mcp-chrome-'` shows parent/child relationships and the Chrome `--user-data-dir`. Match that directory to the profile path in the error. Identify which server belongs to the current chat and which older process holds the profile. Send `kill -TERM` only to the verified older Chrome and MCP process tree; never use a blanket `pkill`, remove profile files, or terminate a session that may still be doing work. If ownership is unclear, leave those processes alone and use the isolated bridge. Confirm any targeted processes exited, then retry `browser_navigate` on `http://localhost:8080/`. In the 2026-12-05 recovery, an older MCP server held the shared profile; terminating that server and its Chrome process let the current chat navigate successfully.
+
+For routine switching between independent chats, the owner can add `--isolated` to the WSL Playwright MCP launch arguments and restart the MCP connection. As checked on 2026-12-05, the WSL registration does not include it. Isolated sessions do not persist a browser profile to disk; use an explicitly managed storage state only when an authorized review needs login state.
+
 ## WordPress runtime and WP-CLI
 
-- Invoke WP-CLI through `wsl.exe` from the Docker Compose directory configured by `DOCKER_COMPILE_DIR` in the root `.env.local`. Use that directory only to reach the `wpcli` service.
+- **Approval:** Get the project owner's approval before every WP-CLI command, regardless of whether the agent is running in Windows or WSL/Linux.
+- **When running in Windows:** Invoke WP-CLI through `wsl.exe` from the Docker Compose directory configured by `DOCKER_COMPILE_DIR` in the root `.env.local`. Use that directory only to reach the `wpcli` service (for example, `docker compose run --rm wpcli wp --info`).
+- **When running in WSL/Linux:** After approval, invoke WP-CLI with `docker exec wp_woocommerce-wpcli-1 <wp-cli arguments>` (for example, `docker exec wp_woocommerce-wpcli-1 wp --info`). Do not use `docker compose run`, `wsl.exe`, a TCP Docker endpoint, or another container/access path for WP-CLI.
 - Limit WP-CLI to targeted, theme-related checks and read-only database queries. Do not dump the database, query customer/order data, or make database, site-setting, or Docker configuration changes without separate authorization.
 - Do not browse or edit the surrounding WordPress installation, Docker configuration, database files, or other plugins/themes. Do not request or store database credentials or inspect credential-bearing configuration files.
 - If Redis prevents a read-only WP-CLI query from bootstrapping, the documented one-invocation workaround is `wp --exec='define("WP_REDIS_DISABLED", true);' <command>`. Do not change persistent Redis or WordPress settings as a workaround.
@@ -41,7 +56,8 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Local PHP and debug diagnostics
 
-- Run PHP lint on changed PHP files when relevant, using `PHP_EXECUTABLE` from the root `.env.local`. If the executable or check is unavailable or fails to launch, report that clearly.
+- **When running in Windows:** Run PHP lint on changed PHP files when relevant, using `PHP_EXECUTABLE` from the root `.env.local`.
+- **When running in WSL/Linux:** Use the installed Linux `php` command (`php -l <file>`) for changed PHP files; for a theme-wide syntax pass, use `find . -type f -name '*.php' -not -path './.git/*' -print0 | xargs -0 -r php -l`. If the Linux PHP executable or check is unavailable or fails to launch, report that clearly.
 - `debug.log` is available in this workspace root directory and granted read access for troubleshooting when relevant. Read only the excerpts needed for the task; do not expose secrets or personal data.
 
 ## Lint, build, accessibility, and performance tools
@@ -54,5 +70,6 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Git and release
 
-- Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. After approval, report the exact command and result.
+- **When running in Windows:** Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Get the project owner's approval before each command launched into WSL.
+- **When running in WSL/Linux:** Run Git commands directly in the checked-out repository (for example, `git status --short`, `git diff`, and `git diff --check`).
 - The owner performs final validation and pushes changes to Git manually.

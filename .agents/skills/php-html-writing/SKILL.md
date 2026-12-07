@@ -11,7 +11,7 @@ Use this skill for theme setup, guarded presentation hooks, block patterns, and 
 
 ## Guidance sources
 
-- Before changing a UI slice, check the [Project Tracker](../../../docs/07.project-tracker.md) for current work and the relevant [UI Registry](../../../docs/frontend/09.ui-registry.md) entry for slice-specific decisions or exceptions.
+- Before changing a UI slice, check the [Project Tracker](../../../docs/07.project-tracker.md) for current work and the relevant [UI Implementation Guide](../../../docs/frontend/09.ui-implementation-guide.md) entry for implementation constraints or workarounds.
 - [Technical Constraints](../../../docs/constraints/05.technical-constraints.md) defines project boundaries and WordPress/WooCommerce requirements; [Design Foundations](../../../docs/frontend/design-system-reference.html) defines shared visual, component, and accessibility rules; [UI Tokens](../../../docs/frontend/08.ui-tokens.md) defines approved values.
 - These project documents are authoritative. Follow them if this skill conflicts with them and flag the conflict for correction.
 
@@ -25,7 +25,7 @@ Use this skill for theme setup, guarded presentation hooks, block patterns, and 
 - Use native core and WooCommerce blocks. Keep block comment attributes consistent with the saved HTML markup.
 - Use template parts for recurring structural regions and patterns for reusable native block compositions.
 - Use semantic landmarks and native controls. Keep nesting purposeful and manageable; follow the accessibility guidance in `docs/frontend/design-system-reference.html`.
-- Follow the shared composition and locking policy; use the UI Registry only for a slice-specific exception.
+- Follow the shared composition and locking policy; use the UI Implementation Guide only for verified implementation constraints or workarounds.
 
 ### PHP safety
 

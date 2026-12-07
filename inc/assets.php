@@ -85,11 +85,18 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/site-footer.css' )
 	);
 
+	wp_enqueue_style(
+		'alice-theme-product-cards',
+		get_theme_file_uri( '/assets/css/product-cards.css' ),
+		array( 'alice-theme-site-footer' ),
+		alice_theme_get_asset_version( 'assets/css/product-cards.css' )
+	);
+
 	if ( is_front_page() ) {
 		wp_enqueue_style(
 			'alice-theme-front-page',
 			get_theme_file_uri( '/assets/css/front-page.css' ),
-			array( 'alice-theme-site-footer' ),
+			array( 'alice-theme-product-cards' ),
 			alice_theme_get_asset_version( 'assets/css/front-page.css' )
 		);
 	}
@@ -99,6 +106,13 @@ function alice_theme_enqueue_assets() {
 		get_theme_file_uri( '/assets/js/header-interactivity.js' ),
 		array( '@wordpress/interactivity' ),
 		alice_theme_get_asset_version( 'assets/js/header-interactivity.js' )
+	);
+
+	wp_enqueue_script_module(
+		'alice-theme-scroll-card-interactions',
+		get_theme_file_uri( '/assets/js/scroll-card-interactions.js' ),
+		array(),
+		alice_theme_get_asset_version( 'assets/js/scroll-card-interactions.js' )
 	);
 
 	if ( alice_theme_view_contains_editorial_hero_image_gallery() ) {

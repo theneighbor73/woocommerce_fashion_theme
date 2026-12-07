@@ -120,6 +120,8 @@
   --md-sys-layout-margin: var(--md-sys-layout-margin-compact);
   --md-sys-layout-gutter: var(--md-sys-layout-gutter-compact);
   --md-sys-layout-container-max: var(--md-ref-alice-layout-container-max);
+  --md-sys-layout-media-section-max: var(--md-ref-alice-layout-media-section-max);
+  --md-sys-layout-product-grid-gap: var(--md-ref-alice-layout-product-grid-gap);
   --md-sys-layout-measure-prose: var(--md-ref-alice-layout-measure-prose);
   --md-sys-layout-target-min: var(--md-ref-alice-layout-target-min);
   --md-sys-layout-safe-area-top: var(--md-ref-alice-layout-safe-area-top);

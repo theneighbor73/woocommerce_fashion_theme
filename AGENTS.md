@@ -1,6 +1,6 @@
 # Agent Resources
 
-Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify the active and next UI slices, then read the relevant [UI Registry](docs/frontend/09.ui-registry.md) implementation guidance and the applicable foundations before changing a slice. Flag missing or conflicting guidance before implementation.
+Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify the active and next UI slices, then read the relevant [UI Implementation Guide](docs/frontend/09.ui-implementation-guide.md) implementation notes and the applicable foundations before changing a slice. Flag missing or conflicting guidance before implementation.
 
 ## Project-wide resources
 
@@ -15,8 +15,16 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 
 ## UI planning and progress
 
-- [UI Registry](docs/frontend/09.ui-registry.md) — slice status, shared WordPress implementation mappings, and slice-specific decisions, exceptions, or unresolved questions.
+- [UI Implementation Guide](docs/frontend/09.ui-implementation-guide.md) — verified WordPress/WooCommerce implementation mappings, constraints, merchant editing controls, and integration workarounds.
 - [Project Tracker](docs/07.project-tracker.md) — at-a-glance status across all slices, with completed and next work for the active slice.
+
+## Frontend review
+
+Use [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for rendered frontend reviews and self-review after authorized UI changes, alongside the applicable Material 3 guidance. Detailed findings and outcomes live in tracked reports under docs/frontend/audits/; the Project Tracker links active reports and summarizes progress.
+
+Use [UI Visual Composition](.agents/skills/ui-visual-composition/SKILL.md) when creating, critiquing, or refining page-level visual hierarchy, spacing, media scale, or layout. Compare adjacent sections as a whole; propose changes to approved design rules for owner review before replacing them.
+
+Use [Alice design-system documentation](.agents/skills/alice-design-system-documentation/SKILL.md) when transferring owner-approved decisions from interim audits into permanent guidance and closing out their tracker entries.
 
 ## Project skills
 

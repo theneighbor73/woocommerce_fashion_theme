@@ -11,7 +11,7 @@ Use this skill when adding or changing theme JavaScript.
 
 ## Guidance sources
 
-Before changing a UI slice, check the [Project Tracker](../../../docs/07.project-tracker.md) for current work and the relevant [UI Registry](../../../docs/frontend/09.ui-registry.md) entry for slice-specific decisions or exceptions. [Technical Constraints](../../../docs/constraints/05.technical-constraints.md) defines project boundaries; [Design Foundations](../../../docs/frontend/design-system-reference.html) defines shared interaction rules; [UI Tokens](../../../docs/frontend/08.ui-tokens.md) defines approved values.
+Before changing a UI slice, check the [Project Tracker](../../../docs/07.project-tracker.md) for current work and the relevant [UI Implementation Guide](../../../docs/frontend/09.ui-implementation-guide.md) entry for implementation constraints or workarounds. [Technical Constraints](../../../docs/constraints/05.technical-constraints.md) defines project boundaries; [Design Foundations](../../../docs/frontend/design-system-reference.html) defines shared interaction rules; [UI Tokens](../../../docs/frontend/08.ui-tokens.md) defines approved values.
 
 These project documents are authoritative. Follow them if this skill conflicts with them and flag the conflict for correction.
 

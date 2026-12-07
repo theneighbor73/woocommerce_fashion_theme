@@ -31,4 +31,4 @@ Use Material 3 as a design reference for the theme’s visual system. Implement 
 - [Token organization](design-system/organize-token.md): where project values live and how styles consume them.
 - [Audit](design-system/audit.md): review an implementation when asked to audit or review it.
 
-Before changing theme UI, check the approved values in `docs/frontend/08.ui-tokens.md` and component requirements in `docs/frontend/09.ui-registry.md`. Follow the project’s authored CSS, PHP/HTML, and asset-versioning guidance when editing those implementation files.
+Before changing theme UI, check the approved values in `docs/frontend/08.ui-tokens.md` and component requirements in `docs/frontend/component-design-system.html`. Follow the project’s authored CSS, PHP/HTML, and asset-versioning guidance when editing those implementation files.

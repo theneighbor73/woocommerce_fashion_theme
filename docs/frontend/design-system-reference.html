@@ -112,6 +112,52 @@
     .breakout-inner strong { font: 400 1.3rem/1.1 var(--serif); }
     .reflow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
     .reflow-item { min-width: 0; padding: .85rem; background: #fff; font-size: .78rem; }
+    .immersive-chapter-example { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(14rem, .6fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+    .chapter-viewport { position: relative; min-height: 20rem; display: grid; place-items: center; padding: 1rem; outline: 1px solid var(--line); background: #fff; }
+    .chapter-stage { position: relative; width: 100%; height: 17rem; overflow: hidden; background: #E7E4E0; }
+    .chapter-stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 16%; }
+    .chapter-stage-label { position: absolute; inset: auto auto .5rem .5rem; padding: .3rem .5rem; background: rgb(249 248 246 / 94%); color: var(--strong); font-size: .72rem; }
+    .chapter-mechanics { display: grid; align-content: center; gap: .65rem; padding: 1rem; background: #fff; }
+    .chapter-mechanics p { margin: 0; font-size: .78rem; }
+    .chapter-runway { height: .5rem; background: linear-gradient(90deg, var(--accent) 0 45%, #E7E4E0 45%); }
+    .chapter-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .8fr); gap: .75rem; align-items: center; padding: 1rem; background: #F0EEEB; }
+    .chapter-portrait img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .chapter-portrait p { margin: 0; font-size: .78rem; }
+    .visual-board { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(14rem, .6fr); gap: 1rem; margin-bottom: 1rem; }
+    .editorial-frame { position: relative; min-height: 22rem; overflow: hidden; background: #d8d2ca; }
+    .editorial-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .editorial-frame .frame-copy { position: absolute; inset: 1.25rem auto auto 1.25rem; max-width: min(45%, 12rem); padding: .75rem; background: rgb(249 248 246 / 92%); }
+    .frame-copy strong { display: block; font: 400 1.5rem/1.1 var(--serif); }
+    .frame-copy span { display: block; margin-top: .35rem; font-size: .72rem; }
+    .visual-annotations { display: grid; align-content: center; gap: .75rem; margin: 0; padding: 1rem; background: white; list-style: none; }
+    .visual-annotations li { padding-left: .75rem; border-left: 1px solid var(--accent); font-size: .78rem; }
+    .visual-annotations strong { display: block; color: var(--strong); }
+    .role-example { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: .75rem 0; }
+    .role-example .quiet-rule { width: 5rem; border-top: 1px solid var(--line); }
+    .role-example .control-rule { min-height: 2.75rem; display: grid; place-items: center; padding: .4rem .8rem; border: 1px solid var(--muted); }
+    .role-example .accent-rule { width: 3rem; height: .4rem; background: var(--accent); }
+    .reflow-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .reflow-board { min-width: 0; padding: 1rem; background: #fff; }
+    .reflow-board strong { display: block; margin-bottom: .65rem; font-size: .8rem; }
+    .mini-grid { display: grid; gap: .5rem; }
+    .mini-grid.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mini-grid.odd { grid-template-columns: 1fr; }
+    .mini-grid span { min-width: 0; min-height: 3rem; display: grid; place-items: center; background: #e7e4e0; font-size: .75rem; }
+    .input-parity { display: grid; gap: .65rem; margin: 1rem 0; }
+    .parity-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .75rem; align-items: center; }
+    .parity-row span { font-size: .75rem; color: var(--muted); }
+    .parity-row a { min-height: 2.75rem; display: inline-flex; align-items: center; justify-content: center; width: fit-content; padding: .45rem .9rem; border: 1px solid var(--muted); text-decoration: none; }
+    .parity-row .parity-hover { background: var(--line); }
+    .parity-row .parity-focus { outline: 3px solid var(--strong); outline-offset: 2px; }
+    .parity-row .parity-pressed { border-color: var(--line); background: var(--accent-soft); }
+    .focus-crop { position: relative; width: min(100%, 13rem); margin: 1rem 0; overflow: hidden; aspect-ratio: 3 / 4; }
+    .focus-crop img { width: 100%; height: 100%; object-fit: cover; }
+    .focus-crop::after { position: absolute; inset: 3px; border: 3px solid var(--strong); pointer-events: none; content: ""; }
+    .accessibility-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+    .accessibility-pair span { min-height: 3.5rem; display: grid; place-items: center; padding: .75rem; text-align: center; font-size: .8rem; }
+    .accessibility-pair small { display: block; font-size: .7rem; }
+    .accessibility-pair .status-color { color: var(--error); background: #f4d4d4; }
+    .accessibility-pair .status-text { color: var(--ink); background: #f4d4d4; }
     .motion-demo { display: grid; gap: 1.25rem; margin-top: 1.25rem; margin-bottom: 1.25rem; }
     .motion-lane { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: .75rem; font-size: .8rem; }
     .time-track { position: relative; height: 2.5rem; border-bottom: 1px solid #999; background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #E5E5E5 calc(25% - 1px) 25%); }
@@ -158,7 +204,8 @@
     .demo-button { justify-self: start; cursor: pointer; }
     .demo-button.pressed, .demo-button.loading { cursor: auto; }
     .demo-button.hover, .demo-button.pressed { background: var(--canvas); color: var(--strong); }
-    .demo-button.pressed { transform: translateY(1px); }
+    .demo-button.pressed { transform: translateY(1px); border-color: #E5E5E5; border-width: 1px; }
+    .demo-button.pressed { box-shadow: none; }
     .demo-button:focus-visible, .demo-option:focus-visible, .demo-input:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
     .demo-button.disabled { border-color: #666; background: #E5E5E5; color: #666; cursor: not-allowed; }
     .demo-option { min-width: 2.75rem; background: white; color: var(--strong); }
@@ -225,6 +272,7 @@
       .section-head, .grid { grid-template-columns: 1fr; }
       .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .neutral-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .space-bar-row { grid-template-columns: 5rem minmax(0, 1fr); }
       .space-bar-row code { grid-column: 2; }
       .grid-boards, .boundary-choices, .reflow-list { grid-template-columns: 1fr; }
@@ -239,6 +287,12 @@
       .type-grid { grid-template-columns: 1fr; }
       .emphasis-grid { grid-template-columns: 1fr; }
       .interaction-grid { grid-template-columns: 1fr; }
+      .visual-board, .reflow-visuals { grid-template-columns: 1fr; }
+      .immersive-chapter-example { grid-template-columns: 1fr; }
+      .chapter-viewport { min-height: 15rem; }
+      .chapter-stage { height: 12rem; }
+      .chapter-portrait { grid-template-columns: 1fr; }
+      .editorial-frame { min-height: 18rem; }
       .state-row { grid-template-columns: 5.5rem minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
@@ -256,8 +310,24 @@
     </div>
     <section class="wrap" id="visual-direction">
       <div class="section-head"><div><p class="eyebrow">Editorial, restrained, clear</p><h2>Visual direction & imagery</h2></div><p>Use a quiet visual foundation that lets products, useful information, and merchant-provided photography lead.</p></div>
+      <div class="visual-board">
+        <div class="editorial-frame"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Fashion editorial scene with room around the subject"><div class="frame-copy"><strong>Room for the story.</strong><span>Copy sits in a quiet area of the composition.</span></div></div>
+        <ul class="visual-annotations"><li><strong>Photography leads</strong>Use the supplied image and preserve the subject when cropping.</li><li><strong>Whitespace has a purpose</strong>Place copy where image detail stays legible.</li><li><strong>Quiet framing</strong>Keep borders and overlays restrained around editorial media.</li></ul>
+      </div>
+      <div class="card">
+        <h3>Immersive chapters across viewports</h3>
+        <p>Use viewport-aware sizing to let an image-led chapter take focus while keeping its outer margin visible. On supported landscape screens, center the near-full-height stage in the viewport and give it a short scroll runway before returning to natural page flow. In portrait, let the chapter size to its content instead of forcing a viewport height around shorter imagery.</p>
+        <div class="immersive-chapter-example">
+          <div class="chapter-viewport" aria-label="Illustration of an image stage centered within a landscape viewport margin">
+            <div class="chapter-stage"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><span class="chapter-stage-label">Image stage · viewport height minus top and bottom margins</span></div>
+          </div>
+          <div class="chapter-mechanics"><p><strong>Settle:</strong> ease the section into the shared outer-margin position.</p><p><strong>Hold:</strong> keep the stage in view for 45svh of scroll.</p><div class="chapter-runway" aria-label="45svh hold followed by natural scrolling"></div><p><strong>Release:</strong> return to ordinary scrolling. Respect reduced-motion preferences.</p></div>
+        </div>
+        <div class="chapter-portrait"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><p><strong>Portrait:</strong> preserve responsive margins and content-led height; avoid stretching a section to fill the viewport when the image does not.</p></div>
+        <p class="muted">These are reusable layout and motion principles, not a prescribed page sequence. Use the same calculation for any editorial chapter that benefits from a focused viewport moment.</p>
+      </div>
       <div class="grid">
-        <article class="card"><h3>Composition</h3><ul><li>Keep hierarchy clear and product information easy to scan.</li><li>Use intentional whitespace and strong editorial compositions.</li><li>Use asymmetry, split imagery, and alternating compositions selectively instead of repeating one layout everywhere.</li><li>Keep product cards clean and consistent, with prominent imagery and readable names and prices.</li></ul></article>
+        <article class="card"><h3>Composition</h3><ul><li>Keep hierarchy clear and product information easy to scan.</li><li>Let image-bearing pages use large photography for arrival and transitions; draw useful quiet space from framing inside the photograph before adding empty page background. Keep functional shopping steps clear.</li><li>Use asymmetry, split imagery, and alternating compositions selectively instead of repeating one layout everywhere.</li><li>Keep product cards clean and consistent, with prominent imagery and readable names and prices.</li></ul></article>
         <article class="card"><h3>Media</h3><ul><li>Choose image framing for its context. Product imagery uses the documented 3:4 aspect ratio where applicable; editorial frames follow their UI specification.</li><li>Use cover cropping only when essential subject details remain visible across supported viewport sizes and specified safe areas.</li><li>Preserve merchant-provided media files; use native blocks and CSS for display size, position, and crop.</li><li>Use meaningful alt text for informative images and avoid redundant spoken content for decorative images.</li></ul></article>
         <article class="card"><h3>Decoration</h3><p>Use subtle borders and restrained decoration. Avoid generic boxed layouts, excessive shadows, or decorative rounding. Product and lifestyle photography should lead where supplied.</p></article>
       </div>
@@ -285,7 +355,7 @@
       </div>
       <div class="grid" style="margin-top:1rem">
         <article class="card"><h3>Brand accent</h3><div style="height:2.5rem;margin-bottom:.75rem;background:#C5A059"></div><p><code>reference accent · #C5A059</code><br>The original gold remains part of Alice’s palette. It is decorative emphasis on the light canvas; the darker tertiary role is used when text or icons need stronger contrast.</p></article>
-        <article class="card"><h3>Role boundaries</h3><p>Accent gold is expressive emphasis, not a default text color on canvas. Outline-variant is a quiet divider; essential control boundaries need a stronger role or treatment. Status meaning must include a clear text or shape cue.</p></article>
+        <article class="card"><h3>Role boundaries</h3><div class="role-example" aria-label="Gold accent, quiet divider, and stronger control boundary examples"><span class="accent-rule" title="Decorative accent"></span><span class="quiet-rule" title="Quiet divider"></span><span class="control-rule">Control boundary</span></div><p>Accent gold is expressive emphasis, not a default text color on canvas. Outline-variant is a quiet divider; essential control boundaries need a stronger role or treatment. Status meaning must include a clear text or shape cue.</p></article>
       </div>
       <p class="note">The colors documented in <a href="08.ui-tokens.md">UI Tokens</a> are the approved palette for the current light scheme. Verify foreground/background contrast for actual pairings against WCAG 2.2 AA. Surface containers are optional neutral hierarchy levels; use only the levels a real layout needs.</p>
       <p class="note">The approved palette supports the current light scheme. Adding or changing a color requires project-owner approval and documentation in both UI Tokens and Design Foundations, including its semantic role and verified contrast pairings. Keep the system-token structure extensible for a future dark-mode switch; additional reference colors may be approved if that mode needs them. No dark-mode values or behavior are defined now.</p>
@@ -337,8 +407,9 @@
 
       <div class="space-block">
         <h3>Universal layout rulers</h3>
+        <p class="small">Review page composition across adjacent sections: compare media area, content width, whitespace, alignment, and visual emphasis together. Keep prose at its own readable measure even when related media grids share a wider ruler.</p>
         <div class="ruler-compare">
-          <div class="ruler-card"><strong>Container and prose are separate</strong><div class="container-diagram" role="img" aria-label="Responsive outer margins surround a capped container; a narrower 68 character prose measure sits independently inside"><div class="container-margin">class margin</div><div class="container-inner"><div class="container-prose">Readable prose · <code>--md-sys-layout-measure-prose: 68ch</code></div></div><div class="container-margin">class margin</div></div><p class="small">Container cap: <code>--md-sys-layout-container-max · 85rem</code>. Prose stays in the 60ch–72ch range rather than spanning the grid.</p></div>
+          <div class="ruler-card"><strong>Container, media, and prose are separate</strong><div class="container-diagram" role="img" aria-label="Responsive outer margins surround an 85rem container; related media can use a 70rem cap while a narrower 68 character prose measure sits independently inside"><div class="container-margin">class margin</div><div class="container-inner"><div class="container-prose">Readable prose · <code>--md-sys-layout-measure-prose: 68ch</code></div></div><div class="container-margin">class margin</div></div><p class="small">Standard container cap: <code>--md-sys-layout-container-max · 85rem</code>. Related media may use the optional <code>--md-sys-layout-media-section-max · 70rem</code> ruler. Prose stays in the 60ch–72ch range, independent of both.</p></div>
           <div class="ruler-card"><strong>Padding contains the internal gap</strong><div class="gap-demo" role="img" aria-label="Container padding is at least as large as the internal component gap"><span>Container edge</span><span>Container edge</span><div class="gap-space">padding ≥ gap</div><div class="gap-space">padding ≥ gap</div></div><p class="small">The perimeter breathing room is never tighter than the grid/flex gap inside it.</p></div>
         </div>
         <div class="section-rhythm" role="img" aria-label="Section vertical rhythm grows from 56 pixels compact to 64 medium and 80 expanded, and is at least twice internal component spacing">
@@ -394,6 +465,7 @@
 
       <div class="space-block">
         <h3>Reflow guardrails</h3>
+        <div class="reflow-visuals" aria-label="Count-aware compact card grid examples"><div class="reflow-board"><strong>Even count · two columns can fill the row</strong><div class="mini-grid even"><span>01</span><span>02</span><span>03</span><span>04</span></div></div><div class="reflow-board"><strong>Odd count · one column avoids a stranded card</strong><div class="mini-grid odd"><span>01</span><span>02</span><span>03</span></div></div></div>
         <div class="reflow-list">
           <div class="reflow-item"><strong>320px viewport</strong><br>Zero page-level horizontal overflow. Keep media and controls within available width.</div>
           <div class="reflow-item"><strong>Intrinsic sizing</strong><br>Use wrapping and <code>minmax(min(100%, …), 1fr)</code>; avoid fixed layout widths.</div>
@@ -401,6 +473,7 @@
           <div class="reflow-item"><strong>200% text zoom</strong><br>Reflow labels and controls; keep sticky top-bar content accessible.</div>
           <div class="reflow-item"><strong>Touch interaction</strong><br>Keep every interactive target at least 44px square.</div>
           <div class="reflow-item"><strong>Intermediate widths</strong><br>Reflow between class thresholds; column counts alone are not enough.</div>
+          <div class="reflow-item"><strong>Count-aware card grids</strong><br>Choose columns from the actual item count at each breakpoint. On phones, odd counts stack in one column; even counts may use two. At wider widths, fill rows or deliberately stack rather than strand a lone card.</div>
         </div>
         <p class="note">WCAG 2.2 Reflow evaluates vertical-reading content at 320 CSS pixels. Alice’s system rule is stricter: no page-level overflow. Any required two-dimensional content stays in an isolated horizontal scroller.</p>
       </div>
@@ -408,8 +481,8 @@
     <section class="wrap" id="interaction">
       <div class="section-head"><div><p class="eyebrow">Universal principle</p><h2>Interaction</h2></div><p>Every input method can reach essential actions and information. Preserve semantic meaning, keyboard access, and visible state feedback across input methods.</p></div>
       <div class="interaction-grid">
-        <article class="card"><h3>Input parity</h3><p>Pointer hover may add a subtle cue, but must not carry essential information or be the only way to reach an action. Every pointer interaction must have an equivalent keyboard and touch path.</p></article>
-        <article class="card"><h3>Feedback</h3><p>Use brief, token-based feedback with sufficient contrast. Focus remains visible and unobscured; state changes are communicated by more than color alone. Honor reduced-motion preferences.</p></article>
+        <article class="card"><h3>Input parity</h3><div class="input-parity" aria-label="The same destination remains available through pointer, keyboard, and touch"><div class="parity-row"><span>Pointer</span><a class="parity-hover" href="#interaction">Browse</a></div><div class="parity-row"><span>Keyboard</span><a class="parity-focus" href="#interaction">Browse</a></div><div class="parity-row"><span>Touch</span><a class="parity-pressed" href="#interaction">Browse</a></div></div><p class="small">The pictured states are examples; the links also respond to real focus and activation.</p><p>Pointer hover may add a subtle cue, but must not carry essential information or be the only way to reach an action. Every pointer interaction must have an equivalent keyboard and touch path.</p></article>
+        <article class="card"><h3>Feedback</h3><div class="accessibility-pair"><span class="status-color">●<small>Color only</small></span><span class="status-text">● Unavailable<small>Color + text</small></span></div><p class="small">Pair a visible cue with words; color alone does not carry status.</p><p>Use brief, token-based feedback with sufficient contrast. Focus remains visible and unobscured; state changes are communicated by more than color alone. Honor reduced-motion preferences.</p></article>
       </div>
     </section>
     <section class="wrap" id="shape">
@@ -425,7 +498,7 @@
       <div class="grid">
         <article class="card"><h3>Duration is elapsed time</h3><p>Each marker travels from the shared start to its endpoint; its arrival shows when that duration finishes. The ruler is 0–600ms.</p><div class="motion-demo motion-visual" data-motion-visual aria-label="Animated duration comparison from zero to six hundred milliseconds"><div class="motion-lane"><code>fast · 200ms</code><div class="time-track"><div class="time-bar" style="--time:33.333%;--duration:200ms"></div><span class="time-end" style="--time:33.333%;--duration:200ms"></span></div></div><div class="motion-lane"><code>standard · 350ms</code><div class="time-track"><div class="time-bar" style="--time:58.333%;--duration:350ms"></div><span class="time-end" style="--time:58.333%;--duration:350ms"></span></div></div><div class="motion-lane"><code>long · 600ms</code><div class="time-track"><div class="time-bar" style="--time:100%;--duration:600ms"></div><span class="time-end" style="--time:100%;--duration:600ms"></span></div></div></div><div class="time-scale"><span>0</span><span>150</span><span>300</span><span>450</span><span>600ms</span></div><p style="margin-top:1.5rem">Duration answers “how long?” Easing describes how progress changes during that time. Alice uses <code>--md-sys-motion-duration-fast</code>, <code>standard</code>, and <code>long</code>.</p></article>
         <article class="card"><h3>Easing changes the pace</h3><p>Alice’s standard editorial curve starts quickly, then slows into its endpoint. The marker follows the curve to show that pacing; it does not overshoot or spring.</p><div class="ease-plot motion-visual" data-motion-visual role="img" aria-label="Animated easing curve: a marker moves quickly at first and slows toward the end"><span class="ease-line"></span><span class="ease-dot"></span></div><div class="ease-axis"><span>Start · time 0</span><span>Elapsed time →</span><span>Finish</span></div><p style="margin-top:1rem"><code>--md-sys-motion-easing-standard</code><br><code>cubic-bezier(0.22, 1, 0.36, 1)</code></p><p class="small">Replay the illustration to compare the pacing. Reduced-motion preferences keep the final static diagram.</p></article>
-        <article class="card"><h3>Accessibility foundation</h3><p>Target WCAG 2.2 AA for theme-authored presentation. Verify text and non-text contrast on actual pairings, keep focus visible and unobscured, and do not communicate meaning by color alone. Preserve keyboard access, semantic hierarchy, and accessible names for icon-only controls across compact, medium, and expanded widths. Review native WooCommerce controls for styling regressions without claiming ownership of plugin markup.</p><p>Honor <code>prefers-reduced-motion</code> by removing nonessential movement and smooth scrolling.</p><p>Keep universal accessibility expectations consistent across the editor and frontend.</p></article>
+        <article class="card"><h3>Accessibility foundation</h3><div class="focus-crop" role="img" aria-label="Example of a keyboard focus ring drawn inside a cropped image frame"><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt=""></div><p class="small">A focus ring inside the cropped frame remains visible.</p><p>Target WCAG 2.2 AA for theme-authored presentation. Verify text and non-text contrast on actual pairings, keep focus visible and unobscured, and do not communicate meaning by color alone. Preserve keyboard access, semantic hierarchy, and accessible names for icon-only controls across compact, medium, and expanded widths. Review native WooCommerce controls for styling regressions without claiming ownership of plugin markup.</p><p>Honor <code>prefers-reduced-motion</code> by removing nonessential movement and smooth scrolling.</p><p>Keep universal accessibility expectations consistent across the editor and frontend.</p></article>
       </div>
       <button class="motion-replay" type="button" data-motion-replay hidden>Replay motion illustrations</button>
     </section>

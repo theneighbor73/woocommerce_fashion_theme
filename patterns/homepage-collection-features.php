@@ -16,18 +16,29 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 <section class="wp-block-group alignfull homepage-section homepage-collection-features">
 	<!-- wp:group {"align":"wide","className":"homepage-section__inner","layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignwide homepage-section__inner">
-		<!-- wp:paragraph {"className":"homepage-eyebrow"} -->
-		<p class="homepage-eyebrow"><?php esc_html_e( 'Find your everyday', 'alice-theme' ); ?></p>
-		<!-- /wp:paragraph -->
-		<!-- wp:heading {"level":2,"className":"homepage-section__title"} -->
-		<h2 class="wp-block-heading homepage-section__title"><?php esc_html_e( 'Explore the collection', 'alice-theme' ); ?></h2>
-		<!-- /wp:heading -->
+		<!-- wp:group {"className":"homepage-section__heading-row","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+		<div class="wp-block-group homepage-section__heading-row">
+			<!-- wp:group {"layout":{"type":"constrained"}} -->
+			<div class="wp-block-group">
+				<!-- wp:paragraph {"className":"homepage-eyebrow"} -->
+				<p class="homepage-eyebrow"><?php esc_html_e( 'Find your everyday', 'alice-theme' ); ?></p>
+				<!-- /wp:paragraph -->
+				<!-- wp:heading {"level":2,"className":"homepage-section__title"} -->
+				<h2 class="wp-block-heading homepage-section__title"><?php esc_html_e( 'Explore the collection', 'alice-theme' ); ?></h2>
+				<!-- /wp:heading -->
+			</div>
+			<!-- /wp:group -->
+			<!-- wp:paragraph {"className":"homepage-section__action"} -->
+			<p class="homepage-section__action"><a href="/shop/"><?php esc_html_e( 'Shop all collections', 'alice-theme' ); ?> →</a></p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
 		<!-- wp:columns {"className":"homepage-collection-grid"} -->
 		<div class="wp-block-columns homepage-collection-grid">
 			<!-- wp:column -->
 			<div class="wp-block-column">
-				<!-- wp:image {"url":"<?php echo $collection_image_one; ?>","alt":"<?php echo esc_attr__( 'Two models wearing neutral knitwear', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image"} -->
-				<figure class="wp-block-image size-large homepage-collection-image"><a href="/shop/"><img src="<?php echo $collection_image_one; ?>" alt="<?php esc_attr_e( 'Two models wearing neutral knitwear', 'alice-theme' ); ?>" /></a></figure>
+				<!-- wp:image {"url":"<?php echo $collection_image_one; ?>","alt":"<?php echo esc_attr__( 'Two models wearing neutral knitwear', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image alice-scroll-card"} -->
+				<figure class="wp-block-image size-large homepage-collection-image alice-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_one; ?>" alt="<?php esc_attr_e( 'Two models wearing neutral knitwear', 'alice-theme' ); ?>" /></a></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"homepage-collection-title"} -->
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'Everyday layers', 'alice-theme' ); ?></h3>
@@ -36,8 +47,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:column -->
 			<!-- wp:column -->
 			<div class="wp-block-column">
-				<!-- wp:image {"url":"<?php echo $collection_image_two; ?>","alt":"<?php echo esc_attr__( 'Model wearing a dark knit top indoors', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image"} -->
-				<figure class="wp-block-image size-large homepage-collection-image"><a href="/shop/"><img src="<?php echo $collection_image_two; ?>" alt="<?php esc_attr_e( 'Model wearing a dark knit top indoors', 'alice-theme' ); ?>" /></a></figure>
+				<!-- wp:image {"url":"<?php echo $collection_image_two; ?>","alt":"<?php echo esc_attr__( 'Model wearing a dark knit top indoors', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image alice-scroll-card"} -->
+				<figure class="wp-block-image size-large homepage-collection-image alice-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_two; ?>" alt="<?php esc_attr_e( 'Model wearing a dark knit top indoors', 'alice-theme' ); ?>" /></a></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"homepage-collection-title"} -->
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'New season', 'alice-theme' ); ?></h3>
@@ -46,8 +57,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:column -->
 			<!-- wp:column -->
 			<div class="wp-block-column">
-				<!-- wp:image {"url":"<?php echo $collection_image_three; ?>","alt":"<?php echo esc_attr__( 'Model wearing a teal jacket and sunglasses', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image"} -->
-				<figure class="wp-block-image size-large homepage-collection-image"><a href="/shop/"><img src="<?php echo $collection_image_three; ?>" alt="<?php esc_attr_e( 'Model wearing a teal jacket and sunglasses', 'alice-theme' ); ?>" /></a></figure>
+				<!-- wp:image {"url":"<?php echo $collection_image_three; ?>","alt":"<?php echo esc_attr__( 'Model wearing a teal jacket and sunglasses', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image alice-scroll-card"} -->
+				<figure class="wp-block-image size-large homepage-collection-image alice-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_three; ?>" alt="<?php esc_attr_e( 'Model wearing a teal jacket and sunglasses', 'alice-theme' ); ?>" /></a></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"homepage-collection-title"} -->
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'Made for every day', 'alice-theme' ); ?></h3>
@@ -56,9 +67,6 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:column -->
 		</div>
 		<!-- /wp:columns -->
-		<!-- wp:paragraph {"className":"homepage-section__action"} -->
-		<p class="homepage-section__action"><a href="/shop/"><?php esc_html_e( 'Shop all collections', 'alice-theme' ); ?> →</a></p>
-		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
 </section>

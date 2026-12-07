@@ -4,8 +4,127 @@ const heroStates = new WeakMap();
 const reducedMotionQuery = window.matchMedia
 	? window.matchMedia( '(prefers-reduced-motion: reduce)' )
 	: null;
+const chapterSnapQuery = window.matchMedia
+	? window.matchMedia( '(min-width: 740px) and (max-width: 1439px) and (min-height: 360px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference)' )
+	: null;
 let frameRequested = false;
 let resizeFrameRequested = false;
+let chaptersInitialized = false;
+let immersiveChapters = [];
+let settledChapters = new WeakSet();
+let chapterSettleTimer = 0;
+let chapterAnimationFrame = 0;
+let chapterAnimating = false;
+
+function cancelChapterAnimation() {
+	window.cancelAnimationFrame( chapterAnimationFrame );
+	chapterAnimationFrame = 0;
+	chapterAnimating = false;
+}
+
+function refreshSettledChapters() {
+	immersiveChapters.forEach( ( chapter ) => {
+		const top = chapter.getBoundingClientRect().top;
+		if ( top < -window.innerHeight || top > window.innerHeight ) {
+			settledChapters.delete( chapter );
+		}
+	} );
+}
+
+function settleNearbyChapter() {
+	if ( ! chapterSnapQuery?.matches || chapterAnimating ) {
+		return;
+	}
+
+	const edge = parseFloat( window.getComputedStyle( document.documentElement ).getPropertyValue( '--md-sys-layout-margin' ) ) || 16;
+	const approachRange = Math.min( 140, window.innerHeight * 0.18 );
+	const overshootRange = Math.min( 48, window.innerHeight * 0.06 );
+	const chapter = immersiveChapters.find( ( candidate ) => {
+		const distance = candidate.getBoundingClientRect().top - edge;
+		return ! settledChapters.has( candidate ) && distance >= -overshootRange && distance <= approachRange;
+	} );
+	if ( ! chapter ) {
+		return;
+	}
+
+	settledChapters.add( chapter );
+	const start = window.scrollY;
+	const destination = start + chapter.getBoundingClientRect().top - edge;
+	const distance = destination - start;
+	if ( Math.abs( distance ) < 2 ) {
+		return;
+	}
+
+	chapterAnimating = true;
+	let startedAt;
+	const animate = ( now ) => {
+		if ( ! chapterSnapQuery.matches ) {
+			cancelChapterAnimation();
+			return;
+		}
+
+		if ( undefined === startedAt ) {
+			startedAt = now;
+		}
+		const progress = Math.min( 1, ( now - startedAt ) / 420 );
+		const eased = 1 - ( 1 - progress ) ** 3;
+		window.scrollTo( 0, start + distance * eased );
+		if ( progress < 1 ) {
+			chapterAnimationFrame = window.requestAnimationFrame( animate );
+		} else {
+			chapterAnimationFrame = 0;
+			chapterAnimating = false;
+		}
+	};
+	chapterAnimationFrame = window.requestAnimationFrame( animate );
+}
+
+function queueChapterUpdate() {
+	if ( ! chapterSnapQuery?.matches || chapterAnimating ) {
+		return;
+	}
+
+	refreshSettledChapters();
+	window.clearTimeout( chapterSettleTimer );
+	chapterSettleTimer = window.setTimeout( settleNearbyChapter, 140 );
+}
+
+function resetChapterMotion() {
+	window.clearTimeout( chapterSettleTimer );
+	cancelChapterAnimation();
+	settledChapters = new WeakSet();
+	queueChapterUpdate();
+}
+
+function cancelChapterMotionOnKey( event ) {
+	if ( [ 'ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ' ].includes( event.key ) ) {
+		cancelChapterAnimation();
+	}
+}
+
+function initializeImmersiveChapters() {
+	if ( chaptersInitialized || ! chapterSnapQuery ) {
+		return;
+	}
+
+	immersiveChapters = Array.from( document.querySelectorAll(
+		'body.home .site-main--home > :is(.homepage-collection-features, .homepage-brand-editorial)'
+	) );
+	if ( ! immersiveChapters.length ) {
+		return;
+	}
+
+	document.body.classList.add( 'is-immersive-enhanced' );
+	chaptersInitialized = true;
+	window.addEventListener( 'scroll', queueChapterUpdate, { passive: true } );
+	window.addEventListener( 'resize', resetChapterMotion, { passive: true } );
+	window.addEventListener( 'wheel', cancelChapterAnimation, { passive: true } );
+	window.addEventListener( 'touchstart', cancelChapterAnimation, { passive: true } );
+	window.addEventListener( 'pointerdown', cancelChapterAnimation, { passive: true } );
+	window.addEventListener( 'keydown', cancelChapterMotionOnKey );
+	chapterSnapQuery.addEventListener( 'change', resetChapterMotion );
+	queueChapterUpdate();
+}
 
 function syncHeroSlides( hero, heroState ) {
 	heroState.slides.forEach( ( slide, index ) => {
@@ -88,6 +207,8 @@ function queueHeroResize() {
 }
 
 function initializeHeroes() {
+	initializeImmersiveChapters();
+
 	if ( reducedMotionQuery?.matches ) {
 		return;
 	}
