@@ -13,6 +13,10 @@ State the most consequential verified result, findings by P1/P2/P3, and the rema
 
 Identify what works. Link historical manual approvals and distinguish fresh observations from prior acceptance. Reassess approved components against intended results; preserve approval history.
 
+## State inventory (for state-focused reviews)
+
+List every interactive component family in scope. For each, compare the Component Design System's intended rest, hover, pressed, and focus behavior with the rendered result; include the input mode and evidence. Record native loading, disabled, error, and empty states as observed, unavailable, or not verified. A component with no visible hover change must be called out explicitly, even if its other states pass.
+
 ## Findings
 
 ### <Stable ID> — <One specific issue>
@@ -29,7 +33,7 @@ Identify what works. Link historical manual approvals and distinguish fresh obse
 - **Review outcome:** Owner decision or explicitly pending. Include source file/line when verified.
 - **Implementation and recheck:** Append dated changes, same-state before/after evidence and remaining limitations. Do not erase original observations.
 
-Assign IDs once at the originating finding. Later reports reference the ID, anchor and originating report; append rechecks there and link supporting evidence in later reports. Reproduction in a new run is not a new finding. New issues in an accepted component get new IDs. Keep accepted trade-offs/rejections with rationale in the finding record; put lasting approved design decisions in the UI Registry.
+Assign IDs once at the originating finding. Later reports reference the ID, anchor and originating report; append rechecks there and link supporting evidence in later reports. Reproduction in a new run is not a new finding. New issues in an accepted component get new IDs. Keep accepted trade-offs/rejections with rationale in the finding record; put lasting approved design decisions in Design Foundations, the Component Design System, or UI Tokens.
 
 ## Rechecks of existing findings
 

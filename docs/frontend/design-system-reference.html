@@ -112,6 +112,17 @@
     .breakout-inner strong { font: 400 1.3rem/1.1 var(--serif); }
     .reflow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
     .reflow-item { min-width: 0; padding: .85rem; background: #fff; font-size: .78rem; }
+    .immersive-chapter-example { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(14rem, .6fr); gap: 1rem; margin: 1rem 0 1.5rem; }
+    .chapter-viewport { position: relative; min-height: 20rem; display: grid; place-items: center; padding: 1rem; outline: 1px solid var(--line); background: #fff; }
+    .chapter-stage { position: relative; width: 100%; height: 17rem; overflow: hidden; background: #E7E4E0; }
+    .chapter-stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 16%; }
+    .chapter-stage-label { position: absolute; inset: auto auto .5rem .5rem; padding: .3rem .5rem; background: rgb(249 248 246 / 94%); color: var(--strong); font-size: .72rem; }
+    .chapter-mechanics { display: grid; align-content: center; gap: .65rem; padding: 1rem; background: #fff; }
+    .chapter-mechanics p { margin: 0; font-size: .78rem; }
+    .chapter-runway { height: .5rem; background: linear-gradient(90deg, var(--accent) 0 45%, #E7E4E0 45%); }
+    .chapter-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .8fr); gap: .75rem; align-items: center; padding: 1rem; background: #F0EEEB; }
+    .chapter-portrait img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .chapter-portrait p { margin: 0; font-size: .78rem; }
     .visual-board { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(14rem, .6fr); gap: 1rem; margin-bottom: 1rem; }
     .editorial-frame { position: relative; min-height: 22rem; overflow: hidden; background: #d8d2ca; }
     .editorial-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
@@ -277,6 +288,10 @@
       .emphasis-grid { grid-template-columns: 1fr; }
       .interaction-grid { grid-template-columns: 1fr; }
       .visual-board, .reflow-visuals { grid-template-columns: 1fr; }
+      .immersive-chapter-example { grid-template-columns: 1fr; }
+      .chapter-viewport { min-height: 15rem; }
+      .chapter-stage { height: 12rem; }
+      .chapter-portrait { grid-template-columns: 1fr; }
       .editorial-frame { min-height: 18rem; }
       .state-row { grid-template-columns: 5.5rem minmax(0, 1fr); }
     }
@@ -299,8 +314,20 @@
         <div class="editorial-frame"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Fashion editorial scene with room around the subject"><div class="frame-copy"><strong>Room for the story.</strong><span>Copy sits in a quiet area of the composition.</span></div></div>
         <ul class="visual-annotations"><li><strong>Photography leads</strong>Use the supplied image and preserve the subject when cropping.</li><li><strong>Whitespace has a purpose</strong>Place copy where image detail stays legible.</li><li><strong>Quiet framing</strong>Keep borders and overlays restrained around editorial media.</li></ul>
       </div>
+      <div class="card">
+        <h3>Immersive chapters across viewports</h3>
+        <p>Use viewport-aware sizing to let an image-led chapter take focus while keeping its outer margin visible. On supported landscape screens, center the near-full-height stage in the viewport and give it a short scroll runway before returning to natural page flow. In portrait, let the chapter size to its content instead of forcing a viewport height around shorter imagery.</p>
+        <div class="immersive-chapter-example">
+          <div class="chapter-viewport" aria-label="Illustration of an image stage centered within a landscape viewport margin">
+            <div class="chapter-stage"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><span class="chapter-stage-label">Image stage · viewport height minus top and bottom margins</span></div>
+          </div>
+          <div class="chapter-mechanics"><p><strong>Settle:</strong> ease the section into the shared outer-margin position.</p><p><strong>Hold:</strong> keep the stage in view for 45svh of scroll.</p><div class="chapter-runway" aria-label="45svh hold followed by natural scrolling"></div><p><strong>Release:</strong> return to ordinary scrolling. Respect reduced-motion preferences.</p></div>
+        </div>
+        <div class="chapter-portrait"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><p><strong>Portrait:</strong> preserve responsive margins and content-led height; avoid stretching a section to fill the viewport when the image does not.</p></div>
+        <p class="muted">These are reusable layout and motion principles, not a prescribed page sequence. Use the same calculation for any editorial chapter that benefits from a focused viewport moment.</p>
+      </div>
       <div class="grid">
-        <article class="card"><h3>Composition</h3><ul><li>Keep hierarchy clear and product information easy to scan.</li><li>Use intentional whitespace and strong editorial compositions.</li><li>Use asymmetry, split imagery, and alternating compositions selectively instead of repeating one layout everywhere.</li><li>Keep product cards clean and consistent, with prominent imagery and readable names and prices.</li></ul></article>
+        <article class="card"><h3>Composition</h3><ul><li>Keep hierarchy clear and product information easy to scan.</li><li>Let image-bearing pages use large photography for arrival and transitions; draw useful quiet space from framing inside the photograph before adding empty page background. Keep functional shopping steps clear.</li><li>Use asymmetry, split imagery, and alternating compositions selectively instead of repeating one layout everywhere.</li><li>Keep product cards clean and consistent, with prominent imagery and readable names and prices.</li></ul></article>
         <article class="card"><h3>Media</h3><ul><li>Choose image framing for its context. Product imagery uses the documented 3:4 aspect ratio where applicable; editorial frames follow their UI specification.</li><li>Use cover cropping only when essential subject details remain visible across supported viewport sizes and specified safe areas.</li><li>Preserve merchant-provided media files; use native blocks and CSS for display size, position, and crop.</li><li>Use meaningful alt text for informative images and avoid redundant spoken content for decorative images.</li></ul></article>
         <article class="card"><h3>Decoration</h3><p>Use subtle borders and restrained decoration. Avoid generic boxed layouts, excessive shadows, or decorative rounding. Product and lifestyle photography should lead where supplied.</p></article>
       </div>

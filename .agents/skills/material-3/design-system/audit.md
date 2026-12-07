@@ -2,7 +2,7 @@
 
 Use when asked to audit or review a theme page, pattern, template, or design-system implementation. Review the supplied source or live page within the available environment; do not claim to have tested a WordPress editor or live site that was not provided. For browser audits, use the authorized visible browser on the local Docker site at `http://localhost:8080/`; the AWS site is reserved for owner device checks.
 
-Before reviewing, read the relevant UI Registry entry, Project Tracker summary and linked audit reports, then the applicable Design Foundations, Component Design System, UI Tokens, and slice-specific references. These Alice documents define the expected result. Material 3 is the design reference, not a reason to override an approved Alice decision.
+Before reviewing, read the relevant UI Implementation Guide entry, Project Tracker summary and linked audit reports, then the applicable Design Foundations, Component Design System, UI Tokens, and slice-specific references. These Alice documents define the expected result. Material 3 is the design reference, not a reason to override an approved Alice decision.
 
 ## Browser review
 

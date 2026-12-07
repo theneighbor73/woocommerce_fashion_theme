@@ -11,7 +11,7 @@ Use this skill when registering or changing theme CSS or JavaScript assets in PH
 
 ## Guidance sources
 
-Check the [Project Tracker](../../../docs/07.project-tracker.md) for current work and the relevant [UI Registry](../../../docs/frontend/09.ui-registry.md) entry for any slice-specific asset decision. [Technical Constraints](../../../docs/constraints/05.technical-constraints.md) defines asset locations and loading; [Design Foundations](../../../docs/frontend/design-system-reference.html) and [UI Tokens](../../../docs/frontend/08.ui-tokens.md) guide the styles and behavior the assets support. Follow [PHP and HTML Writing](../php-html-writing/SKILL.md) for PHP safety and project conventions.
+Check the [Project Tracker](../../../docs/07.project-tracker.md) for current work and the relevant [UI Implementation Guide](../../../docs/frontend/09.ui-implementation-guide.md) entry for any slice-specific asset decision. [Technical Constraints](../../../docs/constraints/05.technical-constraints.md) defines asset locations and loading; [Design Foundations](../../../docs/frontend/design-system-reference.html) and [UI Tokens](../../../docs/frontend/08.ui-tokens.md) guide the styles and behavior the assets support. Follow [PHP and HTML Writing](../php-html-writing/SKILL.md) for PHP safety and project conventions.
 
 These project documents are authoritative. Follow them if this skill conflicts with them and flag the conflict for correction.
 

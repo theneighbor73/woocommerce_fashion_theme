@@ -86,7 +86,7 @@ Use the approved named breakpoint for a class transition. This split spans half 
 }
 ```
 
-The examples illustrate mechanics; use the complete token values and page-specific UI Registry requirements. Do not use logical properties or add RTL mirroring for this LTR theme.
+The examples illustrate mechanics; use the complete token values and page-specific UI Implementation Guide requirements. Do not use logical properties or add RTL mirroring for this LTR theme.
 
 ## Editor and accessibility
 

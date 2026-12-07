@@ -175,8 +175,13 @@
         color: #fff;
         background: var(--strong);
       }
-      .button.primary.is-hovered { background: var(--ink); }
-      .button.primary.is-pressed { background: var(--ink); transform: translateY(1px); }
+      .button.primary.is-hovered {
+        background: var(--ink);
+      }
+      .button.primary.is-pressed {
+        background: var(--ink);
+        transform: translateY(1px);
+      }
       .button.secondary {
         color: var(--strong);
         background: transparent;
@@ -220,12 +225,30 @@
         background: var(--paper);
         color: var(--strong);
       }
-      .search-demo button.is-hovered { background: var(--line); }
-      .search-demo button.is-pressed { background: var(--accent-soft); outline: none; box-shadow: none; }
-      .search-demo button.is-pressed:focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
-      .search-states { display: grid; grid-template-columns: 1fr; gap: .75rem; margin-top: 1rem; }
-      .search-states .search-demo { max-width: none; }
-      .search-states .search-demo input { width: 0; }
+      .search-demo button.is-hovered {
+        background: var(--line);
+      }
+      .search-demo button.is-pressed {
+        background: var(--accent-soft);
+        outline: none;
+        box-shadow: none;
+      }
+      .search-demo button.is-pressed:focus-visible {
+        outline: 3px solid var(--strong);
+        outline-offset: 3px;
+      }
+      .search-states {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .search-states .search-demo {
+        max-width: none;
+      }
+      .search-states .search-demo input {
+        width: 0;
+      }
       .nav-demo {
         display: flex;
         flex-wrap: wrap;
@@ -246,12 +269,31 @@
         text-decoration: underline;
         text-underline-offset: 0.35em;
       }
-      .nav-demo a.is-hovered { background: var(--line); }
-      .nav-demo a.focus-demo { outline-offset: -3px; }
-      .nav-state-row { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
-      .nav-state-row > div { min-width: 7rem; }
-      .nav-state-row a { min-height: 44px; display: inline-flex; align-items: center; padding: .35rem .65rem; text-decoration: none; }
-      .nav-state-row .is-hovered { background: var(--line); }
+      .nav-demo a.is-hovered {
+        background: var(--line);
+      }
+      .nav-demo a.focus-demo {
+        outline-offset: -3px;
+      }
+      .nav-state-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .nav-state-row > div {
+        min-width: 7rem;
+      }
+      .nav-state-row a {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.65rem;
+        text-decoration: none;
+      }
+      .nav-state-row .is-hovered {
+        background: var(--line);
+      }
       .menu-parent {
         border-bottom: 1px solid var(--ink);
       }
@@ -274,8 +316,13 @@
         align-items: center;
         padding: 0.25rem 0.5rem;
       }
-      .drawer-demo .nested { padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--line); }
-      .drawer-demo .nested-deep { padding-inline-start: 2.5rem; }
+      .drawer-demo .nested {
+        padding-inline-start: 1.5rem;
+        border-inline-start: 1px solid var(--line);
+      }
+      .drawer-demo .nested-deep {
+        padding-inline-start: 2.5rem;
+      }
       .icon-controls {
         display: flex;
         gap: 0.75rem;
@@ -289,11 +336,24 @@
         border-radius: 50%;
         background: var(--paper);
       }
-      .icon-control.is-hovered { background: var(--line); }
-      .icon-control.is-pressed { background: var(--accent-soft); }
-      .icon-control.search-shape { border-radius: 0; }
-      .icon-plate { display: grid; gap: .5rem; justify-items: start; min-width: 4.5rem; }
-      .icon-plate .eyebrow { margin: 0; }
+      .icon-control.is-hovered {
+        background: var(--line);
+      }
+      .icon-control.is-pressed {
+        background: var(--accent-soft);
+      }
+      .icon-control.search-shape {
+        border-radius: 0;
+      }
+      .icon-plate {
+        display: grid;
+        gap: 0.5rem;
+        justify-items: start;
+        min-width: 4.5rem;
+      }
+      .icon-plate .eyebrow {
+        margin: 0;
+      }
       .icon-control img {
         width: 24px;
         height: 24px;
@@ -356,7 +416,7 @@
       .product-info {
         display: grid;
         gap: 0;
-        padding: 0.5rem 0.25rem 0.75rem;
+        padding: 0.5rem 0 0.75rem;
       }
       .product-name {
         margin: 0;
@@ -400,28 +460,88 @@
         gap: 1rem;
         align-items: start;
       }
-      .proposed-product-grid-frame { margin-top: 1rem; padding: 1rem; background: #f0eeeb; }
-      .proposed-product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-      .proposed-product-grid figure { min-width: 0; margin: 0; background: var(--paper); }
-      .proposed-product-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
-      .proposed-product-grid figcaption { display: grid; gap: .25rem; padding: .5rem .25rem .75rem; font-size: .75rem; line-height: 1.35; }
-      .proposed-product-grid figcaption span:first-child { font-weight: 600; }
-      .proposed-product-grid-note { margin: .65rem 0 0; color: var(--muted); font-size: .78rem; }
-      .product-grid-specimen-frame { margin-block: 1rem; margin-inline: calc(-1 * var(--margin)); background: var(--canvas); }
-      .product-grid-specimen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-      .product-grid-specimen figure { min-width: 0; margin: 0; background: var(--paper); }
-      .product-grid-specimen img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; }
-      .product-grid-specimen figcaption { display: grid; gap: 0; padding: .5rem 0 .75rem; text-align: left; }
-      .product-grid-specimen figcaption span:first-child { min-height: 44px; color: var(--strong); font: 500 1rem/1.5 var(--sans); }
-      .product-grid-specimen figcaption span:last-child { color: var(--muted); font: 400 .75rem/1rem var(--sans); letter-spacing: .025rem; }
+      .product-grid-specimen-frame {
+        margin-block: 1rem;
+        margin-inline: calc(-1 * var(--margin));
+        background: var(--canvas);
+      }
+      .product-grid-specimen {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .product-grid-specimen figure {
+        min-width: 0;
+        margin: 0;
+        background: var(--paper);
+      }
+      .product-grid-specimen img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .product-grid-specimen figcaption {
+        display: grid;
+        gap: 0;
+        padding: 0.5rem 0 0.75rem;
+        text-align: left;
+      }
+      .product-grid-specimen figcaption span:first-child {
+        min-height: 44px;
+        color: var(--strong);
+        font: 500 1rem/1.5 var(--sans);
+      }
+      .product-grid-specimen figcaption span:last-child {
+        color: var(--muted);
+        font: 400 0.75rem/1rem var(--sans);
+        letter-spacing: 0.025rem;
+      }
+      .shared-card-type-examples {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .shared-card-type-example {
+        min-width: 0;
+      }
+      .shared-card-type-example img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        object-fit: cover;
+      }
+      .shared-card-copy {
+        padding-top: 0.5rem;
+      }
+      .shared-card-title {
+        margin: 0;
+        font: 500 1rem/1.5 var(--sans);
+      }
+      .shared-card-meta {
+        margin: 0;
+        color: var(--muted);
+        font: 400 0.75rem/1rem var(--sans);
+        letter-spacing: 0.025rem;
+      }
       .product-card.is-sold-out .product-image img {
         opacity: 0.72;
       }
       .product-card.is-sold-out .product-status {
         border-color: var(--strong);
       }
-      .product-image.is-focused, .collection-image.is-focused { position: relative; }
-      .product-image.is-focused::after, .collection-image.is-focused::after { position: absolute; inset: 3px; border: 3px solid var(--strong); pointer-events: none; content: ""; }
+      .product-image.is-focused {
+        position: relative;
+      }
+      .product-image.is-focused::after {
+        position: absolute;
+        inset: 3px;
+        border: 3px solid var(--strong);
+        pointer-events: none;
+        content: "";
+      }
       .product-image {
         position: relative;
         aspect-ratio: 3 / 4;
@@ -501,6 +621,14 @@
       .product-card.is-variation-hover .product-image .variation-preview {
         opacity: 1;
       }
+      .gallery-preview-label {
+        position: absolute;
+        inset: 0.5rem 0.5rem auto auto;
+        padding: 0.3rem 0.45rem;
+        background: rgb(249 248 246 / 94%);
+        color: var(--strong);
+        font-size: 0.65rem;
+      }
       .post-image {
         aspect-ratio: 3 / 2;
         background: linear-gradient(145deg, #d8d2ca, #8d877f);
@@ -515,19 +643,43 @@
         object-fit: cover;
         object-position: center;
       }
-      .post-image.is-hovered img { transform: scale(1.015); }
-      .post-image.is-touch-scroll-hover img { transform: scale(1.015); }
-      .post-image.is-pressed img { filter: brightness(.92); }
-      .post-image.focus-demo { outline-offset: -3px; }
-      .post-title.is-hovered, .post-title.is-pressed, .post-title.is-touch-scroll-hover { text-decoration: underline; text-underline-offset: .2em; }
-      .post-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
-      .post-states .post-image { aspect-ratio: 3 / 2; }
-      .collection-states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
-      .collection-image { aspect-ratio: 3 / 4; overflow: hidden; }
-      .collection-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
-      .collection-image.is-hovered img { transform: scale(1.015); }
-      .collection-image.is-touch-scroll-hover img { transform: scale(1.015); }
-      .collection-image.is-pressed img { filter: brightness(.92); }
+      .image-link-states {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin: 1rem 0;
+      }
+      .image-link-frame {
+        position: relative;
+        aspect-ratio: 3 / 4;
+        overflow: hidden;
+      }
+      .image-link-frame a {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .image-link-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 240ms ease;
+      }
+      .image-link-frame.is-touch-scroll-hover img {
+        transform: scale(1.025);
+      }
+      .image-link-frame.is-pressed img {
+        filter: brightness(0.94);
+      }
+      .image-link-frame.is-focused::after {
+        position: absolute;
+        inset: 4px;
+        border: 3px solid var(--paper);
+        box-shadow: 0 0 0 3px var(--strong);
+        content: "";
+        pointer-events: none;
+      }
       .card-title {
         margin: 0 0 0.35rem;
         font: 500 1rem/1.35 var(--sans);
@@ -570,15 +722,46 @@
         gap: 1rem;
         margin-left: auto;
       }
-      .shell.expanded .hamburger { display: none; }
-      .shell.compact { max-width: 320px; }
-      .shell.compact .shell-top { display: grid; grid-template-columns: 44px 40px minmax(44px, 1fr) 44px 44px; gap: 2px; padding: .25rem; }
-      .shell.compact .brand { font-size: 1.1rem; }
-      .shell.compact .search-slot { min-width: 0; height: 44px; overflow: hidden; white-space: nowrap; font-size: .65rem; }
-      .shell.compact .shell-links { display: contents; }
-      .shell.compact .shell-links span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
-      .shell.compact .shell-links img { width: 20px; height: 20px; }
-      .shell-compare { display: grid; gap: .75rem; }
+      .shell.expanded .hamburger {
+        display: none;
+      }
+      .shell.compact {
+        max-width: 320px;
+      }
+      .shell.compact .shell-top {
+        display: grid;
+        grid-template-columns: 44px 40px minmax(44px, 1fr) 44px 44px;
+        gap: 2px;
+        padding: 0.25rem;
+      }
+      .shell.compact .brand {
+        font-size: 1.1rem;
+      }
+      .shell.compact .search-slot {
+        min-width: 0;
+        height: 44px;
+        overflow: hidden;
+        white-space: nowrap;
+        font-size: 0.65rem;
+      }
+      .shell.compact .shell-links {
+        display: contents;
+      }
+      .shell.compact .shell-links span {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+      .shell.compact .shell-links img {
+        width: 20px;
+        height: 20px;
+      }
+      .shell-compare {
+        display: grid;
+        gap: 0.75rem;
+      }
       .shell-footer {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -645,8 +828,15 @@
         }
       }
       @media (max-width: 839px) {
-        .product-grid-specimen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .states, .search-states, .post-states, .product-examples, .collection-states { grid-template-columns: 1fr; }
+        .product-grid-specimen {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .states,
+        .search-states,
+        .product-examples,
+        .image-link-states {
+          grid-template-columns: 1fr;
+        }
       }
       @media (max-width: 599px) {
         header .wrap {
@@ -666,9 +856,11 @@
         .states {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
-        .search-states, .post-states, .product-examples { grid-template-columns: 1fr; }
-        .proposed-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .proposed-product-grid-frame { padding: .5rem; }
+        .search-states,
+        .product-examples,
+        .image-link-states {
+          grid-template-columns: 1fr;
+        }
         .product-card,
         .post-card {
           grid-template-columns: minmax(0, 1fr);
@@ -679,7 +871,9 @@
         .shell-footer {
           grid-template-columns: 1fr;
         }
-        .shell-compare > div:first-child { display: none; }
+        .shell-compare > div:first-child {
+          display: none;
+        }
       }
       @media (prefers-reduced-motion: reduce) {
         *,
@@ -698,7 +892,9 @@
         <a class="brand" href="../../index.html">Alice</a>
         <nav aria-label="Component sections">
           <a href="#actions">Actions</a><a href="#fields">Fields</a
-          ><a href="#navigation">Navigation</a><a href="#commerce">Cards</a
+          ><a href="#navigation">Navigation</a
+          ><a href="#icon-buttons">Icon buttons</a
+          ><a href="#content-cards">Content cards</a
           ><a href="#shell">Site shell</a>
         </nav>
       </div>
@@ -711,13 +907,13 @@
           This guide defines Alice’s shared component appearance. It uses
           baseline Material 3 principles with Alice’s approved palette,
           typography, square-first shape, spacing, and restrained editorial
-          direction. It does not adopt Material 3 Expressive. The UI Registry
+          direction. It does not adopt Material 3 Expressive. The UI Implementation Guide
           maps these components to WordPress and WooCommerce implementation.
         </p>
         <p>
           <a href="design-system-reference.html">Design Foundations</a> ·
           <a href="08.ui-tokens.md">UI Tokens</a> ·
-          <a href="09.ui-registry.md">UI Registry</a>
+          <a href="09.ui-implementation-guide.md">UI Implementation Guide</a>
         </p>
       </div>
       <section class="wrap" id="actions">
@@ -844,10 +1040,60 @@
                 ⌕
               </button>
             </div>
-            <div class="search-states" aria-label="Search button state examples">
-              <div class="state"><strong>Default</strong><div class="search-demo"><input class="field" aria-label="Default search example" placeholder="Search" readonly /><button type="button" aria-label="Default search button example">⌕</button></div></div>
-              <div class="state"><strong>Hover</strong><div class="search-demo"><input class="field" aria-label="Hover search example" placeholder="Search" readonly /><button class="is-hovered" type="button" aria-label="Hovered search button example">⌕</button></div></div>
-              <div class="state"><strong>Pressed</strong><div class="search-demo"><input class="field" aria-label="Pressed search example" placeholder="Search" readonly /><button class="is-pressed" type="button" aria-label="Pressed search button example">⌕</button></div></div>
+            <div
+              class="search-states"
+              aria-label="Search button state examples"
+            >
+              <div class="state">
+                <strong>Default</strong>
+                <div class="search-demo">
+                  <input
+                    class="field"
+                    aria-label="Default search example"
+                    placeholder="Search"
+                    readonly
+                  /><button
+                    type="button"
+                    aria-label="Default search button example"
+                  >
+                    ⌕
+                  </button>
+                </div>
+              </div>
+              <div class="state">
+                <strong>Hover</strong>
+                <div class="search-demo">
+                  <input
+                    class="field"
+                    aria-label="Hover search example"
+                    placeholder="Search"
+                    readonly
+                  /><button
+                    class="is-hovered"
+                    type="button"
+                    aria-label="Hovered search button example"
+                  >
+                    ⌕
+                  </button>
+                </div>
+              </div>
+              <div class="state">
+                <strong>Pressed</strong>
+                <div class="search-demo">
+                  <input
+                    class="field"
+                    aria-label="Pressed search example"
+                    placeholder="Search"
+                    readonly
+                  /><button
+                    class="is-pressed"
+                    type="button"
+                    aria-label="Pressed search button example"
+                  >
+                    ⌕
+                  </button>
+                </div>
+              </div>
             </div>
             <p style="margin-top: 1rem">
               Keep the search purpose clear and preserve the native search
@@ -907,7 +1153,20 @@
               ><a class="menu-parent" href="#">Categories　⌄</a
               ><a href="#">Journal</a><a href="#">About</a>
             </nav>
-            <div class="nav-state-row" aria-label="Navigation state examples"><div><p class="eyebrow">Current</p><a href="#navigation" aria-current="page">Home</a></div><div><p class="eyebrow">Hover</p><a class="is-hovered" href="#navigation">Journal</a></div><div><p class="eyebrow">Focus</p><a class="focus-demo" href="#navigation">Journal</a></div></div>
+            <div class="nav-state-row" aria-label="Navigation state examples">
+              <div>
+                <p class="eyebrow">Current</p>
+                <a href="#navigation" aria-current="page">Home</a>
+              </div>
+              <div>
+                <p class="eyebrow">Hover</p>
+                <a class="is-hovered" href="#navigation">Journal</a>
+              </div>
+              <div>
+                <p class="eyebrow">Focus</p>
+                <a class="focus-demo" href="#navigation">Journal</a>
+              </div>
+            </div>
             <ul>
               <li>
                 Inline primary destinations where they fit without crowding.
@@ -926,7 +1185,10 @@
             <h3>Compact drawer content</h3>
             <details class="drawer-demo" open>
               <summary>Categories</summary>
-              <a href="#navigation">New arrivals</a><a class="nested" href="#navigation">Clothing</a><a class="nested nested-deep" href="#navigation">Knitwear</a><a class="nested" href="#navigation">Accessories</a>
+              <a href="#navigation">New arrivals</a
+              ><a class="nested" href="#navigation">Clothing</a
+              ><a class="nested nested-deep" href="#navigation">Knitwear</a
+              ><a class="nested" href="#navigation">Accessories</a>
             </details>
             <p style="margin-top: 1rem">
               Use the native Navigation overlay/drawer. Preserve core open,
@@ -936,49 +1198,141 @@
           </article>
         </div>
       </section>
-      <section class="wrap" id="commerce">
+      <section class="wrap" id="icon-buttons">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Useful, scannable previews</p>
-            <h2>Account, cart, product and editorial</h2>
+            <p class="eyebrow">Small, clear actions</p>
+            <h2>Icon buttons</h2>
           </div>
           <p class="muted">
-            Native controls carry account and commerce actions. Cards foreground
-            the supplied or merchant-owned content and keep supporting
-            information easy to scan.
+            Give compact actions a clear name, visible focus, and a shape that
+            fits their surrounding control.
           </p>
         </div>
         <div class="grid">
           <article class="card">
-            <h3>Native account and cart controls</h3>
+            <h3>States and shapes</h3>
             <p>
-              Use only existing native account/cart controls. Preserve native
-              accessible names, destinations, quantity/status feedback, and
-              behavior. Search, account, and cart icon controls use a quiet
-              neutral hover surface and a warm pressed surface, with visible
-              keyboard focus. For an icon button inside a compact, square-cornered
-              input field, keep hover and pressed surfaces aligned to the field
-              shape; do not add a circular island inside the rectangular field.
-              Outside that input-field context, circular icon controls are
-              appropriate. Do not invent a custom linked-image icon button.
+              Icon buttons provide a compact, named action with a visible focus
+              state and clear pressed feedback. Use the shape that fits the
+              surrounding component: a quiet circular target for standalone
+              controls, or a field-shaped surface when the button sits inside a
+              text field. Search, account, and cart are examples of actions, not
+              separate visual component definitions.
             </p>
             <div class="demo-row icon-controls">
-              <div class="icon-plate"><p class="eyebrow">Default</p><span class="icon-control" role="img" aria-label="Default circular account control"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span></div>
-              <div class="icon-plate"><p class="eyebrow">Hover</p><span class="icon-control is-hovered" role="img" aria-label="Hovered circular account control"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span></div>
-              <div class="icon-plate"><p class="eyebrow">Pressed</p><span class="icon-control is-pressed" role="img" aria-label="Pressed circular account control"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span></div>
-              <div class="icon-plate"><p class="eyebrow">Focus</p><span class="icon-control focus-demo" role="img" aria-label="Focused circular account control"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span></div>
-              <div class="icon-plate"><p class="eyebrow">Cart count</p><span class="icon-control badge" role="img" aria-label="Circular cart control with two items"><img src="../../assets/svg/icons/light/shopping-cart.svg" alt="" /></span></div>
+              <div class="icon-plate">
+                <p class="eyebrow">Default</p>
+                <span
+                  class="icon-control"
+                  role="img"
+                  aria-label="Default icon button"
+                  ><img src="../../assets/svg/icons/light/user.svg" alt=""
+                /></span>
+              </div>
+              <div class="icon-plate">
+                <p class="eyebrow">Hover</p>
+                <span
+                  class="icon-control is-hovered"
+                  role="img"
+                  aria-label="Hovered icon button"
+                  ><img src="../../assets/svg/icons/light/user.svg" alt=""
+                /></span>
+              </div>
+              <div class="icon-plate">
+                <p class="eyebrow">Pressed</p>
+                <span
+                  class="icon-control is-pressed"
+                  role="img"
+                  aria-label="Pressed icon button"
+                  ><img src="../../assets/svg/icons/light/user.svg" alt=""
+                /></span>
+              </div>
+              <div class="icon-plate">
+                <p class="eyebrow">Focus</p>
+                <span
+                  class="icon-control focus-demo"
+                  role="img"
+                  aria-label="Focused icon button"
+                  ><img src="../../assets/svg/icons/light/user.svg" alt=""
+                /></span>
+              </div>
+              <div class="icon-plate">
+                <p class="eyebrow">Cart badge example</p>
+                <span
+                  class="icon-control badge"
+                  role="img"
+                  aria-label="Icon button with item count"
+                  ><img
+                    src="../../assets/svg/icons/light/shopping-cart.svg"
+                    alt=""
+                /></span>
+              </div>
             </div>
             <p class="muted">
               Visual examples only; production uses these supplied SVGs within
               native controls where supported. The <code>light/</code> set has
               dark foregrounds for light surfaces; <code>dark/</code> has light
-              foregrounds for dark surfaces. The search control's square-shaped
-              exception is illustrated in Text fields and search.
+              foregrounds for dark surfaces. The field-shaped icon button
+              variant is illustrated in Text fields and search.
             </p>
           </article>
+        </div>
+      </section>
+      <section class="wrap" id="content-cards">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Useful, scannable previews</p>
+            <h2>Content cards</h2>
+          </div>
+          <p class="muted">
+            Product and editorial cards share an image-to-caption rhythm while
+            preserving the content and behavior specific to each family.
+          </p>
+        </div>
+        <article class="card">
+          <h3>Shared visual principles</h3>
+          <p>
+            Text beneath card images shares one typography rule across product
+            and editorial cards: title uses 16px/500 title-medium; descriptive
+            data such as price or post date uses 12px/400 body-small. Keep both
+            left-aligned, flush with the image edge.
+          </p>
+          <div
+            class="shared-card-type-examples"
+            aria-label="Shared card typography shown on product and editorial cards"
+          >
+            <div class="shared-card-type-example">
+              <img
+                src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png"
+                alt="Two models wearing neutral knitwear"
+              />
+              <div class="shared-card-copy">
+                <p class="shared-card-title">Considered everyday jacket</p>
+                <p class="shared-card-meta">$180</p>
+              </div>
+            </div>
+            <div class="shared-card-type-example">
+              <img
+                src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png"
+                alt="Editorial portrait in a bright studio"
+              />
+              <div class="shared-card-copy">
+                <p class="shared-card-title">
+                  A considered approach to dressing
+                </p>
+                <p class="shared-card-meta">June 1, 2026</p>
+              </div>
+            </div>
+          </div>
+          <p class="muted">
+            The title and descriptive line share the same left edge as each
+            image; change the content, not this shared type hierarchy.
+          </p>
+        </article>
+        <div class="grid">
           <article class="card">
-            <h3>Product preview</h3>
+            <h3>Product card</h3>
             <div class="product-examples">
               <div>
                 <p class="eyebrow">Default</p>
@@ -988,10 +1342,25 @@
                       src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
                       alt="Two models wearing neutral knitwear"
                     />
-                    <ul class="product-swatches" aria-label="Configured color options">
-                      <li><span class="product-swatch" style="background:#d8c3a5"><span class="sr-only">Beige</span></span></li>
-                      <li><span class="product-swatch" style="background:#2f6b45"><span class="sr-only">Green</span></span></li>
-                      <li><span class="product-swatch" style="background:#76508e"><span class="sr-only">Purple</span></span></li>
+                    <ul
+                      class="product-swatches"
+                      aria-label="Configured color options"
+                    >
+                      <li>
+                        <span class="product-swatch" style="background: #d8c3a5"
+                          ><span class="sr-only">Beige</span></span
+                        >
+                      </li>
+                      <li>
+                        <span class="product-swatch" style="background: #2f6b45"
+                          ><span class="sr-only">Green</span></span
+                        >
+                      </li>
+                      <li>
+                        <span class="product-swatch" style="background: #76508e"
+                          ><span class="sr-only">Purple</span></span
+                        >
+                      </li>
                     </ul>
                   </div>
                   <div class="product-info">
@@ -1003,8 +1372,12 @@
                 </article>
               </div>
               <div>
-                <p class="eyebrow">Pointer hover · gallery · sale</p>
-                <article class="product-card is-sale is-gallery-hover is-touch-scroll-hover">
+                <p class="eyebrow">
+                  Pointer hover · second gallery image · sale
+                </p>
+                <article
+                  class="product-card is-sale is-gallery-hover is-touch-scroll-hover"
+                >
                   <div class="product-image">
                     <img
                       class="primary-preview"
@@ -1017,6 +1390,9 @@
                       alt=""
                       aria-hidden="true"
                     />
+                    <span class="gallery-preview-label"
+                      >Second gallery image</span
+                    >
                     <span class="product-sale-badge">Sale</span>
                   </div>
                   <div class="product-info">
@@ -1032,61 +1408,122 @@
               <div>
                 <p class="eyebrow">Pressed · quiet 1px line</p>
                 <article class="product-card is-pressed">
-                  <div class="product-image"><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" /></div>
-                <div class="product-info"><a class="product-name" href="#commerce">Considered everyday jacket</a><p class="product-price">$180</p></div>
+                  <div class="product-image">
+                    <img
+                      src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                      alt="Two models wearing neutral knitwear"
+                    />
+                  </div>
+                  <div class="product-info">
+                    <a class="product-name" href="#content-cards"
+                      >Considered everyday jacket</a
+                    >
+                    <p class="product-price">$180</p>
+                  </div>
                 </article>
               </div>
               <div>
                 <p class="eyebrow">Keyboard focus · inside crop</p>
                 <article class="product-card">
-                  <div class="product-image is-focused"><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" /></div>
-                <div class="product-info"><a class="product-name" href="#commerce">Considered everyday jacket</a><p class="product-price">$180</p></div>
+                  <div class="product-image is-focused">
+                    <img
+                      src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                      alt="Two models wearing neutral knitwear"
+                    />
+                  </div>
+                  <div class="product-info">
+                    <a class="product-name" href="#content-cards"
+                      >Considered everyday jacket</a
+                    >
+                    <p class="product-price">$180</p>
+                  </div>
                 </article>
               </div>
               <div>
                 <p class="eyebrow">Pointer hover · configured color</p>
                 <article class="product-card is-variation-hover">
                   <div class="product-image">
-                    <img class="primary-preview" src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" />
-                    <img class="variation-preview" src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg" alt="" aria-hidden="true" />
-                    <ul class="product-swatches" aria-label="Configured color options">
-                      <li><span class="product-swatch" style="background:#d8c3a5"><span class="sr-only">Beige</span></span></li>
-                      <li><span class="product-swatch is-hovered" style="background:#2f6b45"><span class="sr-only">Green, preview shown</span></span></li>
-                      <li><span class="product-swatch" style="background:#76508e"><span class="sr-only">Purple</span></span></li>
+                    <img
+                      class="primary-preview"
+                      src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                      alt="Two models wearing neutral knitwear"
+                    />
+                    <img
+                      class="variation-preview"
+                      src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg"
+                      alt=""
+                      aria-hidden="true"
+                    />
+                    <ul
+                      class="product-swatches"
+                      aria-label="Configured color options"
+                    >
+                      <li>
+                        <span class="product-swatch" style="background: #d8c3a5"
+                          ><span class="sr-only">Beige</span></span
+                        >
+                      </li>
+                      <li>
+                        <span
+                          class="product-swatch is-hovered"
+                          style="background: #2f6b45"
+                          ><span class="sr-only"
+                            >Green, preview shown</span
+                          ></span
+                        >
+                      </li>
+                      <li>
+                        <span class="product-swatch" style="background: #76508e"
+                          ><span class="sr-only">Purple</span></span
+                        >
+                      </li>
                     </ul>
                   </div>
-                  <div class="product-info"><a class="product-name" href="#commerce">Considered everyday jacket</a><p class="product-price">$180</p></div>
+                  <div class="product-info">
+                    <a class="product-name" href="#content-cards"
+                      >Considered everyday jacket</a
+                    >
+                    <p class="product-price">$180</p>
+                  </div>
                 </article>
               </div>
             </div>
             <p class="muted">
+              When a product has a distinct second gallery image, hovering its
+              image on a fine pointer crossfades to that alternate view. Moving
+              away restores the primary image; products without a distinct
+              gallery image keep their primary photo. This preview does not
+              select a variation. The supplied photos below illustrate the state
+              change and are not a matching product-photo pair.
+            </p>
+            <p class="muted">
               The color dots illustrate merchant-configured WooCommerce color
-              terms; their hues are examples, not values inferred from the names.
-              On the current Alice minimum version, WooCommerce 10.8.1, color
-              swatches are unavailable. The native Color / image term controls
-              require WooCommerce 10.9+ and its experimental feature flag.
+              terms; their hues are examples, not values inferred from the
+              names. On the current Alice minimum version, WooCommerce 10.8.1,
+              color swatches are unavailable. The native Color / image term
+              controls require WooCommerce 10.9+ and its experimental feature
+              flag.
             </p>
             <ul>
               <li>
-                Keep image, product name, price, and any native supporting status in
-                one vertical column. Use the approved 3:4 image ratio and crop
-                without distortion or losing the focal subject.
+                Keep image, product name, price, and any native supporting
+                status in one vertical column. Use the approved 3:4 image ratio
+                and crop without distortion or losing the focal subject.
               </li>
               <li>
-                Product name uses title-medium, matching the journal-card title.
-                Price uses body-small in on-surface-variant, matching journal
-                metadata. Keep the name before the price and align their text
-                edges. Sale uses the native badge; show current price before the
-                struck-through former price.
+                Follow Shared visual principles for card typography: use
+                title-medium for the product name and body-small for the price,
+                both flush with the image edge. Sale uses the native badge; show
+                current price before the struck-through former price.
               </li>
               <li>
                 Default is flat and quiet. Pointer hover and touch-scroll hover
                 add a restrained shadow offset to the right and bottom, leaving
-                the left edge quiet. Keyboard focus remains visible; a deliberate tap
-                uses a thin 1px outline in the quiet outline-variant tone. A touch drag beyond the movement
-                threshold uses that same hover treatment on the card beneath
-                the finger, in any scroll direction. Blank card space does not
-                imply a link.
+                the left edge quiet. Keyboard focus remains visible; a
+                deliberate tap uses a thin 1px outline in the quiet
+                outline-variant tone. A touch drag beyond the movement threshold
+                uses that same hover treatment on the card beneath the finger,
+                in any scroll direction. Blank card space does not imply a link.
               </li>
               <li>
                 Sale shows the current price first and the former price with a
@@ -1101,8 +1538,8 @@
               <li>
                 Show small, noninteractive color dots only for a variable
                 product whose global color attribute has a merchant-configured
-                WooCommerce Color / image visual value of type color. Never infer
-                a hue from a term name. WooCommerce 10.9+ requires the
+                WooCommerce Color / image visual value of type color. Never
+                infer a hue from a term name. WooCommerce 10.9+ requires the
                 experimental Color swatches for attributes feature; older
                 supported versions omit the dots. A configured variation image
                 may preview on pointer hover without selecting that variation.
@@ -1114,94 +1551,135 @@
               </li>
             </ul>
             <h4>Responsive product grid</h4>
-            <p>Phone portrait and tablet use two columns inside the existing outer page margin, with an 8px internal gap. Product names and prices align flush with each card image and with each other.</p>
-            <div class="product-grid-specimen-frame" aria-label="Responsive product grid example">
+            <p>
+              Keep an 8px gap between product images at compact, medium, and
+              expanded widths. The gap belongs inside the grid: preserve the
+              page's responsive outer margin and let each page choose columns
+              that fit its content. On the homepage at medium and expanded
+              widths, the product grid and heading row share the recent-post
+              grid's centered width span. Product names and prices align with
+              their card image.
+            </p>
+            <div
+              class="product-grid-specimen-frame"
+              aria-label="Responsive product grid example"
+            >
               <div class="product-grid-specimen">
-                <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing knitwear"><figcaption><span>Everyday layers</span><span>$180</span></figcaption></figure>
-                <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit"><figcaption><span>New season knit</span><span>$160</span></figcaption></figure>
-                <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg" alt="Model wearing a teal jacket"><figcaption><span>Considered jacket</span><span>$220</span></figcaption></figure>
-                <figure><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Editorial clothing photograph"><figcaption><span>Quiet statement</span><span>$190</span></figcaption></figure>
+                <figure>
+                  <img
+                    src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                    alt="Two models wearing knitwear"
+                  />
+                  <figcaption>
+                    <span>Everyday layers</span><span>$180</span>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg"
+                    alt="Model wearing a dark knit"
+                  />
+                  <figcaption>
+                    <span>New season knit</span><span>$160</span>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg"
+                    alt="Model wearing a teal jacket"
+                  />
+                  <figcaption>
+                    <span>Considered jacket</span><span>$220</span>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png"
+                    alt="Editorial clothing photograph"
+                  />
+                  <figcaption>
+                    <span>Quiet statement</span><span>$190</span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </article>
           <article class="card">
-            <h3>Editorial post preview</h3>
+            <h3>Editorial post card</h3>
             <div class="post-card">
               <div class="post-image">
-                <img
-                  src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png"
-                  alt="Landscape image"
-                />
+                <a href="#" aria-label="View post: Dynamic post title">
+                  <img
+                    src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png"
+                    alt="Editorial portrait framed by a bright studio interior"
+                  />
+                </a>
               </div>
               <div>
-                <p class="eyebrow">Journal · 12 May</p>
-                <p class="card-title">A slower approach to getting dressed</p>
-                <a class="text-link" href="#">Read the story</a>
+                <p class="eyebrow">Recent post</p>
+                <h3 class="card-title"><a href="#">Dynamic post title</a></h3>
+                <p class="muted">Post date</p>
               </div>
             </div>
-            <div class="post-states" aria-label="Editorial image and title state examples">
-              <div><p class="eyebrow">Hover / scroll</p><div class="post-image is-touch-scroll-hover"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title is-touch-scroll-hover">A slower approach</span></div>
-              <div><p class="eyebrow">Pressed</p><div class="post-image is-pressed"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title is-pressed">A slower approach</span></div>
-              <div><p class="eyebrow">Keyboard focus</p><div class="post-image focus-demo"><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="" /></div><span class="post-title">A slower approach</span></div>
-            </div>
             <p style="margin-top: 1rem">
-              Featured image leads; title is the destination. The linked image
-              has a restrained hover crop. Touch movement beyond the scroll
-              threshold switches from pressed feedback to that hover treatment
-              and follows the card under the finger; a deliberate tap keeps
-              pressed feedback. The linked title underlines on hover, scroll,
-              or tap.
-              Add date, category, or excerpt only when it helps the reader choose.
+              This specimen follows the homepage Query Loop: a linked featured
+              image, linked title, and post date. Content comes from the current
+              post; the labels here are placeholders rather than fixed copy.
+              Follow Shared visual principles for the 16px/500 title and
+              12px/400 date, aligned flush with the image edge.
             </p>
           </article>
           <article class="card">
-            <h3>Shared visual principles</h3>
-            <p>Large collection image links use the same scroll-safe touch distinction: a drag shows the restrained crop treatment, while a deliberate tap shows pressed feedback.</p>
-            <div class="collection-states" aria-label="Collection image state examples"><div><p class="eyebrow">Hover / scroll</p><div class="collection-image is-touch-scroll-hover"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div><div><p class="eyebrow">Tap pressed</p><div class="collection-image is-pressed"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div><div><p class="eyebrow">Keyboard focus</p><div class="collection-image is-focused"><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="" /></div></div></div>
-            <ul>
-              <li>
-                Keep product and editorial cards flat and image-led; use borders
-                sparingly. Image links need a visible keyboard focus ring inside
-                any cropped frame, and linked titles need a 44px minimum hit height.
-              </li>
-              <li>
-                Mark large scrollable cards with <code>alice-scroll-card</code>,
-                or repeated-card lists with <code>alice-scroll-card-list</code>.
-                Map <code>is-touch-pressed</code> to tap feedback and
-                <code>is-touch-scroll-hover</code> to the card’s hover treatment.
-                Touch drags in any direction switch between them; nested
-                controls keep their own states.
-              </li>
-              <li>
-                Maintain readable image crops and a clear title-to-action
-                hierarchy.
-              </li>
-              <li>
-                Availability, selection, pricing, and status must not rely on
-                color alone.
-              </li>
-              <li>
-                At compact width, cards reflow without page-level horizontal
-                overflow.
-              </li>
-            </ul>
+            <h3>Image links</h3>
+            <p>
+              Use a restrained crop on pointer hover and while a touch drag
+              moves across a linked image. A deliberate tap gets pressed
+              feedback; keyboard focus stays visible inside cropped frames.
+              These states apply to collection links and editorial
+              featured-image links.
+            </p>
+            <div
+              class="image-link-states"
+              aria-label="Image-link interaction state examples"
+            >
+              <div>
+                <p class="eyebrow">Touch drag / hover</p>
+                <div class="image-link-frame is-touch-scroll-hover">
+                  <a href="#" tabindex="-1"
+                    ><img
+                      src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg"
+                      alt=""
+                  /></a>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">Pressed</p>
+                <div class="image-link-frame is-pressed">
+                  <a href="#" tabindex="-1"
+                    ><img
+                      src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg"
+                      alt=""
+                  /></a>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">Keyboard focus</p>
+                <div class="image-link-frame is-focused">
+                  <a href="#" tabindex="-1"
+                    ><img
+                      src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg"
+                      alt=""
+                  /></a>
+                </div>
+              </div>
+            </div>
+            <p class="muted">
+              The examples show visual states. The UI Implementation Guide records the
+              shared touch-interaction class mapping; do not add extra controls
+              to the image itself.
+            </p>
           </article>
         </div>
-        <article class="card" aria-labelledby="proposed-product-grid-title" style="margin-top: 1rem">
-          <p class="eyebrow">Proposed shared product-grid treatment</p>
-          <h3 id="proposed-product-grid-title">Close images, independent outer margins</h3>
-          <p>Use an internal 8px gap across product grids while keeping the existing page margin and slice-specific column counts. Price and title remain directly under each 3:4 photograph. The example uses supplied editorial images only to show spacing; real product imagery comes from WooCommerce. On the homepage at medium and expanded widths, align this grid and its heading row to the same centered width span as the recent-post grid and heading row.</p>
-          <div class="proposed-product-grid-frame">
-            <div class="proposed-product-grid">
-              <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt=""><figcaption><span>$180</span><span>Everyday layers</span></figcaption></figure>
-              <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt=""><figcaption><span>$160</span><span>New season knit</span></figcaption></figure>
-              <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg" alt=""><figcaption><span>$220</span><span>Considered jacket</span></figcaption></figure>
-              <figure><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><figcaption><span>$190</span><span>Quiet statement</span></figcaption></figure>
-            </div>
-            <p class="proposed-product-grid-note">The close gap supports a connected edit when neighboring photographs share framing and background character. It cannot supply that consistency by itself.</p>
-          </div>
-          <p class="muted" style="margin-top: 1rem">This is a proposed layout specimen, not the live WooCommerce grid. Preserve the approved image-link focus ring, card hover/tap feedback, native product data, and merchant-owned images when implementing it. The 8px value is documented as a proposed product-grid token in UI Tokens.</p>
-        </article>
       </section>
       <section class="wrap" id="shell">
         <div class="section-head">
@@ -1218,18 +1696,43 @@
           <article class="card">
             <h3>Header anatomy</h3>
             <div class="shell-compare">
-            <div><p class="eyebrow">Expanded arrangement</p><div class="shell expanded">
-              <div class="shell-top">
-                <button class="hamburger" aria-label="Menu">☰</button
-                ><span class="brand">Alice</span>
-                <div class="search-slot">Search products</div>
-                <div class="shell-links">
-                  <span>Account</span><span>Cart</span>
+              <div>
+                <p class="eyebrow">Expanded arrangement</p>
+                <div class="shell expanded">
+                  <div class="shell-top">
+                    <button class="hamburger" aria-label="Menu">☰</button
+                    ><span class="brand">Alice</span>
+                    <div class="search-slot">Search products</div>
+                    <div class="shell-links">
+                      <span>Account</span><span>Cart</span>
+                    </div>
+                  </div>
+                  <div style="padding: 0.75rem; font-size: 0.75rem">
+                    New arrivals　 Clothing　 Accessories　 Journal
+                  </div>
                 </div>
               </div>
-              <div style="padding: .75rem; font-size: .75rem">New arrivals　 Clothing　 Accessories　 Journal</div>
-            </div></div>
-            <div><p class="eyebrow">Compact arrangement · 320px</p><div class="shell compact"><div class="shell-top"><button class="hamburger" aria-label="Menu">☰</button><span class="brand">Alice</span><div class="search-slot">Search</div><div class="shell-links"><span><img src="../../assets/svg/icons/light/user.svg" alt="Account" /></span><span><img src="../../assets/svg/icons/light/shopping-cart.svg" alt="Cart" /></span></div></div></div></div>
+              <div>
+                <p class="eyebrow">Compact arrangement · 320px</p>
+                <div class="shell compact">
+                  <div class="shell-top">
+                    <button class="hamburger" aria-label="Menu">☰</button
+                    ><span class="brand">Alice</span>
+                    <div class="search-slot">Search</div>
+                    <div class="shell-links">
+                      <span
+                        ><img
+                          src="../../assets/svg/icons/light/user.svg"
+                          alt="Account" /></span
+                      ><span
+                        ><img
+                          src="../../assets/svg/icons/light/shopping-cart.svg"
+                          alt="Cart"
+                      /></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
             <ul>
               <li>
@@ -1308,7 +1811,7 @@
           <a href="08.ui-tokens.md">UI Tokens</a>. Add component tokens only
           when a recurring component role cannot be represented by current
           system tokens. WordPress implementation mappings and exceptions belong
-          in the <a href="09.ui-registry.md">UI Registry</a>.
+          in the <a href="09.ui-implementation-guide.md">UI Implementation Guide</a>.
         </p>
       </section>
     </main>
@@ -1316,7 +1819,7 @@
       <div class="wrap">
         <a href="design-system-reference.html">Design Foundations</a> ·
         <a href="08.ui-tokens.md">UI Tokens</a> ·
-        <a href="09.ui-registry.md">UI Registry</a>
+        <a href="09.ui-implementation-guide.md">UI Implementation Guide</a>
       </div>
     </footer>
   </body>

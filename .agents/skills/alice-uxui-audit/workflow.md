@@ -126,7 +126,7 @@ triage can usually verify).
 
 ### Alice decisions
 
-Use reports as authoritative finding records. Preserve owner manual approvals as history and reassess intended results. Record new findings separately; append accepted trade-offs, rejected hypotheses and recheck evidence to their records. Durable approved decisions remain in the UI Registry. The Project Tracker contains progress and report links only. Create no accepted.tsv database. Do not spawn agents without explicit authorization.
+Use reports as authoritative finding records. Preserve owner manual approvals as history and reassess intended results. Record new findings separately; append accepted trade-offs, rejected hypotheses and recheck evidence to their records. Durable approved decisions belong in Design Foundations, the Component Design System, or UI Tokens; accepted trade-offs and recheck evidence remain in their audit reports. The Project Tracker contains progress and report links only. Create no accepted.tsv database. Do not spawn agents without explicit authorization.
 
 ## 4 · Report
 
