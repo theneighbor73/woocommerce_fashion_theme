@@ -16,12 +16,23 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 <section class="wp-block-group alignfull homepage-section homepage-collection-features">
 	<!-- wp:group {"align":"wide","className":"homepage-section__inner","layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignwide homepage-section__inner">
-		<!-- wp:paragraph {"className":"homepage-eyebrow"} -->
-		<p class="homepage-eyebrow"><?php esc_html_e( 'Find your everyday', 'alice-theme' ); ?></p>
-		<!-- /wp:paragraph -->
-		<!-- wp:heading {"level":2,"className":"homepage-section__title"} -->
-		<h2 class="wp-block-heading homepage-section__title"><?php esc_html_e( 'Explore the collection', 'alice-theme' ); ?></h2>
-		<!-- /wp:heading -->
+		<!-- wp:group {"className":"homepage-section__heading-row","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+		<div class="wp-block-group homepage-section__heading-row">
+			<!-- wp:group {"layout":{"type":"constrained"}} -->
+			<div class="wp-block-group">
+				<!-- wp:paragraph {"className":"homepage-eyebrow"} -->
+				<p class="homepage-eyebrow"><?php esc_html_e( 'Find your everyday', 'alice-theme' ); ?></p>
+				<!-- /wp:paragraph -->
+				<!-- wp:heading {"level":2,"className":"homepage-section__title"} -->
+				<h2 class="wp-block-heading homepage-section__title"><?php esc_html_e( 'Explore the collection', 'alice-theme' ); ?></h2>
+				<!-- /wp:heading -->
+			</div>
+			<!-- /wp:group -->
+			<!-- wp:paragraph {"className":"homepage-section__action"} -->
+			<p class="homepage-section__action"><a href="/shop/"><?php esc_html_e( 'Shop all collections', 'alice-theme' ); ?> →</a></p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
 		<!-- wp:columns {"className":"homepage-collection-grid"} -->
 		<div class="wp-block-columns homepage-collection-grid">
 			<!-- wp:column -->
@@ -56,9 +67,6 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:column -->
 		</div>
 		<!-- /wp:columns -->
-		<!-- wp:paragraph {"className":"homepage-section__action"} -->
-		<p class="homepage-section__action"><a href="/shop/"><?php esc_html_e( 'Shop all collections', 'alice-theme' ); ?> →</a></p>
-		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
 </section>

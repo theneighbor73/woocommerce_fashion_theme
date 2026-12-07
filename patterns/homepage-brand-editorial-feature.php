@@ -15,8 +15,8 @@ $brand_feature_image = esc_url(get_theme_file_uri('/assets/images/homepage-brand
 <section class="wp-block-group alignfull homepage-section homepage-brand-editorial">
 	<!-- wp:group {"align":"wide","className":"homepage-section__inner homepage-brand-editorial__inner","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"center"}} -->
 	<div class="wp-block-group alignwide homepage-section__inner homepage-brand-editorial__inner">
-		<!-- wp:image {"url":"<?php echo $brand_feature_image; ?>","alt":"<?php echo esc_attr__('Model wearing a taupe outfit in warm natural light', 'alice-theme'); ?>","sizeSlug":"large","className":"homepage-brand-editorial__image"} -->
-		<figure class="wp-block-image size-large homepage-brand-editorial__image"><img src="<?php echo $brand_feature_image; ?>" alt="<?php esc_attr_e('Model wearing a taupe outfit in warm natural light', 'alice-theme'); ?>" /></figure>
+		<!-- wp:image {"url":"<?php echo $brand_feature_image; ?>","alt":"<?php echo esc_attr__('Model in a black top seated in natural light', 'alice-theme'); ?>","sizeSlug":"large","className":"homepage-brand-editorial__image"} -->
+		<figure class="wp-block-image size-large homepage-brand-editorial__image"><img src="<?php echo $brand_feature_image; ?>" alt="<?php esc_attr_e('Model in a black top seated in natural light', 'alice-theme'); ?>" /></figure>
 		<!-- /wp:image -->
 		<!-- wp:group {"className":"homepage-brand-editorial__copy","layout":{"type":"constrained"}} -->
 		<div class="wp-block-group homepage-brand-editorial__copy">
