@@ -33,6 +33,6 @@ Reuse existing tokens. Keep any proposed new token in the interim audit until th
 
 ## Closeout
 
-After filing approved decisions, remove the interim audit report and update its Project Tracker entry to **Reviewed**. Keep the tracker entry and status; remove the report itself. Do not change production implementation as part of this documentation closeout.
+After filing approved decisions, remove the interim audit report and update its Project Tracker entry to **Reviewed**. Keep the tracker entry and status; remove the report itself. Review the resulting diff, stage only the files changed for this approved closeout, and commit them with a concise message describing the design-system documentation closeout. Leave unrelated working-tree changes out of the commit. Do not change production implementation as part of this documentation closeout.
 
 Read the Project Tracker, interim audit, UI Implementation Guide, UI Tokens, Design Foundations, and Component Design System as relevant to the accepted decisions. Inspect current implementation sources when verifying an existing rule or example.
