@@ -8,6 +8,16 @@ Use Material 3 to guide visual hierarchy and state styling. Build with the nativ
 - Use template parts for recurring site structure such as the shared header and footer. Compose templates from the same registered patterns when the pattern is the source composition.
 - Keep product, cart, checkout, account, and form behavior native to WordPress or WooCommerce. CSS may refine presentation but must not introduce new business behavior.
 
+## Define the missing details
+
+Start with the [Component Design System](../../../../docs/frontend/component-design-system.html) and [UI Tokens](../../../../docs/frontend/08.ui-tokens.md). Inspect the native control that will provide the behavior. In the existing sprint brief, reference the approved definition and specify only what the new use leaves open:
+
+- **Purpose and parts.** State the shopper action or information the component provides. Identify the label, icon, container, and any supporting text that matter to that use.
+- **Hierarchy and appearance.** Identify the approved variant and token roles for the needed emphasis, shape, and styling. Describe a proposed addition if the existing definition leaves a gap.
+- **States and transitions.** For each relevant supported state that needs a definition, state what triggers it and what the shopper sees. Include how the control communicates the state beyond color when applicable. Preserve the names, roles, and state that the native control exposes.
+
+Raise any proposed change to an approved rule before implementing it. Give the resulting definition to [UI Visual Composition](../../ui-visual-composition/SKILL.md) for placement and to [Alice UX/UI audit](../../alice-uxui-audit/SKILL.md) for rendered verification.
+
 ## Styling and states
 
 - Use project semantic color, type, spacing, shape, and motion tokens. Apply the same visual rules in the frontend and Site Editor where practical.
@@ -18,35 +28,11 @@ Use Material 3 to guide visual hierarchy and state styling. Build with the nativ
 - Keep foreground and surface pairings legible in every state. Do not rely on color alone to convey status, selection, availability, or errors.
 - Respect reduced-motion preferences and do not create interactions that imitate app-only Material components when a native block already provides the needed behavior.
 
-## CSS example: native button block
+## Worked example
 
-Style the block’s existing link and states instead of replacing it with a Material Web element:
+Suppose an in-scope filter panel has an explicit native Apply action. Alice's [Buttons and links](../../../../docs/frontend/component-design-system.html#actions) already defines the primary button's shape, label anatomy, and applicable interaction states. The brief only needs the decision for this panel: “Use Alice’s primary button variant for Apply filters, the panel’s main action. Keep native button behavior.”
 
-```css
-.wp-block-button__link {
-  min-height: var(--control-height-base);
-  padding-left: var(--button-padding-x);
-  padding-right: var(--button-padding-x);
-  border: var(--border-width-thin) solid var(--color-action-primary);
-  border-radius: var(--radius-none);
-  background: var(--color-action-primary);
-  color: var(--color-text-inverse);
-}
-
-.wp-block-button__link:hover,
-.wp-block-button__link:active {
-  background: var(--color-action-primary-hover);
-  border-color: var(--color-action-primary-hover);
-  color: var(--color-action-primary);
-}
-
-.wp-block-button__link:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 3px;
-}
-```
-
-This is a styling pattern only. Keep the block’s native link destination, keyboard operation, and semantics. Apply state selectors only where the project’s component specification calls for them.
+If an in-scope filter option also exposes selection and Alice has yet to define its visual treatment, record that detail separately in the same brief. For example, propose keeping the option label visible beside the native checked indicator when selected and clearing the indicator when the option is deselected. Use the approved roles for both states. This example assumes the installed control exposes the checked state.
 
 ## Pattern composition example
 
