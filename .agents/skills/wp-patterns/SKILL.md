@@ -15,7 +15,7 @@ compatibility: "Targets WordPress 7.0+ (PHP 7.4.0+). Filesystem-based agent with
 - Target WordPress version if it differs from this repo's compatibility contract.
 - Available `theme.json` presets for colors, typography, spacing, layout, and gradients.
 - Asset paths for images/icons, including whether assets are decorative or informational.
-- Verification environment: WordPress Playground, wp-env, local WordPress, or manual Code Editor check.
+- Verification environment: Alice's approved local WordPress storefront. See the [Agent Toolkit](../../../toolkit.md) for access.
 - If updating an existing pattern: current slug, current file path, and whether existing inserted content must remain compatible.
 - For child themes: child theme slug, text domain, and asset root; do not reuse the parent namespace unless explicitly intended.
 
@@ -58,7 +58,7 @@ For pattern-type metadata (starter pages, template patterns, template parts, que
 
 When the request calls for a visually _distinctive_ composition, read `references/visual-composition.md`.
 
-**Done when:** all five design decisions are made and recorded before markup.
+Use the existing sprint record for consequential design decisions.
 
 ### 2) Plan block structure
 
@@ -92,37 +92,15 @@ Use categories and template types from step 1. Read `references/pattern-categori
 
 ### 4) Design quality check
 
-Review against the Design Quality Checklist in `references/anti-patterns.md`. Every item must pass.
-
-**Done when:** every Design Quality Checklist item passes.
+Use [UI Visual Composition](../ui-visual-composition/SKILL.md) for composition decisions and [Alice UX/UI audit](../alice-uxui-audit/SKILL.md) for rendered review.
 
 ### 5) Technical validation
 
-Review against the Technical Validation Checklist in `references/anti-patterns.md`. Every item must pass.
-
-**Done when:** every Technical Validation Checklist item passes.
+Check applicable source conventions for block nesting, registration metadata, presets, escaping, and translation. Use [PHP and HTML Writing](../php-html-writing/SKILL.md) for Alice's conventions.
 
 ## Verification
 
-Test the pattern in a real WordPress environment:
-
-**Using WordPress Playground (recommended):**
-```bash
-npx @wp-playground/cli@latest server --auto-mount
-```
-Mount the theme directory and verify:
-- Pattern appears in inserter under specified categories
-- Pattern inserts without block validation errors
-- Layout renders correctly at desktop and mobile widths
-- Content is editable (text, images, buttons)
-- If `templateLock` is used, locked elements resist editing
-
-For template patterns, verify the Site Editor offers the pattern in the expected template replacement flow. If `Inserter: no` is used, confirm it is hidden from the general inserter but still available where intended.
-
-**Manual check:**
-- Paste block markup into the Code Editor view in WordPress
-- Switch to Visual Editor — blocks should parse without "Attempt Block Recovery" prompts
-- If recovery is needed, the markup has syntax errors
+Use Playwright on Alice's localhost storefront to verify the pattern where it renders. Follow the audit skill for relevant widths, content, and interaction checks. When a pattern has no rendered route, report the limitation and the source checks completed. Authenticated Site Editor checks such as inserter visibility, block recovery, editability, and locking are deferred and remain unverified.
 
 Run the repo's existing lint, build, or test commands if the pattern change touches assets, generated files, or registration code.
 

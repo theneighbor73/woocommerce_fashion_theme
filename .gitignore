@@ -3,3 +3,4 @@ debug.log
 .playwright-mcp
 docs/frontend/audits/logs/
 docs/frontend/audits/screenshots/
+docs/frontend/working-notes

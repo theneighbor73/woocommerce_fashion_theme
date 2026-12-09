@@ -40,4 +40,4 @@ Use a PHP pattern only when needed for a reusable native block composition. Incl
 
 ## Before finishing
 
-Review block validity, editor parity, escaping, sanitization, translation, identifier prefixes, WooCommerce guards, and alignment with the presentation-only boundary. Report applicable existing checks and any manual WordPress editor or browser review needed.
+Review block markup, escaping, sanitization, translation, identifier prefixes, WooCommerce guards, and alignment with the theme's presentation boundary. Run applicable existing checks and use [Alice UX/UI audit](../alice-uxui-audit/SKILL.md) for affected frontend behavior. Record authenticated Site Editor verification as deferred.

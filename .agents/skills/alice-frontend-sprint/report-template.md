@@ -8,13 +8,13 @@ Create this record after clarifying any intent or context that could materially 
 
 ## Direction
 
-For a research-heavy sprint: link supplied references and the few observations that matter; link independent UX or platform evidence where relevant. State the proposed layout, behavior, required content and components, responsive changes, native implementation path, and the checks that will show whether it works. List only unresolved choices requiring owner judgment. Record brief approval and any later change of direction here.
+For a research-heavy sprint, link supplied references, the few observations that matter, and relevant independent UX or platform evidence. State the proposed layout, behavior, required content and components, responsive changes, and native implementation path. Before building, name the browser checks that show what a shopper can see or do. Specify the route, state, and expected outcome where they affect the check. Record choices requiring owner judgment, brief approval, and any later change of direction here.
 
-For a focused refinement: state the verified issue, proposed correction, and affected states. Omit research and sections that add no useful information.
+For a focused refinement, state how to reproduce the issue, the expected outcome, and the nearby behavior to recheck. Use only the sections that help with the issue.
 
 ## Rendered review
 
-Link the localhost routes and the evidence needed to understand consequential findings. Record exact viewport and state for each finding, its customer impact, the fix and recheck result, and any coverage that remains unverified. Keep screenshots or logs only when they help review or reproduce an issue. Site Editor verification remains deferred.
+Link the localhost routes. For a full slice, record the primary shopper goal and what the journey review found. For consequential findings, record reproduction steps, exact viewport and state, what the interface showed, shopper impact or applicable requirement, the correction, and results from replaying the original scenario and checking nearby behavior. Separate observed friction from assumptions about shopper behavior. Keep just enough evidence to review or reproduce the finding. Record unverified states with the reason and report Site Editor verification as deferred.
 
 ## Outcome
 

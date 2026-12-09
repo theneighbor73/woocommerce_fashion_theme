@@ -50,4 +50,4 @@ function alice_theme_get_asset_version( $relative_path ) {
 
 ## Before finishing
 
-Confirm asset paths and dependency order, modification-time versioning and its fallback behavior, and that loading remains within the theme's presentation boundary. Report applicable existing checks and any manual browser/editor review needed.
+Confirm asset paths and dependency order, modification-time versioning and its fallback behavior, and that loading remains within the theme's presentation boundary. Verify affected frontend assets on localhost using the approved tools. Record applicable existing checks and mark authenticated Site Editor behavior unverified.
