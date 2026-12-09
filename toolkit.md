@@ -69,4 +69,4 @@ For routine switching between independent chats, the owner can add `--isolated` 
 
 - **When running in Windows:** Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Get the project owner's approval before each command launched into WSL.
 - **When running in WSL/Linux:** Run Git commands directly in the checked-out repository (for example, `git status --short`, `git diff`, and `git diff --check`).
-- The owner performs final validation and pushes changes to Git manually.
+- After the owner accepts a sprint, the agent commits its accepted implementation and closeout changes as described in the Alice design-system documentation skill. The owner performs final validation and pushes changes to Git manually.

@@ -33,6 +33,6 @@ Reuse existing tokens. Keep any proposed new token in the temporary sprint recor
 
 ## Closeout
 
-After filing accepted decisions, remove the closed sprint record and its dedicated evidence, then update its Project Tracker item to **Reviewed**. Keep unresolved issues linked and open. Review the resulting diff and leave unrelated working-tree changes untouched. The owner performs final Git validation and pushes manually. Do not change production implementation as part of this documentation closeout.
+After filing accepted decisions, remove the closed sprint record and its dedicated evidence, then update its Project Tracker item to **Reviewed**. Keep unresolved issues linked and open. Review the resulting diff and run relevant checks. Stage only the accepted sprint implementation and closeout changes, then commit them as one scoped Git commit; leave unrelated working-tree changes untouched. Report a failed commit instead of treating the sprint as committed. The owner performs final Git validation and pushes manually. Do not change production implementation as part of this documentation closeout.
 
 Read the Project Tracker, temporary sprint record, UI Implementation Guide, UI Tokens, Design Foundations, and Component Design System as relevant to the accepted decisions. Inspect current implementation sources when verifying an existing rule or example.
