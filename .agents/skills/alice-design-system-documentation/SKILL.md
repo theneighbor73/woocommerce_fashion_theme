@@ -5,7 +5,7 @@ description: File owner-accepted Alice frontend sprint decisions into permanent 
 
 # Alice design-system documentation
 
-Use this skill after the owner accepts a rendered sprint result. File only decisions that another slice or future agent will need; leave discussion, rejected options, and transient findings in the temporary sprint record until closeout. Do not treat a brief approval as approval of the rendered result.
+Use this skill after the owner accepts a rendered sprint result. File decisions that another slice or future agent will need, including intentional exceptions limited to one accepted page, section, or component. Leave discussion, rejected options, and transient findings in the temporary sprint record until closeout. Do not treat a brief approval as approval of the rendered result.
 
 ## Writing design-system guidance
 
@@ -13,6 +13,7 @@ These standards apply when adding or revising content in Design Foundations, the
 
 - Organize Component Design System sections around conventional, general component names and principles, not a particular page or use case. Examples include buttons, icon buttons, navigation drawers, and search fields. Use context-specific controls only to clarify how a general component appears in Alice’s UI; present them as illustrations, not separate component definitions or prescriptive implementation mappings.
 - Give each rule an explicit scope. A “Shared visual principles” group applies within the section that contains it; do not imply that a local principle governs other sections or component families.
+- Record an owner-accepted aesthetic exception beside the rule it qualifies. State where it applies, what differs, and why that variation serves the intended aesthetic or shopper experience. Keep its scope as narrow as the accepted result; do not turn a local exception into a new default.
 - Keep shared rules in one appropriate place and have related component sections refer to them. Avoid redundant sections, vague labels, and duplicated guidance.
 - Before moving or revising a rule, compare the accepted implementation with current markup and styles and check relevant permanent guidance. Accepted implementation changes may supersede older decisions. Preserve old guidance only when it remains accurate; if the evidence or approval is unclear, keep the decision in the temporary sprint record and flag the conflict.
 - Visual and interaction guidance in the HTML design-system documents must be illustrated, not left as a wall of text. Use relevant project assets and accurate states, measurements, and alignment; label simulated states. Keep examples responsive, semantic, and consistent with approved tokens. Source lists and other nonvisual reference material do not need a specimen.
@@ -22,8 +23,8 @@ These standards apply when adding or revising content in Design Foundations, the
 
 Use this placement guide when filing lasting decisions across project documents; it is separate from the section-writing standards above:
 
-- **Design Foundations:** universal visual principles and shared design rules.
-- **Component Design System:** component appearance, anatomy, behavior, states, and component-scoped shared principles.
+- **Design Foundations:** universal visual principles, shared design rules, and accepted page- or section-level exceptions beside the applicable rule.
+- **Component Design System:** component appearance, anatomy, behavior, states, component-scoped shared principles, and accepted component variations beside the applicable rule.
 - **UI Tokens:** approved design values and token relationships.
 - **UI Implementation Guide:** verified WordPress/WooCommerce mappings and implementation workarounds. Record existing merchant controls accurately; new customization work is deferred.
 
