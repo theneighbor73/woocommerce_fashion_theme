@@ -2,14 +2,14 @@
 
 Use when asked to audit or review a theme page, pattern, template, or design-system implementation. Review the supplied source or live page within the available environment; do not claim to have tested a WordPress editor or live site that was not provided. For browser audits, use the authorized visible browser on the local Docker site at `http://localhost:8080/`; the AWS site is reserved for owner device checks.
 
-Before reviewing, read the relevant UI Implementation Guide entry, Project Tracker summary and linked audit reports, then the applicable Design Foundations, Component Design System, UI Tokens, and slice-specific references. These Alice documents define the expected result. Material 3 is the design reference, not a reason to override an approved Alice decision.
+Before reviewing, read the relevant UI Implementation Guide entry, Project Tracker summary and active sprint record, then the applicable Design Foundations, Component Design System, UI Tokens, and slice-specific references. These Alice documents define the expected result. Material 3 is optional background guidance, not a reason to override an approved Alice decision.
 
 ## Browser review
 
 - Proactively inspect the affected page or slice at relevant portrait phone, landscape phone, tablet, and desktop sizes. Choose sizes based on the change; for a major responsive slice, cover each affected width class and orientation. Include widths immediately below, at, and above a breakpoint when behavior changes there. Do not require every size for a small, isolated change.
 - Use the project's compact, medium, and expanded classes (`<600px`, `600–839px`, `≥840px`) and responsive checks in [Responsive Layout](layout-and-responsive.md). Check 320px page overflow, short landscape, 200% text zoom, and wide layouts when relevant.
 - At each selected size, observe the initial view and the interactions or states affected by the change. Check content reflow, cramped or uneven spacing, wrapping, overflow, alignment, image cropping, navigation and control behavior, focus, target usability, and reduced-motion behavior where applicable.
-- Record the exact viewport width × height and orientation for each finding. Attach or capture browser evidence when available, and distinguish what was observed from what could not be checked. Record actionable findings with stable IDs and outcomes in the tracked audit report; update only progress and links in the Project Tracker; do not silently treat skipped sizes or states as passes.
+- Record the exact viewport width × height and orientation for consequential findings. Attach browser evidence when useful and distinguish what was observed from what could not be checked. Record actionable findings and outcomes in the active temporary sprint record; keep the Project Tracker to brief progress and links. Do not silently treat skipped sizes or states as passes.
 
 ## Classify findings
 
@@ -22,7 +22,7 @@ Before reviewing, read the relevant UI Implementation Guide entry, Project Track
 
 - Check that project palette and font families are preserved and styles use approved semantic tokens.
 - Review hierarchy, typography, shape, surfaces, borders, and restrained use of elevation and motion against the project UI specification.
-- Check the compact/medium/expanded 4/8/12-column rulers, 320px page overflow, intrinsic reflow, isolated horizontal scrollers, prose measure, and Site Editor parity.
+- Check the compact/medium/expanded 4/8/12-column rulers, 320px page overflow, intrinsic reflow, isolated horizontal scrollers, and prose measure. Site Editor parity is deferred and unverified until authenticated browser access is available.
 - Check 44px touch targets, card-action alignment, section/gap proximity, safe-area use, short-landscape/200% text zoom behavior, and the strict base/sticky/backdrop/pane/toast z-index order.
 - Confirm that a grouping uses one visual boundary mechanism, full-bleed sections keep their inner content on the grid, and no component adds a local density or spatial-token system.
 - Review native block behavior, keyboard access, accessible names, visible focus, state clarity, reduced motion, and WCAG 2.2 AA contrast.
