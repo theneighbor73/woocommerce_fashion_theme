@@ -1,11 +1,11 @@
 ---
 name: alice-art-direction
-description: Shape and critique Alice's visual identity for research-heavy storefront sprints and substantial aesthetic redesigns.
+description: Brief Alice's visual identity for research-heavy storefront sprints; critique its first rendered prototype or audit on explicit owner request.
 ---
 
 # Alice art direction
 
-Use this skill when a sprint needs a new visual direction or a substantial change to how a page feels. Alice is a reusable fashion storefront with a recognizable, restrained editorial identity; make the default presentation distinctive without depending on one merchant's brand. Start with the owner's intended impression, the shopper's task, [Design Foundations](../../../docs/frontend/design-system-reference.html), [UI Tokens](../../../docs/frontend/08.ui-tokens.md), the [Component Design System](../../../docs/frontend/component-design-system.html), and the [Media Asset Inventory](../../../docs/media-assets.md). Follow the [Alice frontend sprint](../alice-frontend-sprint/SKILL.md) clarification and approval rules.
+Use this skill to brief a new visual direction or a substantial change to how a page feels. Run its rendered critique only after the first prototype of a direction it briefed, or when the owner explicitly requests an art-direction audit. Alice is a reusable fashion storefront with a recognizable, restrained editorial identity; make the default presentation distinctive without depending on one merchant's brand. Start with the owner's intended impression, the shopper's task, [Design Foundations](../../../docs/frontend/design-system-reference.html), [UI Tokens](../../../docs/frontend/08.ui-tokens.md), the [Component Design System](../../../docs/frontend/component-design-system.html), and the [Media Asset Inventory](../../../docs/media-assets.md). Follow the [Alice frontend sprint](../alice-frontend-sprint/SKILL.md) clarification and approval rules.
 
 ## Research and choose a direction
 
@@ -16,7 +16,7 @@ Use this skill when a sprint needs a new visual direction or a substantial chang
 
 ## Critique the rendered direction
 
-After implementation, inspect screenshots of the whole affected page at compact, medium, and expanded widths, including transitions between sections. Ask whether the chosen focal idea remains clear, whether the page feels recognizably Alice rather than interchangeable, whether the visual rhythm sustains interest, and whether imagery, copy, and restrained details support the intended feeling. If references informed the brief, compare the rendered result with the relevant principle they illustrated and explain what Alice adopted or still lacks. Name the exact visual relationship behind any weak moment and refine within the approved direction; do not treat a subjective impression as a measured shopper finding. The owner decides whether the result achieves the desired feeling.
+After the first rendered prototype of a direction briefed with this skill, inspect screenshots of the whole affected page at compact, medium, and expanded widths, including transitions between sections. Also run this critique when the owner explicitly asks for it. Ask whether the chosen focal idea remains clear, whether the page feels recognizably Alice rather than interchangeable, whether the visual rhythm sustains interest, and whether imagery, copy, and restrained details support the intended feeling. If references informed the brief, compare the rendered result with the relevant principle they illustrated and explain what Alice adopted or still lacks. Name the exact visual relationship behind any weak moment and refine within the approved direction; do not treat a subjective impression as a measured shopper finding. The owner decides whether the result achieves the desired feeling. Subsequent revisions use targeted checks for the changed area; do not repeat this full critique unless the owner asks or a new direction is briefed and prototyped.
 
 Use [UI Visual Composition](../ui-visual-composition/SKILL.md) to resolve placement, hierarchy, and responsive relationships. Use [Alice UX/UI Audit](../alice-uxui-audit/SKILL.md) and Playwright to verify the rendered behavior and accessibility. Use [Material 3](../material-3/SKILL.md) only when a component definition needs it. Keep research and rejected directions temporary; after acceptance, file lasting design decisions, including approved scoped exceptions, through [Alice design-system documentation](../alice-design-system-documentation/SKILL.md).
 

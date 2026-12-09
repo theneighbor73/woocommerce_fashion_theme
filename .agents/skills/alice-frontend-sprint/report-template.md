@@ -14,7 +14,7 @@ For a focused refinement, state how to reproduce the issue, the expected outcome
 
 ## Rendered review
 
-Link the localhost routes. For a full slice, record the primary shopper goal, what the journey review found, and whether the rendered visual direction achieved its intended focal point and rhythm across widths. For consequential findings, record reproduction steps, exact viewport and state, what the interface showed, shopper impact or applicable requirement, the correction, and results from replaying the original scenario and checking nearby behavior. Separate observed friction from assumptions about shopper behavior. Keep just enough evidence to review or reproduce the finding. Record unverified states with the reason and report Site Editor verification as deferred.
+Link the localhost routes. For a full slice, record the primary shopper goal and what the journey review found. After the first prototype of an art-direction brief, or an owner-requested art-direction audit, record whether the rendered direction achieved its intended focal point and rhythm across widths. For consequential findings, record reproduction steps, exact viewport and state, what the interface showed, shopper impact or applicable requirement, the correction, and results from replaying the original scenario and checking nearby behavior. Separate observed friction from assumptions about shopper behavior. Keep just enough evidence to review or reproduce the finding. Record unverified states with the reason and report Site Editor verification as deferred.
 
 ## Outcome
 
