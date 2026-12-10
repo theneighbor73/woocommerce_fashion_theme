@@ -1,6 +1,6 @@
 # Catalog and product archives — temporary sprint record
 
-**State:** Building direction A; owner approved the brief in chat on 2026-12-10.
+**State:** First draft built and self-reviewed; owner review pending refreshed product listings. Direction A approved on 2026-12-10.
 **Issue:** [#40](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/40), milestone Catalog and product archives.
 **Branch:** `codex/40-catalog-product-archives`.
 **Worktree:** `/home/theneighbor73/.codex/worktrees/40-catalog-product-archives/alice`.
@@ -118,3 +118,39 @@ Research reservation: this temporary record only. Project Tracker and AGENTS.md 
 **Owner approval:** “approve direction A, you can start building.” Owner is updating products independently and will report when ready. Direction A implementation is authorized. Rendered acceptance, permanent-documentation closeout and final merge approval remain future steps.
 
 Implementation reservations published in #40: `templates/archive-product.html`, `assets/css/catalog.css`, `patterns/catalog-filters.php`, `inc/assets.php`, `inc/theme-setup.php`, and this sprint record. Permanent documentation remains unclaimed until closeout. #42 currently claims only its own research brief.
+
+## First draft implementation and rendered review
+
+**Implementation:** Shared `templates/archive-product.html` serves Shop/category/tag routes with the accepted shell classes and product-card presentation. Catalog-only CSS uses existing tokens and the 8px shared card gap. Native stock indicators show unavailable/backordered status; native in-stock text is visually omitted in this catalog. Cards retain native product destinations. The merchant's 10-item page size is unchanged. No product/database/settings edits or custom shopping JavaScript were made.
+
+**Native fallback:** WooCommerce 10.8.1 has no all-width overlay setting. Its mobile drawer left the trigger focused on opening and hid applied selections after closing. Direction A's permitted fallback is used: native filters remain inline at every width, with core Details disclosures for Price and Availability. Applied native chips and Clear filters remain outside those closed disclosures. Scoped CSS resets only the catalog instance's overlay presentation; a guarded HTML-tag presentation filter makes that inline container a named group rather than a dialog. Native WooCommerce owns filtering and navigation.
+
+**Integration corrections and replay:**
+
+- A newly added file-based pattern did not appear through cached theme pattern discovery. Explicit native registration of the two catalog patterns in `inc/theme-setup.php`, with an existing-registration guard, made them available without clearing caches or changing settings.
+- On a page initially loaded with `filter_stock_status=outofstock`, clearing the filter changed the products but left the sorting form's old hidden field intact. Subsequent sorting reapplied the removed filter. Stable scoped Interactivity router regions around the native count/sorting output now refresh the whole native forms. The wrappers require `data-wp-interactive` as well as `data-wp-router-region`; both are present. Replayed filter → clear → sort: the hidden stock field is absent and sorting keeps the cleared state. These regions contain no custom actions or commerce state.
+- A zero-result query initially left count/sorting absent after client navigation recovered. The same stable wrappers now restore them with the grid. Replayed `/shop/?min_price=9999999` → native Clear filters: products, count, and sorting return; the custom translated no-results message disappears.
+- The bundled WooCommerce empty-result pattern's clear link resolved to `http://localhost/shop/`, dropping this environment's port. The catalog uses translated no-results copy pointing shoppers to the visible native filters above, whose clear action preserves the current archive route. No hardcoded recovery URL or copied commerce behavior.
+- The first compact composition inherited WooCommerce's mobile Group stacking and child margins, placing filters on separate rows and pushing the first product row down. Scoped inline-layout resets and removal of the extra main block margin bring the first product images to y=361 at 390px (y=349 at 1440px, y=337 at 768px). Card appearance and global tokens remain intact.
+
+### Shopper checks completed
+
+- Shop, Men, Women, Summer tag, and Shop page two at 320, 390, 599, 600, 768, 839, 840 and 1440 CSS pixels: no page-level horizontal overflow. Compact odd-result lists follow the approved single-column rule; the nine-item Men archive uses three expanded columns. Sparse single results keep a normal expanded card scale.
+- Native pagination gives four products and “Showing 11–14 of 14 results” on page two; browser Back returns to Shop. Native product links reach `/hat/`; the journey stops at product-detail arrival.
+- Price entry uses the native one-second debounce. On `/men/?max_price=18`, the heading stays Men and native results narrow to Shoes, Socks and Sweater. On `/product-tag/summer/?max_price=18`, the heading stays Summer and the result is Blouse. Native Clear filters returns to the same unfiltered category/tag route.
+- Keyboard: focus Availability summary, Enter, Tab to In stock, Space. Native selection applies, the checkbox retains visible solid focus and checked state, applied filters stay visible, and the result count updates. Chip removal targets and breadcrumb/control targets were enlarged where necessary; checkboxes retain associated native labels. Price text fields offer 44px-high editable alternatives to the native range handles.
+- Filter → clear → sort and direct zero-results → clear recovery passed after the corrections above. Price sorting dispatches the selected native query and preserves/clears filter context correctly; actual numeric ordering remains a store-data issue to recheck below.
+- At 320px with the document root text size temporarily doubled to emulate 200% text resize, controls wrap and there is no page overflow. This is text-resize emulation, not a physical-device or browser-zoom certification.
+- Current browser console reports no errors. Product media used in the captured draft loaded. PHP lint on all changed PHP files, `theme.json` syntax, balanced serialized block comments/JSON attributes, and whitespace checks passed. Authenticated Site Editor validation is unverified.
+
+### First prototype art-direction critique
+
+Reviewed whole-page [expanded](catalog-preview/desktop.png), [medium](catalog-preview/medium.png), and [compact](catalog-preview/compact.png) screenshots against direction A. The regular image rhythm and aligned names/prices carry the focal point, while the concise Cormorant heading, Alice neutral surface and quiet utilities retain the theme's restrained identity. The accepted header/footer frame the grid consistently. The first row remains uninterrupted, adopting the regular rhythm seen at Almada and the short category framing seen at Deadly Ponies; no campaign tile or hero was added. The compact spacing correction above makes the shopping-first hierarchy clearer. Existing mismatched/low-resolution product photographs still limit visual coherence and are awaiting owner updates.
+
+Some full-page Chromium screenshots briefly painted hidden header menus even though DOM opacity was zero and visibility hidden. Viewport captures were clean. Recapturing with screenshot animations disabled removed that capture artifact; no shared-header change was made for it.
+
+### Remaining checks and acceptance
+
+The owner is updating products and will signal when ready. Native price ordering is currently not numerically consistent (for example Blue Blazer at 35₫ appears before cheaper products). A read-only comparison with `/wp-json/wc/store/v1/products?orderby=price&order=asc` returns the same ordering outside the theme template. Do not diagnose or repair lookup tables/database/indexes from this theme sprint. Recheck after the owner saves refreshed listings; if it persists, report it as a store-level issue needing separate investigation. Placeholder zero prices/incomplete variations also limit meaningful price, availability, and color/size coverage. No visual color dots are fabricated on unsupported configurations.
+
+A zero-result state was reached through a direct URL rather than forcing an unavailable combination in the UI. Native loading/error feedback, browser history beyond the sampled Back path, reduced-motion emulation, physical devices, other browser engines and authenticated Site Editor are not certified. Permanent documentation closeout and final merge authorization await owner acceptance. The shared preview is restored and released after this review; future review requires remounting this task branch under the published preview procedure.

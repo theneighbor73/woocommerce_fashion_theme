@@ -1,5 +1,6 @@
 /* Catalog composition; card appearance remains in product-cards.css. */
 .site-main--catalog {
+	margin-block-start: 0;
 	padding-block-start: var(--md-sys-space-md);
 }
 
@@ -101,6 +102,21 @@
 .catalog-filters--inline .wc-block-product-filters__overlay-content {
 	padding: 0;
 	overflow: visible;
+}
+
+.catalog-filters--inline {
+	display: flex;
+	max-width: 100%;
+}
+
+/* The native mobile overlay stacks every Group and adds child margins. These
+   disclosures stay inline, so retain their compact wrapping row at all widths. */
+.site-main--catalog .catalog-filters--inline .wc-block-product-filters__overlay-content .catalog-filters__choices {
+	display: flex;
+}
+
+.site-main--catalog .catalog-filters--inline .wc-block-product-filters__overlay-content .catalog-filters__choices > div {
+	margin: 0;
 }
 
 .catalog-filters .wp-block-woocommerce-product-filter-active:not([hidden]) {
