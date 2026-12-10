@@ -70,3 +70,39 @@ For routine switching between independent chats, the owner can add `--isolated` 
 - **When running in Windows:** Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Get the project owner's approval before each command launched into WSL.
 - **When running in WSL/Linux:** Run Git commands directly in the checked-out repository (for example, `git status --short`, `git diff`, and `git diff --check`).
 - After the owner accepts a sprint, the agent commits its accepted implementation and closeout changes as described in the Alice design-system documentation skill. The owner performs final validation and pushes changes to Git manually.
+
+## Previewing a task worktree
+
+Alice's Docker WordPress site normally serves the original checkout on port 8080. Git worktrees isolate files, not the server or database. Reserve the shared preview for one approved review session at a time. Run these commands from WSL, using the local WordPress Compose directory and the absolute task worktree path.
+
+```bash
+cd "$HOME/wp_woocommerce"
+export ALICE_REVIEW_TREE=/absolute/path/to/task-worktree
+git -C "$ALICE_REVIEW_TREE" status --short --branch
+```
+
+Confirm the branch matches the draft and there is no competing preview. With the existing local stack running, temporarily mount that theme read-only in the WordPress web container:
+
+```bash
+docker compose -f docker-compose.yml -f - up -d --no-deps wordpress <<'YAML'
+services:
+  wordpress:
+    volumes:
+      - type: bind
+        source: ${ALICE_REVIEW_TREE:?Set the absolute task worktree path}
+        target: /var/www/html/wp-content/themes/alice
+        read_only: true
+        bind:
+          create_host_path: false
+YAML
+```
+
+Before recording evidence, confirm the mount with `docker inspect "$(docker compose ps -q wordpress)" --format '{{range .Mounts}}{{println .Source .Destination .RW}}{{end}}'`. It must list the task worktree at `/var/www/html/wp-content/themes/alice` with `false` for write access. Open `http://localhost:8080/` and report the branch, commit (and any uncommitted changes), viewport, and checks performed. The database is still shared: use this for read-only storefront checks, not for checkout submissions, settings, Site Editor changes, or WP-CLI. Do not switch another active review.
+
+Restore the original preview before handing off to the next reviewer:
+
+```bash
+docker compose -f docker-compose.yml up -d --no-deps wordpress
+```
+
+Confirm the extra theme mount is gone. Do not stop the shared stack or remove volumes as part of a theme review.

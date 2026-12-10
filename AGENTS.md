@@ -45,6 +45,13 @@ Use [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) for s
 
 Use [Alice design-system documentation](.agents/skills/alice-design-system-documentation/SKILL.md) to transfer owner-accepted decisions from temporary sprint records into permanent guidance. Site Editor checks are deferred because the agent's Linux browser cannot reliably access the owner's authenticated session. Keep native block structure valid; report editor behavior as unverified.
 
+## Parallel implementation
+
+- Keep `dev` for integration and `main` for releases. Start each independent task from the agreed, up-to-date `dev` commit in its own worktree and temporary `agent/<task>` branch. If Codex creates a detached worktree, create the task branch there before editing. Confirm the branch and worktree before starting; keep that task's edits and commits there.
+- Give each agent an explicit area of ownership. Sequence dependent work and coordinate changes to shared files such as global styles, templates, or the tracker. Do not switch branches in another agent's checkout, undo its changes, push directly to `dev` or `main`, or merge without owner approval.
+- Report the branch, commit, checks run, and what still needs owner review. Use the [shared localhost preview procedure](toolkit.md#previewing-a-task-worktree) one task at a time; a screenshot of the original checkout is not evidence for a task branch.
+- After owner approval, integrate one task into `dev` at a time and rerun relevant checks on the combined result. Release `dev` to `main` only after all included work is approved and the combined result is checked.
+
 ## Project skills
 
 Read the applicable authored skill when coding in its area:
