@@ -1,6 +1,6 @@
 # Single post — temporary sprint record
 
-**State:** Brief awaiting owner approval; no frontend implementation.
+**State:** Building approved direction A — Quiet journal.
 **Issue / milestone:** [#42](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/42) / Single post.
 **Branch / worktree:** `codex/42-single-post` / `/home/theneighbor73/.codex/worktrees/42-single-post/alice`.
 
@@ -76,12 +76,12 @@ The reference’s image-led scale informs this alternative; the paired opening i
 
 ### Files and parallel coordination
 
-**Current sole whole-file claim:** this sprint record. Tracker coordination entries and the AGENTS slice-status table take turns. Catalog #40 currently claims its own research record only; its draft PR is #41. Recheck live claims before implementation.
+**Current whole-file claims:** this sprint record, `templates/single.html`, `assets/css/content.css`, `patterns/single-post-discovery.php`, and `patterns/article-further-reading.php`. Published in issue #42 after a fresh check of Catalog #40. Tracker coordination entries and the AGENTS slice-status table take turns. Catalog owns its templates/styles, enqueue/editor setup, and WooCommerce presentation integration; its draft PR is #41. Its active shared-preview claim is respected; Single post is queued after release.
 
-Estimated implementation files, **not yet claimed**: `templates/single.html`, `assets/css/single-post.css`, `patterns/article-further-reading.php` if needed, `inc/assets.php`, `inc/theme-setup.php`; `assets/css/content.css` only if existing single-post defaults require removal. Estimated closeout files: `docs/frontend/component-design-system.html` and `docs/frontend/09.ui-implementation-guide.md`. Shared enqueue/editor-setup and permanent-guidance files also appear in Catalog’s estimates; serialize ownership and defer affected work if Catalog reserves them first. Do not edit its worktree. No `theme.json` or shared product-card changes anticipated.
+Implementation choice: extend existing article presentation in `assets/css/content.css`, already loaded on the frontend and in the editor. No new stylesheet or edits to Catalog-owned enqueue/editor-setup files are needed. Native post data and the two-post query remain dynamic blocks; the discovery pattern resolves only the configured posts-index URL through WordPress. The optional Further Reading pattern provides editable guidance, without fictional story/product URLs or automatic insertion into posts. Estimated closeout files, **not yet claimed**: `docs/frontend/component-design-system.html` and `docs/frontend/09.ui-implementation-guide.md`. Recheck and serialize shared permanent-guidance reservations after owner acceptance. Do not edit Catalog’s worktree. No `theme.json` or shared product-card changes anticipated.
 
 Starter CI is configured for PHP syntax and JSON validation; current `dev` checks passed before parallel work. This research-only PR needs diff/CI checks; it does not represent a built frontend. Reserve the shared preview only when a task draft is ready, verify its mount/branch, and restore it afterward.
 
 ## Approval and outcome
 
-Pending: owner selects direction A or B and approves the corresponding build brief, including the proposal to keep comments deferred and use author-selected contextual links plus a separately labeled native “More stories” list. Initial scope/stage approval does not approve this visual direction or authorize merging. No rendered draft or editor verification has been completed.
+Owner approved in chat: “i approve A — Quiet journal and the proposed build scope. keep comments deferred and proceed with implementation.” This approves the implementation approach and does not authorize merging. Rendered acceptance is pending; Site Editor remains unverified.
