@@ -63,13 +63,13 @@ For routine switching between independent chats, the owner can add `--isolated` 
 - Run existing lint, build, and validation commands when relevant; report which commands ran and their results. The project docs specify PHP lint setup but do not name the other exact commands.
 - Review theme-authored UI against WCAG 2.2 AA and check for styling regressions in native WordPress/WooCommerce controls. Use broad accessibility and WordPress Theme Check passes at meaningful milestones or pre-release.
 - No specific performance measurement tool is mandated. When measuring Core Web Vitals on the controlled reference store, record the host, catalog/media fixture, browser, and active plugins. Label lab measurements provisional when field data is unavailable.
-- CI is deferred; do not assume a CI service or pipeline is available.
+- Starter CI must be configured and verified before parallel implementation begins. Read the [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) for the readiness gate and required checks. GitHub setup is a separate task; report missing CI accurately until it is available.
 
 ## Git and release
 
 - **When running in Windows:** Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Get the project owner's approval before each command launched into WSL.
 - **When running in WSL/Linux:** Run Git commands directly in the checked-out repository (for example, `git status --short`, `git diff`, and `git diff --check`).
-- After the owner accepts a sprint, the agent commits its accepted implementation and closeout changes as described in the Alice design-system documentation skill. The owner performs final validation and pushes changes to Git manually.
+- Follow [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) for reservations, worktrees, commits, pushes, and PRs. Agents commit and push task branches within agreed scope without repeated permission. After owner acceptance, commit and push documentation closeout to the same PR; obtain separate final merge authorization. Preserve working commits with merge commits. Never force-push or push directly to `dev` or `main`.
 
 ## Previewing a task worktree
 

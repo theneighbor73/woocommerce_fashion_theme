@@ -1,6 +1,6 @@
 # Agent Resources
 
-Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify the active slice, then use the [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) workflow. Read only the guidance relevant to the change. Flag missing or conflicting guidance before implementation.
+Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify active sprints and priorities, then use the [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) workflow. Read only the guidance relevant to the change. Flag missing or conflicting guidance before implementation.
 
 ## Project-wide resources
 
@@ -18,7 +18,7 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 - [UI Implementation Guide](docs/frontend/09.ui-implementation-guide.md) — verified WordPress/WooCommerce mappings and integration workarounds; existing merchant controls are recorded there but new customization work is deferred.
 - [Project Tracker](docs/07.project-tracker.md) — current slice and brief progress.
 
-Use the table below as the source of truth for UI slice priority and status. Independent slices may run in parallel when they do not share active work or have unmet dependencies. Update the table as work progresses.
+Use the table below as the source of truth for UI slice priority and status. Owner-selected independent slices may run in parallel after checking dependencies and file reservations. Update the table as work progresses.
 
 | Order | UI slice                         | Status   |
 | ----: | -------------------------------- | -------- |
@@ -45,32 +45,6 @@ Use [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) for s
 
 Use [Alice design-system documentation](.agents/skills/alice-design-system-documentation/SKILL.md) to transfer owner-accepted decisions from temporary sprint records into permanent guidance. Site Editor checks are deferred because the agent's Linux browser cannot reliably access the owner's authenticated session. Keep native block structure valid; report editor behavior as unverified.
 
-## Parallel sprints, CI, and `main` checkpoints
-
-A GitHub **milestone** tracks a major UI slice (Homepage, Shop, Single Product). A GitHub **issue** tracks one sprint within that slice. A **main checkpoint** records the accepted work ready together; it can include sprints from several milestones, even if those milestones are still open.
-
-### 1. Plan and check for overlap
-- When opening a slice, propose its initial sprint breakdown for owner approval. For an owner-requested ad hoc sprint, use the slice the owner names. Ask only if its slice or scope is unclear. Agents may create milestones and issues after scope is agreed, link PRs, and keep progress current.
-- Before opening a new sprint issue or worktree, check the Project Tracker, in-progress issues, and open PRs (including drafts). Compare the intended outcome, affected component, and likely files, including shared templates, styles, and docs.
-- If an active sprint already covers the request, link the request to that issue instead of duplicating the work. If the request is distinct but overlaps a component or files another sprint is changing, note the blocker and defer it. Don’t create its worktree until the blocking change lands in `dev`. Recheck whether the fix is still needed.
-- Independent slices may run in parallel. Respect the slice priorities and actual dependencies and assign one owner to each shared change.
-
-### 2. Implement and open a draft PR
-- Use one worktree and temporary branch per sprint, including ad hoc sprints. Start from the latest committed `dev`. Use a branch such as `agent/42-shop-filters`. Keep revisions for that issue in the same worktree and PR.
-- Follow the existing [Alice frontend sprint skill](.agents/skills/alice-frontend-sprint/SKILL.md): get the owner’s brief approval before research-heavy implementation; use the focused-refinement route for fixes within approved guidance. Don’t duplicate the UI review procedure here.
-- Agents may commit and push their own task branch and open or update a draft PR into `dev`. Link the issue and report what changed, what was checked, and what still needs review. Don’t force-push, edit another agent’s worktree, or push directly to `dev` or `main`.
-
-### 3. Check, review, and integrate into `dev`
-- Run relevant local checks and use GitHub Actions checks when configured. The proposed starter CI checks are PHP syntax, `theme.json` validation, and existing relevant automated tests. Run them on PRs into `dev` and `main`, and after merges. Report missing or failed checks; don’t silently bypass them. No deployment or packaging job is needed for sprint PRs or `main` checkpoints.
-- For visible UI changes, show the owner the rendered sprint before asking to merge into `dev`. Use the shared localhost preview one worktree at a time, following the [preview procedure in toolkit.md](toolkit.md#previewing-a-task-worktree). Name the branch, page, viewport, and shopper behavior to verify. For non-visual changes, report test evidence rather than asking for an unnecessary UI review.
-- After the owner authorizes the merge and checks pass against current `dev`, integrate one sprint at a time. If `dev` moved, recheck the combined result; take material differences back to the owner. Follow the existing closeout process for accepted decisions. Verify the merged result before closing the issue. Close a milestone when the owner accepts the overall slice and each in-scope sprint is accepted or its deferral is recorded.
-
-### 4. Propose a mixed checkpoint into `main`
-- Codex proposes the batch; the owner approves what it contains and when it merges. List the **entire** `dev` → `main` diff by issue or PR, including accepted work from other slices and any changes not linked to an issue. Don’t assume the PR contains only the completed milestone. If any included work is not accepted, hold the checkpoint.
-- Propose one short cross-slice shopper check on the combined result. Example: filter the Shop page on mobile, open a product, then check its gallery. This is a quick integration review, not a repeat of every sprint review.
-- Merge `dev` into `main` only after the owner approves that batch and the required checks are green. Refresh the batch list and get approval again if the contents change. Main is a stable learning checkpoint, not a deployment trigger. No live-store deployment or release ZIP is needed for these checkpoints.
-- Defer WordPress Theme Check and submission packaging until the end of the project. Package for submission only if the owner decides to submit Alice to the WordPress theme directory.
-
 ## Project skills
 
 Read the applicable authored skill when coding in its area:
@@ -81,3 +55,9 @@ Read the applicable authored skill when coding in its area:
 - [WordPress asset versioning and cache busting](.agents/skills/wordpress-asset-versioning-cache-busting/SKILL.md)
 
 Installed WordPress skills under `.agents/skills/` provide technical guidance. Project documentation is authoritative if a skill conflicts with an agreed project decision.
+
+## Agent Git workflow
+
+Read [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) before opening or coordinating a sprint, committing or pushing its work, preparing a PR, or integrating a checkpoint.
+
+Within agreed scope, agents may create issues and milestones, use isolated worktrees, commit and push task branches, and maintain draft PRs without repeated permission. Parallel slices are owner-directed and use whole-file reservations; shared progress edits take turns. The owner reviews the rendered result, then separately authorizes the final PR after documentation closeout and checks. Preserve working commits with merge commits. Never force-push or push directly to `dev` or `main`; each merge needs explicit owner authorization. A `main` checkpoint needs approval of its entire batch.
