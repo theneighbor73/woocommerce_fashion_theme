@@ -9,8 +9,22 @@
 			<!-- wp:post-title {"level":1} /-->
 			<!-- wp:group {"className":"single-post__details","layout":{"type":"flex","flexWrap":"wrap"}} -->
 			<div class="wp-block-group single-post__details">
-				<!-- wp:post-date /-->
-				<!-- wp:post-author-name /-->
+				<!-- wp:group {"className":"single-post__detail","layout":{"type":"default"}} -->
+				<div class="wp-block-group single-post__detail">
+					<!-- wp:paragraph {"className":"single-post__detail-label"} -->
+					<p class="single-post__detail-label">Published</p>
+					<!-- /wp:paragraph -->
+					<!-- wp:post-date /-->
+				</div>
+				<!-- /wp:group -->
+				<!-- wp:group {"className":"single-post__detail","layout":{"type":"default"}} -->
+				<div class="wp-block-group single-post__detail">
+					<!-- wp:paragraph {"className":"single-post__detail-label"} -->
+					<p class="single-post__detail-label">Written by</p>
+					<!-- /wp:paragraph -->
+					<!-- wp:post-author-name /-->
+				</div>
+				<!-- /wp:group -->
 			</div>
 			<!-- /wp:group -->
 		</header>
