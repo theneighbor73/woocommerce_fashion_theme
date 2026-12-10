@@ -1,6 +1,6 @@
 # Single post — temporary sprint record
 
-**State:** Building approved direction A — Quiet journal.
+**State:** Owner review — Quiet journal draft implemented and self-reviewed.
 **Issue / milestone:** [#42](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/42) / Single post.
 **Branch / worktree:** `codex/42-single-post` / `/home/theneighbor73/.codex/worktrees/42-single-post/alice`.
 
@@ -76,7 +76,7 @@ The reference’s image-led scale informs this alternative; the paired opening i
 
 ### Files and parallel coordination
 
-**Current whole-file claims:** this sprint record, `templates/single.html`, `assets/css/content.css`, `patterns/single-post-discovery.php`, and `patterns/article-further-reading.php`. Published in issue #42 after a fresh check of Catalog #40. Tracker coordination entries and the AGENTS slice-status table take turns. Catalog owns its templates/styles, enqueue/editor setup, and WooCommerce presentation integration; its draft PR is #41. Its active shared-preview claim is respected; Single post is queued after release.
+**Current whole-file claims:** this sprint record, `templates/single.html`, `assets/css/content.css`, `patterns/single-post-discovery.php`, `patterns/article-further-reading.php`, and the nine viewport PNGs listed below. Published in issue #42 after a fresh check of Catalog #40. Tracker coordination entries and the AGENTS slice-status table take turns. Catalog owns its templates/styles, enqueue/editor setup, and WooCommerce presentation integration; its draft PR is #41. Single post waited for Catalog’s explicit preview release, completed its own session, restored the original mount, and published release.
 
 Implementation choice: extend existing article presentation in `assets/css/content.css`, already loaded on the frontend and in the editor. No new stylesheet or edits to Catalog-owned enqueue/editor-setup files are needed. Native post data and the two-post query remain dynamic blocks; the discovery pattern resolves only the configured posts-index URL through WordPress. The optional Further Reading pattern provides editable guidance, without fictional story/product URLs or automatic insertion into posts. Estimated closeout files, **not yet claimed**: `docs/frontend/component-design-system.html` and `docs/frontend/09.ui-implementation-guide.md`. Recheck and serialize shared permanent-guidance reservations after owner acceptance. Do not edit Catalog’s worktree. No `theme.json` or shared product-card changes anticipated.
 
@@ -85,3 +85,43 @@ Starter CI is configured for PHP syntax and JSON validation; current `dev` check
 ## Approval and outcome
 
 Owner approved in chat: “i approve A — Quiet journal and the proposed build scope. keep comments deferred and proceed with implementation.” This approves the implementation approach and does not authorize merging. Rendered acceptance is pending; Site Editor remains unverified.
+
+## Rendered review
+
+**Draft:** [PR #43](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/43). Preview used `codex/42-single-post` at `d0d2ab8` plus the heading/prose ruler correction subsequently committed with this review record. Docker inspection confirmed this worktree mounted read-only at the theme path. After checks, the documented original preview was restored and inspection confirmed the task mount was removed. Catalog then reclaimed localhost for an explicit owner live review, as published in #40. Screenshots show the Single post task draft; do not switch Catalog’s active preview to reproduce them without coordinating its release.
+
+**Environment:** localhost WordPress runtime reports 7.2 in frontend asset URLs, WooCommerce 10.8.1, isolated Playwright Chromium 141.0.7390.37. The native exclusion property was also checked against the WordPress 7.1 source, consistent with the project minimum. No authenticated editor, WP-CLI, product/post content, or database changes. Existing owner-managed public content supplied the fixtures.
+
+### Shopper journey and responsive checks
+
+- Keyboard entry from the homepage story title opened `/me-and-tom/`. From the article, Tab moved from the first story image to its title with a visible 2px focus outline. Enter opened `/how-to-take-care-of-your-shiba-inu/`; Back returned to the article. “All stories” opened the configured `/blog/` route and Back returned. Image-link focus is not clipped by its figure.
+- `/me-and-tom/` passed reflow and heading/paragraph alignment at 320, 390, 599, 600, 768, 839, 840, and 1440 CSS px. Prose and title cap at the same approved 68ch measure; featured media caps independently at 1120px. At 1440px, heading and paragraph left edges both measured approximately 314px. More-stories cards stack when space is limited and form two columns when the native grid fits them.
+- Seven real articles were checked at 390 and 1440px: the three homepage stories; `/non-unde-consequatur-maiores-et-et-beatae/` (no featured image, lists, short text); `/at-quis-risus-sed-vulputate-eget-magna-fermentum/` (headings, lists, quote); `/sed-doloribus-excepturi-inventore/` (legacy prose, lists, links); and `/sagittis-purus-sit-amet-volutpat-consequat/` (quote and native post/archive lists). Each had one main H1, no page overflow, no self-recommendation, successfully decoded main images, and no comments region. The no-image article reserved no empty media frame; header-to-body spacing remained 32px compact / 48px expanded.
+- Existing linked text met the 44px target-height rule, remained underlined, and retained the primary text color. The five links in the legacy prose fixture measured 67–286px wide and 44px high. External placeholder destinations were not followed. Native button/file-button color treatments are excluded from the article text-link override.
+- At 390 and 1440px, a 200% root-font-size emulation produced 32px reading text without page or main overflow. Reduced-motion emulation reported no featured-image transition. These checks are browser emulations, not physical-device or browser-UI zoom verification.
+- Temporary DOM-only probes tested a long title with an unbroken word, wide/full body media, and one/zero onward cards. No overflow appeared; expanded wide/full media measured 1120/1360px. With zero card nodes the story section hid and “All stories” stayed available. These are layout probes, not saved-content tests or a real zero-other-post query fixture; every probe was discarded by reload.
+- During the keyboard journey, no failed theme, font, or upload/image responses were observed. Actual reading/body, canvas, and metadata colors were `#222222`, `#F9F8F6`, and `#666666`. No field performance or broad WCAG conformance claim is made.
+
+### First-prototype art-direction critique and correction
+
+The opening pairs Alice’s restrained serif title and quiet metadata with uncropped supplied photography. On expanded screens, the photograph widens beyond the reading column; on compact screens the sequence stays continuous and left-aligned. Paragraph/headline rhythm sustains the reading task, and the two story previews arrive after the article without shopping controls or a promotional surface. This carries the reference’s independent media/prose scale and contextual-link principle through Alice’s existing type, palette, and card rules. This is an aesthetic assessment for owner review, not measured reader preference.
+
+One verified weakness appeared at 1440px: applying a `ch` maximum separately to differently sized headings shifted their left edge away from paragraphs. The correction resolves reading width on the body-sized content parent and retains native wide/full breakouts against the main container. All eight widths were replayed and heading/paragraph alignment passed. No design-rule exception or direction change was required.
+
+Full-page Chromium screenshots intermittently painted hidden header menus or omitted already-decoded offscreen images. DOM visibility checks and actual viewport captures showed the expected hidden menus and visible images. Final evidence therefore uses unedited viewport captures at the opening, reading column, and onward section; artifact-prone full-page captures are not retained. The whole article and transitions were inspected during review; no shared-header changes were made for capture artifacts.
+
+### Review evidence
+
+All captures use `/me-and-tom/` at a 1000px viewport height. These nine temporary evidence files are reserved by #42 and remain only while owner review is active.
+
+| Width | Opening | Reading column | Onward stories |
+| --- | --- | --- | --- |
+| 390 | [Opening](2026-12-10-single-post/390.png) | [Reading](2026-12-10-single-post/390-reading.png) | [Stories](2026-12-10-single-post/390-stories.png) |
+| 768 | [Opening](2026-12-10-single-post/768.png) | [Reading](2026-12-10-single-post/768-reading.png) | [Stories](2026-12-10-single-post/768-stories.png) |
+| 1440 | [Opening](2026-12-10-single-post/1440.png) | [Reading](2026-12-10-single-post/1440-reading.png) | [Stories](2026-12-10-single-post/1440-stories.png) |
+
+**Source checks:** PHP syntax for both new patterns, serialized block-comment nesting/JSON for the single template and patterns, consumed-token definitions, and diff whitespace checks pass. The markup check caught and corrected two missing heading closing comments before rendered review. CI runs PHP syntax and `theme.json` validation on the PR.
+
+**Unverified / deferred:** authenticated Site Editor inserter/recovery/customization behavior; physical devices and other browser engines; actual stored galleries/embeds/wide-media fixtures; a real zero/one-other-post query; saved insertion of the Further Reading pattern. Existing posts contain no editorially relevant product links to exercise, so product-link destination review awaits author-supplied content. The optional pattern is available as native editable composition and does not insert placeholder links into existing posts. Comments remain deferred as approved.
+
+**Next:** owner reviews the draft’s title/metadata hierarchy, reading rhythm, photo scale, and onward-story emphasis. After rendered acceptance, reserve permanent guidance files, file lasting decisions, remove temporary evidence, and seek separate final merge authorization after closeout/checks. Keep #42 and its reservations active until verified integration.

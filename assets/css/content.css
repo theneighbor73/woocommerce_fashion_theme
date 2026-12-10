@@ -123,8 +123,12 @@
 }
 
 /* Single articles keep reading measure independent of the media ruler. */
+.site-main--single {
+  container-type: inline-size;
+}
+
 .single-post__header,
-.single-post__content > :where(:not(.alignwide):not(.alignfull)) {
+.single-post__content {
   max-width: var(--md-sys-layout-measure-prose);
   margin-inline: auto;
 }
@@ -179,6 +183,24 @@
 
 .single-post__content > :first-child {
   margin-block-start: 0;
+}
+
+/* Resolve the reading measure on the body-sized parent, not on each heading. */
+.single-post__content > :where(:not(.alignwide):not(.alignfull)) {
+  max-width: 100%;
+}
+
+/* The main container supplies cqw, avoiding viewport-scrollbar overflow. */
+.single-post__content > .alignwide {
+  width: min(100cqw, var(--md-sys-layout-media-section-max));
+  max-width: none;
+  margin-inline: calc((100% - min(100cqw, var(--md-sys-layout-media-section-max))) / 2);
+}
+
+.single-post__content > .alignfull {
+  width: 100cqw;
+  max-width: none;
+  margin-inline: calc((100% - 100cqw) / 2);
 }
 
 .single-post__content > :where(h2, h3, h4, h5, h6) {
