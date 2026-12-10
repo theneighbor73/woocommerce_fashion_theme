@@ -12,6 +12,7 @@
 <div class="wp-block-group article-further-reading">
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading"><?php esc_html_e( 'Further reading', 'alice-theme' ); ?></h2>
+	<!-- /wp:heading -->
 	<!-- wp:paragraph -->
 	<p><?php esc_html_e( 'Add a related story link and a short note about why it belongs with this article.', 'alice-theme' ); ?></p>
 	<!-- /wp:paragraph -->

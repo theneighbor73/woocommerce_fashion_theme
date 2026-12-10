@@ -14,6 +14,7 @@
 	<section class="wp-block-group single-post-discovery__stories">
 		<!-- wp:heading -->
 		<h2 class="wp-block-heading"><?php esc_html_e( 'More stories', 'alice-theme' ); ?></h2>
+		<!-- /wp:heading -->
 		<!-- wp:query {"query":{"perPage":2,"pages":1,"offset":0,"postType":"post","order":"desc","orderBy":"date","sticky":"ignore","inherit":false,"excludeCurrent":true}} -->
 		<div class="wp-block-query">
 			<!-- wp:post-template {"className":"alice-scroll-card-list","layout":{"type":"grid","columnCount":2}} -->
