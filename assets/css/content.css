@@ -206,7 +206,7 @@
   overflow-wrap: anywhere;
 }
 
-.single-post__content :where(a),
+.single-post__content :where(a:not(.wp-element-button):not(.wp-block-file__button)),
 .single-post-discovery__all a {
   color: var(--md-sys-color-primary);
   text-decoration: underline;
