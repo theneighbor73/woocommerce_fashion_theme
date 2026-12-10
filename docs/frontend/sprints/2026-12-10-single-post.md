@@ -132,4 +132,12 @@ Material 3's native-component guidance asks teams to define a component's purpos
 
 Rendered content-state findings: the owner-uploaded featured image appears at the article opening; the existing no-feature-image post `/non-unde-consequatur-maiores-et-et-beatae/` still omits the figure entirely. The new article's native discovery query renders two other stories and the configured `/blog/` archive link. Keyboard focus on the discovery links remains visible with a 2px outline and 3px offset. Existing zero/one-card layout checks remain DOM probes, not saved-query fixtures.
 
+### Owner follow-up — inline text-link feedback — 2026-12-11
+
+The owner pointed out that the inline “browse the current collection” link has no visible hover or pressed feedback. On the rendered article, default, hover, and pressed computed styles were identical (`#111`, transparent background, underline, normal weight, no transform). Keyboard focus does show the global 2px outline. The exact link was activated only with its navigation canceled in the temporary browser probe.
+
+The Component Design System calls text links low-emphasis navigation and shows default/hover/focus/pressed variants for buttons, but not text links. Its interaction foundation says pointer hover *may* add a cue, so the absence of a hover effect is currently permitted; it does not define a pressed appearance for inline links. The implementation therefore follows the written allowance, while the owner’s expectation was not captured as a link-specific decision. The earlier audit checked story-image focus and activation but missed hover and pressed feedback on the inline body link.
+
+Updated the UX/UI audit skill to inventory every in-scope link/control and check default, hover, active/pressed, keyboard focus, and distinct touch feedback against Alice’s component guidance. An absent or optional state must now be reported as an unresolved design decision, not treated as complete; new styling still needs owner approval when it changes an approved rule. This process update does not decide the missing text-link visual treatment.
+
 **Next:** owner re-reviews the labeled article metadata and updated audit guidance alongside title hierarchy, reading rhythm, photo scale, and onward-story emphasis. After rendered acceptance, reserve permanent guidance files, file lasting decisions, remove temporary evidence, and seek separate final merge authorization after closeout/checks. Keep #42 and its reservations active until verified integration.
