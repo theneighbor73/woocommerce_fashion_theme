@@ -257,7 +257,6 @@
 
 .single-post-discovery .wp-block-post-featured-image {
   margin: 0 0 var(--md-sys-space-alice-compact);
-  overflow: hidden;
 }
 
 .single-post-discovery .wp-block-post-featured-image a {
