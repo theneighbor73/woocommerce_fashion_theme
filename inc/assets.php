@@ -92,6 +92,15 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/product-cards.css' )
 	);
 
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		wp_enqueue_style(
+			'alice-theme-catalog',
+			get_theme_file_uri( '/assets/css/catalog.css' ),
+			array( 'alice-theme-product-cards' ),
+			alice_theme_get_asset_version( 'assets/css/catalog.css' )
+		);
+	}
+
 	if ( is_front_page() ) {
 		wp_enqueue_style(
 			'alice-theme-front-page',

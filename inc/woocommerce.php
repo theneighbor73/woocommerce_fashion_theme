@@ -27,6 +27,60 @@ function alice_theme_woocommerce_admin_notice() {
 add_action( 'admin_notices', 'alice_theme_woocommerce_admin_notice' );
 
 /**
+ * Keep the catalog's inline native filters a named group rather than a dialog.
+ *
+ * Only presentation semantics change; WooCommerce owns filter state and queries.
+ *
+ * @param string $block_content Rendered native filter markup.
+ * @param array  $block         Parsed block attributes.
+ * @return string
+ */
+function alice_theme_inline_catalog_filter_semantics( $block_content, $block ) {
+	$classes = $block['attrs']['className'] ?? '';
+	if ( ! in_array( 'catalog-filters--inline', explode( ' ', $classes ), true ) ) {
+		return $block_content;
+	}
+
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+	while ( $tags->next_tag() ) {
+		if ( $tags->has_class( 'wc-block-product-filters__overlay-dialog' ) ) {
+			$tags->set_attribute( 'role', 'group' );
+			$tags->remove_attribute( 'aria-modal' );
+			break;
+		}
+	}
+
+	return $tags->get_updated_html();
+}
+add_filter( 'render_block_woocommerce/product-filters', 'alice_theme_inline_catalog_filter_semantics', 10, 2 );
+
+/**
+ * Refresh native toolbar forms and empty states during archive filter navigation.
+ *
+ * WC 10.8's sorting form is not a router region. Without this presentation
+ * boundary its hidden inputs retain filters from the initial page request.
+ * Stable wrappers also let controls return after a zero-result response.
+ *
+ * @param string $block_content Rendered native toolbar block.
+ * @param array  $block         Parsed block data.
+ * @return string
+ */
+function alice_theme_catalog_toolbar_region( $block_content, $block ) {
+	$regions = array(
+		'woocommerce/catalog-sorting'       => 'catalog-sorting',
+		'woocommerce/product-results-count' => 'catalog-results-count',
+	);
+	$marker = $regions[ $block['blockName'] ?? '' ] ?? '';
+	if ( '' === $marker || ! in_array( $marker, explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $block_content;
+	}
+
+	return '<div class="catalog-toolbar__control" data-wp-interactive="alice-theme/catalog-toolbar" data-wp-router-region="alice-theme-' . esc_attr( $marker ) . '">' . $block_content . '</div>';
+}
+add_filter( 'render_block_woocommerce/catalog-sorting', 'alice_theme_catalog_toolbar_region', 10, 2 );
+add_filter( 'render_block_woocommerce/product-results-count', 'alice_theme_catalog_toolbar_region', 10, 2 );
+
+/**
  * Get a merchant-configured WooCommerce visual color for a global attribute term.
  *
  * @param string $taxonomy Global product attribute taxonomy.

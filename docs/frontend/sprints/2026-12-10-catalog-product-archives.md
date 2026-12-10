@@ -1,6 +1,6 @@
 # Catalog and product archives — temporary sprint record
 
-**State:** Brief awaiting owner direction approval; no frontend implementation yet.
+**State:** Building direction A; owner approved the brief in chat on 2026-12-10.
 **Issue:** [#40](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/40), milestone Catalog and product archives.
 **Branch:** `codex/40-catalog-product-archives`.
 **Worktree:** `/home/theneighbor73/.codex/worktrees/40-catalog-product-archives/alice`.
@@ -115,4 +115,6 @@ Site Editor, physical-device and cross-browser verification are deferred/unverif
 
 Research reservation: this temporary record only. Project Tracker and AGENTS.md status entries are serialized coordination updates. Estimated future files: `templates/archive-product.html`, optional `templates/taxonomy-product_cat.html` / `templates/taxonomy-product_tag.html`, `assets/css/catalog.css`, `inc/assets.php`, `inc/theme-setup.php`, and closeout sections in `docs/frontend/component-design-system.html` and `docs/frontend/09.ui-implementation-guide.md`. These future files are not claimed yet; recheck and publish whole-file reservations after direction approval and before edits. Shared enqueue and documentation files must take turns with any parallel slice. No product-card files or shared token files are claimed.
 
-**Owner decision pending:** A or B, or requested adjustments. Implementation has not begun. Rendered acceptance, permanent-documentation closeout and final merge approval remain future steps.
+**Owner approval:** “approve direction A, you can start building.” Owner is updating products independently and will report when ready. Direction A implementation is authorized. Rendered acceptance, permanent-documentation closeout and final merge approval remain future steps.
+
+Implementation reservations published in #40: `templates/archive-product.html`, `assets/css/catalog.css`, `patterns/catalog-filters.php`, `inc/assets.php`, `inc/theme-setup.php`, and this sprint record. Permanent documentation remains unclaimed until closeout. #42 currently claims only its own research brief.

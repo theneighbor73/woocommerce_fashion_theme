@@ -26,7 +26,7 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |     2 | Foundational WordPress templates | Reviewed |
 |     3 | Homepage — full front page       | Reviewed |
 |     4 | Shared product card presentation | Reviewed |
-|     5 | Catalog and product archives     | Planned  |
+|     5 | Catalog and product archives     | Building |
 |     6 | Product detail                   | Deferred |
 |     7 | Product search                   | Deferred |
 |     8 | Cart                             | Deferred |
