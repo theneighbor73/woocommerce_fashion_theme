@@ -5,15 +5,12 @@ This document lists tools and capabilities approved for use throughout the proje
 - If an approved tool or capability fails, is unavailable, or returns an access error, report the tool and error to the owner so its setup or access can be resolved. Do not silently work around the failure by using a restricted path or an unapproved substitute.
 - Use the command instructions below for the environment where the agent is running. Commands run directly in WSL do not need a `wsl.exe` bridge. If an operation must be launched from Windows into Ubuntu WSL, get the project owner's approval before each run.
 
-## Browser research and design prototypes
+## Browser research
 
-- Use the side tab to browse our site and reference sites, interact with the frontend, and inspect responsive layouts at compact, medium, and expanded widths.
+- Use the side tab or Playwright MCP to inspect public reference sites at compact, medium, and expanded widths. Playwright reference-site inspection is read-only; do not sign in or change data on those sites. Use the local site and the live-site browser rules below for Alice frontend checks.
 - Treat reference-site observations as research evidence, not Alice specifications. If no inspiration URLs are provided, research current UX conventions and relevant examples online; include links, concise findings, and why a pattern may suit Alice.
 - Figma subscription or Figma MCP is not required or assumed available.
-- Create directional sketches as lightweight HTML/CSS prototypes, wireframes, or diagrams. Use JavaScript only when needed to demonstrate a visual interaction. Use placeholder content or project-owner-provided assets from `/assets` only.
-- Save review-only artifacts under `proposal-pg/<slice>/`, separating Phase 2 sketches by option and Phase 4 proposals from sketches. Do not treat proposal files as production theme code.
-- No packaging exclusion for `proposal-pg/` is currently configured. Any future theme packaging process must explicitly exclude it.
-- Keep proposal artifacts review-only and outside production theme code.
+- The localhost storefront is the working visual draft. Keep research and implementation evidence in the active temporary sprint record only while it supports an unresolved choice or finding.
 
 ## Project media and icon assets
 
@@ -25,15 +22,15 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 ## Live-site browser inspection
 
 - Use the local Docker WordPress site at `http://localhost:8080/` for live frontend checks. Use Playwright MCP for quick localhost testing, including UX/UI review, layout and responsive checks, and interaction states. The AWS-hosted site is for the owner's own remote/device checks; agent audits do not need to visit it.
-- Reserve taking over the authorized browser for debugging that needs direct DevTools or browser interaction, authenticated Site Editor access, device/browser emulation controls, or final rendered frontend testing of a completed UI slice. Review major completed UI slices by default; review small changes only when requested.
+- Reserve taking over the authorized browser for debugging that needs direct DevTools or browser interaction, device/browser emulation controls, or final rendered frontend testing of a completed UI slice. Review major completed UI slices by default; review small changes when the risk warrants it or the owner requests it. Authenticated Site Editor access is currently unavailable to the agent.
 - When browser takeover is needed, use DevTools details such as network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
-- Playwright MCP is approved for localhost audits with an isolated, visible Chromium-based browser session. The Windows Codex server uses @playwright/mcp@0.0.86 through npx.cmd; Node.js 20+ is required. Track Markdown reports in `docs/frontend/audits/`, screenshots in `docs/frontend/audits/screenshots/`, and raw measurement/verification logs in `docs/frontend/audits/logs/`, grouped by report. Keep browser profiles/auth state out of Git. Use the Alice UX/UI audit skill for review procedures.
+- Playwright MCP is approved for localhost frontend inspection with an isolated, visible Chromium-based browser session. The Windows Codex server uses @playwright/mcp@0.0.86 through npx.cmd; Node.js 20+ is required. Store only evidence needed for active decisions with the temporary record under `docs/frontend/sprints/`; remove it after closeout. Keep browser profiles/auth state out of Git. Use the Alice UX/UI audit skill for proportionate rendered review.
 - In WSL, the separate Codex MCP configuration uses `npx -y @playwright/mcp@0.0.86` with `--executable-path /home/theneighbor73/.cache/ms-playwright/chromium-1194/chrome-linux/chrome`. Its `LD_LIBRARY_PATH` points to `/home/theneighbor73/.local/share/playwright-linux-libs/usr/lib/x86_64-linux-gnu` for user-installed Chromium dependencies. Check `codex mcp list` in the same environment as the chat. A listed server confirms registration, not that its browser can launch; verify by calling `browser_navigate` on `http://localhost:8080/`. The default MCP browser launch seeks Google Chrome at `/opt/google/chrome/chrome`, which is absent in this WSL environment. Keep the executable path current if the Playwright browser revision changes.
 - Agents should find the `playwright` MCP tools in the chat's available tools and call them directly for navigation, resizing, snapshots, interaction and DOM checks. If the tools are absent from that chat, inspect the WSL `codex mcp list` entry and start a new chat in the same environment so the tool catalog can refresh. Do not claim an audit passed from registration alone. If browser launch fails, report the exact MCP error and use the configured executable path above; do not switch to TinyFish for localhost testing.
-- If a WSL chat has no Playwright tools, or its registered server cannot launch because another chat holds the shared browser profile, use the approved local MCP bridge at `.agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py`. It starts the same pinned server with `--isolated`, giving the call its own in-memory browser profile, then sends MCP `initialize`, `notifications/initialized`, and `tools/call`. Run from the theme root, for example: `python3 .agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py --actions '[{"name":"browser_navigate","arguments":{"url":"http://localhost:8080/"}}]'`. Pass several action objects in the same JSON array to keep one browser session for navigation, resizing, DOM evaluation and screenshots. Use `--output-dir` for temporary MCP artifacts; move audit evidence into the tracked audit folders above. A successful call returns the page URL/title and `isError` is absent. The bridge exits nonzero on an MCP error. This fallback works within the current chat without closing another session's browser.
+- If a WSL chat has no Playwright tools, or its registered server cannot launch because another chat holds the shared browser profile, use the approved local MCP bridge at `.agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py`. It starts the same pinned server with `--isolated`, giving the call its own in-memory browser profile, then sends MCP `initialize`, `notifications/initialized`, and `tools/call`. Run from the theme root, for example: `python3 .agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py --actions '[{"name":"browser_navigate","arguments":{"url":"http://localhost:8080/"}}]'`. Pass several action objects in the same JSON array to keep one browser session for navigation, resizing, DOM evaluation and screenshots. Use `--output-dir` for temporary MCP artifacts; keep only evidence needed in the active sprint record. A successful call returns the page URL/title and `isError` is absent. The bridge exits nonzero on an MCP error. This fallback works within the current chat without closing another session's browser.
 
 - Do not use TinyFish for live-site verification.
-- The owner performs Site Editor usability, visual, and end-to-end review and gives final approval. The agent may provide manual review steps for WordPress behavior that cannot be verified by code checks.
+- Authenticated Site Editor verification is deferred because the agent's Linux browser cannot reliably share the owner's logged-in Chrome session. Keep native block structure valid and label editor behavior unverified. The owner reviews rendered frontend drafts and gives final approval.
 - For checkout review, use a non-production payment gateway; do not run test purchases through a production gateway.
 
 ### Playwright profile contention across chats
@@ -66,10 +63,46 @@ For routine switching between independent chats, the owner can add `--isolated` 
 - Run existing lint, build, and validation commands when relevant; report which commands ran and their results. The project docs specify PHP lint setup but do not name the other exact commands.
 - Review theme-authored UI against WCAG 2.2 AA and check for styling regressions in native WordPress/WooCommerce controls. Use broad accessibility and WordPress Theme Check passes at meaningful milestones or pre-release.
 - No specific performance measurement tool is mandated. When measuring Core Web Vitals on the controlled reference store, record the host, catalog/media fixture, browser, and active plugins. Label lab measurements provisional when field data is unavailable.
-- CI is deferred; do not assume a CI service or pipeline is available.
+- Starter CI must be configured and verified before parallel implementation begins. Read the [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) for the readiness gate and required checks. GitHub setup is a separate task; report missing CI accurately until it is available.
 
 ## Git and release
 
 - **When running in Windows:** Run Git checks inside WSL by invoking `wsl.exe`; do not run them from the Windows shell. Use `GIT_DIR` in the root `.env.local` as the source of truth for the repository location, translating its Windows UNC path to the corresponding WSL path when building the command. Get the project owner's approval before each command launched into WSL.
 - **When running in WSL/Linux:** Run Git commands directly in the checked-out repository (for example, `git status --short`, `git diff`, and `git diff --check`).
-- The owner performs final validation and pushes changes to Git manually.
+- Follow [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) for reservations, worktrees, commits, pushes, and PRs. Agents commit and push task branches within agreed scope without repeated permission. After owner acceptance, commit and push documentation closeout to the same PR; obtain separate final merge authorization. Preserve working commits with merge commits. Never force-push or push directly to `dev` or `main`.
+
+## Previewing a task worktree
+
+Alice's Docker WordPress site normally serves the original checkout on port 8080. Git worktrees isolate files, not the server or database. Reserve the shared preview for one approved review session at a time. Run these commands from WSL, using the local WordPress Compose directory and the absolute task worktree path.
+
+```bash
+cd "$HOME/wp_woocommerce"
+export ALICE_REVIEW_TREE=/absolute/path/to/task-worktree
+git -C "$ALICE_REVIEW_TREE" status --short --branch
+```
+
+Confirm the branch matches the draft and there is no competing preview. With the existing local stack running, temporarily mount that theme read-only in the WordPress web container:
+
+```bash
+docker compose -f docker-compose.yml -f - up -d --no-deps wordpress <<'YAML'
+services:
+  wordpress:
+    volumes:
+      - type: bind
+        source: ${ALICE_REVIEW_TREE:?Set the absolute task worktree path}
+        target: /var/www/html/wp-content/themes/alice
+        read_only: true
+        bind:
+          create_host_path: false
+YAML
+```
+
+Before recording evidence, confirm the mount with `docker inspect "$(docker compose ps -q wordpress)" --format '{{range .Mounts}}{{println .Source .Destination .RW}}{{end}}'`. It must list the task worktree at `/var/www/html/wp-content/themes/alice` with `false` for write access. Open `http://localhost:8080/` and report the branch, commit (and any uncommitted changes), viewport, and checks performed. The database is still shared: use this for read-only storefront checks, not for checkout submissions, settings, Site Editor changes, or WP-CLI. Do not switch another active review.
+
+Restore the original preview before handing off to the next reviewer:
+
+```bash
+docker compose -f docker-compose.yml up -d --no-deps wordpress
+```
+
+Confirm the extra theme mount is gone. Do not stop the shared stack or remove volumes as part of a theme review.

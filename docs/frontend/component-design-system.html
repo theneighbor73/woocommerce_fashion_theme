@@ -416,7 +416,7 @@
       .product-info {
         display: grid;
         gap: 0;
-        padding: 0.5rem 0 0.75rem;
+        padding: 0.75rem 0 0.75rem;
       }
       .product-name {
         margin: 0;
@@ -427,7 +427,8 @@
       .product-name a {
         display: inline-flex;
         min-height: 44px;
-        align-items: center;
+        align-items: flex-start;
+        padding-block: 0.5rem;
         color: inherit;
         text-decoration: none;
       }
@@ -485,11 +486,12 @@
       .product-grid-specimen figcaption {
         display: grid;
         gap: 0;
-        padding: 0.5rem 0 0.75rem;
+        padding: 0.75rem 0 0.75rem;
         text-align: left;
       }
       .product-grid-specimen figcaption span:first-child {
         min-height: 44px;
+        padding-block: 0.5rem;
         color: var(--strong);
         font: 500 1rem/1.5 var(--sans);
       }
@@ -514,10 +516,12 @@
         object-fit: cover;
       }
       .shared-card-copy {
-        padding-top: 0.5rem;
+        padding-top: 0.75rem;
       }
       .shared-card-title {
         margin: 0;
+        min-height: 44px;
+        padding-block: 0.5rem;
         font: 500 1rem/1.5 var(--sans);
       }
       .shared-card-meta {
@@ -633,7 +637,24 @@
         aspect-ratio: 3 / 2;
         background: linear-gradient(145deg, #d8d2ca, #8d877f);
         inline-size: 100%;
+        margin-bottom: 0.75rem;
         overflow: hidden;
+      }
+
+      .post-card .card-title {
+        margin: 0;
+        font: 500 1rem/1.5 var(--sans);
+      }
+      .post-card .card-title a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: flex-start;
+        padding-block: 0.5rem;
+      }
+      .post-card .muted {
+        margin: 0;
+        font: 400 0.75rem/1rem var(--sans);
+        letter-spacing: 0.025rem;
       }
 
       .post-image img {
@@ -1296,7 +1317,9 @@
             Text beneath card images shares one typography rule across product
             and editorial cards: title uses 16px/500 title-medium; descriptive
             data such as price or post date uses 12px/400 body-small. Keep both
-            left-aligned, flush with the image edge.
+            left-aligned, flush with the image edge. Use 12px between image and
+            title, and no separate gap between the title's link area and the
+            descriptive line. Keep the title link at least 44px high.
           </p>
           <div
             class="shared-card-type-examples"
@@ -1616,7 +1639,6 @@
                 </a>
               </div>
               <div>
-                <p class="eyebrow">Recent post</p>
                 <h3 class="card-title"><a href="#">Dynamic post title</a></h3>
                 <p class="muted">Post date</p>
               </div>

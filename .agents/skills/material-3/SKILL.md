@@ -1,19 +1,21 @@
 ---
 name: material-3
 description: >
-  Apply baseline Material Design 3 guidance to this WordPress and WooCommerce
-  block theme. Use for design-system refactors, native block styling, responsive
-  layouts, and visual audits; do not use it to add a component library or
-  commerce behavior.
+  Consult baseline Material Design 3 to define new or underspecified Alice
+  components and answer specific questions about foundations or token roles.
 ---
 
 # Material Design 3 for Alice
 
-Use Material 3 as a design reference for the theme’s visual system. Implement presentation with WordPress and WooCommerce blocks, templates, template parts, patterns, `theme.json`, and CSS.
+Before building a new or underspecified component, start with the approved [Component Design System](../../../docs/frontend/component-design-system.html), [Design Foundations](../../../docs/frontend/design-system-reference.html), and [UI Tokens](../../../docs/frontend/08.ui-tokens.md). Reuse the approved definition when it covers the need. Consult baseline Material 3 for the details Alice still needs to define.
+
+Capture the proposed details in the existing [sprint brief](../alice-frontend-sprint/report-template.md) before building. Consider the component's purpose, anatomy, action hierarchy, shape, token roles, and the states its native control supports. For example, if a native filter control has a selected state that Alice has yet to define, specify how it will communicate selection using approved tokens and a cue beyond color. Bring proposed changes to approved design rules to the owner. Implement presentation with native WordPress and WooCommerce structures and styles.
+
+Use [UI Visual Composition](../ui-visual-composition/SKILL.md) to place the defined component in the page. Use [Alice UX/UI audit](../alice-uxui-audit/SKILL.md) to verify it in the browser.
 
 ## Project decisions
 
-- Preserve Alice’s palette direction and approved font families in `docs/frontend/08.ui-tokens.md`. Existing palette values are the starting point; tune a value or its role mapping when Material role clarity or accessible contrast requires it. Do not generate a dynamic palette or replace the typefaces.
+- Use Alice’s approved palette values, role mappings, and font families in `docs/frontend/08.ui-tokens.md`. Bring any proposed change to an approved value or role mapping to the owner before implementing it.
 - Use baseline Material 3 guidance. Do not apply M3 Expressive components, shape morphing, or spring-based expressive motion.
 - Use the standard contrast scheme and keep the project’s WCAG 2.2 AA accessibility target.
 - Keep the light theme active. Structure light tokens so a dark theme can be added later, but do not add dark values, theme detection, or a user-facing switch now.
@@ -29,6 +31,5 @@ Use Material 3 as a design reference for the theme’s visual system. Implement 
 - [Responsive layout](design-system/layout-and-responsive.md): web layout and responsive behavior.
 - [Native components](design-system/components.md): WordPress and WooCommerce presentation patterns.
 - [Token organization](design-system/organize-token.md): where project values live and how styles consume them.
-- [Audit](design-system/audit.md): review an implementation when asked to audit or review it.
 
-Before changing theme UI, check the approved values in `docs/frontend/08.ui-tokens.md` and component requirements in `docs/frontend/component-design-system.html`. Follow the project’s authored CSS, PHP/HTML, and asset-versioning guidance when editing those implementation files.
+Follow the project’s authored coding guidance when making changes.
