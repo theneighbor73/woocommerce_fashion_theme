@@ -252,6 +252,12 @@
   text-underline-offset: 0.2em;
 }
 
+@media (hover: hover) {
+  .single-post__content :where(a:not(.wp-element-button):not(.wp-block-file__button):not(:has(img))):hover {
+    text-decoration: none;
+  }
+}
+
 /* Linked text retains Alice's target size, including in author-written prose. */
 .single-post__content :where(p, li) a,
 .single-post-discovery__all a {
