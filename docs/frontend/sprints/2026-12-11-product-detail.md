@@ -78,3 +78,9 @@ Playwright confirmed thumbnail switching and keyboard activation, dismissal, and
 Owner reported a blank zoom control and a missing Related products section. WooCommerce visually hides the gallery trigger's inner span at 1px. The Alice icon now renders on the trigger itself. WooCommerce omits its collection markup when no products qualify, as on Black Cotton Beanie. The heading and shop link now render outside that collection, and the empty message is hidden when cards exist.
 
 At 390px and 1440px, Playwright confirmed the 24px icon loads inside the 44px control, Enter opens the gallery, Arrow Right advances to the second image, and Escape restores focus. The hat showed three cards without the empty message. The beanie showed the empty message and a shop link on port 8082. Both pages can jump directly to the section using #related-products.
+
+### Sweater image quality and purchase panel
+
+The Sweater served 600px gallery images into a 775px desktop slot even though WordPress offered wider candidates. WooCommerce's gallery image attributes now describe Alice's actual layout, including the stacked widths. Variation image data uses the same sizes hint for the current product. The browser switched to the available 1125px Sweater image at 1440px. The gallery sale badge is hidden. Sale pricing remains visible in the purchase panel.
+
+The panel emphasizes the current price, uses a quieter original price and summary, and separates shopping controls from the product introduction with a divider. The stock message uses Alice's status colors. The quantity stepper and primary action align at 48px and reflow when space is limited. Checked Sweater at 320, 390, 1024, and 1440px, including quantity increment and no page overflow. The Hat retained responsive image sizing when changing color. Also checked the unavailable Socks and external product action. No media files or product records were edited.
