@@ -1,0 +1,111 @@
+.alice-product-detail {
+  padding-top: var(--md-sys-space-md);
+}
+
+.alice-product-detail .woocommerce-breadcrumb {
+  margin-block: 0 var(--md-sys-space-md);
+  overflow-wrap: anywhere;
+}
+
+.alice-product-detail__intro {
+  display: grid;
+  gap: var(--md-sys-space-lg) var(--md-sys-layout-gutter);
+  align-items: start;
+}
+
+.alice-product-detail__intro > * {
+  min-width: 0;
+  margin-block: 0;
+}
+
+.alice-product-detail__gallery .woocommerce-product-gallery {
+  width: 100%;
+  margin: 0;
+  float: none;
+}
+
+.alice-product-detail__purchase {
+  overflow-wrap: anywhere;
+}
+
+.alice-product-detail__purchase .wp-block-post-title {
+  margin-block: 0;
+}
+
+.alice-product-detail__purchase .wp-block-woocommerce-product-price {
+  font-size: var(--md-sys-typescale-title-large-size);
+}
+
+.alice-product-detail__purchase :where(select, .quantity input, .single_add_to_cart_button) {
+  max-width: 100%;
+  min-height: var(--md-sys-layout-target-min);
+}
+
+.alice-product-detail__information {
+  margin-top: var(--md-sys-space-section-y);
+  padding-top: var(--md-sys-space-md);
+  border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+}
+
+.alice-product-detail__information :where(.woocommerce-Tabs-panel--description, .woocommerce-Tabs-panel--reviews) {
+  max-width: var(--md-sys-layout-measure-prose);
+  overflow-wrap: anywhere;
+}
+
+.alice-product-detail__information :where(.woocommerce-Tabs-panel--description) {
+  overflow-x: auto;
+}
+
+@media (min-width: 1024px) {
+  .alice-product-detail__intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+}
+
+/* WooCommerce caps the gallery block at 512px by default. Let the page
+   control its width and keep tall product photos visible within the stage. */
+.alice-product-detail__gallery .wp-block-woocommerce-product-image-gallery {
+  max-width: none;
+}
+
+.alice-product-detail__gallery .woocommerce-product-gallery__image img {
+  display: block;
+  width: 100%;
+  max-height: 58svh;
+  object-fit: contain;
+}
+
+.alice-product-detail__gallery .flex-control-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-space-xs);
+  padding-top: var(--md-sys-space-xs);
+}
+
+.alice-product-detail__gallery .flex-control-thumbs li {
+  flex: 0 0 min(22%, var(--md-sys-space-xl));
+}
+
+.alice-product-detail__gallery .flex-control-thumbs img {
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .alice-product-detail__gallery .woocommerce-product-gallery__image img {
+    max-height: 78svh;
+  }
+}
+
+/* The native related collection includes a button after its ordered card
+   content. Put it in the same sequence as the underlying block markup. */
+.alice-product-detail > .wp-block-woocommerce-product-collection {
+  margin-top: var(--md-sys-space-section-y);
+}
+
+.alice-product-detail > .wp-block-woocommerce-product-collection h2.wp-block-heading {
+  font-size: var(--md-sys-typescale-headline-medium-size);
+}
+
+.alice-product-detail .wc-block-product-template > li > .wp-block-woocommerce-product-button {
+  order: 4;
+}

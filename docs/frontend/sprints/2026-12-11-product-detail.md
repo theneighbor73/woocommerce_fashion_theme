@@ -1,0 +1,68 @@
+# Product detail — temporary sprint brief
+
+**State:** Owner review  
+**Scope:** The shared WooCommerce Single Product template and its responsive states. Support the primary evaluate-and-add-to-cart journey for standard WooCommerce product types. Keep catalog/search/cart/checkout/account, shared shell, product-card styling, product data, and merchant settings outside scope.  
+**Problem:** Magenta Vintage pairs a product gallery with a purchase panel and gives useful color, size, care, and material information. In the supplied expanded-description screenshot, long copy occupies the narrow purchase column and makes that side feel dense. The owner wants the gallery and purchase panel to have more room and product details to live in an independent row beneath them.
+
+## Direction
+
+### Reference observations and transfer
+
+- [Magenta Vintage — Áo dài Bảo Diên](https://magentavintage.vn/product/ao-dai-bao-dien/): At expanded width, a large gallery sits beside title, price, short summary, color/size selectors, quantity, and add-to-cart. Description and additional information expand in the same right-hand column. The supplied screenshot and live page show useful Vietnamese product information and a familiar shopping sequence. At compact width, the gallery and thumbnails precede the product information. Transfer the clear side-by-side shopping intro, available color/size choice, and informative material/care content; move long details out of the narrow purchase panel.
+- [adidas Vietnam — Áo đấu OG](https://www.adidas.com.vn/vi/ao-dau-og/LD3865.html): The owner likes the page layout and composition but not its sporty visual aesthetic. Three browser attempts returned HTTP 403. The indexed page exposes product images, price, size, and add-to-cart content, but it is not sufficient evidence for independently describing its rendered layout. Treat the owner's supplied interpretation as the reference and avoid adopting its sport-specific look.
+
+Alice's foundations describe a restrained lifestyle-editorial theme: product imagery and useful information lead, restrained framing, asymmetry used selectively, standard content capped at 85rem, and prose kept around 60–72ch. The Product detail page should use those existing foundations and tokens; no design-rule exception is proposed. The Component Design System currently documents product cards, but not a Single Product gallery, purchase panel, variation controls, or product-information section. Those component families and WooCommerce availability/interaction states are a guidance gap; this brief proposes only a page-specific arrangement and retains native control behavior.
+
+### Direction A — Roomy editorial gallery with clear purchase panel (selected)
+
+Use a centered, expanded 85rem content frame. At widths of 1024px and above, let a generous product gallery occupy about 7 of 12 columns and the purchase panel the remaining 5, with the shared 32px gutter. At 1440px this gives both regions more room than the reference's near-equal, narrower columns. Below 1024px, stack the gallery and purchase panel so the native controls retain a comfortable measure. Keep a featured image visually dominant and a compact, accessible thumbnail strip nearby. The right panel carries breadcrumb context, title, price, concise product summary, native option/quantity controls, stock feedback, and add-to-cart. Let generous column space and whitespace carry the editorial feel; avoid a boxed card or sticky rail.
+
+After the intro, place a distinct product-information section across the full content row. Keep long description in a readable 60–72ch measure within that row; organize available specifications and reviews as separate, clearly labeled native WooCommerce content. This keeps long copy out of the purchase panel without making prose span the full 85rem width. Follow with the existing native related-products composition if available.
+
+At the stack widths, keep thumbnails within the gallery width and place the purchase panel next in document order; put the product-information section after the complete intro. Preserve native controls' keyboard order and do not hide product information behind a narrow right-side disclosure.
+
+### Direction B — Product-image mosaic with matching full-width information
+
+Keep the same 7/5 expanded split and details section below, but make several product images visible together in an editorial gallery mosaic. The mosaic would create a more image-rich first impression and draw from the owner's Adidas composition reference. It risks reducing the prominence of one hero image and requires enough useful merchant-supplied product photographs. At compact widths it would become a single image sequence before the purchase information.
+
+**Recommendation:** Direction A. It preserves the familiar Vietnamese gallery-and-buy flow the owner prefers, provides the added room requested for both gallery and purchase panel, and avoids depending on a large product-photo set. Direction A is selected by the owner.
+
+### Proposed structure and behavior
+
+1. Breadcrumbs and WooCommerce notices.
+2. Expanded gallery and purchase panel as described in Direction A.
+3. Independent full-width product-information section. Proposed presentation: a visible description in a readable prose measure, then clear native information/reviews sections when those data are available.
+4. Native related products, if the current composition supports them without custom recommendation behavior.
+
+Keep variation selection, quantities, stock, validation, notices, and add-to-cart fully WooCommerce-owned. Use supplied product media only; no media edits or new media are authorized. Existing store content and product data are shared and must not be changed.
+
+### Native feasibility
+
+WooCommerce's block-theme Single Product template supports a theme-owned templates/single-product.html composed from native blocks. Its current Product Details block can render description, specifications, and reviews; WooCommerce product blocks use the template's product context, so placement after the intro can still resolve the current product. Confirm exact block markup and gallery behavior against the deployed frontend after this brief is approved. See [WooCommerce Product page theming](https://developer.woocommerce.com/docs/theming/block-theme-development/product-page-theming/) and [block theme template hierarchy](https://developer.woocommerce.com/docs/theming/block-theme-development/template-hierarchy/).
+
+## Shopper checks after brief approval and implementation
+
+- Expanded (1440px): open a product with multiple gallery images and useful option controls; confirm the gallery and purchase panel both have more usable width than the Magenta reference, the purchase sequence is easy to scan, and long description sits in its own row below the complete intro.
+- Medium (768px) and just below the split threshold (900px): confirm the gallery and purchase panel stack in reading order, controls wrap without clipping, and the full-width details section follows the intro. At 1024px, verify the 7:5 split begins without crowding.
+- Compact (390px): review gallery image and thumbnail access, available variations, quantity and add-to-cart states, description, and notices without horizontal overflow.
+- Exercise a variable product with selectable and unavailable options if the shared catalog fixture provides one; confirm selected, unavailable, focus, validation, and added-to-cart feedback remain perceivable and functional.
+- Confirm navigation, canonical links, and assets stay on the dedicated preview port. Inspect a related product route when one is available.
+- Review keyboard operation, visible focus, WCAG 2.2 AA presentation, and responsive behavior. Authenticated Site Editor behavior remains unverified.
+
+## Approval and outcome
+
+**Direction approval:** Owner selected A in chat on 2026-12-11 and asked for more width for both gallery and purchase panel.  
+**Brief approval:** Owner approved implementation in chat on 2026-12-11.  
+**Rendered review:** First draft self-reviewed. Owner review pending.  
+**Outcome:** Pending owner review and accepted-design closeout.
+
+
+## Rendered review
+
+Dedicated preview for codex/48-product-detail at http://localhost:8082. The [variable hat](http://localhost:8082/hat/) is the main review route. Additional fixtures are the [sale shirt](http://localhost:8082/shirt-green/), [out-of-stock socks](http://localhost:8082/socks/), and [external product](http://localhost:8082/amazing-blue-shirt/).
+
+- Layout at 1440px gives the gallery 775px and purchase panel 553px. The 7:5 split starts at 1024px. At 900, 768, 390 and 320px the gallery precedes the purchase panel. There was no horizontal page overflow and details followed both regions at every width. A viewport height cap keeps portrait images intact. The hat fixture exercises ordinary description copy. An equivalent long care guide or merchant size table was unavailable.
+- Gallery thumbnails changed the hero on click. WooCommerce's thumbnail images have no keyboard focus. The named full-screen control opened from the keyboard, advanced to image 2 of 4 with Arrow Right, closed on Escape and restored focus. The thumbnail strip and related-card button order were corrected and rechecked at 390, 768 and 1440px.
+- Purchase checks covered regular and sale prices, selected and cleared variation, visible select focus, stock text, the unavailable product message and external action. The quantity stepper advanced to 2 and WooCommerce confirmed that two hats were added to the preview cart. No mixed-stock variation fixture or grouped product was observed.
+- Description, Additional information and Reviews tabs rendered beneath the intro. Click selection displayed each panel, including the empty review state. Related product navigation, product canonical URL, and the versioned stylesheet remained on port 8082.
+- Shared action, link, field and card guidance informed the review. The gallery, tabs, quantity stepper, native notice and availability states have no accepted Product detail specimen yet. The draft uses their native treatment. Hover, pressed, touch and review submission did not receive a full state audit. Authenticated Site Editor and physical-device coverage remain unverified.
