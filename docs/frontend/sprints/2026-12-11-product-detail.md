@@ -108,3 +108,5 @@ Browser checks at 320, 390, 768 and 1440px covered the resting tab state, keyboa
 ### Text tabs restored
 
 The owner preferred the original text only tab bar. The selected tab now has an underline and stronger text, with no surrounding box or fill. Playwright confirmed the selected underline, visible keyboard focus, 44px targets, and panel switching at 320px and 1440px.
+
+The owner requested more space below the tabs. The tab row now supplies a 24px gap to the active content. Confirmed on all three Sweater tabs at 320px and 1440px.

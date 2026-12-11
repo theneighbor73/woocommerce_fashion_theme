@@ -155,7 +155,7 @@
   align-items: stretch;
   margin: 0;
   border: 0;
-  padding: 0;
+  padding: 0 0 var(--md-sys-space-md);
   overflow: visible;
 }
 
@@ -204,7 +204,7 @@
 
 .alice-product-detail .alice-product-detail__information .woocommerce-tabs .woocommerce-Tabs-panel {
   max-width: var(--md-sys-layout-measure-prose);
-  margin: var(--md-sys-space-lg) 0 0;
+  margin-top: 0;
   overflow-wrap: anywhere;
 }
 
