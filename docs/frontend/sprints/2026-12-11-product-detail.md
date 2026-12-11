@@ -110,3 +110,9 @@ Browser checks at 320, 390, 768 and 1440px covered the resting tab state, keyboa
 The owner preferred the original text only tab bar. The selected tab now has an underline and stronger text, with no surrounding box or fill. Playwright confirmed the selected underline, visible keyboard focus, 44px targets, and panel switching at 320px and 1440px.
 
 The owner requested more space below the tabs. The tab row now supplies a 24px gap to the active content. Confirmed on all three Sweater tabs at 320px and 1440px.
+
+### Review typography and Submit states
+
+The owner requested different type for the review invitation, square corners, and a Submit button that remains distinct on hover. The invitation uses the Design Foundations' small brand headline (Cormorant Garamond, 24px, regular). The fields and Submit use Alice's square shape. Submit follows the Component Design System's filled primary example, which remains dark with light text on hover and press.
+
+At 390 and 1440px Playwright checked rest, hover, pointer press, visible keyboard focus, and native disabled styling (using a temporary DOM attribute). The 50px tall Submit button remained dark on the white form. Press motion was suppressed under reduced motion. A touch emulation tap on the empty form triggered native required-field validation. The native form has no separate loading treatment. No review was posted.

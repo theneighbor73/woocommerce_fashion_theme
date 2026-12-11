@@ -268,13 +268,14 @@
   background: var(--md-sys-color-surface-container-lowest);
 }
 
-.alice-product-detail__information .comment-reply-title {
+.alice-product-detail__information #review_form #respond .comment-reply-title {
   display: block;
   margin-bottom: var(--md-sys-space-xs);
-  font-family: var(--md-sys-typescale-title-large-font);
-  font-size: var(--md-sys-typescale-title-large-size);
-  line-height: var(--md-sys-typescale-title-large-line-height);
-  font-weight: var(--md-sys-typescale-title-large-weight);
+  font-family: var(--md-sys-typescale-headline-small-font);
+  font-size: var(--md-sys-typescale-headline-small-size);
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  font-weight: var(--md-sys-typescale-headline-small-weight);
+  letter-spacing: var(--md-sys-typescale-headline-small-tracking);
 }
 
 .alice-product-detail .alice-product-detail__information #review_form .comment-form {
@@ -304,11 +305,38 @@
   width: 100%;
   min-height: var(--md-sys-control-height);
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
-  border-radius: var(--md-sys-shape-corner-alice-small);
+  border-radius: var(--md-sys-shape-corner-none);
   padding: var(--md-sys-space-xs) var(--md-sys-space-sm);
   background: var(--md-sys-color-surface-container-lowest);
   color: var(--md-sys-color-on-surface);
   font: inherit;
+}
+
+.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link {
+  border-color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-none);
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: translateY(0);
+}
+
+@media (hover: hover) {
+  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):hover {
+    border-color: var(--md-sys-color-on-surface);
+    background-color: var(--md-sys-color-on-surface);
+  }
+}
+
+.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):active {
+  border-color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-on-surface);
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):active {
+    transform: none;
+  }
 }
 
 .alice-product-detail .alice-product-detail__information #review_form #respond .comment-form textarea {
