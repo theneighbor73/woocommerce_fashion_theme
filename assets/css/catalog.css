@@ -333,38 +333,40 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
 	font-size: var(--md-sys-typescale-body-small-size);
 }
 
-/* Use WC's own form and choices with Alice's quiet text-control treatment. */
-.catalog-sort-choices {
-	display: flex;
-	flex-direction: column;
-	align-items: stretch;
+/* Compact native select: quiet closed state, custom chevron, native picker. */
+.catalog-filters--drawer .catalog-sorting .woocommerce-ordering {
+	position: relative;
+	width: min(100%, 15rem);
 }
-.catalog-filters--drawer .catalog-sort-choice {
-	display: flex;
-	align-items: center;
-	gap: var(--md-sys-space-xs);
+.catalog-filters--drawer .catalog-sorting select.orderby {
+	width: 100%;
 	min-height: var(--md-sys-layout-target-min);
-	padding: var(--md-sys-space-xs);
+	padding: var(--md-sys-space-xs) 2rem var(--md-sys-space-xs) var(--md-sys-space-xs);
 	border: 0;
+	border-bottom: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 	border-radius: 0;
 	background: transparent;
 	color: var(--md-sys-color-on-surface);
 	font: inherit;
-	text-align: start;
-	text-transform: none;
+	appearance: none;
 	cursor: pointer;
 }
-.catalog-sort-choice::before {
+.catalog-filters--drawer .catalog-sorting .woocommerce-ordering::after {
+	position: absolute;
+	inset-inline-end: var(--md-sys-space-xs);
+	top: 50%;
+	width: 0.45rem;
+	height: 0.45rem;
+	border-inline-end: var(--md-sys-border-width-thin) solid currentColor;
+	border-block-end: var(--md-sys-border-width-thin) solid currentColor;
 	content: "";
-	width: 0.375rem;
-	height: 0.375rem;
-	flex-shrink: 0;
-	border-radius: 50%;
-	background: transparent;
+	pointer-events: none;
+	transform: translateY(-70%) rotate(45deg);
 }
-.catalog-sort-choice[aria-pressed="true"]::before {
-	background: currentColor;
-}
-.catalog-filters--drawer .catalog-sort-choice:is(:hover, :focus-visible) {
+.catalog-filters--drawer .catalog-sorting select.orderby:hover {
 	background: var(--md-sys-color-surface-container);
+}
+.catalog-filters--drawer .catalog-sorting select.orderby:focus-visible {
+	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
+	outline-offset: 2px;
 }

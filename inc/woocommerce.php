@@ -79,52 +79,10 @@ function alice_theme_catalog_toolbar_region( $block_content, $block ) {
 		return $block_content;
 	}
 
-	if ( 'catalog-sorting' === $marker ) {
-		$block_content = alice_theme_catalog_sort_choices( $block_content );
-	}
-
 	return '<div class="catalog-toolbar__control" data-wp-interactive="alice-theme/catalog-toolbar" data-wp-router-region="alice-theme-' . esc_attr( $marker ) . '">' . $block_content . '</div>';
 }
 add_filter( 'render_block_woocommerce/catalog-sorting', 'alice_theme_catalog_toolbar_region', 10, 2 );
 add_filter( 'render_block_woocommerce/product-results-count', 'alice_theme_catalog_toolbar_region', 10, 2 );
-
-/**
- * Present WooCommerce's existing order choices as native form submit buttons.
- *
- * Keep the generated options, GET form, and hidden filter fields owned by WC.
- *
- * @param string $markup Native sorting form.
- * @return string
- */
-function alice_theme_catalog_sort_choices( $markup ) {
-	return preg_replace_callback(
-		'/<select\b[^>]*>.*?<\/select>/s',
-		static function ( $match ) {
-			$select = new WP_HTML_Tag_Processor( $match[0] );
-			if ( ! $select->next_tag( 'SELECT' ) || 'orderby' !== $select->get_attribute( 'name' ) ) {
-				return $match[0];
-			}
-			preg_match_all( '/<option\b[^>]*>.*?<\/option>/s', $match[0], $options );
-			if ( empty( $options[0] ) ) {
-				return $match[0];
-			}
-			$choices = '<div class="catalog-sort-choices" role="group" aria-label="' . esc_attr__( 'Sort by', 'alice-theme' ) . '">';
-			foreach ( $options[0] as $option_markup ) {
-				$option = new WP_HTML_Tag_Processor( $option_markup );
-				$option->next_tag( 'OPTION' );
-				$selected = null !== $option->get_attribute( 'selected' );
-				$choices .= sprintf(
-					'<button type="submit" name="orderby" value="%1$s" class="catalog-sort-choice" aria-pressed="%2$s">%3$s</button>',
-					esc_attr( $option->get_attribute( 'value' ) ),
-					$selected ? 'true' : 'false',
-					esc_html( html_entity_decode( wp_strip_all_tags( $option_markup ), ENT_QUOTES, 'UTF-8' ) )
-				);
-			}
-			return $choices . '</div>';
-		},
-		$markup
-	);
-}
 
 /**
  * Get a merchant-configured WooCommerce visual color for a global attribute term.
