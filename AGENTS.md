@@ -27,7 +27,7 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |     3 | Homepage — full front page       | Reviewed |
 |     4 | Shared product card presentation | Reviewed |
 |     5 | Catalog and product archives     | Planned  |
-|     6 | Product detail                   | Owner review |
+|     6 | Product detail                   | Reviewed |
 |     7 | Product search                   | Deferred |
 |     8 | Cart                             | Deferred |
 |     9 | Checkout                         | Deferred |
