@@ -142,19 +142,133 @@
   display: none;
 }
 
+/* Keep WooCommerce's tab roles and keyboard behavior while styling the
+   tab bar and the three native content panels. */
 .alice-product-detail__information {
   margin-top: var(--md-sys-space-section-y);
-  padding-top: var(--md-sys-space-md);
-  border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
 
-.alice-product-detail__information :where(.woocommerce-Tabs-panel--description, .woocommerce-Tabs-panel--reviews) {
-  max-width: var(--md-sys-layout-measure-prose);
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-space-xs);
+  align-items: stretch;
+  margin: 0;
+  border-bottom: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  padding: 0 0 var(--md-sys-space-sm);
+  overflow: visible;
+}
+
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs::before,
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li::before,
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li::after {
+  content: none;
+}
+
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-none);
+  padding: 0;
+  background: transparent;
+}
+
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li a {
+  display: flex;
+  min-height: var(--md-sys-layout-target-min);
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  padding: var(--md-sys-space-xs) var(--md-sys-space-sm);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  text-align: center;
+  text-decoration: none;
+  font-size: var(--md-sys-typescale-label-large-size);
+  line-height: var(--md-sys-typescale-label-large-line-height);
   overflow-wrap: anywhere;
 }
 
-.alice-product-detail__information :where(.woocommerce-Tabs-panel--description) {
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li a:hover {
+  border-color: var(--md-sys-color-primary);
+}
+
+.alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li.active a {
+  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.alice-product-detail .alice-product-detail__information .woocommerce-tabs .woocommerce-Tabs-panel {
+  max-width: var(--md-sys-layout-measure-prose);
+  margin: var(--md-sys-space-lg) 0 0;
+  overflow-wrap: anywhere;
+}
+
+.alice-product-detail__information .woocommerce-Tabs-panel > h2:first-child,
+.alice-product-detail__information .woocommerce-Reviews-title {
+  margin: 0 0 var(--md-sys-space-sm);
+}
+
+.alice-product-detail__information .woocommerce-Tabs-panel--description {
   overflow-x: auto;
+}
+
+.alice-product-detail__information .woocommerce-Tabs-panel--description > :last-child {
+  margin-bottom: 0;
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes {
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes tbody {
+  display: table-row-group;
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes tr {
+  display: table-row;
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes tr :is(th, td) {
+  display: table-cell;
+  border: 0;
+  border-bottom: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  padding: var(--md-sys-space-sm) 0;
+  background: transparent;
+  text-align: left;
+  vertical-align: top;
+  font-style: normal;
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes th {
+  width: 40%;
+  padding-right: var(--md-sys-space-sm);
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes td p {
+  margin: 0;
+  padding: 0;
+}
+
+.alice-product-detail__information #review_form_wrapper {
+  margin-top: var(--md-sys-space-md);
+  border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  padding-top: var(--md-sys-space-md);
+}
+
+@media (max-width: 599px) {
+  .alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li a {
+    min-width: 0;
+    padding-inline: var(--md-sys-space-xs);
+    font-size: var(--md-sys-typescale-label-medium-size);
+  }
 }
 
 @media (min-width: 1024px) {
@@ -175,30 +289,29 @@
   object-position: center top;
 }
 
-.alice-product-detail__gallery .flex-control-thumbs {
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .flex-control-thumbs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--md-sys-space-xs);
-  margin-top: var(--md-sys-space-xs);
+  margin: var(--md-sys-space-xs) 0 0;
 }
 
-.alice-product-detail__gallery .flex-control-thumbs li {
-  flex: 0 0 min(20%, var(--md-sys-space-xl));
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .flex-control-thumbs li {
+  flex: 0 0 min(var(--md-sys-space-2xl), calc((100% - 3 * var(--md-sys-space-xs)) / 4));
 }
 
-.alice-product-detail__gallery .flex-control-thumbs img {
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .flex-control-thumbs img {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: var(--md-sys-media-product-ratio);
   object-fit: cover;
   object-position: center top;
-  opacity: 1;
+  opacity: 0.55;
 }
 
-.alice-product-detail__gallery .flex-control-thumbs img.flex-active {
-  outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
-  outline-offset: calc(-1 * var(--md-sys-border-width-thin));
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .flex-control-thumbs img.flex-active {
+  opacity: 1;
 }
 
 .alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger {

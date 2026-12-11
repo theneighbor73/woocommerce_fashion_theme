@@ -90,3 +90,11 @@ The panel emphasizes the current price, uses a quieter original price and summar
 The owner asked for a more proportionate Add to cart button and reported the Related products section missing again. The control now sizes to its label. At 320, 390, 1024 and 1440px on Sweater, it measured 137 × 48px beside the 134 × 48px quantity control, with no horizontal overflow.
 
 The complete Related products pattern was absent on one Sweater request and present with one card on another. The dedicated preview now uses WordPress theme development mode so it reads patterns from the mounted checkout instead of relying on the shared theme pattern cache. After restarting port 8082, nine requests interleaved with Catalog preview loads all rendered the heading. Sweater showed one card, Hat three, and Black Cotton Beanie the shop fallback.
+
+### Thumbnail selection and information tabs
+
+The owner asked for larger, spaced thumbnails with dimming as the sole selection cue, and a clearer treatment for the information tabs. Thumbnails have an 8px gap and cap at 128px on wide screens. The active image stays at full opacity, with inactive photos at 55% and no selection outline.
+
+The tab bar now uses a high contrast filled selection, outlined inactive tabs and visible keyboard focus. Tabs wrap at narrow widths instead of splitting short labels across lines. Panel content shares a readable width. Specifications use aligned label and value rows, and spacing separates the reviews form from the review list.
+
+Playwright checked all three Sweater panels at 320, 390, 768 and 1440px with Arrow Right and Enter, along with click activation, thumbnail selection, and page overflow. All tab targets measured at least 44px high. No review was submitted.
