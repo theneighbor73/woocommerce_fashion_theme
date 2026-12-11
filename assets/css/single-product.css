@@ -121,7 +121,8 @@
   form.cart:not(.variations_form, .grouped_form),
   .woocommerce-variation-add-to-cart
 ) > .single_add_to_cart_button {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  width: auto;
   min-height: var(--md-sys-control-height);
   margin: 0;
   border: var(--md-sys-border-width-thin) solid transparent;

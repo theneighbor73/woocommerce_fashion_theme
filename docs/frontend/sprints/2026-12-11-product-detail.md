@@ -84,3 +84,9 @@ At 390px and 1440px, Playwright confirmed the 24px icon loads inside the 44px co
 The Sweater served 600px gallery images into a 775px desktop slot even though WordPress offered wider candidates. WooCommerce's gallery image attributes now describe Alice's actual layout, including the stacked widths. Variation image data uses the same sizes hint for the current product. The browser switched to the available 1125px Sweater image at 1440px. The gallery sale badge is hidden. Sale pricing remains visible in the purchase panel.
 
 The panel emphasizes the current price, uses a quieter original price and summary, and separates shopping controls from the product introduction with a divider. The stock message uses Alice's status colors. The quantity stepper and primary action align at 48px and reflow when space is limited. Checked Sweater at 320, 390, 1024, and 1440px, including quantity increment and no page overflow. The Hat retained responsive image sizing when changing color. Also checked the unavailable Socks and external product action. No media files or product records were edited.
+
+### Compact purchase action and preview pattern cache
+
+The owner asked for a more proportionate Add to cart button and reported the Related products section missing again. The control now sizes to its label. At 320, 390, 1024 and 1440px on Sweater, it measured 137 × 48px beside the 134 × 48px quantity control, with no horizontal overflow.
+
+The complete Related products pattern was absent on one Sweater request and present with one card on another. The dedicated preview now uses WordPress theme development mode so it reads patterns from the mounted checkout instead of relying on the shared theme pattern cache. After restarting port 8082, nine requests interleaved with Catalog preview loads all rendered the heading. Sweater showed one card, Hat three, and Black Cotton Beanie the shop fallback.
