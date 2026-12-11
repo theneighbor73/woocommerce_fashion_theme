@@ -104,3 +104,7 @@ Playwright checked all three Sweater panels at 320, 390, 768 and 1440px with Arr
 The owner requested borderless tabs at rest and a clearer Reviews panel. Inactive tabs are plain, hover uses a tonal fill, and the selected tab remains filled. The outline marks keyboard focus. The Reviews panel separates existing feedback from the review form. It uses consistently sized fields and rating targets, full width review text, and paired name and email fields that stack on phones.
 
 Browser checks at 320, 390, 768 and 1440px covered the resting tab state, keyboard navigation, rating selection, field layout, and reflow. A draft was typed and cleared in the preview without submitting a review.
+
+### Text tabs restored
+
+The owner preferred the original text only tab bar. The selected tab now has an underline and stronger text, with no surrounding box or fill. Playwright confirmed the selected underline, visible keyboard focus, 44px targets, and panel switching at 320px and 1440px.
