@@ -11,11 +11,14 @@ if ( ! $alice_preview_url || ! preg_match( '/^[a-f0-9]{16}$/', (string) $alice_p
 	exit( 'Preview configuration unavailable.' );
 }
 
-// These settings are private to this PHP process; shared files and DB are unchanged.
+// These settings apply only to the dedicated preview PHP process.
+// The shared pattern transient can describe a different Alice checkout.
+// Theme development mode makes WordPress discover this preview's files.
 foreach ( array(
 	'COOKIEHASH'           => $alice_preview_id,
 	'DISABLE_WP_CRON'      => true,
 	'WP_REDIS_DISABLED'    => true,
+	'WP_DEVELOPMENT_MODE'  => 'theme',
 	'WP_CACHE_KEY_SALT'    => 'alice-preview-' . $alice_preview_id,
 	'DISALLOW_FILE_MODS'   => true,
 	'WP_AUTO_UPDATE_CORE'  => false,

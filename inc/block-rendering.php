@@ -103,3 +103,43 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 	return $processor->get_updated_html();
 }
 add_filter( 'render_block_core/image', 'alice_theme_normalize_saved_image_urls', 10, 1 );
+
+/**
+ * Match the image slot to the Single Product grid and its outer margins.
+ *
+ * @return string Responsive sizes attribute for a product gallery image.
+ */
+function alice_theme_product_gallery_sizes() {
+	return '(min-width: 1424px) 775px, (min-width: 1024px) calc((100vw - 96px) * 7 / 12), (min-width: 840px) calc(100vw - 64px), (min-width: 600px) calc(100vw - 48px), calc(100vw - 32px)';
+}
+
+/**
+ * Let the browser pick a source for Alice's wider product gallery.
+ *
+ * @param array $attributes WooCommerce gallery image attributes.
+ * @return array
+ */
+function alice_theme_set_product_gallery_image_sizes( $attributes ) {
+	if ( is_singular( 'product' ) ) {
+		$attributes['sizes'] = alice_theme_product_gallery_sizes();
+	}
+
+	return $attributes;
+}
+add_filter( 'woocommerce_gallery_image_html_attachment_image_params', 'alice_theme_set_product_gallery_image_sizes' );
+
+/**
+ * Keep the same image slot when the selected variation changes the gallery.
+ *
+ * @param array      $variation_data WooCommerce variation data.
+ * @param WC_Product $product        Parent product.
+ * @return array
+ */
+function alice_theme_set_variation_gallery_image_sizes( $variation_data, $product ) {
+	if ( is_singular( 'product' ) && get_queried_object_id() === $product->get_id() && ! empty( $variation_data['image']['srcset'] ) ) {
+		$variation_data['image']['sizes'] = alice_theme_product_gallery_sizes();
+	}
+
+	return $variation_data;
+}
+add_filter( 'woocommerce_available_variation', 'alice_theme_set_variation_gallery_image_sizes', 10, 2 );
