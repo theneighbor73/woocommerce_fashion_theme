@@ -72,3 +72,9 @@ Dedicated preview for codex/48-product-detail at http://localhost:8082. The [var
 The owner accepted the overall layout and requested a revision to the gallery and use of Alice's product card and grid for Related products. The gallery now uses a consistent 4:5 portrait crop, a thumbnail strip with an outline for the active image, and the existing Alice plus icon on a square full-screen control. The full-screen gallery retains the original image framing. The related collection uses the shared card image, sale badge, linked title, and price blocks with the existing card styles and touch marker. The native recommendation query stays category and tag based. The grid uses two columns below 600px and four from 600px.
 
 Playwright confirmed thumbnail switching and keyboard activation, dismissal, and focus return for the full-screen control. At 390, 768, 1024, and 1440px, review covered reflow and column count, card structure and same-port links. The related pattern intermittently failed to render during local development. After restarting the dedicated preview it appeared on eight consecutive requests at 390, 768 and 1440px.
+
+### Zoom control and empty recommendations
+
+Owner reported a blank zoom control and a missing Related products section. WooCommerce visually hides the gallery trigger's inner span at 1px. The Alice icon now renders on the trigger itself. WooCommerce omits its collection markup when no products qualify, as on Black Cotton Beanie. The heading and shop link now render outside that collection, and the empty message is hidden when cards exist.
+
+At 390px and 1440px, Playwright confirmed the 24px icon loads inside the 44px control, Enter opens the gallery, Arrow Right advances to the second image, and Escape restores focus. The hat showed three cards without the empty message. The beanie showed the empty message and a shop link on port 8082. Both pages can jump directly to the section using #related-products.
