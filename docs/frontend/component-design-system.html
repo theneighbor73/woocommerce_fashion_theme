@@ -187,9 +187,70 @@
         background: transparent;
       }
       .text-link {
+        color: var(--strong);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
+      }
+      @media (hover: hover) {
+        .text-link:hover {
+          text-decoration: none;
+        }
+      }
+      .text-link-variant-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .text-link-variant h4 {
+        margin: 0;
+      }
+      .text-link-variant > p {
+        margin: 0.5rem 0 0;
+      }
+      .text-link-sample {
+        color: var(--strong);
+      }
+      .text-link-sample.inline-link {
+        display: inline-block;
+        min-width: 44px;
+        min-height: 44px;
+        align-content: center;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .text-link-sample.inline-link.is-hovered,
+      .text-link-sample.inline-link.is-pressed {
+        text-decoration: none;
+      }
+      .text-link-sample.card-title-link {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: flex-start;
+        padding-block: 0.5rem;
+        font: 500 1rem/1.5 var(--sans);
+        text-decoration: none;
+      }
+      .text-link-sample.card-title-link.is-hovered,
+      .text-link-sample.card-title-link.is-pressed,
+      .text-link-sample.card-title-link.is-touch-pressed {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .text-link-sample.is-focused {
+        outline: 2px solid var(--strong);
+        outline-offset: 3px;
+      }
+      .text-link-state-card {
+        grid-column: 1 / -1;
+      }
+      .text-link-state-card .states {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .text-link-state-card .state p {
+        margin: 0.5rem 0 0;
+        line-height: 1.4;
       }
       .field {
         width: min(100%, 28rem);
@@ -420,7 +481,7 @@
       }
       .product-name {
         margin: 0;
-        color: var(--strong);
+        color: var(--ink);
         font: 500 1rem/1.5 var(--sans);
         text-decoration: none;
       }
@@ -431,6 +492,31 @@
         padding-block: 0.5rem;
         color: inherit;
         text-decoration: none;
+      }
+      .post-card .card-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+      @media (hover: hover) {
+        .product-name a:hover,
+        .post-card .card-title a:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .product-name a:active,
+        .post-card .card-title a:active {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+      .product-card.is-touch-pressed .product-name a,
+      .product-card.is-touch-scroll-hover .product-name a,
+      .post-card.is-touch-pressed .card-title a,
+      .post-card.is-touch-scroll-hover .card-title a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
       .product-price {
         margin: 0;
@@ -858,6 +944,12 @@
         .image-link-states {
           grid-template-columns: 1fr;
         }
+        .text-link-state-card .states {
+          grid-template-columns: 1fr;
+        }
+        .text-link-variant-grid {
+          grid-template-columns: 1fr;
+        }
       }
       @media (max-width: 599px) {
         header .wrap {
@@ -1011,6 +1103,132 @@
             <p class="note">
               Use only states supported by the underlying native control. Do not
               add custom submission, loading, validation, or commerce behavior.
+            </p>
+          </article>
+          <article class="card text-link-state-card">
+            <h3>Text link states and variants</h3>
+            <p>
+              Inline prose links use an underline by default. On hover-capable
+              pointers, the underline is removed; keyboard focus retains the
+              underline and adds the visible focus outline. A pointer press
+              retains the hover cue; touch retains the default underline.
+              Product and editorial card-title links use a quieter default and
+              add an underline during hover, pressed, and touch states; focus
+              adds an outline without changing the default underline treatment.
+              Featured-image links use the separate image-link treatment below.
+            </p>
+            <div class="text-link-variant-grid">
+              <section
+                class="text-link-variant"
+                aria-labelledby="inline-link-variant"
+              >
+                <h4 id="inline-link-variant">Inline prose link</h4>
+                <div
+                  class="states"
+                  role="group"
+                  aria-label="Inline prose link visual states"
+                >
+                  <div class="state">
+                    <strong>Default</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer hover</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link is-hovered">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer pressed</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link is-pressed">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Keyboard focus</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link is-focused">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Touch (default retained)</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                </div>
+              </section>
+              <section
+                class="text-link-variant"
+                aria-labelledby="card-title-link-variant"
+              >
+                <h4 id="card-title-link-variant">
+                  Product and editorial card title
+                </h4>
+                <div
+                  class="states"
+                  role="group"
+                  aria-label="Card title link visual states"
+                >
+                  <div class="state">
+                    <strong>Default</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer hover</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-hovered">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer pressed</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-pressed">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Keyboard focus</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-focused">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Touch pressed</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-touch-pressed">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <p class="note">
+              These static specimens illustrate visual states. Production
+              anchors keep native link semantics, keyboard operation, and
+              destination behavior.
             </p>
           </article>
         </div>
@@ -1319,7 +1537,8 @@
             data such as price or post date uses 12px/400 body-small. Keep both
             left-aligned, flush with the image edge. Use 12px between image and
             title, and no separate gap between the title's link area and the
-            descriptive line. Keep the title link at least 44px high.
+            descriptive line. Keep the title link at least 44px high. Use the
+            card-title link state variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
