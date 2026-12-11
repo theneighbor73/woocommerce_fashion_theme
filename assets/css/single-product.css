@@ -62,8 +62,6 @@
   }
 }
 
-/* WooCommerce caps the gallery block at 512px by default. Let the page
-   control its width and keep tall product photos visible within the stage. */
 .alice-product-detail__gallery .wp-block-woocommerce-product-image-gallery {
   max-width: none;
 }
@@ -71,41 +69,80 @@
 .alice-product-detail__gallery .woocommerce-product-gallery__image img {
   display: block;
   width: 100%;
-  max-height: 58svh;
-  object-fit: contain;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .alice-product-detail__gallery .flex-control-thumbs {
   display: flex;
   flex-wrap: wrap;
   gap: var(--md-sys-space-xs);
-  padding-top: var(--md-sys-space-xs);
+  margin-top: var(--md-sys-space-xs);
 }
 
 .alice-product-detail__gallery .flex-control-thumbs li {
-  flex: 0 0 min(22%, var(--md-sys-space-xl));
+  flex: 0 0 min(20%, var(--md-sys-space-xl));
 }
 
 .alice-product-detail__gallery .flex-control-thumbs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--md-sys-media-product-ratio);
   object-fit: cover;
+  object-position: center top;
+  opacity: 1;
 }
 
-@media (min-width: 1024px) {
-  .alice-product-detail__gallery .woocommerce-product-gallery__image img {
-    max-height: 78svh;
-  }
+.alice-product-detail__gallery .flex-control-thumbs img.flex-active {
+  outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  outline-offset: calc(-1 * var(--md-sys-border-width-thin));
 }
 
-/* The native related collection includes a button after its ordered card
-   content. Put it in the same sequence as the underlying block markup. */
-.alice-product-detail > .wp-block-woocommerce-product-collection {
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger {
+  display: grid;
+  box-sizing: border-box;
+  width: var(--md-sys-layout-target-min);
+  height: var(--md-sys-layout-target-min);
+  place-items: center;
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-none);
+  background: var(--md-sys-color-surface);
+  text-indent: 0;
+}
+
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger::before,
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger::after {
+  content: none;
+}
+
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger span {
+  width: var(--md-sys-space-md);
+  height: var(--md-sys-space-md);
+  background: url('../svg/icons/light/plus-light.svg') center / contain no-repeat;
+  font-size: 0;
+}
+
+.alice-product-detail > .alice-product-detail__related {
   margin-top: var(--md-sys-space-section-y);
 }
 
-.alice-product-detail > .wp-block-woocommerce-product-collection h2.wp-block-heading {
+.alice-product-detail .alice-product-detail__related h2.wp-block-heading {
   font-size: var(--md-sys-typescale-headline-medium-size);
 }
 
-.alice-product-detail .wc-block-product-template > li > .wp-block-woocommerce-product-button {
-  order: 4;
+.alice-product-detail__related .wc-block-product-template.is-flex-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.alice-product-detail__related .wc-block-product-template.is-flex-container > li {
+  width: auto;
+}
+
+@media (min-width: 600px) {
+  .alice-product-detail__related .wc-block-product-template.is-flex-container {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
