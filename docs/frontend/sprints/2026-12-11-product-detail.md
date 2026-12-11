@@ -98,3 +98,9 @@ The owner asked for larger, spaced thumbnails with dimming as the sole selection
 The tab bar now uses a high contrast filled selection, outlined inactive tabs and visible keyboard focus. Tabs wrap at narrow widths instead of splitting short labels across lines. Panel content shares a readable width. Specifications use aligned label and value rows, and spacing separates the reviews form from the review list.
 
 Playwright checked all three Sweater panels at 320, 390, 768 and 1440px with Arrow Right and Enter, along with click activation, thumbnail selection, and page overflow. All tab targets measured at least 44px high. No review was submitted.
+
+### Reviews and resting tab styles
+
+The owner requested borderless tabs at rest and a clearer Reviews panel. Inactive tabs are plain, hover uses a tonal fill, and the selected tab remains filled. The outline marks keyboard focus. The Reviews panel separates existing feedback from the review form. It uses consistently sized fields and rating targets, full width review text, and paired name and email fields that stack on phones.
+
+Browser checks at 320, 390, 768 and 1440px covered the resting tab state, keyboard navigation, rating selection, field layout, and reflow. A draft was typed and cleared in the preview without submitting a review.

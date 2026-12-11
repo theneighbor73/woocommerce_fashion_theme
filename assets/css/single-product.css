@@ -181,9 +181,9 @@
   box-sizing: border-box;
   align-items: center;
   justify-content: center;
-  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  border: 0;
   padding: var(--md-sys-space-xs) var(--md-sys-space-sm);
-  background: var(--md-sys-color-surface);
+  background: transparent;
   color: var(--md-sys-color-on-surface);
   text-align: center;
   text-decoration: none;
@@ -193,11 +193,10 @@
 }
 
 .alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li a:hover {
-  border-color: var(--md-sys-color-primary);
+  background: var(--md-sys-color-secondary-container);
 }
 
 .alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li.active a {
-  border-color: var(--md-sys-color-primary);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
 }
@@ -257,10 +256,116 @@
   padding: 0;
 }
 
+.alice-product-detail__information .woocommerce-noreviews,
+.alice-product-detail__information .comment-notes {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
 .alice-product-detail__information #review_form_wrapper {
   margin-top: var(--md-sys-space-md);
-  border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
-  padding-top: var(--md-sys-space-md);
+  padding: var(--md-sys-space-sm);
+  background: var(--md-sys-color-surface-container-lowest);
+}
+
+.alice-product-detail__information .comment-reply-title {
+  display: block;
+  margin-bottom: var(--md-sys-space-xs);
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+}
+
+.alice-product-detail .alice-product-detail__information #review_form .comment-form {
+  display: grid;
+  gap: var(--md-sys-space-md) var(--md-sys-space-sm);
+}
+
+.alice-product-detail .alice-product-detail__information #review_form .comment-form > * {
+  min-width: 0;
+  margin: 0;
+}
+
+.alice-product-detail__information .comment-form :is(
+  .comment-form-author, .comment-form-email, .comment-form-comment, .comment-form-rating
+) > label {
+  display: block;
+  margin-bottom: var(--md-sys-space-xs);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+
+.alice-product-detail .alice-product-detail__information #review_form .comment-form :is(
+  input[type="text"], input[type="email"], textarea
+) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--md-sys-control-height);
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-alice-small);
+  padding: var(--md-sys-space-xs) var(--md-sys-space-sm);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font: inherit;
+}
+
+.alice-product-detail .alice-product-detail__information #review_form #respond .comment-form textarea {
+  min-height: var(--md-sys-space-2xl);
+  resize: vertical;
+}
+
+.alice-product-detail .alice-product-detail__information #review_form .comment-form p.stars {
+  margin: 0;
+}
+
+.alice-product-detail__information .comment-form p.stars > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--md-sys-space-xs);
+}
+
+.alice-product-detail .alice-product-detail__information .comment-form p.stars a {
+  display: block;
+  width: var(--md-sys-layout-target-min);
+  height: var(--md-sys-layout-target-min);
+  margin: 0;
+  color: var(--md-sys-color-primary);
+}
+
+.alice-product-detail .alice-product-detail__information .comment-form p.stars a::before {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: var(--md-sys-typescale-title-large-size);
+}
+
+.alice-product-detail__information .comment-form-cookies-consent {
+  display: flex;
+  gap: var(--md-sys-space-xs);
+  align-items: baseline;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+.alice-product-detail__information .comment-form-cookies-consent input {
+  flex-shrink: 0;
+  margin: 0;
+  accent-color: var(--md-sys-color-primary);
+}
+
+@media (min-width: 600px) {
+  .alice-product-detail__information #review_form_wrapper {
+    padding: var(--md-sys-space-lg);
+  }
+
+  .alice-product-detail .alice-product-detail__information #review_form .comment-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alice-product-detail .alice-product-detail__information #review_form .comment-form > :not(.comment-form-author, .comment-form-email) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 599px) {
