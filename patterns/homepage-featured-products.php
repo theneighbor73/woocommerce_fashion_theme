@@ -34,7 +34,7 @@
 		<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"woocommerceAttributes":[],"woocommerceStockStatus":["instock","outofstock","onbackorder"],"taxQuery":{},"isProductCollectionBlock":true,"perPage":4,"pages":0,"offset":0,"postType":"product","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"tagName":"div","dimensions":{"widthType":"fill","fixedWidth":""},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"convertedFromProducts":false,"queryContextIncludes":["collection"],"collection":"woocommerce/product-collection/new-arrivals","className":"homepage-products-grid"} -->
 		<div class="wp-block-woocommerce-product-collection homepage-products-grid">
 			<!-- wp:woocommerce/product-template {"className":"alice-scroll-card-list"} -->
-			<!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"thumbnail"} -->
+			<!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"single"} -->
 			<div class="is-loading"></div>
 			<!-- /wp:woocommerce/product-image -->
 			<!-- wp:woocommerce/product-price {"textAlign":"left","fontSize":"small"} -->

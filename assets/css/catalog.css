@@ -1,5 +1,7 @@
 /* Catalog composition; card appearance remains in product-cards.css. */
 .site-main--catalog {
+	width: calc(100% - 2 * var(--md-sys-layout-margin));
+	max-width: none;
 	margin-block-start: 0;
 	padding-block-start: var(--md-sys-space-md);
 }
@@ -76,49 +78,6 @@
 	--wc-product-filter-block-spacing: var(--md-sys-space-sm);
 }
 
-/* WC 10.8 has no all-width overlay setting. Keep its native controls inline so
-   selected filters stay visible and disclosures retain normal keyboard order. */
-.catalog-filters--inline,
-.catalog-filters--inline .wc-block-product-filters__overlay,
-.catalog-filters--inline .wc-block-product-filters__overlay-wrapper,
-.catalog-filters--inline .wc-block-product-filters__overlay-dialog {
-	position: static;
-	inset: auto;
-	width: auto;
-	height: auto;
-	max-height: none;
-	transform: none;
-	pointer-events: auto;
-	visibility: visible;
-	transition: none;
-	background: inherit;
-	color: inherit;
-}
-
-.catalog-filters--inline :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__overlay-header, .wc-block-product-filters__overlay-footer) {
-	display: none;
-}
-
-.catalog-filters--inline .wc-block-product-filters__overlay-content {
-	padding: 0;
-	overflow: visible;
-}
-
-.catalog-filters--inline {
-	display: flex;
-	max-width: 100%;
-}
-
-/* The native mobile overlay stacks every Group and adds child margins. These
-   disclosures stay inline, so retain their compact wrapping row at all widths. */
-.site-main--catalog .catalog-filters--inline .wc-block-product-filters__overlay-content .catalog-filters__choices {
-	display: flex;
-}
-
-.site-main--catalog .catalog-filters--inline .wc-block-product-filters__overlay-content .catalog-filters__choices > div {
-	margin: 0;
-}
-
 .catalog-filters .wp-block-woocommerce-product-filter-active:not([hidden]) {
 	display: flex;
 	flex-wrap: wrap;
@@ -175,6 +134,23 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Every ninth result is the same native product card, given a centered
+   full-row moment without changing the archive query or product order. */
+.catalog-products .wc-block-product-template > :nth-child(9n) {
+	grid-column: 1 / -1;
+	width: 100%;
+	justify-self: center;
+}
+
+.catalog-products .wc-block-product-template > :nth-child(9n) .wc-block-components-product-sale-badge {
+	top: var(--md-sys-space-sm);
+	left: var(--md-sys-space-sm);
+	padding: var(--md-sys-space-xs) 0.625rem;
+	font-size: var(--md-sys-typescale-label-medium-size);
+	line-height: var(--md-sys-typescale-label-medium-line-height);
+	letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
 .catalog-products .wc-block-components-product-stock-indicator {
 	order: 4;
 }
@@ -185,7 +161,7 @@
 
 /* Honor the shared count-aware rule on compact archives. */
 @media (max-width: 599px) {
-	.catalog-products .wc-block-product-template:has(> :last-child:nth-child(odd)) {
+	.catalog-products .wc-block-product-template:has(> :last-child:nth-child(odd)):not(:has(> :nth-child(9))) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
@@ -195,22 +171,8 @@
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	.catalog-products .wc-block-product-template:has(> :last-child:nth-child(3n)):not(:has(> :last-child:nth-child(4n))) {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.catalog-products .wc-block-product-template:has(> :last-child:nth-child(-n + 3)) {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-
-	.catalog-products .wc-block-product-template:has(> :last-child:nth-child(-n + 2)) {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.catalog-products .wc-block-product-template:has(> :only-child) {
-		grid-template-columns: minmax(0, 1fr);
-		/* A lone filtered result keeps the same media scale as a full row. */
-		max-width: calc((100% - 3 * var(--md-sys-layout-product-grid-gap)) / 4);
+	.catalog-products .wc-block-product-template > :nth-child(9n) {
+		width: calc((100% + var(--md-sys-layout-product-grid-column-gap)) / 2);
 	}
 }
 
@@ -242,4 +204,131 @@
 	.catalog-filters :is(.wc-block-product-filters__overlay, .wc-block-product-filters__overlay-dialog) {
 		transition: none;
 	}
+}
+
+/* Reserve the utility's space; drawer opening never reflows the collection. */
+.catalog-toolbar {
+	position: sticky;
+	top: var(--alice-catalog-header-offset, 89px);
+	z-index: var(--md-sys-layer-sticky);
+	min-height: var(--md-sys-layout-target-min);
+	background: var(--md-sys-color-surface);
+	padding-block: var(--md-sys-space-xs);
+}
+.catalog-toolbar:has(.is-overlay-opened) {
+	z-index: var(--md-sys-layer-pane-temp);
+}
+.catalog-filters--drawer {
+	margin: 0;
+	display: block;
+}
+.catalog-filters--drawer .wc-block-product-filters__open-overlay {
+	display: inline-flex;
+	min-height: var(--md-sys-layout-target-min);
+	padding: var(--md-sys-space-xs);
+	font: inherit;
+	color: var(--md-sys-color-on-surface);
+	background: transparent;
+	cursor: pointer;
+}
+.catalog-filters--drawer .wc-block-product-filters__open-overlay svg {
+	display: none;
+}
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:hover, :focus-visible) {
+	background: var(--md-sys-color-surface-container);
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay {
+	position: fixed;
+	inset: 0;
+	background: transparent;
+	pointer-events: none;
+	visibility: hidden;
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay-wrapper {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay-dialog {
+	position: absolute;
+	inset: 0 0 0 auto;
+	width: min(100%, 30rem);
+	height: 100%;
+	max-height: 100dvh;
+	background: var(--md-sys-color-surface);
+	color: var(--md-sys-color-on-surface);
+	transform: translateX(100%);
+	gap: var(--md-sys-space-md);
+}
+.catalog-filters--drawer.is-overlay-opened .wc-block-product-filters__overlay {
+	position: fixed;
+	visibility: visible;
+	pointer-events: auto;
+	background: color-mix(in srgb, var(--md-sys-color-scrim) 30%, transparent);
+}
+.catalog-filters--drawer.is-overlay-opened .wc-block-product-filters__overlay-dialog {
+	position: absolute;
+	transform: translateX(0);
+	transition: transform var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard);
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay-header {
+	display: flex;
+	padding: var(--md-sys-space-sm) var(--md-sys-space-md) 0;
+}
+.catalog-filters--drawer .wc-block-product-filters__close-overlay {
+	min-height: var(--md-sys-layout-target-min);
+	min-width: var(--md-sys-layout-target-min);
+	cursor: pointer;
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay-content {
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 0 var(--md-sys-space-md);
+	gap: var(--md-sys-space-sm);
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay-content h2 {
+	font-size: var(--md-sys-typescale-headline-small-size);
+	margin: 0;
+}
+.catalog-filters--drawer .wc-block-product-filters__overlay-content h3 {
+	font-family: var(--md-sys-typescale-label-large-font);
+	font-weight: var(--md-sys-typescale-label-large-weight);
+	font-size: var(--md-sys-typescale-label-large-size);
+	margin: 0;
+}
+.catalog-filters--drawer .catalog-filters__choices {
+	display: flex;
+	flex-direction: column;
+	gap: var(--md-sys-space-md);
+}
+.catalog-filters--drawer .catalog-filters__choices > div {
+	width: 100%;
+	margin: 0;
+}
+.catalog-filters--drawer details[open] { width: 100%; }
+.catalog-filters--drawer .wc-block-product-filters__overlay-footer {
+	display: block;
+	padding: var(--md-sys-space-sm) var(--md-sys-space-md) max(var(--md-sys-space-sm), env(safe-area-inset-bottom));
+	box-shadow: none;
+	border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+}
+.catalog-filters--drawer .wc-block-product-filters__apply { width: 100%; }
+html:has(.catalog-filters--drawer) { scrollbar-gutter: stable; }
+body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; }
+@media (prefers-reduced-motion: reduce) {
+	.catalog-filters--drawer.is-overlay-opened .wc-block-product-filters__overlay-dialog { transition: none; }
+}
+
+/* Native 60px input caps truncate common VND prices. Share the available row. */
+.catalog-filters--drawer .wc-block-product-filter-price-slider__content {
+	grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1fr);
+}
+.catalog-filters--drawer .wc-block-product-filter-price-slider .text input[type="text"] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+	font-size: var(--md-sys-typescale-body-small-size);
 }

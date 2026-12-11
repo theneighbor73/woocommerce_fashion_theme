@@ -93,6 +93,12 @@ function alice_theme_enqueue_assets() {
 	);
 
 	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		wp_enqueue_script_module(
+			'alice-theme-catalog-drawer',
+			get_theme_file_uri( '/assets/js/catalog-drawer.js' ),
+			array( '@wordpress/interactivity', 'woocommerce/product-filters' ),
+			alice_theme_get_asset_version( 'assets/js/catalog-drawer.js' )
+		);
 		wp_enqueue_style(
 			'alice-theme-catalog',
 			get_theme_file_uri( '/assets/css/catalog.css' ),
