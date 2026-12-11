@@ -332,3 +332,39 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
 	max-width: 100%;
 	font-size: var(--md-sys-typescale-body-small-size);
 }
+
+/* Use WC's own form and choices with Alice's quiet text-control treatment. */
+.catalog-sort-choices {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+}
+.catalog-filters--drawer .catalog-sort-choice {
+	display: flex;
+	align-items: center;
+	gap: var(--md-sys-space-xs);
+	min-height: var(--md-sys-layout-target-min);
+	padding: var(--md-sys-space-xs);
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--md-sys-color-on-surface);
+	font: inherit;
+	text-align: start;
+	text-transform: none;
+	cursor: pointer;
+}
+.catalog-sort-choice::before {
+	content: "";
+	width: 0.375rem;
+	height: 0.375rem;
+	flex-shrink: 0;
+	border-radius: 50%;
+	background: transparent;
+}
+.catalog-sort-choice[aria-pressed="true"]::before {
+	background: currentColor;
+}
+.catalog-filters--drawer .catalog-sort-choice:is(:hover, :focus-visible) {
+	background: var(--md-sys-color-surface-container);
+}
