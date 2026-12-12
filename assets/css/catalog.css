@@ -407,6 +407,13 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	background: var(--md-sys-color-surface-container);
 }
 
+/* Owner-approved exception: move these paired sticky rows together so the
+   returning header never separates from the catalog utility. */
 @media (prefers-reduced-motion: reduce) {
-	.catalog-toolbar { transition: none; }
+	body:has(.catalog-toolbar) .site-header {
+		transition: transform var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard);
+	}
+	.catalog-toolbar {
+		transition: top var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard);
+	}
 }

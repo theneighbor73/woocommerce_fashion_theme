@@ -232,3 +232,6 @@ Owner refinement (2026-12-12): align the sticky catalog utility directly under t
 
 
 Owner refinement (2026-12-12): removed the sort glyph, leaving the owner-supplied filter icon. The earlier header offset tracked the transformed header's current bounding box and only updated at scroll/transition events, which could leave a momentary gap while the toolbar caught up. It now follows the header's visible/hidden class and actual height; the toolbar animates its sticky inset with the same duration and easing as the header. Playwright sampled 30 animation frames while revealing the header: maximum separation was 0.016px, ending with both header and toolbar at y=88px. When hidden, both meet at y=0. Reduced-motion preference disables the toolbar transition.
+
+
+Owner-approved motion exception (2026-12-12): under reduced-motion preference, retain the matched header transform and sticky-toolbar top transitions for this specific catalog pair. Their movement is the same continuous placement change, and synchronizing them avoids a visible gap as the utility replaces the header at the viewport edge. Drawer transitions remain reduced-motion compliant.
