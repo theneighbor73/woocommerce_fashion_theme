@@ -332,6 +332,11 @@
 	margin: 0;
 }
 .catalog-filters--drawer details[open] { width: 100%; }
+.catalog-filters--drawer .wc-block-product-filter-price-slider,
+.catalog-filters--drawer .wc-block-product-filter-checkbox-list {
+	/* The open disclosure supplies the section spacing; trim native block margins below its label. */
+	margin-block-start: var(--md-sys-space-xs);
+}
 .catalog-filters--drawer .wc-block-product-filters__overlay-footer {
 	display: block;
 	padding: var(--md-sys-space-sm) var(--md-sys-space-md) max(var(--md-sys-space-sm), env(safe-area-inset-bottom));
