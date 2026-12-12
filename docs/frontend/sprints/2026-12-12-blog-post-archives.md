@@ -1,6 +1,6 @@
 # Blog and post archives — temporary sprint record
 
-**State:** Revised brief awaiting owner direction approval
+**State:** Building — Direction A approved
 **Issue:** [#50](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/50)
 **Branch/worktree:** `codex/50-blog-post-archives` · `/home/theneighbor73/.codex/worktrees/50-blog-post-archives/alice`
 **Preview:** [Blog index](http://localhost:8082/blog/) · [Category archive](http://localhost:8082/blog/summer/) · [Tag archive](http://localhost:8082/tag/things-to-do/) · [Author archive](http://localhost:8082/author/wooadmin/) · [Date archive](http://localhost:8082/2026/) · [Empty category](http://localhost:8082/blog/uncategorized/)
@@ -9,7 +9,7 @@
 
 Help readers browse recent journal posts through a clear, image-led grid, then continue into older posts. Cover the blog posts index and WordPress post archives for category, tag, author, and date routes. Keep the current WordPress query, latest-first order, native pagination, and empty state. Exclude the homepage and its recent-post section, single posts, search, product catalog, shared shell, merchant customization, and new media.
 
-The owner selected “Blog index + all archives; latest posts” and approved the sprint sequence: prepare a direction brief; implement after direction approval; then review the rendered result and close out accepted guidance. The owner has since requested a card-grid redesign inspired by [Minimalissimo Spaces](https://minimalissimo.com/spaces), with a user icon for the author and a calendar icon for the published date. This revised proposal replaces the earlier featured lead-story concept with a consistent card grid.
+The owner selected “Blog index + all archives; latest posts” and approved the sprint sequence: prepare a direction brief; implement after direction approval; then review the rendered result and close out accepted guidance. The owner requested a card-grid redesign inspired by [Minimalissimo Spaces](https://minimalissimo.com/spaces), with a user icon for the author and a calendar icon for the published date, and approved Direction A on 2026-12-12.
 
 ## Observed current state
 
@@ -61,20 +61,28 @@ This keeps more stories visible on wide screens. The tradeoff is smaller images 
 
 ## Proposed native composition
 
-- `templates/home.html`: page heading, one inherited `core/query`, native post template, native pagination, and useful empty state.
-- `templates/archive.html`: dynamic `core/query-title`, inherited `core/query`, the same native post cards, pagination, and empty state. WordPress routes category, tag, author, and date archives here unless a more-specific template is later added.
+- `patterns/blog-post-archive.php`: shared registered native Query Loop pattern, so the blog index and every archive use the same card and pagination markup.
+- `templates/home.html`: “Journal” heading and the shared inherited Query Loop pattern.
+- `templates/archive.html`: dynamic `core/query-title` and the shared inherited Query Loop pattern. WordPress routes category, tag, author, and date archives here unless a more-specific template is later added.
 - Use `core/post-featured-image`, `core/post-title`, `core/post-author-name`, and `core/post-date`. Keep author/date text visible; decorative icon shapes must not be the only label.
-- Reuse `assets/css/content.css` with page-scoped selectors. The proposed CSS can use the supplied SVGs as current-color masks. Keep single-post and homepage behavior intact. No new patterns, PHP, JavaScript, tokens, or media are anticipated.
+- Reuse `assets/css/content.css` with page-scoped selectors. The CSS uses the supplied SVGs as current-color masks. Keep single-post and homepage behavior intact. The new registered pattern contains native block markup only; no custom runtime PHP or JavaScript is added.
 - No taxonomy navigation is added; it would expand the requested latest-post browsing task.
 
-## Browser checks for the selected draft
+## Rendered review
 
-At compact, medium, and expanded widths:
+The first prototype had the right image-first rhythm but left the two-column grid constrained to the default 47.5rem text measure at expanded width. The gallery and heading now share Alice’s 70rem media-section measure, giving the images more room while keeping the heading aligned to the cards. WordPress’s core Query Loop also collapses its grid through 781px; a scoped breakpoint override keeps two columns from 600px upward, matching the approved medium-width direction.
 
-1. Open `/blog/`; confirm the newest post appears first, the page title is clear, and page 2 continues with older posts.
-2. Open `/blog/summer/` and `/tag/things-to-do/`; confirm the archive title and that each route only displays posts from its own archive.
-3. Open `/author/wooadmin/` and `/2026/`; confirm the author/date context is clear and pagination stays within the current archive.
-4. Open `/blog/uncategorized/`; confirm the empty state is clear and does not imply a site error.
-5. Follow a featured image and post title by keyboard and pointer; verify visible focus, correct destinations, readable long titles and metadata, decorative icons with adjacent text, and no horizontal overflow at compact width.
+### Browser outcomes
 
-Site Editor and physical-device behavior remain unverified under project policy. Owner chooses Direction A or B before implementation. The calendar icon file is present in the shared checkout and will be added unchanged to the sprint worktree for rendered review.
+- `/blog/`: “Journal” heading, latest post first, image and title link to the post, author and date text alongside the supplied user/calendar icon masks, native page numbers and next link.
+- `/blog/summer/`, `/tag/things-to-do/`, `/author/wooadmin/`, `/2026/`: each shows its dynamic archive title and the route’s own post set. Author pagination links stay within that archive.
+- `/blog/uncategorized/`: the empty archive title and “No posts are available in this archive yet.” message render without a site-error presentation.
+- The pretty permalink emitted by native pagination (`/blog/page/2/`) returns the preview’s 404. The same inherited main query advances to older posts at `/blog/?paged=2`, with page 2 active. This points to a preview rewrite limitation; the theme keeps native Query Pagination and does not synthesize alternate links.
+- At 390/590px, the grid is one column; at 600/781/782/800/1440px it is two. No horizontal overflow appeared at those widths. At 390px cards remain readable and the metadata wraps as needed.
+- The post-title link receives a visible 2px keyboard-focus outline. The author and date icons load from the two light SVG files; their visible text provides the meaning.
+
+### Evidence and remaining verification
+
+Screenshots are saved under `docs/frontend/sprints/blog-archives-preview/`: compact is full-page at 390px; medium is a clean viewport at 800px; expanded is a clean viewport at 1440px. Full-page captures at wider widths retained a transient header menu overlay in Playwright, so viewport captures are used there.
+
+The browser self-review and art-direction critique are complete for the checked routes and widths. Site Editor and physical-device behavior remain unverified under project policy. Owner review of the rendered direction and treatment remains pending.

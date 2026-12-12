@@ -74,6 +74,159 @@
   margin-block-end: var(--md-sys-space-xl);
 }
 
+.site-main--blog > .blog-archive__title,
+.site-main--blog > .blog-post-archive {
+  width: 100%;
+  max-width: var(--md-sys-layout-media-section-max);
+  margin-inline: auto;
+}
+
+.site-main--blog > .blog-archive__title {
+  margin-block: 0 var(--md-sys-space-xl);
+}
+
+.blog-post-archive .wp-block-post-template {
+  gap: var(--md-sys-space-xl) var(--md-sys-layout-gutter);
+  margin: 0;
+  padding: 0;
+}
+
+.blog-post-card {
+  min-width: 0;
+}
+
+.blog-post-card .wp-block-post-featured-image {
+  overflow: hidden;
+  margin: 0 0 var(--md-sys-space-md);
+}
+
+.blog-post-card .wp-block-post-featured-image a {
+  display: block;
+}
+
+.blog-post-card .wp-block-post-featured-image img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  transition: transform var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard),
+    filter var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
+}
+
+.blog-post-card .wp-block-post-title {
+  margin: 0;
+  font-family: var(--md-sys-typescale-title-medium-font);
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
+.blog-post-card .wp-block-post-title a {
+  display: inline-flex;
+  align-items: flex-start;
+  min-height: var(--md-sys-layout-target-min);
+  padding-block: var(--md-sys-space-xs);
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.blog-post-card__meta {
+  gap: var(--md-sys-space-xs) var(--md-sys-space-md);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-body-small-font);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+  font-weight: var(--md-sys-typescale-body-small-weight);
+  letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+.blog-post-card__author,
+.blog-post-card__date {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--md-sys-space-xs);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.blog-post-card__author::before,
+.blog-post-card__date::before {
+  display: inline-block;
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  background-color: currentColor;
+  content: "";
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
+.blog-post-card__author::before {
+  -webkit-mask-image: url("../svg/icons/light/user.svg");
+  mask-image: url("../svg/icons/light/user.svg");
+}
+
+.blog-post-card__date::before {
+  -webkit-mask-image: url("../svg/icons/light/calendar.svg");
+  mask-image: url("../svg/icons/light/calendar.svg");
+}
+
+.blog-post-archive .wp-block-query-pagination {
+  margin-block-start: var(--md-sys-space-2xl);
+}
+
+@media (hover: hover) {
+  .blog-post-card:has(.wp-block-post-featured-image a:hover) img {
+    transform: scale(1.025);
+  }
+
+  .blog-post-card .wp-block-post-title a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.blog-post-card.is-touch-pressed img,
+.blog-post-card .wp-block-post-featured-image a:active img {
+  filter: brightness(0.94);
+}
+
+.blog-post-card.is-touch-scroll-hover img {
+  transform: scale(1.025);
+}
+
+.blog-post-card.is-touch-pressed .wp-block-post-title a,
+.blog-post-card.is-touch-scroll-hover .wp-block-post-title a,
+.blog-post-card .wp-block-post-title a:active {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-post-card img {
+    transition: none;
+  }
+
+  .blog-post-card:has(.wp-block-post-featured-image a:hover) img,
+  .blog-post-card.is-touch-scroll-hover img {
+    transform: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .blog-post-archive .wp-block-post-template.is-layout-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 600px) {
+  .blog-post-archive .wp-block-post-template.is-layout-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .site-entry .wp-block-post-featured-image {
   overflow: hidden;
 }
