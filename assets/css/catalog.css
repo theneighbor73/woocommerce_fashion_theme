@@ -198,6 +198,10 @@
 	width: auto;
 	justify-self: stretch;
 	}
+
+	.catalog-products .wc-block-product-template > :nth-child(18n) {
+		grid-column: 3 / span 2;
+	}
 }
 
 .catalog-no-results {
@@ -410,6 +414,9 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
 /* Keep the archive utility visually continuous with Alice's returning header. */
 body:has(.catalog-toolbar) .site-header {
 	z-index: var(--md-sys-layer-pane-temp);
+	border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+}
+body:has(.catalog-toolbar.has-sticky-surface) .site-header {
 	border-block-end: 0;
 }
 body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
@@ -417,6 +424,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 }
 .catalog-toolbar {
 	border: 0;
+	border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 	box-shadow: none;
 }
 .catalog-filters--drawer .wc-block-product-filters__open-overlay {
