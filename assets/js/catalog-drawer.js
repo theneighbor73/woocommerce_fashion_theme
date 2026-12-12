@@ -7,17 +7,19 @@ const focusable = 'button, a[href], input, select, textarea, [tabindex]:not([tab
 const tabbables = (dialog) => [...dialog.querySelectorAll(focusable)]
 	.filter((el) => !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
 
-// Track the existing hide-on-scroll header without changing its behavior.
+// Match the toolbar inset to the header state so both rows move together
+// through the same CSS transition instead of chasing its bounding box.
+const header = document.querySelector('.site-header');
 const updateOffset = () => {
-	const header = document.querySelector('.site-header');
-	document.documentElement.style.setProperty('--alice-catalog-header-offset', `${Math.max(0, header?.getBoundingClientRect().bottom || 0)}px`);
+	const height = header && !header.classList.contains('is-hidden') ? header.offsetHeight : 0;
+	document.documentElement.style.setProperty('--alice-catalog-header-offset', `${height}px`);
 };
-window.addEventListener('scroll', updateOffset, { passive: true });
+if (header) {
+	new MutationObserver(updateOffset).observe(header, { attributes: true, attributeFilter: ['class'] });
+	new ResizeObserver(updateOffset).observe(header);
+}
 window.addEventListener('resize', updateOffset);
 updateOffset();
-// Header transform transitions continue after the last scroll event.
-const header = document.querySelector('.site-header');
-header?.addEventListener('transitionend', updateOffset);
 
 const native = store('woocommerce/product-filters');
 const { actions } = store('alice-theme/catalog-drawer', {

@@ -229,3 +229,6 @@ Owner feedback on the drawer's sort list: retain the compact dropdown. Restored 
 
 
 Owner refinement (2026-12-12): align the sticky catalog utility directly under the header when it reappears, remove the border between those rows, keep the utility below the header navigation stacking layer, and use the owner-supplied filter/sort SVGs. The hide-on-scroll header offset already tracks the transformed header bounds; raise the catalog header stacking layer and remove its catalog-only border while retaining the utility's reserved second row.
+
+
+Owner refinement (2026-12-12): removed the sort glyph, leaving the owner-supplied filter icon. The earlier header offset tracked the transformed header's current bounding box and only updated at scroll/transition events, which could leave a momentary gap while the toolbar caught up. It now follows the header's visible/hidden class and actual height; the toolbar animates its sticky inset with the same duration and easing as the header. Playwright sampled 30 animation frames while revealing the header: maximum separation was 0.016px, ending with both header and toolbar at y=88px. When hidden, both meet at y=0. Reduced-motion preference disables the toolbar transition.
