@@ -1,6 +1,6 @@
 # Cart & Checkout — temporary sprint record
 
-**State:** Research brief awaiting owner approval; implementation not started
+**State:** Direction A and brief approved by owner; building
 **Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
 **Problem:** Cart and Checkout are currently separate deferred rows despite being consecutive steps toward one shopper goal. The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
 
@@ -20,7 +20,9 @@
 
 **B — Editorial receipt with icon-indexed details.** Keep the item list and checkout form as the main vertical reading flow. Give the order summary a quieter, receipt-like surface, with small supplied icons acting as section markers for delivery, returns, and order details. Use generous whitespace and serif section headings rather than a persistent progress map. Compact layouts follow the same sequence with summary content placed where WooCommerce renders it. Tradeoff: it preserves Alice’s editorial character and avoids extra chrome, but gives less at-a-glance progress orientation and icons are less prominent as information.
 
-**Recommendation:** Prototype A first because it makes iconography an intentional wayfinding and scanning aid across the unified journey while leaving transaction-critical content explicit. Keep the sequence informational rather than inventing steps or changing WooCommerce behavior. If native block structure cannot support the sequence cleanly, fall back to the icon-indexed receipt treatment in B without custom commerce logic.
+**Recommendation:** Direction A, approved by the owner on 2026-12-12. Prototype it because it makes iconography an intentional wayfinding and scanning aid across the unified journey while leaving transaction-critical content explicit. Keep the sequence informational rather than changing WooCommerce behavior. If native block structure cannot support the sequence cleanly, fall back to the icon-indexed receipt treatment in B without custom commerce logic.
+
+**Assets:** No new media requested. Use supplied `shopping-cart.svg`, `truck.svg`, and `circle-check-light.svg` for the three journey stages, pending contrast/render checks in context.
 
 ### Planned shopper review
 
@@ -36,7 +38,7 @@ The Site Editor and physical-device behavior will remain unverified unless acces
 
 ## Rendered review
 
-Not started; waiting on approval of the selected direction and brief.
+In progress; no rendered review yet.
 
 ## Outcome
 
