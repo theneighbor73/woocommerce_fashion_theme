@@ -27,6 +27,64 @@ function alice_theme_woocommerce_admin_notice() {
 add_action( 'admin_notices', 'alice_theme_woocommerce_admin_notice' );
 
 /**
+ * Set the product page size for catalog archives.
+ *
+ * WooCommerce's inherited Product Collection reads this archive page size
+ * through loop_shop_per_page. Keep non-archive product collections unchanged.
+ *
+ * @param int $products_per_page Products per archive page.
+ * @return int
+ */
+function alice_theme_catalog_products_per_page( $products_per_page ) {
+	if ( ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ) {
+		return 26;
+	}
+
+	return $products_per_page;
+}
+add_filter( 'loop_shop_per_page', 'alice_theme_catalog_products_per_page', 20 );
+
+/**
+ * Label the native catalog drawer without changing its shopping actions.
+ */
+function alice_theme_catalog_drawer_labels( $block_content, $block ) {
+	if ( ! in_array( 'catalog-filters--drawer', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $block_content;
+	}
+	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'alice-theme/catalog-drawer::actions.open', 'alice-theme/catalog-drawer::actions.escape', 'alice-theme/catalog-drawer::actions.close' ), $block_content );
+	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'alice-theme' ), $block_content );
+	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'alice-theme' ), $block_content );
+	return $block_content;
+}
+add_filter( 'render_block_woocommerce/product-filters', 'alice_theme_catalog_drawer_labels', 10, 2 );
+
+/**
+ * Refresh native toolbar forms and empty states during archive filter navigation.
+ *
+ * WC 10.8's sorting form is not a router region. Without this presentation
+ * boundary its hidden inputs retain filters from the initial page request.
+ * Stable wrappers also let controls return after a zero-result response.
+ *
+ * @param string $block_content Rendered native toolbar block.
+ * @param array  $block         Parsed block data.
+ * @return string
+ */
+function alice_theme_catalog_toolbar_region( $block_content, $block ) {
+	$regions = array(
+		'woocommerce/catalog-sorting'       => 'catalog-sorting',
+		'woocommerce/product-results-count' => 'catalog-results-count',
+	);
+	$marker = $regions[ $block['blockName'] ?? '' ] ?? '';
+	if ( '' === $marker || ! in_array( $marker, explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
+		return $block_content;
+	}
+
+	return '<div class="catalog-toolbar__control" data-wp-interactive="alice-theme/catalog-toolbar" data-wp-router-region="alice-theme-' . esc_attr( $marker ) . '">' . $block_content . '</div>';
+}
+add_filter( 'render_block_woocommerce/catalog-sorting', 'alice_theme_catalog_toolbar_region', 10, 2 );
+add_filter( 'render_block_woocommerce/product-results-count', 'alice_theme_catalog_toolbar_region', 10, 2 );
+
+/**
  * Get a merchant-configured WooCommerce visual color for a global attribute term.
  *
  * @param string $taxonomy Global product attribute taxonomy.
@@ -92,13 +150,13 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 	}
 
 	if ( $alternate_image_id && $featured_image_id ) {
-		$featured_src       = wp_get_attachment_image_url( $featured_image_id, 'woocommerce_thumbnail' );
-		$alternate_src      = wp_get_attachment_image_url( $alternate_image_id, 'woocommerce_thumbnail' );
+		$featured_src       = wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
+		$alternate_src      = wp_get_attachment_image_url( $alternate_image_id, 'woocommerce_single' );
 		$alternate_image    = false;
 		if ( $featured_src !== $alternate_src ) {
 			$alternate_image = wp_get_attachment_image(
 				$alternate_image_id,
-				'woocommerce_thumbnail',
+				'woocommerce_single',
 				false,
 				array(
 					'class'       => 'alice-product-card__alternate',
@@ -174,9 +232,9 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 
 				$preview_index = (string) $index;
 				$variation_src = isset( $variation_image_ids[ strtolower( $option ) ] )
-					? wp_get_attachment_image_url( $variation_image_ids[ strtolower( $option ) ], 'woocommerce_thumbnail' )
+					? wp_get_attachment_image_url( $variation_image_ids[ strtolower( $option ) ], 'woocommerce_single' )
 					: false;
-				$has_preview   = $variation_src && $variation_src !== wp_get_attachment_image_url( $featured_image_id, 'woocommerce_thumbnail' );
+				$has_preview   = $variation_src && $variation_src !== wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
 				$swatch_class  = $has_preview ? 'alice-product-card__swatch-item has-preview' : 'alice-product-card__swatch-item';
 
 				$swatches .= sprintf(
@@ -191,7 +249,7 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 				if ( $has_preview ) {
 					$variation_image = wp_get_attachment_image(
 						$variation_image_ids[ strtolower( $option ) ],
-						'woocommerce_thumbnail',
+						'woocommerce_single',
 						false,
 						array(
 							'class'              => 'alice-product-card__variation-preview',

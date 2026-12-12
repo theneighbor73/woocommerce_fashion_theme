@@ -229,7 +229,8 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
 body.home .wc-block-product-template {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--md-sys-layout-product-grid-gap);
+  column-gap: var(--md-sys-layout-product-grid-column-gap);
+  row-gap: var(--md-sys-layout-product-grid-row-gap);
   margin: 0;
   padding: 0;
   list-style: none;

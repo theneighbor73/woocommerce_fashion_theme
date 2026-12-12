@@ -1,6 +1,7 @@
 /* Shared WooCommerce product-card presentation. */
 .wp-block-woocommerce-product-collection .wc-block-product-template {
-	gap: var(--md-sys-layout-product-grid-gap);
+	column-gap: var(--md-sys-layout-product-grid-column-gap);
+	row-gap: var(--md-sys-layout-product-grid-row-gap);
 }
 
 .wc-block-product-template > * {
@@ -28,7 +29,8 @@
 	box-shadow: 4px 5px 12px -4px color-mix(in srgb, var(--md-sys-color-shadow) 14%, transparent);
 }
 
-.wc-block-product-template > *:focus-within {
+/* WooCommerce moves focus into the refreshed collection after pagination. */
+.wc-block-product-template > *:has(:focus-visible) {
 	box-shadow: 0 0 0 var(--md-sys-border-width-thin) var(--md-sys-color-outline);
 }
 
