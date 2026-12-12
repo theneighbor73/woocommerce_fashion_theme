@@ -1009,10 +1009,32 @@
         align-items: flex-start;
         padding-block: 0.5rem;
       }
-      .post-card .muted {
-        margin: 0;
+      .post-card .post-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin-top: 1.5rem;
+        color: var(--muted);
         font: 400 0.75rem/1rem var(--sans);
         letter-spacing: 0.025rem;
+      }
+      .post-card .post-meta-item {
+        display: inline-flex;
+        align-items: center;
+        min-width: 0;
+        gap: 0.5rem;
+        overflow-wrap: anywhere;
+      }
+      .post-card .post-meta-item img {
+        display: block;
+        width: 1rem;
+        height: 1rem;
+        flex: 0 0 1rem;
+        object-fit: contain;
+      }
+      .post-card .post-meta time {
+        font: inherit;
       }
 
       .post-image img {
@@ -2397,15 +2419,48 @@
               </div>
               <div>
                 <h3 class="card-title"><a href="#">Dynamic post title</a></h3>
-                <p class="muted">Post date</p>
+                <div class="post-meta">
+                  <span class="post-meta-item">
+                    <img
+                      src="../../assets/svg/icons/light/user.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                    />
+                    <span>wooadmin</span>
+                  </span>
+                  <span class="post-meta-item">
+                    <img
+                      src="../../assets/svg/icons/light/calendar.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width="16"
+                      height="16"
+                    />
+                    <time datetime="2026-12-11">Dec 11, 2026</time>
+                  </span>
+                </div>
               </div>
             </div>
             <p style="margin-top: 1rem">
-              This specimen follows the homepage Query Loop: a linked featured
-              image, linked title, and post date. Content comes from the current
-              post; the labels here are placeholders rather than fixed copy.
-              Follow Shared visual principles for the 16px/500 title and
-              12px/400 date, aligned flush with the image edge.
+              This blog archive example uses the editorial card's linked 3:2
+              image and linked title, with author and publication date beneath.
+              Pair each light icon with readable text; icons are decorative.
+              Keep the title at 16px/500 and metadata at 12px/400, aligned
+              with the image edge. Unlike the general no-gap title/date rule,
+              keep 24px between this blog variant's title link and grouped
+              author/date row to separate attribution from the title. Content
+              comes from each post; labels here are examples, not fixed copy.
+            </p>
+            <p style="margin-top: 1rem">
+              In blog archives, use one column below 600px and two columns from
+              600px up. Keep the heading aligned with the cards in Alice's
+              <code>--md-sys-layout-media-section-max</code> measure. At
+              expanded widths, use a 24px column gap and a
+              <code>--md-sys-space-lg</code> row gap (48px at 1440px). These
+              rules belong to the blog archive example; they do not define
+              every editorial card layout.
             </p>
           </article>
           <article class="card">
