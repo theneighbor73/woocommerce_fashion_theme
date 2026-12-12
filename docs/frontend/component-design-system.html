@@ -384,6 +384,213 @@
       .drawer-demo .nested-deep {
         padding-inline-start: 2.5rem;
       }
+      .catalog-filter-component {
+        grid-column: 1 / -1;
+      }
+      .product-card-component {
+        grid-column: 1 / -1;
+      }
+      .catalog-header-edge-examples {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-block: 1rem;
+      }
+      .catalog-header-edge-example {
+        display: grid;
+        align-content: start;
+        gap: 0.5rem;
+      }
+      .catalog-header-edge-example > p {
+        margin: 0;
+      }
+      .catalog-header-edge-surface {
+        display: flex;
+        min-height: 3.25rem;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 0.75rem;
+        background: var(--paper);
+      }
+      .catalog-header-edge-surface.is-separated {
+        border-block-end: 1px solid var(--line);
+      }
+      .catalog-header-edge-pair {
+        background: var(--paper);
+      }
+      .catalog-header-edge-pair .catalog-header-edge-surface:last-child {
+        border-block-end: 1px solid var(--line);
+      }
+      .catalog-filter-trigger-example {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.5rem;
+      }
+      .catalog-filter-trigger-example:is(:hover, .is-hovered) {
+        background: var(--line);
+      }
+      .catalog-filter-icon {
+        display: block;
+        width: 1rem;
+        height: 1rem;
+      }
+      .catalog-trigger-states {
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.7rem;
+      }
+      .catalog-filter-frame {
+        position: relative;
+        min-height: 32rem;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+      }
+      .catalog-filter-backdrop {
+        position: absolute;
+        inset: 0;
+        padding: 1rem;
+      }
+      .catalog-filter-backdrop img {
+        display: block;
+        width: min(42%, 12rem);
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        opacity: 0.38;
+      }
+      .catalog-filter-scrim {
+        position: absolute;
+        inset: 0;
+        background: rgb(17 17 17 / 30%);
+      }
+      .catalog-filter-panel {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-end: 0;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        width: min(100%, 30rem);
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .catalog-filter-panel-head {
+        display: flex;
+        min-height: 3rem;
+        align-items: center;
+        justify-content: flex-end;
+        padding-inline: 1.5rem;
+        color: var(--ink);
+      }
+      .catalog-filter-panel-content {
+        min-height: 0;
+        overflow-y: auto;
+        padding: 0 1.5rem;
+      }
+      .catalog-filter-panel-content h4 {
+        margin: 0 0 0.75rem;
+        font: 400 1.5rem/1.3 var(--brand);
+      }
+      .catalog-filter-panel-content h5 {
+        margin: 1rem 0 0.5rem;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .catalog-sort-example {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: space-between;
+        padding-inline: 0.5rem;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .catalog-active-example {
+        display: grid;
+        justify-items: start;
+        gap: 0.5rem;
+        margin-block: 1rem;
+      }
+      .catalog-chip-example {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        gap: 0.75rem;
+        padding-inline: 0.5rem;
+        border: 1px solid var(--line);
+        font-size: 0.75rem;
+      }
+      .catalog-clear-example {
+        display: inline-flex;
+        min-height: 2.75rem;
+        align-items: center;
+        padding-inline: 0.75rem;
+        border: 1px solid var(--strong);
+        color: var(--ink);
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .catalog-filter-section {
+        margin-top: 0.5rem;
+      }
+      .catalog-filter-section summary {
+        min-height: 2.75rem;
+        padding-block: 0.5rem;
+        font-weight: 500;
+      }
+      .catalog-range-example {
+        height: 0.25rem;
+        margin-block: 0.5rem;
+        background: var(--strong);
+      }
+      .catalog-price-inputs-example {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+      .catalog-price-inputs-example span {
+        min-width: 0;
+        min-height: 2.75rem;
+        display: flex;
+        align-items: center;
+        padding-inline: 0.5rem;
+        border: 1px solid var(--strong);
+        font-size: 0.75rem;
+      }
+      .catalog-stock-example {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      .catalog-stock-example::before {
+        width: 0.875rem;
+        height: 0.875rem;
+        border: 1px solid var(--line);
+        background: var(--line);
+        content: "✓";
+        line-height: 0.875rem;
+        text-align: center;
+      }
+      .catalog-filter-panel-foot {
+        padding: 0.75rem 1.5rem max(0.75rem, env(safe-area-inset-bottom));
+        border-block-start: 1px solid var(--line);
+      }
+      .catalog-filter-panel-foot span {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: center;
+        background: var(--strong);
+        color: var(--paper);
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
       .icon-controls {
         display: flex;
         gap: 0.75rem;
@@ -555,7 +762,8 @@
       .product-grid-specimen {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 8px;
+        column-gap: 16px;
+        row-gap: 32px;
       }
       .product-grid-specimen figure {
         min-width: 0;
@@ -585,6 +793,70 @@
         color: var(--muted);
         font: 400 0.75rem/1rem var(--sans);
         letter-spacing: 0.025rem;
+      }
+      .catalog-editorial-variants {
+        display: grid;
+        gap: 2rem;
+        margin-block: 1rem;
+      }
+      .catalog-editorial-variants > div > .eyebrow {
+        margin: 0 0 0.5rem;
+      }
+      .catalog-editorial-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        column-gap: 16px;
+        row-gap: 32px;
+      }
+      .catalog-editorial-grid figure {
+        min-width: 0;
+        margin: 0;
+        background: var(--paper);
+      }
+      .catalog-editorial-grid img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .catalog-editorial-grid figcaption {
+        display: flex;
+        min-height: 2.75rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding-block: 0.5rem;
+        color: var(--ink);
+        font: 500 0.8125rem/1.4 var(--sans);
+      }
+      .catalog-editorial-grid figcaption span:last-child {
+        color: var(--muted);
+        font: 400 0.75rem/1rem var(--sans);
+      }
+      .catalog-editorial-grid > .feature {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+      .catalog-editorial-grid.is-right > .feature {
+        grid-column: 3 / span 2;
+        grid-row: 1 / span 2;
+      }
+      .catalog-editorial-grid.is-right > :nth-child(2) {
+        grid-column: 1;
+        grid-row: 1;
+      }
+      .catalog-editorial-grid.is-right > :nth-child(3) {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .catalog-editorial-grid.is-right > :nth-child(4) {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .catalog-editorial-grid.is-right > :nth-child(5) {
+        grid-column: 2;
+        grid-row: 2;
       }
       .shared-card-type-examples {
         display: grid;
@@ -938,6 +1210,21 @@
         .product-grid-specimen {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+        .catalog-editorial-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .catalog-editorial-grid > .feature {
+          grid-column: 1 / -1;
+          grid-row: auto;
+        }
+        .catalog-editorial-grid.is-right > .feature,
+        .catalog-editorial-grid.is-right > :nth-child(n + 2) {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        .catalog-header-edge-examples {
+          grid-template-columns: 1fr;
+        }
         .states,
         .search-states,
         .product-examples,
@@ -990,6 +1277,32 @@
         }
         .shell-compare > div:first-child {
           display: none;
+        }
+        .catalog-filter-panel-head,
+        .catalog-filter-panel-content {
+          padding-inline: 1rem;
+        }
+        .catalog-filter-panel-foot {
+          padding-inline: 1rem;
+        }
+        .catalog-header-edge-surface {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .catalog-trigger-states {
+          display: grid;
+          width: 100%;
+          grid-template-columns: auto minmax(0, 1fr);
+          gap: 0.25rem 0.5rem;
+        }
+        .catalog-filter-trigger-example {
+          min-width: 0;
+          flex-wrap: wrap;
+        }
+        .catalog-editorial-grid figcaption {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 0.125rem;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1562,6 +1875,65 @@
               touch-sized and give the drawer a clear dismissal path.
             </p>
           </article>
+          <article class="card catalog-filter-component">
+            <h3>Filter and sort drawer</h3>
+            <p class="muted">
+              Simulated open state · a viewport-following utility sits on the
+              second header row, then opens a native filter panel over results.
+            </p>
+            <div class="catalog-header-edge-examples" aria-label="Filter toolbar surface examples">
+              <div class="catalog-header-edge-example">
+                <p class="eyebrow">Header visible · joined surfaces</p>
+                <div class="catalog-header-edge-pair">
+                  <div class="catalog-header-edge-surface"><span>Alice · navigation</span></div>
+                  <div class="catalog-header-edge-surface"><span>Showing all results</span><span class="catalog-filter-trigger-example"><img class="catalog-filter-icon" src="../../assets/svg/icons/light/filter.svg" alt="" />Filter &amp; sort</span></div>
+                </div>
+              </div>
+              <div class="catalog-header-edge-example">
+                <p class="eyebrow">Header hidden · toolbar edge</p>
+                <div class="catalog-header-edge-surface is-separated"><span>Showing all results</span><span class="catalog-filter-trigger-example"><img class="catalog-filter-icon" src="../../assets/svg/icons/light/filter.svg" alt="" />Filter &amp; sort</span></div>
+              </div>
+              <div class="catalog-header-edge-example">
+                <p class="eyebrow">Resting and hover states</p>
+                <div class="catalog-header-edge-surface"><span>Showing all results</span><span class="catalog-trigger-states"><span>Resting</span><span class="catalog-filter-trigger-example"><img class="catalog-filter-icon" src="../../assets/svg/icons/light/filter.svg" alt="" />Filter &amp; sort</span><span>Hover</span><span class="catalog-filter-trigger-example is-hovered"><img class="catalog-filter-icon" src="../../assets/svg/icons/light/filter.svg" alt="" />Filter &amp; sort</span></span></div>
+              </div>
+            </div>
+            <div class="catalog-filter-frame" aria-label="Simulated open filter and sort drawer">
+              <div class="catalog-filter-backdrop" aria-hidden="true">
+                <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="" />
+              </div>
+              <div class="catalog-filter-scrim" aria-hidden="true"></div>
+              <section class="catalog-filter-panel" aria-label="Filter and sort panel example">
+                <header class="catalog-filter-panel-head">Close　×</header>
+                <div class="catalog-filter-panel-content">
+                  <h4>Filter &amp; sort</h4>
+                  <h5>Sort by</h5>
+                  <div class="catalog-sort-example"><span>Sort by latest</span><span aria-hidden="true">⌄</span></div>
+                  <div class="catalog-active-example">
+                    <span class="catalog-chip-example">Price: 366,534 ₫ – 5,115,538 ₫　×</span>
+                    <span class="catalog-clear-example">Clear filters</span>
+                  </div>
+                  <details class="catalog-filter-section" open>
+                    <summary>Price</summary>
+                    <div class="catalog-range-example"></div>
+                    <div class="catalog-price-inputs-example"><span>366,534 ₫</span><span>5,115,538 ₫</span></div>
+                  </details>
+                  <details class="catalog-filter-section" open>
+                    <summary>Availability</summary>
+                    <div class="catalog-stock-example">In stock</div>
+                  </details>
+                </div>
+                <footer class="catalog-filter-panel-foot"><span>Show results</span></footer>
+              </section>
+            </div>
+            <ul>
+              <li>Keep the icon-only filter trigger visually quiet at rest; use a neutral surface on hover and a visible keyboard focus state.</li>
+              <li>Join the utility to the revealed primary header without an internal divider. When the primary header is hidden, give the utility a subtle lower edge so it separates from the page.</li>
+              <li>Use a right-side overlay drawer, up to 480px wide on expanded screens and full-width on compact screens. Its heading and result action stay fixed while filter content scrolls.</li>
+              <li>Align the compact native sort select to the left on a distinct light surface. Keep selected filter chips together and place a compact Clear filters action directly beneath them, aligned left.</li>
+              <li>Expanded price and availability controls begin 8px beneath their labels. Keep the footer result action reachable at every drawer height.</li>
+            </ul>
+          </article>
         </div>
       </section>
       <section class="wrap" id="icon-buttons">
@@ -1700,7 +2072,7 @@
           </p>
         </article>
         <div class="grid">
-          <article class="card">
+          <article class="card product-card-component">
             <h3>Product card</h3>
             <div class="product-examples">
               <div>
@@ -1921,13 +2293,13 @@
             </ul>
             <h4>Responsive product grid</h4>
             <p>
-              Keep an 8px gap between product images at compact, medium, and
-              expanded widths. The gap belongs inside the grid: preserve the
-              page's responsive outer margin and let each page choose columns
-              that fit its content. On the homepage at medium and expanded
-              widths, the product grid and heading row share the recent-post
-              grid's centered width span. Product names and prices align with
-              their card image.
+              Use a 16px horizontal gap and 32px vertical gap between product
+              cards at every width. The gap belongs inside the grid: preserve
+              the page's responsive outer margin and let each page choose
+              columns that fit its content. On the homepage at medium and
+              expanded widths, the product grid and heading row share the
+              recent-post grid's centered width span. Product names and prices
+              align with their card image.
             </p>
             <div
               class="product-grid-specimen-frame"
@@ -1972,6 +2344,45 @@
                 </figure>
               </div>
             </div>
+            <h4>Editorial feature within a product grid</h4>
+            <p>
+              Catalog archives may feature every ninth result as a large,
+              two-column by two-row portrait. At expanded widths, alternate the
+              feature from left to right; the four neighboring regular cards
+              fill the remaining two columns and two rows. At compact widths,
+              the feature spans the grid width and regular cards continue below
+              it following the archive's responsive, count-aware column rule.
+              The featured sale badge scales modestly with the larger image.
+              This is a catalog-specific card variation; ordinary cards retain
+              the shared product-card rules above.
+            </p>
+            <div class="catalog-editorial-variants" aria-label="Editorial product feature placement examples">
+              <div>
+                <p class="eyebrow">First feature · left</p>
+                <div class="catalog-editorial-grid">
+                  <figure class="feature"><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Editorial portrait of two models in knitwear" /><figcaption><span>Featured knitwear</span><span>$220</span></figcaption></figure>
+                  <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit" /><figcaption><span>Wool layer</span><span>$180</span></figcaption></figure>
+                  <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg" alt="Model wearing a teal jacket" /><figcaption><span>Soft jacket</span><span>$240</span></figcaption></figure>
+                  <figure><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Editorial clothing photograph" /><figcaption><span>Everyday layer</span><span>$160</span></figcaption></figure>
+                  <figure><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="Portrait in a bright studio interior" /><figcaption><span>Studio shirt</span><span>$190</span></figcaption></figure>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">Next feature · right</p>
+                <div class="catalog-editorial-grid is-right">
+                  <figure class="feature"><img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Editorial portrait of two models in knitwear" /><figcaption><span>Featured knitwear</span><span>$220</span></figcaption></figure>
+                  <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit" /><figcaption><span>Wool layer</span><span>$180</span></figcaption></figure>
+                  <figure><img src="../../assets/images/homepage-collection-feature/collection-feature-3.jpg" alt="Model wearing a teal jacket" /><figcaption><span>Soft jacket</span><span>$240</span></figcaption></figure>
+                  <figure><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Editorial clothing photograph" /><figcaption><span>Everyday layer</span><span>$160</span></figcaption></figure>
+                  <figure><img src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="Portrait in a bright studio interior" /><figcaption><span>Studio shirt</span><span>$190</span></figcaption></figure>
+                </div>
+              </div>
+            </div>
+            <p class="muted">
+              Simulated archive placements. On narrow screens the feature
+              returns to normal document order and spans the available grid;
+              all product links, content, and prices remain WooCommerce-owned.
+            </p>
           </article>
           <article class="card">
             <h3>Editorial post card</h3>
