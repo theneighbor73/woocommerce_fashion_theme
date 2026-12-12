@@ -1,6 +1,6 @@
 # Cart & Checkout — temporary sprint record
 
-**State:** Direction A and brief approved by owner; building
+**State:** Direction A and brief approved by owner; rendered prototype awaiting owner review
 **Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. Support the store's current classic shortcode pages and preserve native Cart/Checkout block behavior. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
 **Problem:** Cart and Checkout are currently separate deferred rows despite being consecutive steps toward one shopper goal. The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
 
@@ -40,15 +40,24 @@ Use the dedicated preview at compact, medium, and expanded widths to check:
 4. Confirmation: recognize that the order completed and locate the order summary/details.
 5. Keyboard and assistive review: all controls keep native names/focus behavior; informative icons have useful text alternatives, decorative icons are hidden from assistive technology, and no essential meaning depends on icon shape or color alone.
 
-The Site Editor and physical-device behavior remain unverified unless access becomes available. Order confirmation cannot be reached in the preview without resolving the missing payment-method configuration; inspect the native template and keep rendered confirmation behavior explicitly unverified. Playwright MCP is currently unavailable because its shared browser instance is already in use; browser review remains pending.
+The Site Editor and physical-device behavior remain unverified unless access becomes available. Order confirmation cannot be reached in the preview without resolving the missing payment-method configuration; inspect the native template and keep rendered confirmation behavior explicitly unverified. The isolated Playwright bridge fallback was used after the shared browser remained locked.
 
 ## Rendered review
 
-In progress; source markup and preview responses checked, visual browser review pending due Playwright MCP browser lock.
+Reviewed the first rendered prototype through the isolated Playwright bridge on the dedicated preview (`http://localhost:8081`) at 1440px, 768px, and 320px.
+
+- Empty Cart: checked at desktop and compact widths. Empty-state message and return-to-shop action remain apparent; the icon journey labels fit and “Order received” wraps onto two lines at 320px without clipping.
+- Filled Cart: added the sample Oxford Shirt in a temporary browser session and inspected at all three widths. Product, quantity, subtotal, shipment information, total, and checkout action remain readable. WooCommerce changes the cart table into labeled stacked rows at narrow width; the coupon and update controls stack cleanly.
+- Checkout: inspected at all three widths. Billing fields, shipping-address toggle, notes, order summary, policy text, and primary action stay in a readable vertical flow at compact widths. The icon journey keeps all labels visible.
+- Direction A critique: the journey strip gives a clear shared orientation cue across both pages, the truck/package icons aid scanning in the order summary, and the calm white/neutral surfaces and serif section headings fit Alice's established storefront. The compact layout keeps explicit labels and values rather than asking icons to carry transaction-critical meaning.
+- WooCommerce displays its native “no available payment methods” notice in checkout. No order was submitted. Order confirmation, checkout validation errors, keyboard/focus states, and Site Editor behavior remain unverified.
+- Browser screenshots showed a transient shared category-navigation overlay in some full-page captures; the primary cart and checkout content remained visible. This slice did not change shared header behavior.
+
+The rendered prototype is ready for owner review. The preview remains running at `http://localhost:8081/cart/` and `http://localhost:8081/checkout/`.
 
 ## Outcome
 
-Pending owner feedback. No permanent design-system changes are authorized by this brief. Confirm availability of `docs/frontend/component-design-system.html` before implementation or closeout; Blog sprint #50 currently owns that whole file.
+Pending owner feedback. No permanent design-system changes are authorized by this brief. Confirm availability of `docs/frontend/component-design-system.html` before closeout; Blog sprint #50 currently owns that whole file.
 
 ## Sources
 
