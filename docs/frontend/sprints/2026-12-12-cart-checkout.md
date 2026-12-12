@@ -1,7 +1,7 @@
 # Cart & Checkout — temporary sprint record
 
 **State:** Direction A and brief approved by owner; building
-**Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
+**Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. Support the store's current classic shortcode pages and preserve native Cart/Checkout block behavior. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
 **Problem:** Cart and Checkout are currently separate deferred rows despite being consecutive steps toward one shopper goal. The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
 
 ## Direction
@@ -24,9 +24,15 @@
 
 **Assets:** No new media requested. Use supplied `shopping-cart.svg`, `truck.svg`, and `circle-check-light.svg` for the three journey stages, pending contrast/render checks in context.
 
+### Implementation facts discovered
+
+- The dedicated preview is ready at `http://localhost:8081`. Its Cart and Checkout pages use classic WooCommerce shortcode content inside WooCommerce's block-theme page wrappers. The current checkout markup is the classic `form.checkout`, item review table, and `#order_review`; implementation styles both this mode and the native WooCommerce block mode required by project constraints.
+- The preview checkout currently reports that no payment methods are available. This is store configuration surfaced by WooCommerce; do not replace or hide it. This prevents a safe end-to-end order-confirmation render without changing store settings or submitting an order.
+- The current fixture cart is empty. A temporary preview-only session with the sample Oxford Shirt is used for the filled-cart and checkout presentation review; no order is submitted.
+
 ### Planned shopper review
 
-After direction approval and implementation, use a dedicated preview to check at compact, medium, and expanded widths:
+Use the dedicated preview at compact, medium, and expanded widths to check:
 
 1. Empty cart: identify the empty state and a clear path back to shopping; icons do not obscure the message or action.
 2. Filled cart: identify each item/variation, change quantity, remove an item, understand subtotal/total and any shipping-cost uncertainty, and proceed to checkout.
@@ -34,11 +40,11 @@ After direction approval and implementation, use a dedicated preview to check at
 4. Confirmation: recognize that the order completed and locate the order summary/details.
 5. Keyboard and assistive review: all controls keep native names/focus behavior; informative icons have useful text alternatives, decorative icons are hidden from assistive technology, and no essential meaning depends on icon shape or color alone.
 
-The Site Editor and physical-device behavior will remain unverified unless access becomes available. No rendered review has been performed yet.
+The Site Editor and physical-device behavior remain unverified unless access becomes available. Order confirmation cannot be reached in the preview without resolving the missing payment-method configuration; inspect the native template and keep rendered confirmation behavior explicitly unverified. Playwright MCP is currently unavailable because its shared browser instance is already in use; browser review remains pending.
 
 ## Rendered review
 
-In progress; no rendered review yet.
+In progress; source markup and preview responses checked, visual browser review pending due Playwright MCP browser lock.
 
 ## Outcome
 
