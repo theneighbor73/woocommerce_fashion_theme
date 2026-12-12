@@ -92,6 +92,30 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/product-cards.css' )
 	);
 
+	if ( function_exists( 'is_product' ) && is_product() ) {
+		wp_enqueue_style(
+			'alice-theme-single-product',
+			get_theme_file_uri( '/assets/css/single-product.css' ),
+			array( 'alice-theme-product-cards' ),
+			alice_theme_get_asset_version( 'assets/css/single-product.css' )
+		);
+	}
+
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) ) {
+		wp_enqueue_script_module(
+			'alice-theme-catalog-drawer',
+			get_theme_file_uri( '/assets/js/catalog-drawer.js' ),
+			array( '@wordpress/interactivity', 'woocommerce/product-filters' ),
+			alice_theme_get_asset_version( 'assets/js/catalog-drawer.js' )
+		);
+		wp_enqueue_style(
+			'alice-theme-catalog',
+			get_theme_file_uri( '/assets/css/catalog.css' ),
+			array( 'alice-theme-product-cards' ),
+			alice_theme_get_asset_version( 'assets/css/catalog.css' )
+		);
+	}
+
 	if ( is_front_page() ) {
 		wp_enqueue_style(
 			'alice-theme-front-page',
@@ -125,3 +149,11 @@ function alice_theme_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'alice_theme_enqueue_assets' );
+
+/**
+ * Make the scoped product styles available to the block editor.
+ */
+function alice_theme_add_single_product_editor_style() {
+	add_editor_style( 'assets/css/single-product.css' );
+}
+add_action( 'after_setup_theme', 'alice_theme_add_single_product_editor_style', 20 );

@@ -21,13 +21,13 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ## Live-site browser inspection
 
-- Use the local Docker WordPress site at `http://localhost:8080/` for live frontend checks. Use Playwright MCP for quick localhost testing, including UX/UI review, layout and responsive checks, and interaction states. The AWS-hosted site is for the owner's own remote/device checks; agent audits do not need to visit it.
+- Use the frontend sprint’s dedicated Docker WordPress preview URL for live frontend checks; start and verify it with the worktree preview helper below. Port `8080` is the existing shared site, not the default for sprint review. Use Playwright MCP for quick localhost testing, including UX/UI review, layout and responsive checks, and interaction states. The AWS-hosted site is for the owner's own remote/device checks; agent audits do not need to visit it.
 - Reserve taking over the authorized browser for debugging that needs direct DevTools or browser interaction, device/browser emulation controls, or final rendered frontend testing of a completed UI slice. Review major completed UI slices by default; review small changes when the risk warrants it or the owner requests it. Authenticated Site Editor access is currently unavailable to the agent.
 - When browser takeover is needed, use DevTools details such as network events to verify resource request status/completion, then inspect visible behavior at relevant widths. Review network completion where appropriate for the task.
 - Playwright MCP is approved for localhost frontend inspection with an isolated, visible Chromium-based browser session. The Windows Codex server uses @playwright/mcp@0.0.86 through npx.cmd; Node.js 20+ is required. Store only evidence needed for active decisions with the temporary record under `docs/frontend/sprints/`; remove it after closeout. Keep browser profiles/auth state out of Git. Use the Alice UX/UI audit skill for proportionate rendered review.
-- In WSL, the separate Codex MCP configuration uses `npx -y @playwright/mcp@0.0.86` with `--executable-path /home/theneighbor73/.cache/ms-playwright/chromium-1194/chrome-linux/chrome`. Its `LD_LIBRARY_PATH` points to `/home/theneighbor73/.local/share/playwright-linux-libs/usr/lib/x86_64-linux-gnu` for user-installed Chromium dependencies. Check `codex mcp list` in the same environment as the chat. A listed server confirms registration, not that its browser can launch; verify by calling `browser_navigate` on `http://localhost:8080/`. The default MCP browser launch seeks Google Chrome at `/opt/google/chrome/chrome`, which is absent in this WSL environment. Keep the executable path current if the Playwright browser revision changes.
+- In WSL, the separate Codex MCP configuration uses `npx -y @playwright/mcp@0.0.86` with `--executable-path /home/theneighbor73/.cache/ms-playwright/chromium-1194/chrome-linux/chrome`. Its `LD_LIBRARY_PATH` points to `/home/theneighbor73/.local/share/playwright-linux-libs/usr/lib/x86_64-linux-gnu` for user-installed Chromium dependencies. Check `codex mcp list` in the same environment as the chat. A listed server confirms registration, not that its browser can launch; verify by calling `browser_navigate` on the sprint’s verified preview URL. The default MCP browser launch seeks Google Chrome at `/opt/google/chrome/chrome`, which is absent in this WSL environment. Keep the executable path current if the Playwright browser revision changes.
 - Agents should find the `playwright` MCP tools in the chat's available tools and call them directly for navigation, resizing, snapshots, interaction and DOM checks. If the tools are absent from that chat, inspect the WSL `codex mcp list` entry and start a new chat in the same environment so the tool catalog can refresh. Do not claim an audit passed from registration alone. If browser launch fails, report the exact MCP error and use the configured executable path above; do not switch to TinyFish for localhost testing.
-- If a WSL chat has no Playwright tools, or its registered server cannot launch because another chat holds the shared browser profile, use the approved local MCP bridge at `.agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py`. It starts the same pinned server with `--isolated`, giving the call its own in-memory browser profile, then sends MCP `initialize`, `notifications/initialized`, and `tools/call`. Run from the theme root, for example: `python3 .agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py --actions '[{"name":"browser_navigate","arguments":{"url":"http://localhost:8080/"}}]'`. Pass several action objects in the same JSON array to keep one browser session for navigation, resizing, DOM evaluation and screenshots. Use `--output-dir` for temporary MCP artifacts; keep only evidence needed in the active sprint record. A successful call returns the page URL/title and `isError` is absent. The bridge exits nonzero on an MCP error. This fallback works within the current chat without closing another session's browser.
+- If a WSL chat has no Playwright tools, or its registered server cannot launch because another chat holds the shared browser profile, use the approved local MCP bridge at `.agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py`. It starts the same pinned server with `--isolated`, giving the call its own in-memory browser profile, then sends MCP `initialize`, `notifications/initialized`, and `tools/call`. Run from the theme root, substituting the assigned sprint port (8081 below), for example: `python3 .agents/skills/alice-uxui-audit/scripts/playwright-mcp-bridge.py --actions '[{"name":"browser_navigate","arguments":{"url":"http://localhost:8081/"}}]'`. Pass several action objects in the same JSON array to keep one browser session for navigation, resizing, DOM evaluation and screenshots. Use `--output-dir` for temporary MCP artifacts; keep only evidence needed in the active sprint record. A successful call returns the page URL/title and `isError` is absent. The bridge exits nonzero on an MCP error. This fallback works within the current chat without closing another session's browser.
 
 - Do not use TinyFish for live-site verification.
 - Authenticated Site Editor verification is deferred because the agent's Linux browser cannot reliably share the owner's logged-in Chrome session. Keep native block structure valid and label editor behavior unverified. The owner reviews rendered frontend drafts and gives final approval.
@@ -35,9 +35,9 @@ Use only project-owner-provided assets, as supplied. The current inventory is in
 
 ### Playwright profile contention across chats
 
-The error `Browser is already in use for .../mcp-chrome-...` means two Playwright MCP servers tried to use the same browser profile. It does not establish that Docker or `http://localhost:8080/` is down. First, verify the site independently with `curl -I --max-time 5 http://localhost:8080/` in an environment that can reach the host. If a restricted shell refuses the connection, repeat the check through the approved host access path before diagnosing the site. Then use the isolated bridge above and continue the review; its `--isolated` mode was verified to navigate localhost while the normal MCP browser was active.
+The error `Browser is already in use for .../mcp-chrome-...` means two Playwright MCP servers tried to use the same browser profile. It does not establish that Docker or `http://localhost:8080/` is down. First, verify the sprint’s assigned site independently with `curl -I --max-time 5 "$ALICE_PREVIEW_URL/"` in an environment that can reach the host. If a restricted shell refuses the connection, repeat the check through the approved host access path before diagnosing the site. Then use the isolated bridge above and continue the review; its `--isolated` mode was verified to navigate localhost while the normal MCP browser was active.
 
-If the owner asks to release the older session's browser, inspect before terminating anything: `pgrep -af 'playwright-mcp|@playwright/mcp'` lists server candidates, and `ps -eo pid,ppid,etime,args | rg 'playwright-mcp|mcp-chrome-'` shows parent/child relationships and the Chrome `--user-data-dir`. Match that directory to the profile path in the error. Identify which server belongs to the current chat and which older process holds the profile. Send `kill -TERM` only to the verified older Chrome and MCP process tree; never use a blanket `pkill`, remove profile files, or terminate a session that may still be doing work. If ownership is unclear, leave those processes alone and use the isolated bridge. Confirm any targeted processes exited, then retry `browser_navigate` on `http://localhost:8080/`. In the 2026-12-05 recovery, an older MCP server held the shared profile; terminating that server and its Chrome process let the current chat navigate successfully.
+If the owner asks to release the older session's browser, inspect before terminating anything: `pgrep -af 'playwright-mcp|@playwright/mcp'` lists server candidates, and `ps -eo pid,ppid,etime,args | rg 'playwright-mcp|mcp-chrome-'` shows parent/child relationships and the Chrome `--user-data-dir`. Match that directory to the profile path in the error. Identify which server belongs to the current chat and which older process holds the profile. Send `kill -TERM` only to the verified older Chrome and MCP process tree; never use a blanket `pkill`, remove profile files, or terminate a session that may still be doing work. If ownership is unclear, leave those processes alone and use the isolated bridge. Confirm any targeted processes exited, then retry `browser_navigate` on the sprint’s preview URL. In the 2026-12-05 recovery, an older MCP server held the shared profile; terminating that server and its Chrome process let the current chat navigate successfully.
 
 For routine switching between independent chats, the owner can add `--isolated` to the WSL Playwright MCP launch arguments and restart the MCP connection. As checked on 2026-12-05, the WSL registration does not include it. Isolated sessions do not persist a browser profile to disk; use an explicitly managed storage state only when an authorized review needs login state.
 
@@ -47,7 +47,7 @@ For routine switching between independent chats, the owner can add `--isolated` 
 - **When running in Windows:** Invoke WP-CLI through `wsl.exe` from the Docker Compose directory configured by `DOCKER_COMPILE_DIR` in the root `.env.local`. Use that directory only to reach the `wpcli` service (for example, `docker compose run --rm wpcli wp --info`).
 - **When running in WSL/Linux:** After approval, invoke WP-CLI with `docker exec wp_woocommerce-wpcli-1 <wp-cli arguments>` (for example, `docker exec wp_woocommerce-wpcli-1 wp --info`). Do not use `docker compose run`, `wsl.exe`, a TCP Docker endpoint, or another container/access path for WP-CLI.
 - Limit WP-CLI to targeted, theme-related checks and read-only database queries. Do not dump the database, query customer/order data, or make database, site-setting, or Docker configuration changes without separate authorization.
-- Do not browse or edit the surrounding WordPress installation, Docker configuration, database files, or other plugins/themes. Do not request or store database credentials or inspect credential-bearing configuration files.
+- Do not browse or edit the surrounding WordPress installation, Docker configuration, database files, or other plugins/themes. The dedicated preview procedure below is a narrow exception: agents may inspect Docker runtime metadata in memory and create/manage their own preview containers and local runtime files. It does not authorize reading credential-bearing configuration files, changing shared containers/configuration, or editing the shared installation or data. Do not request or store database credentials or inspect credential-bearing configuration files.
 - If Redis prevents a read-only WP-CLI query from bootstrapping, the documented one-invocation workaround is `wp --exec='define("WP_REDIS_DISABLED", true);' <command>`. Do not change persistent Redis or WordPress settings as a workaround.
 - The documented local CLI versions are environment details, not the project's minimum supported versions; use the compatibility baseline in Technical Constraints for support decisions.
 
@@ -73,36 +73,60 @@ For routine switching between independent chats, the owner can add `--isolated` 
 
 ## Previewing a task worktree
 
-Alice's Docker WordPress site normally serves the original checkout on port 8080. Git worktrees isolate files, not the server or database. Reserve the shared preview for one approved review session at a time. Run these commands from WSL, using the local WordPress Compose directory and the absolute task worktree path.
+Every frontend sprint prepares its own WordPress web container and stable localhost port before self-review or owner handoff. Do this automatically; the owner should receive ready review links without requesting a mount switch. Use the current helper from the workflow checkout if an older sprint worktree does not contain it yet.
+
+From a checkout containing the helper:
 
 ```bash
-cd "$HOME/wp_woocommerce"
-export ALICE_REVIEW_TREE=/absolute/path/to/task-worktree
-git -C "$ALICE_REVIEW_TREE" status --short --branch
+python3 .agents/skills/alice-git-workflow/scripts/worktree-preview.py start /absolute/path/to/sprint/alice
+python3 .agents/skills/alice-git-workflow/scripts/worktree-preview.py status
 ```
 
-Confirm the branch matches the draft and there is no competing preview. With the existing local stack running, temporarily mount that theme read-only in the WordPress web container:
+`start` returns the URL, container, worktree, current branch/commit, dirty state, and readiness. Use that URL in browser tools and set `ALICE_PREVIEW_URL` to it for the curl diagnostic above. It validates the repository, mounts the selected theme read-only, verifies the Docker mount and loopback port, and waits for a successful homepage response on that URL. Repeated starts reuse the existing container and port; a stopped environment is recreated on its registered port. `status /absolute/path/to/sprint/alice` inspects one environment. If readiness fails, report it and fix the owning preview before requesting review; do not substitute another worktree’s URL.
+
+### Protect the original site on port 8080
+
+Port `8080` is the owner's original WordPress site, served by `wp_woocommerce-wordpress-1`. It must use the original theme under the shared WordPress root bind (`/home/theneighbor73/wp_woocommerce/wordpress` → `/var/www/html`). Never switch this container to a sprint worktree, including with a legacy Compose mount override. Use the dedicated helper and its assigned port instead.
+
+Before starting a dedicated preview from the original container, and before deleting any sprint worktree, inspect the original container's mounts. After stopping the sprint preview, check that no running **or stopped** container still mounts the worktree or a path inside it. A stopped container can still retain a bind mount and fail at the next restart. Do not treat successful preview cleanup as proof that the worktree is safe to remove.
+
+Run these read-only checks in WSL:
 
 ```bash
-docker compose -f docker-compose.yml -f - up -d --no-deps wordpress <<'YAML'
-services:
-  wordpress:
-    volumes:
-      - type: bind
-        source: ${ALICE_REVIEW_TREE:?Set the absolute task worktree path}
-        target: /var/www/html/wp-content/themes/alice
-        read_only: true
-        bind:
-          create_host_path: false
-YAML
+docker inspect --format '{{range .Mounts}}{{println .Source .Destination}}{{end}}' wp_woocommerce-wordpress-1
+curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}\n' http://localhost:8080/
 ```
 
-Before recording evidence, confirm the mount with `docker inspect "$(docker compose ps -q wordpress)" --format '{{range .Mounts}}{{println .Source .Destination .RW}}{{end}}'`. It must list the task worktree at `/var/www/html/wp-content/themes/alice` with `false` for write access. Open `http://localhost:8080/` and report the branch, commit (and any uncommitted changes), viewport, and checks performed. The database is still shared: use this for read-only storefront checks, not for checkout submissions, settings, Site Editor changes, or WP-CLI. Do not switch another active review.
+The WordPress root bind should be the original folder above, with no additional mount at or inside `/var/www/html/wp-content/themes/alice`. Confirm the actual storefront returns HTTP 200, not a setup or error page. If the mount is wrong, 8080 is unhealthy, or a container still references the worktree, preserve the worktree and report the blocker. Recheck the storefront after cleanup.
 
-Restore the original preview before handing off to the next reviewer:
+Restoring the shared site is separate from normal preview cleanup and needs owner approval. If the original container has a stale sprint mount, use the original Compose file with **no preview override**. From the shared WordPress Compose directory in WSL, recreate only the original web service:
 
 ```bash
-docker compose -f docker-compose.yml up -d --no-deps wordpress
+docker compose -p wp_woocommerce -f docker-compose.yml up -d --no-deps --no-build --pull never --force-recreate wordpress
 ```
 
-Confirm the extra theme mount is gone. Do not stop the shared stack or remove volumes as part of a theme review.
+Leave the database, Redis, uploads, and other previews alone. Do not use `docker compose down`, volume deletion, or prune for this recovery. Verify the original mount and storefront before resuming cleanup.
+
+### How dedicated previews work
+
+The helper reuses the exact running image, root WordPress bind mount, database connection environment, and Docker network from `wp_woocommerce-wordpress-1` (`--source-container` can explicitly select another approved source). Credentials are passed in process memory without printing them or saving them in project files. Shared services must already be running. It skips image initialization and mounts the shared installation read-only; it never starts, recreates, stops, or changes the source container, database, Redis, or shared volumes.
+
+Ports are allocated from 8081–8180 and bound to `127.0.0.1`. A lock and registry under `~/.codex/alice-previews/` serialize allocation and retain each worktree’s port. Occupied ports are skipped for new registrations; an existing registration never silently moves. Preview containers are labeled by worktree and identity; ownership, theme mount, and port mismatches block changes. Do not edit the registry manually. Runtime PHP/INI snapshots also live outside Git; after a helper bootstrap change, stop/start the owning preview to refresh its snapshot.
+
+The container-local PHP bootstrap overrides URL options before WordPress initializes, rebases saved absolute `http://localhost:8080` URLs in HTML/JSON responses, separates PHP/WordPress cookies and PHP session storage, disables persistent cache loading and preview-triggered cron, and disables file modifications/automatic core updates. It does not alter saved content, site settings, or the shared wp-config.php. A preview is for storefront review, not an isolated database sandbox: shared products, posts, settings and uploads remain common. Do not submit checkout, change settings/content, use Site Editor, or run WP-CLI through a preview. Routine storefront requests can still write sessions/transients. Existing WP-CLI approvals and database restrictions remain in force. The bootstrap enables WordPress theme development mode so each preview discovers block patterns from its mounted checkout. Restart an existing preview to pick up the updated bootstrap.
+
+Use Playwright MCP or the isolated bridge against the assigned URL. Verify representative routes, navigation/redirects, and assets remain on that port and that the rendered result matches the owning worktree. Record the preview URL and relevant page links alongside branch, commit, uncommitted changes, viewport, coverage, and gaps in the owning issue and active sprint record; mirror the review link in the tracker. Keep previews running across owner review and chat handoffs. Containers restart automatically with Docker unless explicitly stopped. Never switch or restore another sprint’s preview mount.
+
+To temporarily stop only the owning preview, preserving its assigned port:
+
+```bash
+python3 .agents/skills/alice-git-workflow/scripts/worktree-preview.py stop /absolute/path/to/sprint/alice
+```
+
+After authorized integration and verification, before removing the completed sprint’s worktree, release only its preview registration and runtime files:
+
+```bash
+python3 .agents/skills/alice-git-workflow/scripts/worktree-preview.py stop /absolute/path/to/completed-sprint/alice --forget
+```
+
+The helper removes only its verified container, with no force deletion and no shared-volume removal. Routine preview lifecycle operations within an authorized sprint require no repeated permission. Preserve other running previews and report blocked cleanup. Follow the [port 8080 safety checks](#protect-the-original-site-on-port-8080) before removing the worktree. If a legacy mount is discovered, preserve the worktree until the owner authorizes recovery and the original site is verified.

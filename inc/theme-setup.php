@@ -40,9 +40,48 @@ function alice_theme_setup() {
 			'assets/css/content.css',
 			'assets/css/site-footer.css',
 			'assets/css/product-cards.css',
+			'assets/css/catalog.css',
 			'assets/css/front-page.css',
 			'assets/css/editor.css',
 		)
 	);
 }
 add_action( 'after_setup_theme', 'alice_theme_setup' );
+
+/**
+ * Register the catalog composition without depending on cached theme file discovery.
+ *
+ * @return void
+ */
+function alice_theme_register_catalog_patterns() {
+	$patterns = array(
+		'catalog-filters'    => __( 'Catalog Filters', 'alice-theme' ),
+		'catalog-no-results' => __( 'Catalog No Results', 'alice-theme' ),
+	);
+
+	foreach ( $patterns as $slug => $title ) {
+		if ( WP_Block_Patterns_Registry::get_instance()->is_registered( 'alice-theme/' . $slug ) ) {
+			continue;
+		}
+
+		$pattern_file = get_theme_file_path( '/patterns/' . $slug . '.php' );
+		if ( ! is_readable( $pattern_file ) ) {
+			continue;
+		}
+
+		ob_start();
+		include $pattern_file;
+		$content = ob_get_clean();
+
+		register_block_pattern(
+			'alice-theme/' . $slug,
+			array(
+				'title'      => $title,
+				'content'    => $content,
+				'categories' => array( 'woocommerce' ),
+				'inserter'   => false,
+			)
+		);
+	}
+}
+add_action( 'init', 'alice_theme_register_catalog_patterns' );
