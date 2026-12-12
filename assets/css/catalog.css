@@ -156,12 +156,11 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-/* Every ninth result is the same native product card, given a centered
-   full-row moment without changing the archive query or product order. */
+/* Every ninth result stays in the native sequence while its larger image
+   shares the grid with the surrounding regular cards. */
 .catalog-products .wc-block-product-template > :nth-child(9n) {
 	grid-column: 1 / -1;
 	width: 100%;
-	justify-self: center;
 }
 
 .catalog-products .wc-block-product-template > :nth-child(9n) .wc-block-components-product-sale-badge {
@@ -194,7 +193,10 @@
 	}
 
 	.catalog-products .wc-block-product-template > :nth-child(9n) {
-		width: calc((100% + var(--md-sys-layout-product-grid-column-gap)) / 2);
+	grid-column: span 2;
+	grid-row: span 2;
+	width: auto;
+	justify-self: stretch;
 	}
 }
 
