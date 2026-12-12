@@ -27,7 +27,7 @@ function alice_theme_woocommerce_admin_notice() {
 add_action( 'admin_notices', 'alice_theme_woocommerce_admin_notice' );
 
 /**
- * Show three complete rows in the four-column product catalog.
+ * Set the product page size for catalog archives.
  *
  * WooCommerce's inherited Product Collection reads this archive page size
  * through loop_shop_per_page. Keep non-archive product collections unchanged.
@@ -37,7 +37,7 @@ add_action( 'admin_notices', 'alice_theme_woocommerce_admin_notice' );
  */
 function alice_theme_catalog_products_per_page( $products_per_page ) {
 	if ( ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ) {
-		return 18;
+		return 26;
 	}
 
 	return $products_per_page;
