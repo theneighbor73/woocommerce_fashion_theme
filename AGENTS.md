@@ -26,14 +26,14 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |     2 | Foundational WordPress templates | Reviewed |
 |     3 | Homepage — full front page       | Reviewed |
 |     4 | Shared product card presentation | Reviewed |
-|     5 | Catalog and product archives     | Owner review |
-|     6 | Product detail                   | Deferred |
+|     5 | Catalog and product archives     | Planned  |
+|     6 | Product detail                   | Reviewed |
 |     7 | Product search                   | Deferred |
 |     8 | Cart                             | Deferred |
 |     9 | Checkout                         | Deferred |
 |    10 | My Account                       | Deferred |
 |    11 | Blog and post archives           | Deferred |
-|    12 | Single post                      | Deferred |
+|    12 | Single post                      | Reviewed |
 |    13 | Standard content page            | Deferred |
 |    14 | General search and 404           | Deferred |
 

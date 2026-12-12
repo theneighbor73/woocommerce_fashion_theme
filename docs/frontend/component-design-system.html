@@ -187,9 +187,70 @@
         background: transparent;
       }
       .text-link {
+        color: var(--strong);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
+      }
+      @media (hover: hover) {
+        .text-link:hover {
+          text-decoration: none;
+        }
+      }
+      .text-link-variant-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .text-link-variant h4 {
+        margin: 0;
+      }
+      .text-link-variant > p {
+        margin: 0.5rem 0 0;
+      }
+      .text-link-sample {
+        color: var(--strong);
+      }
+      .text-link-sample.inline-link {
+        display: inline-block;
+        min-width: 44px;
+        min-height: 44px;
+        align-content: center;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .text-link-sample.inline-link.is-hovered,
+      .text-link-sample.inline-link.is-pressed {
+        text-decoration: none;
+      }
+      .text-link-sample.card-title-link {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: flex-start;
+        padding-block: 0.5rem;
+        font: 500 1rem/1.5 var(--sans);
+        text-decoration: none;
+      }
+      .text-link-sample.card-title-link.is-hovered,
+      .text-link-sample.card-title-link.is-pressed,
+      .text-link-sample.card-title-link.is-touch-pressed {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .text-link-sample.is-focused {
+        outline: 2px solid var(--strong);
+        outline-offset: 3px;
+      }
+      .text-link-state-card {
+        grid-column: 1 / -1;
+      }
+      .text-link-state-card .states {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .text-link-state-card .state p {
+        margin: 0.5rem 0 0;
+        line-height: 1.4;
       }
       .field {
         width: min(100%, 28rem);
@@ -420,7 +481,7 @@
       }
       .product-name {
         margin: 0;
-        color: var(--strong);
+        color: var(--ink);
         font: 500 1rem/1.5 var(--sans);
         text-decoration: none;
       }
@@ -431,6 +492,31 @@
         padding-block: 0.5rem;
         color: inherit;
         text-decoration: none;
+      }
+      .post-card .card-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+      @media (hover: hover) {
+        .product-name a:hover,
+        .post-card .card-title a:hover {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .product-name a:active,
+        .post-card .card-title a:active {
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+        }
+      }
+      .product-card.is-touch-pressed .product-name a,
+      .product-card.is-touch-scroll-hover .product-name a,
+      .post-card.is-touch-pressed .card-title a,
+      .post-card.is-touch-scroll-hover .card-title a {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
       }
       .product-price {
         margin: 0;
@@ -858,8 +944,18 @@
         .image-link-states {
           grid-template-columns: 1fr;
         }
+        .text-link-state-card .states {
+          grid-template-columns: 1fr;
+        }
+        .text-link-variant-grid {
+          grid-template-columns: 1fr;
+        }
       }
       @media (max-width: 599px) {
+        h1 {
+          max-width: 100%;
+          font-size: clamp(2.6rem, 13vw, 2.8rem);
+        }
         header .wrap {
           align-items: flex-start;
           flex-direction: column;
@@ -905,6 +1001,128 @@
           animation: none !important;
         }
       }
+      .gallery-layout-example {
+        display: grid;
+        gap: 1.5rem;
+        align-items: start;
+      }
+      .gallery-layout-example > * {
+        min-width: 0;
+      }
+      .gallery-layout-example figure {
+        margin: 0;
+      }
+      .gallery-stage-example {
+        position: relative;
+        max-width: 22rem;
+      }
+      .gallery-stage-example > img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .gallery-expand-example {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: var(--strong);
+      }
+      .gallery-thumbs-example,
+      .buy-controls-example,
+      .tabs-example {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .gallery-thumbs-example {
+        margin-top: 0.5rem;
+      }
+      .gallery-thumbs-example img {
+        width: min(22%, 8rem);
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .gallery-thumbs-example img + img {
+        opacity: 0.55;
+      }
+      .buy-controls-example .button {
+        min-height: 48px;
+      }
+      .buy-controls-example .quantity-example {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-around;
+        width: 8.375rem;
+        min-height: 48px;
+        border: 1px solid var(--muted);
+        white-space: nowrap;
+      }
+      .tabs-example {
+        column-gap: 0;
+        margin-bottom: 1.5rem;
+      }
+      .tabs-example span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        border-bottom: 2px solid transparent;
+        padding-inline: 0.75rem;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .tabs-example [data-selected] {
+        border-bottom-color: var(--strong);
+        color: var(--strong);
+      }
+      .review-form-example {
+        max-width: 68ch;
+        padding: clamp(1rem, 4vw, 3rem);
+        background: var(--paper);
+      }
+      .review-form-example .review-invitation {
+        margin: 0 0 0.5rem;
+        font: 400 1.5rem/1.33 var(--serif);
+      }
+      .review-form-example label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+      }
+      .review-form-example :is(input, textarea) {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        margin-bottom: 1rem;
+        border: 1px solid var(--muted);
+        border-radius: 0;
+        background: var(--paper);
+        font: inherit;
+      }
+      .review-form-example textarea {
+        min-height: 5rem;
+      }
+      @media (min-width: 600px) {
+        .review-identity-example {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 1rem;
+        }
+      }
+      @media (min-width: 1024px) {
+        .gallery-layout-example {
+          grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+          gap: 2rem;
+        }
+      }
     </style>
   </head>
   <body>
@@ -916,6 +1134,7 @@
           ><a href="#navigation">Navigation</a
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
+          ><a href="#galleries">Galleries</a><a href="#tabs">Tabs</a>
           ><a href="#shell">Site shell</a>
         </nav>
       </div>
@@ -1011,6 +1230,132 @@
             <p class="note">
               Use only states supported by the underlying native control. Do not
               add custom submission, loading, validation, or commerce behavior.
+            </p>
+          </article>
+          <article class="card text-link-state-card">
+            <h3>Text link states and variants</h3>
+            <p>
+              Inline prose links use an underline by default. On hover-capable
+              pointers, the underline is removed; keyboard focus retains the
+              underline and adds the visible focus outline. A pointer press
+              retains the hover cue; touch retains the default underline.
+              Product and editorial card-title links use a quieter default and
+              add an underline during hover, pressed, and touch states; focus
+              adds an outline without changing the default underline treatment.
+              Featured-image links use the separate image-link treatment below.
+            </p>
+            <div class="text-link-variant-grid">
+              <section
+                class="text-link-variant"
+                aria-labelledby="inline-link-variant"
+              >
+                <h4 id="inline-link-variant">Inline prose link</h4>
+                <div
+                  class="states"
+                  role="group"
+                  aria-label="Inline prose link visual states"
+                >
+                  <div class="state">
+                    <strong>Default</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer hover</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link is-hovered">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer pressed</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link is-pressed">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Keyboard focus</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link is-focused">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Touch (default retained)</strong>
+                    <p>
+                      Find
+                      <span class="text-link-sample inline-link">the new edit</span>
+                      in the shop.
+                    </p>
+                  </div>
+                </div>
+              </section>
+              <section
+                class="text-link-variant"
+                aria-labelledby="card-title-link-variant"
+              >
+                <h4 id="card-title-link-variant">
+                  Product and editorial card title
+                </h4>
+                <div
+                  class="states"
+                  role="group"
+                  aria-label="Card title link visual states"
+                >
+                  <div class="state">
+                    <strong>Default</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer hover</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-hovered">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Pointer pressed</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-pressed">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Keyboard focus</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-focused">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                  <div class="state">
+                    <strong>Touch pressed</strong>
+                    <p>
+                      <span class="text-link-sample card-title-link is-touch-pressed">
+                        Considered everyday jacket
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <p class="note">
+              These static specimens illustrate visual states. Production
+              anchors keep native link semantics, keyboard operation, and
+              destination behavior.
             </p>
           </article>
         </div>
@@ -1319,7 +1664,8 @@
             data such as price or post date uses 12px/400 body-small. Keep both
             left-aligned, flush with the image edge. Use 12px between image and
             title, and no separate gap between the title's link area and the
-            descriptive line. Keep the title link at least 44px high.
+            descriptive line. Keep the title link at least 44px high. Use the
+            card-title link state variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
@@ -1703,6 +2049,76 @@
           </article>
         </div>
       </section>
+      <section class="wrap" id="galleries">
+        <div class="section-head">
+          <div><h2>Image galleries</h2></div>
+          <p class="muted">The main image leads. Use a compact strip for alternate views and give the full-screen control a visible icon and an accessible name.</p>
+        </div>
+        <article class="card">
+          <h3>Product gallery and purchase panel</h3>
+          <p>The product introduction pairs a 7:5 gallery and purchase panel from 1024px. Below that width the gallery comes first in a single column. Extended product information sits in its own row beneath both.</p>
+          <div class="gallery-layout-example">
+            <figure>
+              <div class="gallery-stage-example">
+                <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="First garment view in the gallery specimen" />
+                <span class="gallery-expand-example" aria-hidden="true">
+                  <img src="../../assets/svg/icons/dark/plus-dark.svg" alt="" width="24" height="24" />
+                </span>
+              </div>
+              <div class="gallery-thumbs-example">
+                <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Selected thumbnail" />
+                <img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Unselected thumbnail" />
+              </div>
+              <figcaption class="muted">Simulated gallery states</figcaption>
+            </figure>
+            <div>
+              <p><strong>800,000 ₫</strong> <del class="muted">1,000,000 ₫</del></p>
+              <p class="muted">Product summary and availability</p>
+              <div class="buy-controls-example" aria-label="Simulated quantity and purchase controls">
+                <span class="quantity-example">− &nbsp; 1 &nbsp; +</span>
+                <span class="button primary">Add to cart</span>
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>The hero uses a 4:5 crop. Full-screen viewing shows the original framing. Keep sale pricing with the purchase information.</li>
+            <li>Use 3:4 thumbnails, an 8px gap, and a maximum thumbnail width of 128px. The selected image stays at full opacity. Dim unselected images to 55%.</li>
+            <li>Pair the compact quantity stepper with a square primary action of the same height. Let the action size to its label and wrap the controls when needed.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="wrap" id="tabs">
+        <div class="section-head">
+          <div><h2>Tabs</h2></div>
+          <p class="muted">Tabs switch between related panels within the current page. Preserve the selected state, keyboard focus, and each panel’s accessible label.</p>
+        </div>
+        <article class="card">
+          <h3>Product information tabs</h3>
+          <div class="tabs-example" aria-label="Simulated product information tabs">
+            <span data-selected>Description</span>
+            <span>Additional information</span>
+            <span>Reviews</span>
+          </div>
+          <p>Use text without a surrounding box. Mark selection with stronger text and an underline. Keep the focus outline distinct and allow tabs to wrap. Leave 24px between the tab row and the active panel. Keep extended prose within the readable measure.</p>
+        </article>
+        <article class="card">
+          <h3>Review form example</h3>
+          <div class="review-form-example">
+            <p class="review-invitation">Be the first to review this product</p>
+            <p class="muted">Simulated review form</p>
+            <label for="review-example-text">Your review</label>
+            <textarea id="review-example-text" rows="2"></textarea>
+            <div class="review-identity-example">
+              <div><label for="review-example-name">Name</label><input id="review-example-name" type="text" /></div>
+              <div><label for="review-example-email">Email</label><input id="review-example-email" type="email" /></div>
+            </div>
+            <span class="button primary is-hovered">Submit</span>
+          </div>
+          <p>Use the small brand headline for the review invitation and plain labels for the fields. Square inputs sit on a light form surface. Name and email share a row when space allows. Follow the filled primary example for Submit, including a dark surface on hover and press.</p>
+        </article>
+      </section>
+
       <section class="wrap" id="shell">
         <div class="section-head">
           <div>
