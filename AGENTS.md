@@ -29,12 +29,12 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |     5 | Catalog and product archives     | Reviewed |
 |     6 | Product detail                   | Reviewed |
 |     7 | Product search                   | Deferred |
-|     8 | Cart & Checkout — purchase journey | Planned  |
+|     8 | Cart & Checkout — purchase journey | Building |
 |     9 | My Account                         | Deferred |
 |    10 | Blog and post archives             | Reviewed |
-|    11 | Single post                         | Reviewed |
-|    12 | Standard content page               | Deferred |
-|    13 | General search and 404              | Deferred |
+|    11 | Single post                        | Reviewed |
+|    12 | Standard content page              | Deferred |
+|    13 | General search and 404             | Deferred |
 
 ## Frontend work and review
 
