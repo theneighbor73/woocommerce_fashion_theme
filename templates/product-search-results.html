@@ -1,0 +1,45 @@
+<!-- wp:template-part {"slug":"header","area":"header","className":"site-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"site-main site-main--catalog site-main--product-search","layout":{"type":"default"}} -->
+<main class="wp-block-group site-main site-main--catalog site-main--product-search">
+	<!-- wp:woocommerce/breadcrumbs {"className":"catalog-breadcrumbs"} /-->
+	<!-- wp:group {"className":"catalog-introduction","layout":{"type":"default"}} -->
+	<div class="wp-block-group catalog-introduction">
+		<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:woocommerce/store-notices /-->
+
+	<!-- wp:html -->
+	<div class="catalog-toolbar-anchor" aria-hidden="true"></div>
+	<!-- /wp:html -->
+
+	<!-- wp:group {"className":"catalog-toolbar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+	<div class="wp-block-group catalog-toolbar">
+		<!-- wp:woocommerce/product-results-count {"className":"catalog-results-count"} /-->
+		<!-- wp:pattern {"slug":"alice-theme/catalog-filters"} /-->
+	</div>
+	<!-- /wp:group -->
+
+	<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"inherit":true,"isProductCollectionBlock":true},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"className":"catalog-products"} -->
+	<div class="wp-block-woocommerce-product-collection catalog-products">
+		<!-- wp:woocommerce/product-template {"className":"alice-scroll-card-list"} -->
+			<!-- wp:pattern {"slug":"alice-theme/catalog-product-card"} /-->
+		<!-- /wp:woocommerce/product-template -->
+
+		<!-- wp:query-pagination {"className":"catalog-pagination","layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->
+			<!-- wp:query-pagination-previous /-->
+			<!-- wp:query-pagination-numbers /-->
+			<!-- wp:query-pagination-next /-->
+		<!-- /wp:query-pagination -->
+
+		<!-- wp:woocommerce/product-collection-no-results -->
+			<!-- wp:pattern {"slug":"alice-theme/product-search-no-results"} /-->
+		<!-- /wp:woocommerce/product-collection-no-results -->
+	</div>
+	<!-- /wp:woocommerce/product-collection -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer","className":"site-footer"} /-->
