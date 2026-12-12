@@ -1,0 +1,52 @@
+# Cart & Checkout — temporary sprint record
+
+**State:** Research brief awaiting owner approval; implementation not started
+**Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
+**Problem:** Cart and Checkout are currently separate deferred rows despite being consecutive steps toward one shopper goal. The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
+
+## Direction
+
+### Evidence and feasibility
+
+- Alice’s supplied SVG set includes truck, package, return, gift, shield-check, globe, alert, and check icons. It has no dedicated payment-card icon. Use existing supplied assets only; do not assume an icon communicates specific prices, dates, shipping promises, field requirements, or order status without a clear text equivalent.
+- Alice’s Component Design System currently specifies icon buttons as named actions and describes icons as optional leading/trailing adornments for controls. It does not yet specify icons as informational cues in commerce summaries. That is a design-system gap; the file is reserved by Blog sprint #50 until verified integration or explicit release. Recheck before implementation and request an owner decision before adding a shared rule.
+- Native WooCommerce Cart and Checkout blocks provide filled/empty cart states, line-item quantity and removal controls, totals, coupon areas, checkout fields, shipping/payment choices, order summary, and confirmation behavior. Styling must preserve these native structures and state changes. Cart and Checkout each use a two-column layout with a 360px order-summary sidebar at a block container width of 920px or more, then stack below that width; this breakpoint is container-based.
+- W3C guidance says informative images need text alternatives that communicate their meaning; form controls need visible labels/instructions, and detected errors need a text description. Therefore icons can make information quicker to scan, while numbers, amounts, dates, field labels, delivery promises, and error explanations remain textual. Pair ambiguous icons with concise visible labels and ensure meaningful icons have appropriate text alternatives.
+- Independent cart/checkout research identifies clear cost visibility as part of cart confidence. Baymard’s 2026 benchmark also reports recurring cart quantity-update problems. Treat these as research findings, not assumptions about Alice’s shoppers; preserve native quantity controls and keep line prices and totals readable.
+
+### Visual options
+
+**A — Icon-led purchase map (recommended to prototype first).** Use a restrained, labeled sequence of supplied icons to orient the shopper across Cart, delivery/payment details, and confirmation. Within the cart and checkout summaries, use a small icon beside concise information labels (for example, truck + shipping, package + order contents, shield-check only for a truthful security statement). Amounts, dates, and editable form fields remain plain text. Alice’s typography, open spacing, neutral surfaces, and quiet rules keep the transaction legible; icons provide the first scan cue. On compact layouts, the sequence wraps or condenses without hiding labels. Tradeoff: the additional orientation row consumes vertical space and each icon must match WooCommerce’s actual state.
+
+**B — Editorial receipt with icon-indexed details.** Keep the item list and checkout form as the main vertical reading flow. Give the order summary a quieter, receipt-like surface, with small supplied icons acting as section markers for delivery, returns, and order details. Use generous whitespace and serif section headings rather than a persistent progress map. Compact layouts follow the same sequence with summary content placed where WooCommerce renders it. Tradeoff: it preserves Alice’s editorial character and avoids extra chrome, but gives less at-a-glance progress orientation and icons are less prominent as information.
+
+**Recommendation:** Prototype A first because it makes iconography an intentional wayfinding and scanning aid across the unified journey while leaving transaction-critical content explicit. Keep the sequence informational rather than inventing steps or changing WooCommerce behavior. If native block structure cannot support the sequence cleanly, fall back to the icon-indexed receipt treatment in B without custom commerce logic.
+
+### Planned shopper review
+
+After direction approval and implementation, use a dedicated preview to check at compact, medium, and expanded widths:
+
+1. Empty cart: identify the empty state and a clear path back to shopping; icons do not obscure the message or action.
+2. Filled cart: identify each item/variation, change quantity, remove an item, understand subtotal/total and any shipping-cost uncertainty, and proceed to checkout.
+3. Checkout: find and complete visible labeled fields, distinguish shipping and payment choices, review the order summary, and understand required/invalid field feedback.
+4. Confirmation: recognize that the order completed and locate the order summary/details.
+5. Keyboard and assistive review: all controls keep native names/focus behavior; informative icons have useful text alternatives, decorative icons are hidden from assistive technology, and no essential meaning depends on icon shape or color alone.
+
+The Site Editor and physical-device behavior will remain unverified unless access becomes available. No rendered review has been performed yet.
+
+## Rendered review
+
+Not started; waiting on approval of the selected direction and brief.
+
+## Outcome
+
+Pending owner feedback. No permanent design-system changes are authorized by this brief. Confirm availability of `docs/frontend/component-design-system.html` before implementation or closeout; Blog sprint #50 currently owns that whole file.
+
+## Sources
+
+- [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
+- [WooCommerce Checkout block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/checkout-block/)
+- [W3C WAI: Informative Images](https://www.w3.org/WAI/tutorials/images/informative/)
+- [W3C WAI: Form Instructions](https://www.w3.org/WAI/tutorials/forms/instructions/)
+- [W3C WAI: Form Validation](https://www.w3.org/WAI/tutorials/forms/validation/)
+- [Baymard: Cart & Checkout UX Research](https://baymard.com/research/checkout-usability?content_language=English)
