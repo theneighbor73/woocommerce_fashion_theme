@@ -227,6 +227,13 @@
   }
 }
 
+@media (min-width: 840px) {
+  .blog-post-archive .wp-block-post-template {
+    column-gap: var(--md-sys-space-md);
+    row-gap: var(--md-sys-space-lg);
+  }
+}
+
 .site-entry .wp-block-post-featured-image {
   overflow: hidden;
 }

@@ -72,6 +72,8 @@ This keeps more stories visible on wide screens. The tradeoff is smaller images 
 
 The first prototype had the right image-first rhythm but left the two-column grid constrained to the default 47.5rem text measure at expanded width. The gallery and heading now share Alice’s 70rem media-section measure, giving the images more room while keeping the heading aligned to the cards. WordPress’s core Query Loop also collapses its grid through 781px; a scoped breakpoint override keeps two columns from 600px upward, matching the approved medium-width direction.
 
+After reviewing the wide-screen draft, the owner requested tighter spacing between blog cards. At expanded widths (840px and up), the grid now uses 24px between columns and a 48px row gap, reduced from the shared 32px gutter and fluid extra-large row gap. The 800px medium layout keeps its existing spacing.
+
 ### Browser outcomes
 
 - `/blog/`: “Journal” heading, latest post first, image and title link to the post, author and date text alongside the supplied user/calendar icon masks, native page numbers and next link.
@@ -83,6 +85,6 @@ The first prototype had the right image-first rhythm but left the two-column gri
 
 ### Evidence and remaining verification
 
-Screenshots are saved under `docs/frontend/sprints/blog-archives-preview/`: compact is full-page at 390px; medium is a clean viewport at 800px; expanded is a clean viewport at 1440px. Full-page captures at wider widths retained a transient header menu overlay in Playwright, so viewport captures are used there.
+Screenshots are saved under `docs/frontend/sprints/blog-archives-preview/`: compact is full-page at 390px; medium is a clean viewport at 800px; expanded is a clean viewport at 1440px, updated after the tighter-gap refinement. Full-page captures at wider widths retained a transient header menu overlay in Playwright, so viewport captures are used there.
 
 The browser self-review and art-direction critique are complete for the checked routes and widths. Site Editor and physical-device behavior remain unverified under project policy. Owner review of the rendered direction and treatment remains pending.
