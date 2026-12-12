@@ -84,6 +84,31 @@ python3 .agents/skills/alice-git-workflow/scripts/worktree-preview.py status
 
 `start` returns the URL, container, worktree, current branch/commit, dirty state, and readiness. Use that URL in browser tools and set `ALICE_PREVIEW_URL` to it for the curl diagnostic above. It validates the repository, mounts the selected theme read-only, verifies the Docker mount and loopback port, and waits for a successful homepage response on that URL. Repeated starts reuse the existing container and port; a stopped environment is recreated on its registered port. `status /absolute/path/to/sprint/alice` inspects one environment. If readiness fails, report it and fix the owning preview before requesting review; do not substitute another worktree’s URL.
 
+### Protect the original site on port 8080
+
+Port `8080` is the owner's original WordPress site, served by `wp_woocommerce-wordpress-1`. It must use the original theme under the shared WordPress root bind (`/home/theneighbor73/wp_woocommerce/wordpress` → `/var/www/html`). Never switch this container to a sprint worktree, including with a legacy Compose mount override. Use the dedicated helper and its assigned port instead.
+
+Before starting a dedicated preview from the original container, and before deleting any sprint worktree, inspect the original container's mounts. After stopping the sprint preview, check that no running **or stopped** container still mounts the worktree or a path inside it. A stopped container can still retain a bind mount and fail at the next restart. Do not treat successful preview cleanup as proof that the worktree is safe to remove.
+
+Run these read-only checks in WSL:
+
+```bash
+docker inspect --format '{{range .Mounts}}{{println .Source .Destination}}{{end}}' wp_woocommerce-wordpress-1
+curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}\n' http://localhost:8080/
+```
+
+The WordPress root bind should be the original folder above, with no additional mount at or inside `/var/www/html/wp-content/themes/alice`. Confirm the actual storefront returns HTTP 200, not a setup or error page. If the mount is wrong, 8080 is unhealthy, or a container still references the worktree, preserve the worktree and report the blocker. Recheck the storefront after cleanup.
+
+Restoring the shared site is separate from normal preview cleanup and needs owner approval. If the original container has a stale sprint mount, use the original Compose file with **no preview override**. From the shared WordPress Compose directory in WSL, recreate only the original web service:
+
+```bash
+docker compose -p wp_woocommerce -f docker-compose.yml up -d --no-deps --no-build --pull never --force-recreate wordpress
+```
+
+Leave the database, Redis, uploads, and other previews alone. Do not use `docker compose down`, volume deletion, or prune for this recovery. Verify the original mount and storefront before resuming cleanup.
+
+### How dedicated previews work
+
 The helper reuses the exact running image, root WordPress bind mount, database connection environment, and Docker network from `wp_woocommerce-wordpress-1` (`--source-container` can explicitly select another approved source). Credentials are passed in process memory without printing them or saving them in project files. Shared services must already be running. It skips image initialization and mounts the shared installation read-only; it never starts, recreates, stops, or changes the source container, database, Redis, or shared volumes.
 
 Ports are allocated from 8081–8180 and bound to `127.0.0.1`. A lock and registry under `~/.codex/alice-previews/` serialize allocation and retain each worktree’s port. Occupied ports are skipped for new registrations; an existing registration never silently moves. Preview containers are labeled by worktree and identity; ownership, theme mount, and port mismatches block changes. Do not edit the registry manually. Runtime PHP/INI snapshots also live outside Git; after a helper bootstrap change, stop/start the owning preview to refresh its snapshot.
@@ -104,4 +129,4 @@ After authorized integration and verification, before removing the completed spr
 python3 .agents/skills/alice-git-workflow/scripts/worktree-preview.py stop /absolute/path/to/completed-sprint/alice --forget
 ```
 
-The helper removes only its verified container, with no force deletion and no shared-volume removal. Routine preview lifecycle operations within an authorized sprint require no repeated permission. Preserve other running previews and report blocked cleanup. Existing legacy port-8080 review reservations remain untouched until explicitly released; new reviews use dedicated URLs.
+The helper removes only its verified container, with no force deletion and no shared-volume removal. Routine preview lifecycle operations within an authorized sprint require no repeated permission. Preserve other running previews and report blocked cleanup. Follow the [port 8080 safety checks](#protect-the-original-site-on-port-8080) before removing the worktree. If a legacy mount is discovered, preserve the worktree until the owner authorizes recovery and the original site is verified.
