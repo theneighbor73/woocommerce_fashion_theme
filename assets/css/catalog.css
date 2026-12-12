@@ -417,3 +417,17 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 		transition: top var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard);
 	}
 }
+
+/* Bleed the header surface slightly over the utility row during the join. */
+body:has(.catalog-toolbar) .site-header {
+	position: sticky;
+}
+body:has(.catalog-toolbar) .site-header::after {
+	position: absolute;
+	inset-inline: 0;
+	inset-block-end: -0.5rem;
+	height: 0.5rem;
+	background: var(--md-sys-color-surface);
+	content: "";
+	pointer-events: none;
+}

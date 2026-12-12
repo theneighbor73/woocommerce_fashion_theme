@@ -235,3 +235,6 @@ Owner refinement (2026-12-12): removed the sort glyph, leaving the owner-supplie
 
 
 Owner-approved motion exception (2026-12-12): under reduced-motion preference, retain the matched header transform and sticky-toolbar top transitions for this specific catalog pair. Their movement is the same continuous placement change, and synchronizing them avoids a visible gap as the utility replaces the header at the viewport edge. Drawer transitions remain reduced-motion compliant.
+
+
+Follow-up to the 2026-12-12 transition refinement: a surface-colored 8px extension now bleeds from the bottom of the header over the top edge of the sticky utility during their synchronized motion. This masks any subpixel transparent seam while preserving the second-row layout. Mid-transition Playwright capture showed the header bottom and toolbar top aligned within 0.004px; the bridge uses the Alice surface token. The trigger uses the filter icon only, per owner correction.
