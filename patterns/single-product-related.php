@@ -20,7 +20,7 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 	<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","dimensions":{"widthType":"fill"},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"collection":"woocommerce/product-collection/related"} -->
 	<div class="wp-block-woocommerce-product-collection">
 		<!-- wp:woocommerce/product-template {"className":"alice-scroll-card-list"} -->
-			<!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"thumbnail"} -->
+			<!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"single"} -->
 			<div class="is-loading"></div>
 			<!-- /wp:woocommerce/product-image -->
 			<!-- wp:post-title {"textAlign":"left","level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->

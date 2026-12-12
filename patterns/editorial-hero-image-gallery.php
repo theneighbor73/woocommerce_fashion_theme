@@ -31,8 +31,8 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
     </figure>
     <!-- /wp:gallery -->
 
-    <!-- wp:group {"className":"editorial-hero-image-gallery__overlay","layout":{"type":"constrained"}} -->
-    <div class="wp-block-group editorial-hero-image-gallery__overlay">
+    <!-- wp:group {"className":"editorial-hero-image-gallery__overlay alice-theme-inverse-surface","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group editorial-hero-image-gallery__overlay alice-theme-inverse-surface">
       <!-- wp:paragraph {"className":"editorial-hero-image-gallery__eyebrow"} -->
       <p class="editorial-hero-image-gallery__eyebrow"><?php esc_html_e('The new season', 'alice-theme'); ?></p>
       <!-- /wp:paragraph -->

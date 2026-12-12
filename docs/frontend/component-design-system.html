@@ -19,6 +19,9 @@
         --line: #e5e5e5;
         --accent: #c5a059;
         --accent-soft: #f2e8d4;
+        --inverse-surface: var(--strong);
+        --inverse-on-surface: var(--canvas);
+        --inverse-primary: #dcc69b;
         --serif: "Cormorant Garamond", Georgia, serif;
         --sans:
           "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -185,6 +188,57 @@
       .button.secondary {
         color: var(--strong);
         background: transparent;
+      }
+      .dark-action-surface {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem;
+        background: var(--inverse-surface);
+        color: var(--inverse-on-surface);
+      }
+      .button.inverse-primary {
+        border-color: var(--inverse-on-surface);
+        background: var(--inverse-on-surface);
+        color: var(--inverse-surface);
+      }
+      .button.inverse-primary.is-hovered,
+      .button.inverse-primary.is-pressed {
+        border-color: var(--inverse-surface);
+        background: var(--inverse-surface);
+        color: var(--inverse-on-surface);
+      }
+      .button.inverse-primary.is-pressed,
+      .button.inverse-secondary.is-pressed {
+        transform: translateY(1px);
+      }
+      .button.inverse-secondary {
+        border-color: var(--inverse-on-surface);
+        background: transparent;
+        color: var(--inverse-on-surface);
+      }
+      .button.inverse-secondary.is-hovered,
+      .button.inverse-secondary.is-pressed {
+        border-color: var(--inverse-on-surface);
+        background: var(--inverse-on-surface);
+        color: var(--inverse-surface);
+      }
+      .button.inverse-primary.disabled,
+      .button.inverse-secondary.disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+      }
+      .dark-action-surface .button:focus-visible,
+      .dark-action-surface .button.focus-demo,
+      .dark-action-surface .text-link:focus-visible,
+      .dark-action-surface .text-link.focus-demo {
+        outline: 3px solid var(--inverse-on-surface);
+        outline-offset: 3px;
+        box-shadow: none;
+      }
+      .text-link.inverse {
+        color: var(--inverse-primary);
       }
       .text-link {
         color: var(--strong);
@@ -1567,6 +1621,42 @@
               add custom submission, loading, validation, or commerce behavior.
             </p>
           </article>
+          <article class="card">
+            <h3>Hierarchy on dark surfaces</h3>
+            <p>
+              Use the existing inverse roles on a deliberately dark or dimmed
+              image surface. Primary is filled with
+              <code>inverse-on-surface</code> and labeled with
+              <code>inverse-surface</code>. Secondary stays outlined with
+              <code>inverse-on-surface</code> for its border and label. A
+              tertiary text link uses <code>inverse-primary</code>. Hover and
+              press invert primary and secondary fills; keep the 44px minimum
+              target and a clear keyboard focus ring. This is an inverse-surface
+              variant in the current light scheme, not a dark-mode definition.
+              Use only states supported by the native control.
+            </p>
+            <div
+              class="dark-action-surface alice-theme-inverse-surface"
+              aria-label="Primary, secondary, and tertiary actions on a dark surface"
+            >
+              <a class="button inverse-primary" href="#">Shop the edit</a>
+              <a class="button inverse-secondary" href="#">Our approach</a>
+              <a class="text-link inverse" href="#">Read the story</a>
+              <a class="button inverse-primary is-hovered" href="#">Primary hover</a>
+              <a class="button inverse-secondary is-hovered" href="#">Secondary hover</a>
+              <span class="button inverse-primary is-pressed">Pressed</span>
+              <span class="button inverse-secondary focus-demo">Focus</span>
+              <span class="button inverse-primary disabled" aria-disabled="true">Unavailable</span>
+            </div>
+            <p class="note">
+              Mark the containing Group with
+              <code>alice-theme-inverse-surface</code> only when its surface is
+              intentionally dark. This marker styles nested native buttons; it
+              does not set the Group's background or infer darkness from an
+              image. Add <code>alice-theme-inverse-link</code> to a tertiary
+              text link in that Group.
+            </p>
+          </article>
           <article class="card text-link-state-card">
             <h3>Text link states and variants</h3>
             <p>
@@ -2056,10 +2146,12 @@
             Text beneath card images shares one typography rule across product
             and editorial cards: title uses 16px/500 title-medium; descriptive
             data such as price or post date uses 12px/400 body-small. Keep both
-            left-aligned, flush with the image edge. Use 12px between image and
-            title, and no separate gap between the title's link area and the
-            descriptive line. Keep the title link at least 44px high. Use the
-            card-title link state variant defined under Buttons and links.
+            left-aligned, flush with the image edge. Product cards use 12px
+            between image and title, with no separate gap between the title's
+            link area and descriptive line. The accepted blog post card uses
+            24px between image and title and between the title link and grouped
+            author/date metadata. Keep title links at least 44px high and use
+            the card-title link state variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
@@ -2459,8 +2551,9 @@
               <code>--md-sys-layout-media-section-max</code> measure. At
               expanded widths, use a 24px column gap and a
               <code>--md-sys-space-lg</code> row gap (48px at 1440px). These
-              rules belong to the blog archive example; they do not define
-              every editorial card layout.
+              Use this card treatment in Blog archives, homepage recent posts,
+              and single-post discovery. Each route keeps its existing query
+              and grid; the column and gap rules above are archive-specific.
             </p>
           </article>
           <article class="card">

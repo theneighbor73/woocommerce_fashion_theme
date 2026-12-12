@@ -272,6 +272,17 @@
 	margin: 0;
 	display: block;
 }
+
+.catalog-filters--drawer .wc-block-product-filter-clear-button .wp-block-button__link {
+	min-height: var(--md-sys-control-height);
+	padding-block: var(--md-sys-space-xs);
+	font-family: var(--md-sys-typescale-label-large-font);
+	font-size: var(--md-sys-typescale-label-large-size);
+	line-height: var(--md-sys-typescale-label-large-line-height);
+	font-weight: var(--md-sys-typescale-label-large-weight);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
 .catalog-filters--drawer .wc-block-product-filters__open-overlay {
 	display: inline-flex;
 	min-height: var(--md-sys-layout-target-min);

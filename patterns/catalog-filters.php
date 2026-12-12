@@ -27,8 +27,8 @@
 		<!-- wp:woocommerce/product-filter-clear-button -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
-				<!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-outline"} -->
-				<div class="wp-block-button wc-block-product-filter-clear-button is-style-outline"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'alice-theme' ); ?></a></div>
+				<!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-alice-secondary"} -->
+				<div class="wp-block-button wc-block-product-filter-clear-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'alice-theme' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
