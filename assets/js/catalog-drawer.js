@@ -10,7 +10,15 @@ const tabbables = (dialog) => [...dialog.querySelectorAll(focusable)]
 // Match the toolbar inset to the header state so both rows move together
 // through the same CSS transition instead of chasing its bounding box.
 const header = document.querySelector('.site-header');
+const toolbar = document.querySelector('.catalog-toolbar');
+const anchor = document.querySelector('.catalog-toolbar-anchor');
+const updateSurface = () => {
+	// Activate before the sticky boundary. The surface travels with the utility
+	// and fills the entire join, including asynchronous compositor scroll frames.
+	toolbar?.classList.toggle('has-sticky-surface', !!anchor && anchor.getBoundingClientRect().top <= (header?.offsetHeight || 0));
+};
 const updateOffset = () => {
+	updateSurface();
 	const height = header && !header.classList.contains('is-hidden') ? header.offsetHeight : 0;
 	document.documentElement.style.setProperty('--alice-catalog-header-offset', `${height}px`);
 };
@@ -19,6 +27,7 @@ if (header) {
 	new ResizeObserver(updateOffset).observe(header);
 }
 window.addEventListener('resize', updateOffset);
+window.addEventListener('scroll', updateSurface, { passive: true });
 updateOffset();
 
 const native = store('woocommerce/product-filters');

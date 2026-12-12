@@ -418,16 +418,19 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	}
 }
 
-/* Bleed the header surface slightly over the utility row during the join. */
-body:has(.catalog-toolbar) .site-header {
-	position: sticky;
+/* One continuous opaque surface behind the join: no fixed-size seam patch. */
+.catalog-toolbar-anchor {
+	height: 0;
+	margin: 0;
+	padding: 0;
 }
-body:has(.catalog-toolbar) .site-header::after {
+.catalog-toolbar.has-sticky-surface::before {
 	position: absolute;
-	inset-inline: 0;
-	inset-block-end: -0.5rem;
-	height: 0.5rem;
+	inset-inline: calc(-1 * var(--md-sys-layout-margin));
+	bottom: 0;
+	height: calc(100vh + 100%);
 	background: var(--md-sys-color-surface);
 	content: "";
+	z-index: -1;
 	pointer-events: none;
 }
