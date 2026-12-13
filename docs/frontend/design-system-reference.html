@@ -137,6 +137,17 @@
     .role-example .control-rule { min-height: 2.75rem; display: grid; place-items: center; padding: .4rem .8rem; border: 1px solid var(--muted); }
     .role-example .accent-rule { width: 3rem; height: .4rem; background: var(--accent); }
     .reflow-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .standard-page-specimen { padding: clamp(1rem, 4vw, 3rem); background: #fff; }
+    .standard-page-frame { width: min(100%, 85rem); margin-inline: auto; }
+    .standard-page-title { width: min(100%, 68ch); margin: 0 auto 2rem; padding: 0; border: 0; }
+    .standard-page-title h4 { margin: 0; font: 400 2rem/2.5rem var(--serif); }
+    .standard-page-image { width: min(100%, 70rem); margin: 0 auto 2rem; }
+    .standard-page-image img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .standard-page-copy { width: min(100%, 68ch); margin-inline: auto; font-size: 1rem; line-height: 1.6; }
+    .standard-page-copy > :first-child { margin-top: 0; }
+    .standard-page-copy h4 { margin: 1.5rem 0 .75rem; font: 400 1.5rem/1.2 var(--serif); }
+    .standard-page-anatomy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
+    .standard-page-anatomy span { padding: .75rem; border-top: 2px solid var(--accent); background: #F9F8F6; font-size: .75rem; }
     .reflow-board { min-width: 0; padding: 1rem; background: #fff; }
     .reflow-board strong { display: block; margin-bottom: .65rem; font-size: .8rem; }
     .mini-grid { display: grid; gap: .5rem; }
@@ -276,6 +287,7 @@
       .space-bar-row { grid-template-columns: 5rem minmax(0, 1fr); }
       .space-bar-row code { grid-column: 2; }
       .grid-boards, .boundary-choices, .reflow-list { grid-template-columns: 1fr; }
+      .standard-page-anatomy { grid-template-columns: 1fr; }
       .ruler-compare { grid-template-columns: 1fr; }
       .ruler-bands { grid-template-columns: 1fr; }
       .container-diagram { grid-template-columns: 1rem minmax(0, 1fr) 1rem; padding: .5rem; }
@@ -461,6 +473,19 @@
         <h3>Grid containment and full-bleed breakout</h3>
         <div class="breakout-diagram" role="img" aria-label="A full-bleed merchandising background extends beyond the grid while its inner copy and action remain aligned to the grid margins"><div></div><div class="breakout-inner"><strong>Full-bleed editorial moment</strong><span>Image or video spans the viewport</span><span>Inner copy and CTA align to the expanded margin ruler</span></div><div></div></div>
         <p class="small">Standard templates and reusable components stay inside the universal rulers. Only high-impact merchandising may reach <code>100vw</code>; only bespoke editorial sections may define local spatial properties.</p>
+      </div>
+
+      <div class="space-block">
+        <h3>Standard content page</h3>
+        <p class="small">Ordinary WordPress pages use the same editorial title, optional featured image, and readable prose composition as a single post. Page titles have no publication date or author beneath them, and standard pages end with their content without a “More stories” section.</p>
+        <article class="standard-page-specimen" aria-label="Illustrated standard content page layout">
+          <div class="standard-page-frame">
+            <header class="standard-page-title"><h4>About</h4></header>
+            <figure class="standard-page-image"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Fashion editorial scene with room around the subject"></figure>
+            <div class="standard-page-copy"><p>Thoughtful design starts with everyday materials and a clear point of view. Our collections bring those choices together in pieces made to be worn often.</p><h4>Our approach</h4><p>We focus on considered details, useful shapes, and a quieter way to build a wardrobe. Each page keeps its story easy to read and connected to the imagery.</p></div>
+          </div>
+        </article>
+        <div class="standard-page-anatomy" aria-label="Standard page content order"><span>1 · Page title</span><span>2 · Optional featured image</span><span>3 · Editable page content</span></div>
       </div>
 
       <div class="space-block">
