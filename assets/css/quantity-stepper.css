@@ -42,9 +42,17 @@
   cursor: pointer;
 }
 
+@media (hover: hover) {
+  :is(body.woocommerce, body.woocommerce-cart)
+    .wc-block-components-quantity-selector
+    .wc-block-components-quantity-selector__button:not(:disabled):hover {
+    background: var(--md-sys-color-secondary-container);
+  }
+}
+
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
-  .wc-block-components-quantity-selector__button:not(:disabled):is(:hover, :active) {
+  .wc-block-components-quantity-selector__button:not(:disabled):active {
   background: var(--md-sys-color-primary-container);
 }
 
