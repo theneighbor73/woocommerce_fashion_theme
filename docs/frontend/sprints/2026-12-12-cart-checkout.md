@@ -85,6 +85,18 @@ The shared stylesheet is enqueued on product detail and Cart routes. Product det
 
 Quantity-stepper definition and styling are ready for owner review on the existing Cart & Checkout preview. The existing journey flow and order-confirmation constraints remain as documented above.
 
+## Follow-up rendered review — 2026-12-13
+
+The owner correctly flagged that the prior review looked incomplete, particularly on Cart and in the footer, and requested checks across every affected page. I repeated the filled-cart review after restoring Oxford Shirt through the storefront in the isolated browser session; no order was submitted.
+
+- Cart and Checkout were both rendered at 1440px, 768px, and 320px. Each page remained on its expected route and `documentElement.scrollWidth` matched the viewport at all six sizes.
+- Cart's classic shortcode quantity field measured 134×48px at each width. The arrows shown in the owner's screenshot are the browser's native number-field spinner; this shortcode markup does not provide +/- buttons. The finished native Cart block stepper CSS remains in place, but switching shared preview page content is prohibited by the Toolkit. Matching the Single Product +/- control therefore requires the Cart page content to use WooCommerce's native Cart block; custom quantity behavior is outside project constraints.
+- Checkout now loads `cart-checkout.css` at all three widths. Its journey layout CSS is active, while the form and order summary follow the single-column flow at 320px.
+- The footer's shared surface now owns the root layout selectors, since runtime Cart/Checkout footer wrappers do not consistently carry the `site-footer` class. Both routes show the dark footer with three columns at 1440/768px and one stacked column at 320px, including separator and bottom links.
+- The populated Checkout still shows WooCommerce's native no-payment-methods notice. No order was submitted; confirmation, invalid-field behavior, keyboard/focus traversal, and Site Editor behavior remain unverified.
+
+This review found two implementation gaps: Checkout's `cart-checkout.css` dependency was not enqueued there, and footer layout selectors did not match the wrapper actually rendered on both commerce routes. The stylesheet dependency now includes Checkout, and footer root rules target `.site-footer__surface`. The Checkout template also declares the shared footer class for theme-template rendering.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
