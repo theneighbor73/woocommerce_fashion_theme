@@ -233,6 +233,51 @@
       .dark-button-board .state {
         color: #f9f8f6;
       }
+      .light-button-board {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        color: var(--ink);
+      }
+      .light-button-board h4 {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .light-button-board .button.primary {
+        border-color: #111;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.secondary {
+        border-color: #666;
+        background: transparent;
+        color: #222;
+      }
+      .light-button-board .button.tertiary {
+        min-height: 44px;
+        border-color: transparent;
+        background: transparent;
+        color: #766035;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .light-button-board .button.primary.is-hovered,
+      .light-button-board .button.secondary.is-hovered {
+        border-color: #766035;
+        background: #766035;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.focus-demo {
+        outline: 3px solid #111;
+        outline-offset: 3px;
+      }
+      .light-button-board .button.disabled {
+        border-color: #999;
+        background: #e5e5e5;
+        color: #666;
+      }
       .text-link {
         color: var(--strong);
         text-decoration: underline;
@@ -1613,6 +1658,56 @@
               Use only states supported by the underlying native control. Do not
               add custom submission, loading, validation, or commerce behavior.
             </p>
+          </article>
+          <article class="card">
+            <h3>Button hierarchy on light surfaces</h3>
+            <p>
+              Primary is filled with the strongest approved action color and
+              its paired foreground. Secondary is outlined and transparent.
+              Tertiary is an underlined text link. Keep one primary action per
+              group and use the same hierarchy across light surface containers.
+            </p>
+            <div class="light-button-board" aria-label="Buttons on a light surface">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button primary">Shop the collection</span>
+                <span class="button secondary">Discover our approach</span>
+                <span class="button tertiary">Read the story</span>
+              </div>
+              <h4>Hover and press</h4>
+              <div class="demo-row">
+                <span class="button primary is-hovered">Primary hover</span>
+                <span class="button secondary is-hovered">Secondary hover</span>
+                <span class="button secondary is-pressed">Pressed</span>
+              </div>
+              <h4>Keyboard focus and disabled</h4>
+              <div class="demo-row">
+                <span class="button secondary focus-demo">Focus</span>
+                <span class="button disabled" aria-disabled="true">Unavailable</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Primary: <code>primary</code> fill with <code>on-primary</code>
+                label. Hover and press use <code>inverse-on-surface</code> fill
+                with <code>primary</code> label.
+              </li>
+              <li>
+                Secondary: transparent fill, <code>outline</code> border, and
+                <code>on-surface</code> label. Hover and press use
+                <code>primary</code> fill with <code>on-primary</code> label.
+              </li>
+              <li>
+                Tertiary: underlined text in <code>tertiary</code>. Keep the
+                underline at rest and focus; hover and press may remove it on
+                hover-capable pointers.
+              </li>
+              <li>
+                Verify each pairing and focus indicator against the actual
+                light surface. Use a stronger outline when a control boundary
+                would otherwise disappear.
+              </li>
+            </ul>
           </article>
           <article class="card">
             <h3>Button hierarchy on dark surfaces</h3>
