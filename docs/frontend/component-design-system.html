@@ -186,6 +186,53 @@
         color: var(--strong);
         background: transparent;
       }
+      .dark-button-board {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .dark-button-board h4 {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .dark-button-board .button.primary {
+        border-color: #f9f8f6;
+        background: #f9f8f6;
+        color: #111;
+      }
+      .dark-button-board .button.secondary {
+        border-color: #f9f8f6;
+        background: transparent;
+        color: #f9f8f6;
+      }
+      .dark-button-board .button.tertiary {
+        min-height: 44px;
+        border-color: transparent;
+        background: transparent;
+        color: #dcc69b;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .dark-button-board .button.primary.is-hovered,
+      .dark-button-board .button.secondary.is-hovered {
+        border-color: #dcc69b;
+        background: #dcc69b;
+        color: #111;
+      }
+      .dark-button-board .button.focus-demo {
+        outline: 3px solid #f9f8f6;
+        outline-offset: 3px;
+      }
+      .dark-button-board .button.disabled {
+        border-color: #999;
+        background: #444;
+        color: #ccc;
+      }
+      .dark-button-board .state {
+        color: #f9f8f6;
+      }
       .text-link {
         color: var(--strong);
         text-decoration: underline;
@@ -1566,6 +1613,61 @@
               Use only states supported by the underlying native control. Do not
               add custom submission, loading, validation, or commerce behavior.
             </p>
+          </article>
+          <article class="card">
+            <h3>Button hierarchy on dark surfaces</h3>
+            <p>
+              Use this hierarchy on a deliberately dark, reasonably uniform
+              surface. Primary is a quiet light fill with dark text; secondary
+              is transparent with a light border and label; tertiary is an
+              underlined inverse-primary link. Keep one primary action per
+              group. Do not place the light primary on a light or variable
+              image without first establishing a stable dark backdrop.
+            </p>
+            <div class="dark-button-board" aria-label="Buttons on a dark surface">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button primary">Shop the collection</span>
+                <span class="button secondary">Discover our approach</span>
+                <span class="button tertiary">Read the story</span>
+              </div>
+              <h4>Hover and press</h4>
+              <div class="demo-row">
+                <span class="button primary is-hovered">Primary hover</span>
+                <span class="button secondary is-hovered">Secondary hover</span>
+                <span class="button secondary is-pressed">Pressed</span>
+              </div>
+              <h4>Keyboard focus and disabled</h4>
+              <div class="demo-row">
+                <span class="button secondary focus-demo">Focus</span>
+                <span class="button disabled" aria-disabled="true">Unavailable</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Primary: <code>inverse-on-surface</code> fill with
+                <code>inverse-surface</code> label; on hover and press use
+                <code>inverse-primary</code> fill with <code>on-primary</code>
+                label.
+              </li>
+              <li>
+                Secondary: transparent fill, <code>inverse-on-surface</code>
+                border and label; on hover and press use
+                <code>inverse-primary</code> fill with <code>on-primary</code>
+                label.
+              </li>
+              <li>
+                Tertiary: text link in <code>inverse-primary</code>, underlined
+                at rest. Focus keeps the underline and uses a visible light
+                focus ring. Pressed and disabled states remain distinct from
+                primary and secondary controls.
+              </li>
+              <li>
+                Verify each pairing and the focus ring against the actual
+                surface. These roles are for dark surfaces; do not infer that a
+                component sits on a dark surface from an inverse class alone.
+              </li>
+            </ul>
           </article>
           <article class="card text-link-state-card">
             <h3>Text link states and variants</h3>
