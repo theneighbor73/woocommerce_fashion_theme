@@ -1,8 +1,9 @@
-# Cart & Checkout — temporary sprint record
+# Cart — temporary sprint record
 
-**State:** Quantity stepper implemented and rendered; Cart & Checkout slice awaits owner review
-**Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. Support the store's current classic shortcode pages and preserve native Cart/Checkout block behavior. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
-**Problem:** Cart and Checkout are currently separate deferred rows despite being consecutive steps toward one shopper goal. The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
+**State:** Cart implementation is awaiting owner review. Checkout is deferred in [issue #66](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/66).
+**Scope:** Cart only: empty and filled cart states, item removal, native quantity controls, totals/shipping information, coupons, and the route to Checkout. Support the store's current classic shortcode markup and native Cart block behavior. WooCommerce owns cart updates and data. No custom commerce behavior, custom blocks, merchant controls, or new media.
+**Decision:** The owner split the former combined Cart & Checkout slice on 2026-12-13. Work in this record is now Cart-only; Checkout form, payment/shipping selection, order summary, validation, and confirmation are deferred. The owner accepted the native WooCommerce Cart block as the route to the +/- quantity control. The current shared preview content cannot be changed under Toolkit rules.
+**Problem:** The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
 
 ## Direction
 
