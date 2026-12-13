@@ -42,6 +42,13 @@
   cursor: pointer;
 }
 
+/* Suppress WooCommerce's inset click halo; keyboard focus keeps the outer ring below. */
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button:focus {
+  box-shadow: none;
+}
+
 @media (hover: hover) {
   :is(body.woocommerce, body.woocommerce-cart)
     .wc-block-components-quantity-selector
