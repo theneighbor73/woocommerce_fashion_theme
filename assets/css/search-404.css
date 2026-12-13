@@ -1,8 +1,8 @@
 /* Content search and not-found page compositions. */
 .site-main--search .general-search__content {
   width: 100%;
-  max-width: var(--md-sys-layout-media-section-max);
-  margin-inline: auto;
+  max-width: none;
+  margin: 0;
 }
 
 .site-main--search .general-search__title {
@@ -96,7 +96,11 @@
 }
 
 .site-main--search .general-search__form {
-  margin-block-end: var(--md-sys-space-xl);
+  margin-block-end: var(--md-sys-space-md);
+}
+
+.site-main--search .wp-block-query:has(.general-search__empty) > .general-search__count {
+  display: none;
 }
 
 .site-main--search .general-search__count {
@@ -142,7 +146,7 @@
 }
 
 .site-main--search .general-search__empty {
-  padding-block: var(--md-sys-space-lg);
+  padding-block: var(--md-sys-space-md);
 }
 
 .site-main--search .general-search__empty h2 {
