@@ -1,0 +1,4 @@
+interface:
+  display_name: "Alice dark-surface design"
+  short_description: "Design Alice components for dark backdrops"
+  default_prompt: "Use $alice-dark-surface-design to design or review a component on a dark surface."
