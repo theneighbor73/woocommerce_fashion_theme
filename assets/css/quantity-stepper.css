@@ -42,6 +42,23 @@
   cursor: pointer;
 }
 
+/* WooCommerce's full-width plus glyph renders as horizontal bars in the site font. */
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button--plus {
+  font-size: 0;
+}
+
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button--plus::before {
+  content: "+";
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  line-height: 1;
+}
+
 /* Suppress WooCommerce's inset click halo; keyboard focus keeps the outer ring below. */
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector

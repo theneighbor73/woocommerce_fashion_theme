@@ -327,6 +327,27 @@ body.woocommerce-order-received .site-main--checkout .cart-checkout-journey__ste
 }
 
 @media (max-width: 359px) {
+  .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-items__row {
+    grid-template-columns: minmax(0, 1fr) 5rem;
+  }
+
+  .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-item__image {
+    display: none;
+  }
+
+  .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-item__product {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-item__total {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   body:has(.site-main--cart, .site-main--checkout) .site-header .site-header__inner {
     grid-template-columns: 2.75rem minmax(3rem, 1fr) 2.75rem 2.75rem;
     grid-template-areas:

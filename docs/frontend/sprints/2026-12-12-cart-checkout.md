@@ -2,7 +2,7 @@
 
 **State:** Cart implementation is awaiting owner review. Checkout is deferred in [issue #66](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/66).
 **Scope:** Cart only: empty and filled cart states, item removal, native quantity controls, totals/shipping information, coupons, and the route to Checkout. Support the store's current classic shortcode markup and native Cart block behavior. WooCommerce owns cart updates and data. No custom commerce behavior, custom blocks, merchant controls, or new media.
-**Decision:** The owner split the former combined Cart & Checkout slice on 2026-12-13. Work in this record is now Cart-only; Checkout form, payment/shipping selection, order summary, validation, and confirmation are deferred. The owner accepted the native WooCommerce Cart block as the route to the +/- quantity control. The current shared preview content cannot be changed under Toolkit rules.
+**Decision:** The owner split the former combined Cart & Checkout slice on 2026-12-13. Work in this record is now Cart-only; Checkout form, payment/shipping selection, order summary, validation, and confirmation are deferred. The owner accepted and authorized switching the saved Cart page content to WooCommerce's native Cart block. The theme template continues to render that saved page content through `post-content`.
 **Problem:** The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
 
 ## Direction
@@ -25,9 +25,9 @@
 
 **Assets:** No new media requested. Use supplied `shopping-cart.svg`, `truck.svg`, and `circle-check-light.svg` for the three journey stages, pending contrast/render checks in context.
 
-### Implementation facts discovered
+### Initial implementation facts discovered
 
-- The dedicated preview is ready at `http://localhost:8081`. Its Cart and Checkout pages use classic WooCommerce shortcode content inside WooCommerce's block-theme page wrappers. The current checkout markup is the classic `form.checkout`, item review table, and `#order_review`; implementation styles both this mode and the native WooCommerce block mode required by project constraints.
+- At the start of the sprint, Cart and Checkout both used classic WooCommerce shortcode content inside WooCommerce's block-theme page wrappers. On 2026-12-13, after owner authorization, Cart content was changed to WooCommerce's native Cart block. Checkout remains classic and is deferred in issue #66. Styling preserves classic compatibility while the active Cart route uses its native block.
 - The preview checkout currently reports that no payment methods are available. This is store configuration surfaced by WooCommerce; do not replace or hide it. This prevents a safe end-to-end order-confirmation render without changing store settings or submitting an order.
 - The current fixture cart is empty. A temporary preview-only session with the sample Oxford Shirt is used for the filled-cart and checkout presentation review; no order is submitted.
 
@@ -98,9 +98,22 @@ The owner correctly flagged that the prior review looked incomplete, particularl
 
 This review found two implementation gaps: Checkout's `cart-checkout.css` dependency was not enqueued there, and footer layout selectors did not match the wrapper actually rendered on both commerce routes. The stylesheet dependency now includes Checkout, and footer root rules target `.site-footer__surface`. The Checkout template also declares the shared footer class for theme-template rendering.
 
+## Native Cart block reset and review
+
+After the owner authorized the content change, Cart page 1997 was updated to WooCommerce's generated native Cart block content. The theme template remains the source of the page frame and renders the Cart block from saved content. The Cart page now renders `.wp-block-woocommerce-cart` and native decrease/increase buttons; no custom commerce behavior was added.
+
+- Confirmed Oxford Shirt's native quantity control changes from 1 to 2 with Increase and back to 1 with Decrease. The control measures 134×48px; each button has a 44×46px target and retains WooCommerce's accessible product-specific label.
+- Normalized WooCommerce's fullwidth plus glyph to a visible `+` with CSS because it appeared as horizontal bars in the site font.
+- At 320px the native line-item table exceeded the viewport. The compact Cart layout now hides the thumbnail and reallocates its columns; the product details, 134px stepper, line total, order totals, coupon control, and checkout action fit without horizontal overflow.
+- Verified the populated Cart at 1440px, 768px, and 320px. Document width matched the viewport at all three sizes. At 320px the footer stacks into one column; wider sizes keep three columns. No order was submitted.
+
+The page-content update changes the saved Cart page used by the preview/storefront as authorized by the owner. Checkout remains deferred in issue #66.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
+- [WooCommerce block theme Cart content and template guidance](https://developer.woocommerce.com/docs/theming/block-theme-development/cart-and-checkout/)
+- [WooCommerce native Cart page content](https://woocommerce.github.io/code-reference/files/woocommerce-includes-class-wc-install.html)
 - [WooCommerce Checkout block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/checkout-block/)
 - [W3C WAI: Informative Images](https://www.w3.org/WAI/tutorials/images/informative/)
 - [W3C WAI: Form Instructions](https://www.w3.org/WAI/tutorials/forms/instructions/)
