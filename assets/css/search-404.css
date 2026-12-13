@@ -5,6 +5,10 @@
   margin: 0;
 }
 
+.site-main.site-main--product-search {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+}
+
 .site-main--search .general-search__title {
   margin-block: 0 var(--md-sys-space-lg);
 }
