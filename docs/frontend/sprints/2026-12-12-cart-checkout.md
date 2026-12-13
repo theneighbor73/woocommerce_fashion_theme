@@ -1,6 +1,6 @@
 # Cart & Checkout — temporary sprint record
 
-**State:** Direction A and brief approved by owner; corrected rendered prototype awaiting owner review
+**State:** Quantity stepper implemented and rendered; Cart & Checkout slice awaits owner review
 **Scope:** One connected purchase journey from Cart through Checkout to order confirmation, including empty and filled cart states and representative checkout states. Support the store's current classic shortcode pages and preserve native Cart/Checkout block behavior. WooCommerce owns cart updates, validation, shipping, payment, order processing, and order data. No custom commerce behavior, blocks, merchant controls, or new media.
 **Problem:** Cart and Checkout are currently separate deferred rows despite being consecutive steps toward one shopper goal. The owner wants recognizable icons to carry more visual information and reduce dependence on explanatory text. This is an intended direction, not a claim that icons can replace every label or value.
 
@@ -57,9 +57,33 @@ Those layout defects are corrected. Both pages now use Alice's standard header; 
 
 The rendered prototype is ready for owner review. The preview remains running at `http://localhost:8081/cart/` and `http://localhost:8081/checkout/`.
 
+## Quantity stepper follow-up — owner authorized 2026-12-13
+
+The owner approved fully defining the quantity stepper and applying it to both the Cart and single-product page, after identifying the existing design-system example as incomplete. The shared definition is now added to the Component Design System.
+
+- **Purpose:** choose a purchasable unit count while preserving WooCommerce quantity rules.
+- **Parts:** decrease button, quantity field (editable or read-only per WooCommerce), increase button, with product-specific accessible names and native `min`, `max`, and `step` values.
+- **Visuals:** 134px wide by 48px high; three 44px minimum interaction areas; 1px outline; square corners; surface background; centered quantity; adjacent product purchase action can wrap on narrow screens.
+- **States:** default, hover, pressed, focus-visible (2px focus ring, 3px offset), native disabled at Cart bounds, product boundary no-op, read-only and hidden states, WooCommerce busy/disabled row, and native validation feedback. Hover/pressed feedback ends on pointer exit/release; focus remains until it moves. Preserve semantics and only style states WooCommerce exposes, without added animation.
+- **Behavior:** native WooCommerce controls own keyboard input, limits, Cart updates, and visibility. No custom commerce JavaScript.
+- **Classic Cart:** shortcode markup exposes only a number input; style that field to match the control's shell dimensions. Do not fabricate plus/minus controls. Native Cart block markup receives the full stepper style.
+- **Preview constraint:** Toolkit prohibits changing shared preview page content or settings. The current Cart preview is shortcode-based, so its number-field fallback can be rendered and reviewed; the native Cart block CSS is mapped to WooCommerce markup but its runtime interaction cannot be exercised in the preview until the page is changed by its owner.
+
+The Component Design System file has an explicit owner-authorized overlap with active card-consistency work; preserve that work while editing. The prior instruction to defer permanent documentation is superseded by the owner's explicit request to define and reuse this component.
+
+## Quantity stepper rendered review
+
+The shared stylesheet is enqueued on product detail and Cart routes. Product detail retains WooCommerce's native three-part stepper; classic shortcode Cart keeps WooCommerce's native number input styled to the same 134px by 48px shell size. The native Cart block selector is covered by the same styles, but the live preview Cart page still uses shortcode markup under the Toolkit restriction described above.
+
+- Product page checked at 1440px, 768px, and 320px. The stepper measured 134px wide by 48px high, its +/- buttons each measured 44px wide by 46px high, and the Add to cart action stayed adjacent at wider sizes and wrapped below the control at 320px.
+- Clicked the native product increase action and confirmed the quantity changed from 1 to 2; added it and confirmed the classic Cart number field retained quantity 2.
+- Filled shortcode Cart checked at 930px and 320px. The fallback field measured 134px by 48px. At 320px the line item labels and values stacked, quantity remained readable/editable, and document scroll width stayed within the viewport.
+- Visual capture confirms the product stepper and Cart fallback align with the documented outline, neutral surface, typography, square shape, and compact sizing. Native Cart block interaction is unverified because the shared preview's page content cannot be altered under Toolkit rules.
+- Forced `:focus-visible` state was checked on the product stepper and classic Cart field: both show the 2px focus outline with a 3px gap. Full keyboard traversal, Site Editor behavior, and physical-device behavior remain unverified. No order was submitted.
+
 ## Outcome
 
-Pending owner feedback. No permanent design-system changes are authorized by this brief. Confirm availability of `docs/frontend/component-design-system.html` before closeout; Blog sprint #50 currently owns that whole file.
+Quantity-stepper definition and styling are ready for owner review on the existing Cart & Checkout preview. The existing journey flow and order-confirmation constraints remain as documented above.
 
 ## Sources
 
