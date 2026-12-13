@@ -297,6 +297,14 @@
       .text-link-surface.dark a {
         color: #f9f8f6;
       }
+      .text-link-surface.dark .text-link-sample.is-hovered,
+      .text-link-surface.dark .text-link-sample.is-pressed,
+      .text-link-surface.dark .text-link-sample.is-touch-pressed {
+        color: #dcc69b;
+      }
+      .text-link-surface.dark .text-link-sample.is-focused {
+        outline-color: #f9f8f6;
+      }
       @media (hover: hover) {
         .text-link:hover {
           text-decoration: none;
@@ -1785,6 +1793,28 @@
               <div class="text-link-surface dark">
                 Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
               </div>
+            </div>
+            <div class="text-link-surface dark">
+              <h4 style="color: inherit">Dark-surface variants</h4>
+              <div class="text-link-variant-grid">
+                <section class="text-link-variant" aria-label="Inline prose link on dark surface">
+                  <h4 style="color: inherit">Inline prose link</h4>
+                  <div class="states">
+                    <div class="state"><strong>Default</strong><p><span class="text-link-sample inline-link">Find the new edit</span></p></div>
+                    <div class="state"><strong>Hover</strong><p><span class="text-link-sample inline-link is-hovered">Find the new edit</span></p></div>
+                    <div class="state"><strong>Pressed</strong><p><span class="text-link-sample inline-link is-pressed">Find the new edit</span></p></div>
+                  </div>
+                </section>
+                <section class="text-link-variant" aria-label="Card-title link on dark surface">
+                  <h4 style="color: inherit">Product and editorial card title</h4>
+                  <div class="states">
+                    <div class="state"><strong>Default</strong><p><span class="text-link-sample card-title-link">Considered everyday jacket</span></p></div>
+                    <div class="state"><strong>Hover</strong><p><span class="text-link-sample card-title-link is-hovered">Considered everyday jacket</span></p></div>
+                    <div class="state"><strong>Pressed</strong><p><span class="text-link-sample card-title-link is-pressed">Considered everyday jacket</span></p></div>
+                  </div>
+                </section>
+              </div>
+              <p>Both existing link variants use the light inverse accent on hover and press; the variants keep their established underline behavior.</p>
             </div>
             <div class="text-link-variant-grid">
               <section
