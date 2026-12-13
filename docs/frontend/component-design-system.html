@@ -207,18 +207,14 @@
         background: transparent;
         color: #f9f8f6;
       }
-      .dark-button-board .button.tertiary {
-        min-height: 44px;
-        border-color: transparent;
+      .dark-button-board .button.primary.is-hovered {
+        border-color: #f9f8f6;
         background: transparent;
-        color: #dcc69b;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+        color: #f9f8f6;
       }
-      .dark-button-board .button.primary.is-hovered,
       .dark-button-board .button.secondary.is-hovered {
-        border-color: #dcc69b;
-        background: #dcc69b;
+        border-color: #f9f8f6;
+        background: #f9f8f6;
         color: #111;
       }
       .dark-button-board .button.focus-demo {
@@ -255,19 +251,22 @@
         background: transparent;
         color: #222;
       }
-      .light-button-board .button.tertiary {
-        min-height: 44px;
-        border-color: transparent;
+      .light-button-board .button.primary.is-hovered {
+        border-color: #666;
         background: transparent;
-        color: #766035;
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
+        color: #222;
       }
-      .light-button-board .button.primary.is-hovered,
       .light-button-board .button.secondary.is-hovered {
-        border-color: #766035;
-        background: #766035;
+        border-color: #111;
+        background: #111;
         color: #f9f8f6;
+      }
+      .light-button-board .button.is-pressed,
+      .dark-button-board .button.is-pressed {
+        border-color: #c5a059;
+        background: #c5a059;
+        color: #111;
+        transform: translateY(1px);
       }
       .light-button-board .button.focus-demo {
         outline: 3px solid #111;
@@ -283,6 +282,20 @@
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
+      }
+      .text-link-surface.dark {
+        background: #222;
+        color: #f9f8f6;
+      }
+      .text-link-surface.light {
+        background: #f9f8f6;
+        color: #222;
+      }
+      .text-link-surface.light a {
+        color: #222;
+      }
+      .text-link-surface.dark a {
+        color: #f9f8f6;
       }
       @media (hover: hover) {
         .text-link:hover {
@@ -1600,13 +1613,12 @@
             <p>
               Label first; optional leading/trailing icon only when the native
               control supports it. Primary is filled for the main action.
-              Secondary is outlined for a supporting action. Text links serve
-              navigation and low-emphasis actions.
+              Secondary is outlined for a supporting action. Text-link
+              appearances are specified in their own section below.
             </p>
             <div class="demo-row">
               <a class="button primary" href="#">Shop the collection</a
-              ><a class="button secondary" href="#">Discover our approach</a
-              ><a class="text-link" href="#">Read the story</a>
+              ><a class="button secondary" href="#">Discover our approach</a>
             </div>
             <ul>
               <li>Minimum interactive target: 44 × 44 CSS pixels.</li>
@@ -1664,21 +1676,21 @@
             <p>
               Primary is filled with the strongest approved action color and
               its paired foreground. Secondary is outlined and transparent.
-              Tertiary is an underlined text link. Keep one primary action per
-              group and use the same hierarchy across light surface containers.
+              Keep one primary action per group and use the same hierarchy
+              across light surface containers. On hover, each button takes the
+              other variant's default appearance. Pressed buttons use Alice gold.
             </p>
             <div class="light-button-board" aria-label="Buttons on a light surface">
               <h4>Default</h4>
               <div class="demo-row">
                 <span class="button primary">Shop the collection</span>
                 <span class="button secondary">Discover our approach</span>
-                <span class="button tertiary">Read the story</span>
               </div>
               <h4>Hover and press</h4>
               <div class="demo-row">
                 <span class="button primary is-hovered">Primary hover</span>
                 <span class="button secondary is-hovered">Secondary hover</span>
-                <span class="button secondary is-pressed">Pressed</span>
+                <span class="button primary is-pressed">Pressed</span>
               </div>
               <h4>Keyboard focus and disabled</h4>
               <div class="demo-row">
@@ -1689,18 +1701,13 @@
             <ul>
               <li>
                 Primary: <code>primary</code> fill with <code>on-primary</code>
-                label. Hover and press use <code>inverse-on-surface</code> fill
-                with <code>primary</code> label.
+                label. Hover takes the outlined secondary default appearance;
+                pressed uses Alice gold.
               </li>
               <li>
                 Secondary: transparent fill, <code>outline</code> border, and
-                <code>on-surface</code> label. Hover and press use
-                <code>primary</code> fill with <code>on-primary</code> label.
-              </li>
-              <li>
-                Tertiary: underlined text in <code>tertiary</code>. Keep the
-                underline at rest and focus; hover and press may remove it on
-                hover-capable pointers.
+                <code>on-surface</code> label. Hover takes the filled primary
+                default appearance; pressed uses Alice gold.
               </li>
               <li>
                 Verify each pairing and focus indicator against the actual
@@ -1714,8 +1721,7 @@
             <p>
               Use this hierarchy on a deliberately dark, reasonably uniform
               surface. Primary is a quiet light fill with dark text; secondary
-              is transparent with a light border and label; tertiary is an
-              underlined inverse-primary link. Keep one primary action per
+              is transparent with a light border and label. Keep one primary action per
               group. Do not place the light primary on a light or variable
               image without first establishing a stable dark backdrop.
             </p>
@@ -1724,13 +1730,12 @@
               <div class="demo-row">
                 <span class="button primary">Shop the collection</span>
                 <span class="button secondary">Discover our approach</span>
-                <span class="button tertiary">Read the story</span>
               </div>
               <h4>Hover and press</h4>
               <div class="demo-row">
                 <span class="button primary is-hovered">Primary hover</span>
                 <span class="button secondary is-hovered">Secondary hover</span>
-                <span class="button secondary is-pressed">Pressed</span>
+                <span class="button primary is-pressed">Pressed</span>
               </div>
               <h4>Keyboard focus and disabled</h4>
               <div class="demo-row">
@@ -1741,22 +1746,15 @@
             <ul>
               <li>
                 Primary: <code>inverse-on-surface</code> fill with
-                <code>inverse-surface</code> label; on hover and press use
-                <code>inverse-primary</code> fill with <code>on-primary</code>
-                label.
+                <code>inverse-surface</code> label; on hover use the outlined
+                secondary default appearance.
               </li>
               <li>
                 Secondary: transparent fill, <code>inverse-on-surface</code>
-                border and label; on hover and press use
-                <code>inverse-primary</code> fill with <code>on-primary</code>
-                label.
+                border and label; on hover use the filled primary default
+                appearance.
               </li>
-              <li>
-                Tertiary: text link in <code>inverse-primary</code>, underlined
-                at rest. Focus keeps the underline and uses a visible light
-                focus ring. Pressed and disabled states remain distinct from
-                primary and secondary controls.
-              </li>
+              <li>Pressed primary or secondary uses Alice gold with a dark label.</li>
               <li>
                 Verify each pairing and the focus ring against the actual
                 surface. These roles are for dark surfaces; do not infer that a
@@ -1775,7 +1773,19 @@
               add an underline during hover, pressed, and touch states; focus
               adds an outline without changing the default underline treatment.
               Featured-image links use the separate image-link treatment below.
+              On light surfaces, links use <code>on-surface</code>;
+              on dark surfaces, use <code>inverse-on-surface</code>. Keep
+              existing underline and focus behavior on both surfaces; these
+              colors do not assign link priority.
             </p>
+            <div class="text-link-variant-grid" aria-label="Text links on light and dark surfaces">
+              <div class="text-link-surface light">
+                Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
+              </div>
+              <div class="text-link-surface dark">
+                Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
+              </div>
+            </div>
             <div class="text-link-variant-grid">
               <section
                 class="text-link-variant"
