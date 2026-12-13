@@ -25,6 +25,7 @@
   --md-sys-color-surface-container: var(--md-ref-palette-alice-neutral-canvas);
   --md-sys-color-outline: var(--md-ref-palette-alice-neutral-muted);
   --md-sys-color-outline-variant: var(--md-ref-palette-alice-neutral-outline);
+  --md-sys-color-alice-brand-accent: var(--md-ref-palette-alice-brand-gold);
   --md-sys-color-inverse-surface: var(--md-ref-palette-alice-neutral-ink);
   --md-sys-color-inverse-on-surface: var(--md-ref-palette-alice-neutral-canvas);
   --md-sys-color-inverse-primary: var(--md-ref-palette-alice-brand-gold-light);

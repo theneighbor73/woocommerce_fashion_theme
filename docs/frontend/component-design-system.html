@@ -186,11 +186,133 @@
         color: var(--strong);
         background: transparent;
       }
+      .dark-button-board {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .dark-button-board h4 {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .dark-button-board .button.primary {
+        border-color: #f9f8f6;
+        background: #f9f8f6;
+        color: #111;
+      }
+      .dark-button-board .button.secondary {
+        border-color: #f9f8f6;
+        background: transparent;
+        color: #f9f8f6;
+      }
+      .dark-button-board .button.primary.is-hovered {
+        border-color: #f9f8f6;
+        background: transparent;
+        color: #f9f8f6;
+      }
+      .dark-button-board .button.secondary.is-hovered {
+        border-color: #f9f8f6;
+        background: #f9f8f6;
+        color: #111;
+      }
+      .dark-button-board .button.focus-demo {
+        outline: 3px solid #f9f8f6;
+        outline-offset: 3px;
+      }
+      .dark-button-board .button.disabled {
+        border-color: #999;
+        background: #444;
+        color: #ccc;
+      }
+      .dark-button-board .state {
+        color: #f9f8f6;
+      }
+      .light-button-board {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        color: var(--ink);
+      }
+      .light-button-board h4 {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .light-button-board .button.primary {
+        border-color: #111;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.secondary {
+        border-color: #666;
+        background: transparent;
+        color: #222;
+      }
+      .light-button-board .button.primary.is-hovered {
+        border-color: #666;
+        background: transparent;
+        color: #222;
+      }
+      .light-button-board .button.secondary.is-hovered {
+        border-color: #111;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.is-pressed,
+      .dark-button-board .button.is-pressed {
+        border-color: #c5a059;
+        background: #c5a059;
+        color: #111;
+        transform: translateY(1px);
+      }
+      .light-button-board .button.focus-demo {
+        outline: 3px solid #111;
+        outline-offset: 3px;
+      }
+      .light-button-board .button.disabled {
+        border-color: #999;
+        background: #e5e5e5;
+        color: #666;
+      }
       .text-link {
         color: var(--strong);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
+      }
+      .text-link-surface.dark {
+        background: #222;
+        color: #f9f8f6;
+      }
+      .text-link-surface.light {
+        background: #f9f8f6;
+        color: #222;
+      }
+      .text-link-surface.light a {
+        color: #222;
+      }
+      .text-link-surface.dark a,
+      .text-link-surface.dark .text-link-sample {
+        color: #f9f8f6;
+      }
+      .text-link-surface.dark .state {
+        border-color: #666;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .text-link-surface.dark .text-link-variant h4 {
+        color: inherit;
+      }
+      .text-link-surface.dark .text-link-sample.is-hovered,
+      .text-link-surface.dark .text-link-sample.is-pressed,
+      .text-link-surface.dark .text-link-sample.is-touch-pressed {
+        color: #dcc69b;
+      }
+      .text-link-surface.dark .text-link-sample.is-focused {
+        outline-color: #f9f8f6;
       }
       @media (hover: hover) {
         .text-link:hover {
@@ -629,6 +751,30 @@
       .icon-control.inverse {
         border-color: #222;
         background: #222;
+      }
+      .icon-surface-dark {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .icon-surface-dark .icon-plate .eyebrow {
+        color: inherit;
+      }
+      .icon-surface-dark .icon-control {
+        border-color: transparent;
+        background: transparent;
+      }
+      .icon-surface-dark .icon-control.is-hovered {
+        background: #444;
+      }
+      .icon-surface-dark .icon-control.is-pressed {
+        border-color: #c5a059;
+        background: #c5a059;
+      }
+      .icon-surface-dark .icon-control.focus-demo {
+        outline-color: #f9f8f6;
+        box-shadow: 0 0 0 4px #222;
       }
       .badge {
         position: relative;
@@ -1508,13 +1654,12 @@
             <p>
               Label first; optional leading/trailing icon only when the native
               control supports it. Primary is filled for the main action.
-              Secondary is outlined for a supporting action. Text links serve
-              navigation and low-emphasis actions.
+              Secondary is outlined for a supporting action. Text-link
+              appearances are specified in their own section below.
             </p>
             <div class="demo-row">
               <a class="button primary" href="#">Shop the collection</a
-              ><a class="button secondary" href="#">Discover our approach</a
-              ><a class="text-link" href="#">Read the story</a>
+              ><a class="button secondary" href="#">Discover our approach</a>
             </div>
             <ul>
               <li>Minimum interactive target: 44 × 44 CSS pixels.</li>
@@ -1567,6 +1712,102 @@
               add custom submission, loading, validation, or commerce behavior.
             </p>
           </article>
+          <article class="card">
+            <h3>Button hierarchy on light surfaces</h3>
+            <p>
+              Primary is filled with the strongest approved action color and
+              its paired foreground. Secondary is outlined and transparent.
+              Keep one primary action per group and use the same hierarchy
+              across light surface containers. On hover, each button takes the
+              other variant's default appearance. Pressed buttons use Alice gold.
+            </p>
+            <div class="light-button-board" aria-label="Buttons on a light surface">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button primary">Shop the collection</span>
+                <span class="button secondary">Discover our approach</span>
+              </div>
+              <h4>Hover and press</h4>
+              <div class="demo-row">
+                <span class="button primary is-hovered">Primary hover</span>
+                <span class="button secondary is-hovered">Secondary hover</span>
+                <span class="button primary is-pressed">Pressed</span>
+              </div>
+              <h4>Keyboard focus and disabled</h4>
+              <div class="demo-row">
+                <span class="button secondary focus-demo">Focus</span>
+                <span class="button disabled" aria-disabled="true">Unavailable</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Primary: <code>primary</code> fill with <code>on-primary</code>
+                label. Hover takes the outlined secondary default appearance;
+                pressed uses Alice gold.
+              </li>
+              <li>
+                Secondary: transparent fill, <code>outline</code> border, and
+                <code>on-surface</code> label. Hover takes the filled primary
+                default appearance; pressed uses Alice gold.
+              </li>
+              <li>
+                Verify each pairing and focus indicator against the actual
+                light surface. Use a stronger outline when a control boundary
+                would otherwise disappear.
+              </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Button hierarchy on dark surfaces</h3>
+            <p>
+              Use this hierarchy on a deliberately dark, reasonably uniform
+              surface. Primary is a quiet light fill with dark text; secondary
+              is transparent with a light border and label. Keep one primary
+              action per group. Do not place the light primary on a light or
+              variable image without first establishing a stable dark backdrop.
+            </p>
+            <div class="dark-button-board" aria-label="Buttons on a dark surface">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button primary">Shop the collection</span>
+                <span class="button secondary">Discover our approach</span>
+              </div>
+              <h4>Hover and press</h4>
+              <div class="demo-row">
+                <span class="button primary is-hovered">Primary hover</span>
+                <span class="button secondary is-hovered">Secondary hover</span>
+                <span class="button primary is-pressed">Pressed</span>
+              </div>
+              <h4>Keyboard focus and disabled</h4>
+              <div class="demo-row">
+                <span class="button secondary focus-demo">Focus</span>
+                <span class="button disabled" aria-disabled="true">Unavailable</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Primary: <code>inverse-on-surface</code> fill with
+                <code>inverse-surface</code> label; on hover use the outlined
+                secondary default appearance.
+              </li>
+              <li>
+                Secondary: transparent fill, <code>inverse-on-surface</code>
+                border and label; on hover use the filled primary default
+                appearance.
+              </li>
+              <li>Pressed primary or secondary uses Alice gold with a dark label.</li>
+              <li>
+                Verify each pairing and the focus ring against the actual
+                surface. These roles are for dark surfaces; do not infer that a
+                component sits on a dark surface from an inverse class alone.
+                In theme markup, add
+                <code>alice-theme-inverse-surface</code> to a container only
+                when its background is intentionally dark; the class selects
+                inverse component roles but does not set the background or
+                determine darkness from photography.
+              </li>
+            </ul>
+          </article>
           <article class="card text-link-state-card">
             <h3>Text link states and variants</h3>
             <p>
@@ -1574,11 +1815,46 @@
               pointers, the underline is removed; keyboard focus retains the
               underline and adds the visible focus outline. A pointer press
               retains the hover cue; touch retains the default underline.
-              Product and editorial card-title links use a quieter default and
-              add an underline during hover, pressed, and touch states; focus
-              adds an outline without changing the default underline treatment.
+              Standalone text links use a quieter default and add an underline
+              during hover, pressed, and touch states; focus adds an outline
+              without changing the default treatment. This variant applies to
+              linked titles and other text links presented outside prose.
               Featured-image links use the separate image-link treatment below.
+              On light surfaces, links use <code>on-surface</code>;
+              on dark surfaces, use <code>inverse-on-surface</code>. Keep
+              existing underline and focus behavior on both surfaces; these
+              colors do not assign link priority.
             </p>
+            <div class="text-link-variant-grid" aria-label="Text links on light and dark surfaces">
+              <div class="text-link-surface light">
+                Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
+              </div>
+              <div class="text-link-surface dark">
+                Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
+              </div>
+            </div>
+            <div class="text-link-surface dark">
+              <h4 style="color: inherit">Dark-surface variants</h4>
+              <div class="text-link-variant-grid">
+                <section class="text-link-variant" aria-label="Inline prose link on dark surface">
+                  <h4 style="color: inherit">Inline prose link</h4>
+                  <div class="states">
+                    <div class="state"><strong>Default</strong><p><span class="text-link-sample inline-link">Find the new edit</span></p></div>
+                    <div class="state"><strong>Hover</strong><p><span class="text-link-sample inline-link is-hovered">Find the new edit</span></p></div>
+                    <div class="state"><strong>Pressed</strong><p><span class="text-link-sample inline-link is-pressed">Find the new edit</span></p></div>
+                  </div>
+                </section>
+                <section class="text-link-variant" aria-label="Standalone text link on dark surface">
+                  <h4 style="color: inherit">Standalone text link</h4>
+                  <div class="states">
+                    <div class="state"><strong>Default</strong><p><span class="text-link-sample card-title-link">Considered everyday jacket</span></p></div>
+                    <div class="state"><strong>Hover</strong><p><span class="text-link-sample card-title-link is-hovered">Considered everyday jacket</span></p></div>
+                    <div class="state"><strong>Pressed</strong><p><span class="text-link-sample card-title-link is-pressed">Considered everyday jacket</span></p></div>
+                  </div>
+                </section>
+              </div>
+              <p>Both existing link variants use the light inverse accent on hover and press; the variants keep their established underline behavior.</p>
+            </div>
             <div class="text-link-variant-grid">
               <section
                 class="text-link-variant"
@@ -1634,10 +1910,10 @@
               </section>
               <section
                 class="text-link-variant"
-                aria-labelledby="card-title-link-variant"
+                aria-labelledby="standalone-link-variant"
               >
-                <h4 id="card-title-link-variant">
-                  Product and editorial card title
+                <h4 id="standalone-link-variant">
+                  Standalone text link
                 </h4>
                 <div
                   class="states"
@@ -2036,6 +2312,36 @@
               foregrounds for dark surfaces. The field-shaped icon button
               variant is illustrated in Text fields and search.
             </p>
+            <h3>Dark-surface treatment</h3>
+            <p>
+              On a dark surface, use the light-foreground SVG from
+              <code>dark/</code>. Keep the circular target transparent at rest;
+              use a visibly lighter neutral fill on hover. Pressed uses Alice
+              gold with the dark-foreground icon. Keyboard focus uses a light
+              outline that remains visible against the surface. Keep the
+              48 × 48 CSS-pixel target and check cart badges against the same
+              backdrop.
+            </p>
+            <div class="icon-surface-dark" aria-label="Icon button states on a dark surface">
+              <div class="demo-row icon-controls">
+                <div class="icon-plate">
+                  <p class="eyebrow">Default</p>
+                  <span class="icon-control" role="img" aria-label="Default dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Hover</p>
+                  <span class="icon-control is-hovered" role="img" aria-label="Hovered dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Pressed</p>
+                  <span class="icon-control is-pressed" role="img" aria-label="Pressed dark-surface icon button"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Focus</p>
+                  <span class="icon-control focus-demo" role="img" aria-label="Focused dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -2056,10 +2362,12 @@
             Text beneath card images shares one typography rule across product
             and editorial cards: title uses 16px/500 title-medium; descriptive
             data such as price or post date uses 12px/400 body-small. Keep both
-            left-aligned, flush with the image edge. Use 12px between image and
-            title, and no separate gap between the title's link area and the
-            descriptive line. Keep the title link at least 44px high. Use the
-            card-title link state variant defined under Buttons and links.
+            left-aligned, flush with the image edge. Product cards use 12px
+            between image and title, with no separate gap between the title's
+            link area and descriptive line. The accepted blog post card uses
+            24px between image and title and between the title link and grouped
+            author/date metadata. Keep title links at least 44px high and use
+            the standalone text-link variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
@@ -2459,8 +2767,9 @@
               <code>--md-sys-layout-media-section-max</code> measure. At
               expanded widths, use a 24px column gap and a
               <code>--md-sys-space-lg</code> row gap (48px at 1440px). These
-              rules belong to the blog archive example; they do not define
-              every editorial card layout.
+              Use this card treatment in Blog archives, homepage recent posts,
+              and single-post discovery. Each route keeps its existing query
+              and grid; the column and gap rules above are archive-specific.
             </p>
           </article>
           <article class="card">
