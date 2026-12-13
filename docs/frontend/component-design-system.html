@@ -1786,9 +1786,10 @@
               pointers, the underline is removed; keyboard focus retains the
               underline and adds the visible focus outline. A pointer press
               retains the hover cue; touch retains the default underline.
-              Product and editorial card-title links use a quieter default and
-              add an underline during hover, pressed, and touch states; focus
-              adds an outline without changing the default underline treatment.
+              Standalone text links use a quieter default and add an underline
+              during hover, pressed, and touch states; focus adds an outline
+              without changing the default treatment. This variant applies to
+              linked titles and other text links presented outside prose.
               Featured-image links use the separate image-link treatment below.
               On light surfaces, links use <code>on-surface</code>;
               on dark surfaces, use <code>inverse-on-surface</code>. Keep
@@ -1814,8 +1815,8 @@
                     <div class="state"><strong>Pressed</strong><p><span class="text-link-sample inline-link is-pressed">Find the new edit</span></p></div>
                   </div>
                 </section>
-                <section class="text-link-variant" aria-label="Card-title link on dark surface">
-                  <h4 style="color: inherit">Product and editorial card title</h4>
+                <section class="text-link-variant" aria-label="Standalone text link on dark surface">
+                  <h4 style="color: inherit">Standalone text link</h4>
                   <div class="states">
                     <div class="state"><strong>Default</strong><p><span class="text-link-sample card-title-link">Considered everyday jacket</span></p></div>
                     <div class="state"><strong>Hover</strong><p><span class="text-link-sample card-title-link is-hovered">Considered everyday jacket</span></p></div>
@@ -1880,10 +1881,10 @@
               </section>
               <section
                 class="text-link-variant"
-                aria-labelledby="card-title-link-variant"
+                aria-labelledby="standalone-link-variant"
               >
-                <h4 id="card-title-link-variant">
-                  Product and editorial card title
+                <h4 id="standalone-link-variant">
+                  Standalone text link
                 </h4>
                 <div
                   class="states"
@@ -2305,7 +2306,7 @@
             left-aligned, flush with the image edge. Use 12px between image and
             title, and no separate gap between the title's link area and the
             descriptive line. Keep the title link at least 44px high. Use the
-            card-title link state variant defined under Buttons and links.
+            standalone text-link variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
