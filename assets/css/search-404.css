@@ -13,8 +13,12 @@
   padding-block: 0;
 }
 
+.site-main--product-search:has(.catalog-search-no-results) .catalog-introduction {
+  margin-block-end: var(--md-sys-space-lg);
+}
+
 .site-main--product-search .catalog-search-no-results__form {
-  margin-block-end: var(--md-sys-space-md);
+  margin-block-end: calc(var(--md-sys-space-md) + var(--md-sys-space-md));
 }
 
 .site-main--product-search .catalog-search-no-results p.catalog-search-no-results__message {
