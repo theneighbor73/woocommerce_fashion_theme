@@ -22,6 +22,7 @@ Focused follow-up to the reviewed Product Detail and Blog archive slices. Produc
 - Preview: `http://localhost:8082/`.
 - `php -l` passed for `inc/woocommerce.php` and `patterns/blog-post-archive.php`; `git diff --check` passed.
 - The default shared Playwright profile was occupied by another session, so the project-approved isolated Playwright bridge was used for the rendered check.
+- Follow-up guidance: the Alice frontend sprint review checklist now requires source and intrinsic-size verification for consequential in-scope images at relevant viewport states, including responsive source selection.
 
 ## Decisions to close after owner review
 
