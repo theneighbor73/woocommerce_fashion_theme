@@ -8,7 +8,7 @@
  * Text Domain: alice-theme
  */
 ?>
-<!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":8,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
 <div class="wp-block-query blog-post-archive">
 	<!-- wp:post-template {"layout":{"type":"grid","columnCount":2},"className":"alice-scroll-card-list"} -->
 		<!-- wp:group {"tagName":"article","className":"blog-post-card alice-scroll-card","layout":{"type":"constrained"}} -->
