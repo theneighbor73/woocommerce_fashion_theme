@@ -752,6 +752,30 @@
         border-color: #222;
         background: #222;
       }
+      .icon-surface-dark {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .icon-surface-dark .icon-plate .eyebrow {
+        color: inherit;
+      }
+      .icon-surface-dark .icon-control {
+        border-color: transparent;
+        background: transparent;
+      }
+      .icon-surface-dark .icon-control.is-hovered {
+        background: #444;
+      }
+      .icon-surface-dark .icon-control.is-pressed {
+        border-color: #c5a059;
+        background: #c5a059;
+      }
+      .icon-surface-dark .icon-control.focus-demo {
+        outline-color: #f9f8f6;
+        box-shadow: 0 0 0 4px #222;
+      }
       .badge {
         position: relative;
       }
@@ -2283,6 +2307,36 @@
               foregrounds for dark surfaces. The field-shaped icon button
               variant is illustrated in Text fields and search.
             </p>
+            <h3>Dark-surface treatment</h3>
+            <p>
+              On a dark surface, use the light-foreground SVG from
+              <code>dark/</code>. Keep the circular target transparent at rest;
+              use a visibly lighter neutral fill on hover. Pressed uses Alice
+              gold with the dark-foreground icon. Keyboard focus uses a light
+              outline that remains visible against the surface. Keep the
+              48 × 48 CSS-pixel target and check cart badges against the same
+              backdrop.
+            </p>
+            <div class="icon-surface-dark" aria-label="Icon button states on a dark surface">
+              <div class="demo-row icon-controls">
+                <div class="icon-plate">
+                  <p class="eyebrow">Default</p>
+                  <span class="icon-control" role="img" aria-label="Default dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Hover</p>
+                  <span class="icon-control is-hovered" role="img" aria-label="Hovered dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Pressed</p>
+                  <span class="icon-control is-pressed" role="img" aria-label="Pressed dark-surface icon button"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Focus</p>
+                  <span class="icon-control focus-demo" role="img" aria-label="Focused dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>
