@@ -1762,9 +1762,9 @@
             <p>
               Use this hierarchy on a deliberately dark, reasonably uniform
               surface. Primary is a quiet light fill with dark text; secondary
-              is transparent with a light border and label. Keep one primary action per
-              group. Do not place the light primary on a light or variable
-              image without first establishing a stable dark backdrop.
+              is transparent with a light border and label. Keep one primary
+              action per group. Do not place the light primary on a light or
+              variable image without first establishing a stable dark backdrop.
             </p>
             <div class="dark-button-board" aria-label="Buttons on a dark surface">
               <h4>Default</h4>
@@ -1800,6 +1800,11 @@
                 Verify each pairing and the focus ring against the actual
                 surface. These roles are for dark surfaces; do not infer that a
                 component sits on a dark surface from an inverse class alone.
+                In theme markup, add
+                <code>alice-theme-inverse-surface</code> to a container only
+                when its background is intentionally dark; the class selects
+                inverse component roles but does not set the background or
+                determine darkness from photography.
               </li>
             </ul>
           </article>
@@ -2357,10 +2362,12 @@
             Text beneath card images shares one typography rule across product
             and editorial cards: title uses 16px/500 title-medium; descriptive
             data such as price or post date uses 12px/400 body-small. Keep both
-            left-aligned, flush with the image edge. Use 12px between image and
-            title, and no separate gap between the title's link area and the
-            descriptive line. Keep the title link at least 44px high. Use the
-            standalone text-link variant defined under Buttons and links.
+            left-aligned, flush with the image edge. Product cards use 12px
+            between image and title, with no separate gap between the title's
+            link area and descriptive line. The accepted blog post card uses
+            24px between image and title and between the title link and grouped
+            author/date metadata. Keep title links at least 44px high and use
+            the standalone text-link variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
@@ -2760,8 +2767,9 @@
               <code>--md-sys-layout-media-section-max</code> measure. At
               expanded widths, use a 24px column gap and a
               <code>--md-sys-space-lg</code> row gap (48px at 1440px). These
-              rules belong to the blog archive example; they do not define
-              every editorial card layout.
+              Use this card treatment in Blog archives, homepage recent posts,
+              and single-post discovery. Each route keeps its existing query
+              and grid; the column and gap rules above are archive-specific.
             </p>
           </article>
           <article class="card">

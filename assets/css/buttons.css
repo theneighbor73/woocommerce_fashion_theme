@@ -30,26 +30,15 @@
       var(--md-sys-motion-easing-standard);
 }
 
-/* Primary: hover and press invert the dark surface and light label. */
+/* Primary and secondary swap their default treatments on pointer hover. */
 .wp-block-button.is-style-alice-primary .wp-block-button__link {
   border-radius: var(--md-sys-shape-corner-none);
 }
 
-.wp-block-button.is-style-alice-primary .wp-block-button__link:hover,
-.wp-block-button.is-style-fill .wp-block-button__link:hover,
-.wp-block-button:not(.is-style-alice-primary):not(
-    .is-style-alice-secondary
-  ):not(.is-style-outline)
-  .wp-block-button__link:hover {
-  background-color: var(--md-sys-color-inverse-on-surface);
-  border-color: var(--md-sys-color-inverse-on-surface);
-  color: var(--md-sys-color-primary);
-}
-
-/* Secondary: outlined at rest, filled with the inverse pair on interaction. */
+/* Secondary: outlined at rest, with a quieter boundary than primary. */
 .wp-block-button.is-style-alice-secondary .wp-block-button__link {
   background-color: transparent;
-  border-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-secondary);
   color: var(--md-sys-color-on-surface);
   border-radius: var(--md-sys-shape-corner-none);
 }
@@ -57,27 +46,41 @@
 .wp-block-button.is-style-outline .wp-block-button__link,
 .wp-block-button .wp-block-button__link.is-style-outline {
   background-color: transparent;
-  border-color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-secondary);
   color: var(--md-sys-color-on-surface);
   border-radius: var(--md-sys-shape-corner-alice-small);
 }
 
-.wp-block-button.is-style-alice-secondary .wp-block-button__link:hover,
-.wp-block-button.is-style-outline .wp-block-button__link:hover,
-.wp-block-button .wp-block-button__link.is-style-outline:hover {
-  background-color: var(--md-sys-color-primary);
-  border-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+@media (hover: hover) {
+  .wp-block-button.is-style-alice-primary .wp-block-button__link:hover,
+  .wp-block-button.is-style-fill .wp-block-button__link:hover,
+  .wp-block-button:not(.is-style-alice-primary):not(
+      .is-style-alice-secondary
+    ):not(.is-style-outline)
+    .wp-block-button__link:hover {
+    background-color: transparent;
+    border-color: var(--md-sys-color-secondary);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .wp-block-button.is-style-alice-secondary .wp-block-button__link:hover,
+  .wp-block-button.is-style-outline .wp-block-button__link:hover,
+  .wp-block-button .wp-block-button__link.is-style-outline:hover {
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
 }
 
+/* Pressed buttons use Alice gold on either surface. */
 .wp-block-button.is-style-alice-primary .wp-block-button__link:active,
 .wp-block-button.is-style-fill .wp-block-button__link:active,
 .wp-block-button:not(.is-style-alice-primary):not(
     .is-style-alice-secondary
   ):not(.is-style-outline)
   .wp-block-button__link:active {
-  background-color: var(--md-sys-color-inverse-on-surface);
-  border-color: var(--md-sys-color-inverse-on-surface);
+  background-color: var(--md-sys-color-alice-brand-accent);
+  border-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
 }
@@ -85,9 +88,9 @@
 .wp-block-button.is-style-alice-secondary .wp-block-button__link:active,
 .wp-block-button.is-style-outline .wp-block-button__link:active,
 .wp-block-button .wp-block-button__link.is-style-outline:active {
-  background-color: var(--md-sys-color-primary);
-  border-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
+  background-color: var(--md-sys-color-alice-brand-accent);
+  border-color: var(--md-sys-color-alice-brand-accent);
+  color: var(--md-sys-color-primary);
   transform: translateY(1px);
 }
 
@@ -119,13 +122,18 @@
 }
 
 @media (hover: hover) {
-  .alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:hover,
+  .alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:hover {
+    border-color: var(--md-sys-color-inverse-on-surface);
+    background-color: transparent;
+    color: var(--md-sys-color-inverse-on-surface);
+  }
+
   .alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:hover,
   .alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:hover,
   .alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:hover {
-    border-color: var(--md-sys-color-inverse-surface);
-    background-color: var(--md-sys-color-inverse-surface);
-    color: var(--md-sys-color-inverse-on-surface);
+    border-color: var(--md-sys-color-inverse-on-surface);
+    background-color: var(--md-sys-color-inverse-on-surface);
+    color: var(--md-sys-color-inverse-surface);
   }
 }
 
@@ -133,23 +141,14 @@
 .alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:active,
 .alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:active,
 .alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:active {
-  border-color: var(--md-sys-color-inverse-surface);
-  background-color: var(--md-sys-color-inverse-surface);
-  color: var(--md-sys-color-inverse-on-surface);
+  border-color: var(--md-sys-color-alice-brand-accent);
+  background-color: var(--md-sys-color-alice-brand-accent);
+  color: var(--md-sys-color-primary);
 }
 
 .alice-theme-inverse-surface .wp-block-button .wp-block-button__link:focus-visible {
   outline-color: var(--md-sys-color-inverse-on-surface);
   box-shadow: none;
-}
-
-.alice-theme-inverse-surface .alice-theme-inverse-link {
-  color: var(--md-sys-color-inverse-primary);
-}
-
-.alice-theme-inverse-surface .alice-theme-inverse-link:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-inverse-on-surface);
-  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {

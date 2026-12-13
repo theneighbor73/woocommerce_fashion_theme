@@ -145,6 +145,27 @@
   overflow-wrap: anywhere;
 }
 
+/* Dark-surface links keep their light foreground until interaction. */
+.alice-theme-inverse-surface a.alice-theme-inverse-link {
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+@media (hover: hover) {
+  .alice-theme-inverse-surface a.alice-theme-inverse-link:hover {
+    color: var(--md-sys-color-inverse-primary);
+  }
+}
+
+.alice-theme-inverse-surface a.alice-theme-inverse-link:active,
+.alice-theme-inverse-surface .is-touch-pressed a.alice-theme-inverse-link {
+  color: var(--md-sys-color-inverse-primary);
+}
+
+.alice-theme-inverse-surface a.alice-theme-inverse-link:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-inverse-on-surface);
+  outline-offset: 3px;
+}
+
 .blog-post-card__meta {
   margin-block-start: var(--md-sys-space-md);
   gap: var(--md-sys-space-xs) var(--md-sys-space-md);
