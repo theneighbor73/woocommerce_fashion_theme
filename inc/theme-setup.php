@@ -55,8 +55,10 @@ add_action( 'after_setup_theme', 'alice_theme_setup' );
  */
 function alice_theme_register_catalog_patterns() {
 	$patterns = array(
-		'catalog-filters'    => __( 'Catalog Filters', 'alice-theme' ),
-		'catalog-no-results' => __( 'Catalog No Results', 'alice-theme' ),
+		'catalog-filters'           => __( 'Catalog Filters', 'alice-theme' ),
+		'catalog-no-results'        => __( 'Catalog No Results', 'alice-theme' ),
+		'catalog-product-card'      => __( 'Catalog Product Card', 'alice-theme' ),
+		'product-search-no-results' => __( 'Product Search No Results', 'alice-theme' ),
 	);
 
 	foreach ( $patterns as $slug => $title ) {
