@@ -42,6 +42,7 @@ function alice_theme_setup() {
 			'assets/css/product-cards.css',
 			'assets/css/catalog.css',
 			'assets/css/front-page.css',
+			'assets/css/search-404.css',
 			'assets/css/editor.css',
 		)
 	);
