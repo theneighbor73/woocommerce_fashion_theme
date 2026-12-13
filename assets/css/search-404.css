@@ -133,6 +133,10 @@
   color: var(--md-sys-color-on-surface-variant);
 }
 
+.site-main--search .general-search__empty p.general-search__home-link {
+  color: var(--md-sys-color-primary);
+}
+
 .site-main--search .general-search__result-excerpt:has(.wp-block-post-excerpt__excerpt:empty) {
   display: none;
 }
