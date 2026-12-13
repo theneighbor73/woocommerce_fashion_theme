@@ -50,6 +50,21 @@ function alice_theme_setup() {
 add_action( 'after_setup_theme', 'alice_theme_setup' );
 
 /**
+ * Set the configured Blog posts page to show eight posts per page.
+ *
+ * @param WP_Query $query The main WordPress query.
+ * @return void
+ */
+function alice_theme_blog_posts_per_page( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! $query->is_home() || $query->is_feed() || ! absint( get_option( 'page_for_posts' ) ) ) {
+		return;
+	}
+
+	$query->set( 'posts_per_page', 8 );
+}
+add_action( 'pre_get_posts', 'alice_theme_blog_posts_per_page' );
+
+/**
  * Register the catalog composition without depending on cached theme file discovery.
  *
  * @return void
