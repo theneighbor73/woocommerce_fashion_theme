@@ -1,0 +1,64 @@
+/* Shared orientation for Cart, Checkout, and order confirmation. */
+.cart-checkout-journey {
+  width: min(100%, 44rem);
+  margin: 0 auto var(--md-sys-space-lg);
+}
+
+.cart-checkout-journey__steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--md-sys-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cart-checkout-journey__step {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--md-sys-space-xs);
+  padding: 0 var(--md-sys-space-xs) var(--md-sys-space-xs);
+  border-bottom: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cart-checkout-journey__step img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.site-main--cart .cart-checkout-journey__step--cart,
+body.woocommerce-checkout:not(.woocommerce-order-received)
+  .site-main--checkout
+  .cart-checkout-journey__step--checkout,
+.site-main--order-confirmation .cart-checkout-journey__step--confirmation,
+body.woocommerce-order-received
+  .site-main--checkout
+  .cart-checkout-journey__step--confirmation {
+  border-bottom: var(--md-sys-border-width-thick) solid var(--md-sys-color-primary);
+  color: var(--md-sys-color-primary);
+  font-weight: var(--md-sys-typescale-label-large-emphasized-weight);
+}
+
+@media (max-width: 599px) {
+  .cart-checkout-journey {
+    margin-block-end: var(--md-sys-space-md);
+  }
+
+  .cart-checkout-journey__step {
+    padding-inline: 0.25rem;
+    font-size: var(--md-sys-typescale-label-small-size);
+    line-height: var(--md-sys-typescale-label-small-line-height);
+  }
+}
