@@ -236,9 +236,9 @@
 }
 
 .catalog-search-no-results {
-	width: min(100%, 42rem);
+	width: 100%;
 	max-width: none;
-	margin-inline: auto;
+	margin-inline: 0;
 	padding-block: var(--md-sys-space-xl);
 	text-align: start;
 }
