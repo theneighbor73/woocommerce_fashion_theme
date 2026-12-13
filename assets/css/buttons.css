@@ -1,12 +1,13 @@
 /* Shared native Button block styles. */
 .wp-block-button .wp-block-button__link {
+  box-sizing: border-box;
   display: inline-flex;
   min-height: var(--md-sys-control-height);
   align-items: center;
   justify-content: center;
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
   border-radius: var(--md-sys-shape-corner-alice-small);
-  padding-block: calc((var(--md-sys-control-height) - var(--md-sys-typescale-label-large-line-height)) / 2);
+  padding-block: var(--md-sys-space-xs);
   padding-inline: var(--md-sys-control-padding-button-inline);
   font-family: var(--md-sys-typescale-label-large-font);
   font-size: var(--md-sys-typescale-label-large-size);
@@ -100,6 +101,55 @@
 .wp-block-button .wp-block-button__link:is(:disabled, [aria-disabled="true"]) {
   cursor: not-allowed;
   opacity: 0.55;
+}
+
+/* Button hierarchy for explicitly marked inverse (dark) surfaces. */
+.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link {
+  border-color: var(--md-sys-color-inverse-on-surface);
+  background-color: var(--md-sys-color-inverse-on-surface);
+  color: var(--md-sys-color-inverse-surface);
+}
+
+.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link,
+.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link,
+.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline {
+  border-color: var(--md-sys-color-inverse-on-surface);
+  background-color: transparent;
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+@media (hover: hover) {
+  .alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:hover,
+  .alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:hover,
+  .alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:hover,
+  .alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:hover {
+    border-color: var(--md-sys-color-inverse-surface);
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+  }
+}
+
+.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:active,
+.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:active,
+.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:active,
+.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:active {
+  border-color: var(--md-sys-color-inverse-surface);
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+.alice-theme-inverse-surface .wp-block-button .wp-block-button__link:focus-visible {
+  outline-color: var(--md-sys-color-inverse-on-surface);
+  box-shadow: none;
+}
+
+.alice-theme-inverse-surface .alice-theme-inverse-link {
+  color: var(--md-sys-color-inverse-primary);
+}
+
+.alice-theme-inverse-surface .alice-theme-inverse-link:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-inverse-on-surface);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
