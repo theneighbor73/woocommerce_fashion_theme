@@ -45,18 +45,38 @@
 /* WooCommerce's full-width plus glyph renders as horizontal bars in the site font. */
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
-  .wc-block-components-quantity-selector__button--plus {
+  :is(
+    .wc-block-components-quantity-selector__button--minus,
+    .wc-block-components-quantity-selector__button--plus
+  ) {
   font-size: 0;
 }
 
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
   .wc-block-components-quantity-selector__button--plus::before {
-  content: "+";
-  font-family: var(--md-sys-typescale-body-large-font);
-  font-size: var(--md-sys-typescale-body-large-size);
-  font-weight: var(--md-sys-typescale-body-large-weight);
-  line-height: 1;
+  -webkit-mask: center / contain no-repeat url("../svg/icons/light/plus-light.svg");
+  mask: center / contain no-repeat url("../svg/icons/light/plus-light.svg");
+}
+
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button--minus::before,
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button--plus::before {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  content: "";
+}
+
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button--minus::before {
+  -webkit-mask: center / contain no-repeat url("../svg/icons/light/minus-light.svg");
+  mask: center / contain no-repeat url("../svg/icons/light/minus-light.svg");
 }
 
 /* Suppress WooCommerce's inset click halo; keyboard focus keeps the outer ring below. */

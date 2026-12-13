@@ -10,6 +10,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Use the uncropped, responsive product image source in the native Cart block.
+ *
+ * WooCommerce uses its square catalog thumbnail for Cart item images by
+ * default. The Cart presentation uses a portrait frame, so use the Store API's
+ * full-aspect image source and source set while retaining native image data.
+ *
+ * @param array $product_images Native Store API Cart item images.
+ * @return array
+ */
+function alice_theme_cart_item_image_sources( $product_images ) {
+	if ( ! is_array( $product_images ) ) {
+		return $product_images;
+	}
+
+	foreach ( $product_images as $product_image ) {
+		if ( ! is_object( $product_image ) || empty( $product_image->src ) ) {
+			continue;
+		}
+
+		$product_image->thumbnail = esc_url_raw( $product_image->src );
+
+		if ( ! empty( $product_image->srcset ) ) {
+			$product_image->thumbnail_srcset = $product_image->srcset;
+		}
+
+		$product_image->thumbnail_sizes = '(max-width: 599px) 64px, 80px';
+	}
+
+	return $product_images;
+}
+add_filter( 'woocommerce_store_api_cart_item_images', 'alice_theme_cart_item_image_sources', 10, 1 );
+
+/**
  * Let administrators know when store features are unavailable.
  *
  * @return void

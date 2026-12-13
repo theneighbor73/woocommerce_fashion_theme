@@ -118,6 +118,19 @@ Applied the Alice art-direction, UI Visual Composition, and UX/UI audit guidance
 
 The page-content update changes the saved Cart page used by the preview/storefront as authorized by the owner. Checkout remains deferred in issue #66.
 
+## Cart item-row refinement — 2026-12-13
+
+The owner asked for a full correction of the Cart item row: use the available row width for product information, show the full product image, use the documented Standalone text link, keep Remove visually connected to quantity, center the line total against the row, and correct the shared plus/minus icon alignment.
+
+- Kept the native Cart block and WooCommerce-owned cart behavior. The product name and unit price remain clear, available metadata remains in the product information flow when present, and the unit price uses the open space between the name and the right-side controls. Quantity and Remove share one compact group. The line total is vertically centered within the row.
+- Applied the Component Design System's Standalone text link treatment to the product name: quiet default, underline on hover/press, and a visible keyboard focus ring. Remove uses a 44×44px target, with the existing neutral hover and gold pressed surface states.
+- Cart imagery now uses the full-aspect Store API source set in a 3:4 frame. The Smart Pants render uses the uncropped portrait image, with the model's head visible. Compact widths through 374px hide the thumbnail to preserve the product/total columns and prevent the previously observed 360–370px horizontal overflow; the image returns at 375px and above.
+- Replaced the shared quantity-control plus/minus text glyphs with the existing SVG icon masks, centered at 16×16px. Product Detail retains WooCommerce's native 134×48px control, and its plus action still increments quantity.
+- Reviewed the filled Cart at 320, 359, 360, 374, 375, 420, 599, 600, 768, 838, 900, 1024, 1200, and 1440px; document width matched viewport at each. In the rendered Cart, quantity changed 1→2 with line total 784,000 ₫→1,568,000 ₫, then returned to 1 and 784,000 ₫. Remove returned the page to the native empty state. Product name is undecorated by default and underlined on hover. The 1440px and compact captures show the row distribution, portrait crop, quantity/remove grouping, and total placement.
+- Rechecked Product Detail at 1440px: the shared 44px plus/minus targets use the SVG masks and the plus action increments quantity. No order was submitted. Keyboard focus was reviewed in the prior stepper follow-up; touch-device behavior and Site Editor behavior remain unverified. Variation metadata was not available on Smart Pants, so nonempty metadata remains a native WooCommerce pass-through rather than a directly rendered test case.
+
+The focused Cart correction is ready for owner review at `http://localhost:8081/cart/`; the adjacent Product Detail check is at `http://localhost:8081/smart-pants/`. Checkout work remains deferred in issue #66.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
