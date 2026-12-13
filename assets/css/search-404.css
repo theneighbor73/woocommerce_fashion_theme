@@ -9,6 +9,40 @@
   width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
 }
 
+.site-main--product-search .catalog-search-no-results {
+  padding-block: 0;
+}
+
+.site-main--product-search .catalog-search-no-results__form {
+  margin-block-end: var(--md-sys-space-md);
+}
+
+.site-main--product-search .catalog-search-no-results p.catalog-search-no-results__message {
+  max-width: var(--md-sys-layout-measure-prose);
+  margin-block: var(--md-sys-space-xs) 0;
+}
+
+.site-main--product-search .catalog-search-no-results__message a {
+  color: var(--md-sys-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .site-main--product-search .catalog-search-no-results__message a:hover {
+    text-decoration: none;
+  }
+}
+
+.site-main--product-search .catalog-search-no-results__message a:active {
+  text-decoration: none;
+}
+
+.site-main--product-search .catalog-search-no-results__message a:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 2px;
+}
+
 .site-main--search .general-search__title {
   margin-block: 0 var(--md-sys-space-lg);
 }
