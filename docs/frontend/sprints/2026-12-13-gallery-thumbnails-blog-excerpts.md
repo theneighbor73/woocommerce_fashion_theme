@@ -2,12 +2,12 @@
 
 ## Goal and boundary
 
-Focused follow-up to the reviewed Product Detail and Blog archive slices. Product gallery previews should retain visible detail at their portrait display size, and blog archive cards should include a short content preview. Scope is the native WooCommerce gallery image-size filter and the native Query Loop archive card.
+Focused follow-up to the reviewed Product Detail and Blog archive slices. Product gallery previews should retain visible detail at their portrait display size, and blog archive cards should include a short content preview after the author/date metadata. Scope is the native WooCommerce gallery image-size filter and the native Query Loop archive card.
 
 ## Observed issues and intended behavior
 
 - Product gallery previews appear blurry despite high-quality source images. WooCommerce's gallery thumbnail defaults to a small square image (typically 100px); Alice displays previews up to 128px wide in a portrait ratio. Use a larger registered source while keeping native gallery selection and viewer behavior.
-- Blog archive cards currently render featured image, title, and author/date metadata without an excerpt. Render a concise 22-word native post excerpt between the title and metadata.
+- Blog archive cards currently render featured image, title, and author/date metadata without an excerpt. Render a concise 22-word native post excerpt after the author/date metadata.
 
 ## Nearby behavior to recheck
 
@@ -18,7 +18,7 @@ Focused follow-up to the reviewed Product Detail and Blog archive slices. Produc
 ## Implementation and review
 
 - `woocommerce_gallery_thumbnail_size` now selects `woocommerce_single` for the inline gallery previews. On `/sweater/`, the browser loaded 600×900 images for previews rendered at about 85×113px; WooCommerce's native active state and viewer remain in place.
-- The Blog archive Query Loop renders a 22-word native excerpt. On `/blog/`, the excerpt appeared between each linked title and author/date row; pagination remained present.
+- The Blog archive Query Loop renders a 22-word native excerpt after the author/date row. On `/blog/`, DOM order and computed spacing place metadata above the excerpt at desktop widths and at 390px; pagination remained present and the compact viewport had no horizontal overflow.
 - Preview: `http://localhost:8082/`.
 - `php -l` passed for `inc/woocommerce.php` and `patterns/blog-post-archive.php`; `git diff --check` passed.
 - The default shared Playwright profile was occupied by another session, so the project-approved isolated Playwright bridge was used for the rendered check.
@@ -27,7 +27,7 @@ Focused follow-up to the reviewed Product Detail and Blog archive slices. Produc
 ## Decisions to close after owner review
 
 - Confirm the larger gallery source improves detail on existing images.
-- Confirm excerpt length and placement read well in archive cards.
+- Confirm excerpt length and its placement below metadata read well in archive cards.
 - If accepted, update the Component Design System's blog archive card example to document the excerpt and its spacing; then remove this temporary record.
 
 ## Unverified

@@ -15,13 +15,13 @@
 		<article class="wp-block-group blog-post-card alice-scroll-card">
 			<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","scale":"cover"} /-->
 			<!-- wp:post-title {"isLink":true,"level":2} /-->
-			<!-- wp:post-excerpt {"excerptLength":22,"moreText":"","showMoreOnNewLine":false,"className":"blog-post-card__excerpt"} /-->
 			<!-- wp:group {"className":"blog-post-card__meta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"flex-start"}} -->
 			<div class="wp-block-group blog-post-card__meta">
 				<!-- wp:post-author-name {"className":"blog-post-card__author"} /-->
 				<!-- wp:post-date {"format":"M j, Y","className":"blog-post-card__date"} /-->
 			</div>
 			<!-- /wp:group -->
+			<!-- wp:post-excerpt {"excerptLength":22,"moreText":"","showMoreOnNewLine":false,"className":"blog-post-card__excerpt"} /-->
 		</article>
 		<!-- /wp:group -->
 	<!-- /wp:post-template -->
