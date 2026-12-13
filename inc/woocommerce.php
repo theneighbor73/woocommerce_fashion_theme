@@ -45,6 +45,20 @@ function alice_theme_catalog_products_per_page( $products_per_page ) {
 add_filter( 'loop_shop_per_page', 'alice_theme_catalog_products_per_page', 20 );
 
 /**
+ * Use a larger source for the product gallery's selectable image previews.
+ *
+ * WooCommerce's default gallery thumbnail is typically 100px square, while
+ * Alice renders previews up to 128px wide in a portrait ratio.
+ *
+ * @param string|array $size Gallery thumbnail image size.
+ * @return string|array
+ */
+function alice_theme_product_gallery_thumbnail_size( $size ) {
+	return 'woocommerce_single';
+}
+add_filter( 'woocommerce_gallery_thumbnail_size', 'alice_theme_product_gallery_thumbnail_size' );
+
+/**
  * Label the native catalog drawer without changing its shopping actions.
  */
 function alice_theme_catalog_drawer_labels( $block_content, $block ) {
