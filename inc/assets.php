@@ -147,6 +147,15 @@ function alice_theme_enqueue_assets() {
 		);
 	}
 
+	if ( is_search() || is_404() ) {
+		wp_enqueue_style(
+			'alice-theme-search-404',
+			get_theme_file_uri( '/assets/css/search-404.css' ),
+			array( 'alice-theme-content' ),
+			alice_theme_get_asset_version( 'assets/css/search-404.css' )
+		);
+	}
+
 	wp_enqueue_script_module(
 		'alice-theme-header-interactivity',
 		get_theme_file_uri( '/assets/js/header-interactivity.js' ),
