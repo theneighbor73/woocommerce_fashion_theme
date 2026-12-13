@@ -240,7 +240,7 @@
 	max-width: none;
 	margin-inline: auto;
 	padding-block: var(--md-sys-space-xl);
-	text-align: center;
+	text-align: start;
 }
 
 .site-main--product-search .catalog-search-no-results h2.wp-block-heading {
@@ -254,12 +254,12 @@
 
 .catalog-search-no-results > p:not(.catalog-search-no-results__shop-link) {
 	max-width: 48ch;
-	margin: var(--md-sys-space-xs) auto var(--md-sys-space-md);
+	margin: var(--md-sys-space-xs) 0 var(--md-sys-space-md);
 }
 
 .catalog-search-no-results__form {
 	width: min(100%, 34rem);
-	margin-inline: auto;
+	margin-inline: 0;
 	text-align: start;
 }
 
