@@ -34,7 +34,7 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |    10 | My Account                         | Deferred |
 |    11 | Blog and post archives             | Reviewed |
 |    12 | Single post                        | Reviewed |
-|    13 | Standard content page              | Deferred |
+|    13 | Standard content page              | Building |
 |    14 | General search and 404             | Reviewed |
 
 ## Frontend work and review
