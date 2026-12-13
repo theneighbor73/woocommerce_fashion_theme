@@ -34,6 +34,7 @@ Playwright checks on 2026-12-13:
 ## Coordination and status
 
 - Issue: [#59](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/59)
+- Draft PR: [#61](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/61)
 - Base: `origin/dev` at `caf89ac` (PR #58 merged and verified).
 - Worktree: `/home/theneighbor73/.codex/worktrees/59-product-search-empty-state/alice`
 - Branch: `codex/59-product-search-empty-state`
