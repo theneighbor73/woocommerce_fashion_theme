@@ -102,8 +102,9 @@
   flex: 0 0 auto;
   min-width: 0;
   align-items: center;
-  gap: var(--md-sys-space-xs);
+  gap: var(--md-sys-space-sm);
   margin-inline-start: auto;
+  margin-inline-end: var(--md-sys-space-md);
   order: 4;
 }
 
@@ -345,6 +346,11 @@
 
   .site-main--cart .wp-block-woocommerce-cart .wc-block-cart-item__wrap {
     gap: var(--md-sys-space-xs);
+  }
+
+  .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-item__product .wc-block-cart-item__quantity {
+    gap: var(--md-sys-space-xs);
+    margin-inline-end: 0;
   }
 
   .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-item__product {

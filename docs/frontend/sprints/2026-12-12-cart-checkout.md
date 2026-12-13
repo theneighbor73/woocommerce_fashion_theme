@@ -128,6 +128,12 @@ The owner clarified that the +/- artwork itself must sit on the same vertical ce
 
 The rendered correction was checked at 320, 359, 360, 374, 375, 420, 599, 600, 768, 838, 900, 1024, 1200, and 1440px; there was no horizontal overflow. At 1440px the image begins flush with the Product header's leading edge, the 134px stepper and 44px Remove target have an 8px gap, and the total remains centered against the row. Plus/minus artwork has an explicit 24×24px box positioned at the exact center of its button. Product Detail still increments quantity with the same centered icons; no order was submitted.
 
+### Owner refinement — compact signs and row spacing
+
+The owner asked to restore the compact minus/plus appearance and distribute the Cart row controls more evenly. The shared icon artwork is now 12×12px while the stepper remains 134×48px with 44×46px button targets. On Cart, the Remove target now sits 16px after the stepper, and the control group has 24px of breathing room before the line-total column. The narrow single-column row below 375px keeps its tighter 8px control gap and removes the trailing space.
+
+The filled native Cart preview was reviewed at 1440px and 840px, plus 375px and 320px; document width matched the viewport at each. At desktop widths, the group is separated from the line total; at 840px it remains inside the product cell. At 375px, clicking plus changed quantity 1→2 and line total 690,000 ₫→1,380,000 ₫, then minus restored quantity 1. Product Detail still measures 134×48px with 44×46px targets and the compact 12px icon artwork. Site Editor behavior and physical touch behavior remain unverified. No order was submitted.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
