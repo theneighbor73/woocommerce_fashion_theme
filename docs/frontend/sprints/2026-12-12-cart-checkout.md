@@ -107,6 +107,15 @@ After the owner authorized the content change, Cart page 1997 was updated to Woo
 - At 320px the native line-item table exceeded the viewport. The compact Cart layout now hides the thumbnail and reallocates its columns; the product details, 134px stepper, line total, order totals, coupon control, and checkout action fit without horizontal overflow.
 - Verified the populated Cart at 1440px, 768px, and 320px. Document width matched the viewport at all three sizes. At 320px the footer stacks into one column; wider sizes keep three columns. No order was submitted.
 
+## UX/UI self-critique — 2026-12-13
+
+Applied the Alice art-direction, UI Visual Composition, and UX/UI audit guidance to the rendered Cart. The first compact-width critique caught two related defects: hiding all table headings removed the meaning of the displayed prices, and restoring headings exposed an intrinsic table width that overlapped the Remove target at 320px. The compact table now has visible Details/Total headings, fixed column allocation, and a viewport-constrained width.
+
+- Verified the filled Cart at 320, 359, 360, 375, 599, 600, 768, and 1440px; document scroll width matched the viewport at every size. At 320px, the line-item row is 284px wide and its product/total columns are 204px/80px; the Total heading aligns with the total column.
+- Rechecked removal at 320px: the Remove button activates, the empty-cart message and recommendations appear, and the empty state has no horizontal overflow. Restored Oxford Shirt through the product page; the native cart quantity is 1.
+- Previously checked quantity increase/decrease, neutral hover, gold pressed feedback, released pointer state, keyboard focus, and coupon disclosure. Footer stacking and wider three-column layout were reviewed at 320/768/1440px. Checkout-specific states are deferred with Checkout.
+- Unverified: Site Editor behavior and physical touch devices. No order was submitted.
+
 The page-content update changes the saved Cart page used by the preview/storefront as authorized by the owner. Checkout remains deferred in issue #66.
 
 ## Sources
