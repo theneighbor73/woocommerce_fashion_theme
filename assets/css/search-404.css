@@ -9,6 +9,13 @@
   width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
 }
 
+/* Keep the empty state on the viewport ruler when WooCommerce narrows the site canvas. */
+.site-main.site-main--product-search:has(.catalog-search-no-results) {
+  width: min(calc(100vw - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  margin-inline-start: max(var(--md-sys-layout-margin), calc((100vw - var(--md-sys-layout-container-max)) / 2));
+  margin-inline-end: 0;
+}
+
 .site-main--product-search .catalog-search-no-results {
   padding-block: 0;
 }
