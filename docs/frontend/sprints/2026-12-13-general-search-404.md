@@ -54,3 +54,7 @@ First browser pass found an icon button rendered as a solid dark square; scoped 
 The invalid URL returned HTTP 404 as expected; the browser console reported that response status and no JavaScript errors. Search CSS delivered successfully (HTTP 200). PHP syntax checks passed for all four patterns and both changed PHP files; `git diff --check` passed. The full preview routes are listed in the Project Tracker and issue #64.
 
 Status: Owner review. Draft PR targets `dev`; await owner feedback on the rendered prototype. Authenticated Site Editor behavior remains unverified.
+
+## Owner feedback correction
+
+The owner pointed out that the first implementation had not followed the Component Design System's “Inline prose link” treatment, and that the search form differed from the supplied Product Search reference. Updated the native search field to use the reference's single outlined wrapper, labeled field, transparent icon button, and documented dimensions/states. Changed the 404 home action to an inline prose link and placed the no-results home route inline in its recovery sentence. Re-rendered the empty-results page and 404 at desktop and narrow mobile widths; the form now matches the Product Search anatomy and the links retain the inline prose underline, hover, pressed, focus, and target-size treatment.

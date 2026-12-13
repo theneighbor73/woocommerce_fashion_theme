@@ -18,10 +18,7 @@ $home_url = esc_url( home_url( '/' ) );
 	<h2 class="wp-block-heading"><?php esc_html_e( 'No results found', 'alice-theme' ); ?></h2>
 	<!-- /wp:heading -->
 	<!-- wp:paragraph -->
-	<p><?php esc_html_e( 'Try another search, or return to the homepage.', 'alice-theme' ); ?></p>
-	<!-- /wp:paragraph -->
-	<!-- wp:paragraph {"className":"general-search__home-link"} -->
-	<p class="general-search__home-link"><a href="<?php echo $home_url; ?>"><?php esc_html_e( 'Return to the homepage', 'alice-theme' ); ?></a></p>
+	<p class="general-search__home-link"><?php esc_html_e( 'Try another search, or', 'alice-theme' ); ?> <a href="<?php echo $home_url; ?>"><?php esc_html_e( 'return to the homepage', 'alice-theme' ); ?></a>.</p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
