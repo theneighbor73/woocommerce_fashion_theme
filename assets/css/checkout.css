@@ -387,27 +387,29 @@
 @media (min-width: 840px) {
   .site-main--checkout .woocommerce-checkout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
+    grid-template-columns: minmax(0, 1.2fr) minmax(22rem, 0.8fr);
+    column-gap: var(--md-sys-space-md);
   }
 
   .site-main--checkout #customer_details {
     grid-column: 1;
     grid-row: 1;
-    margin-block-end: var(--md-sys-space-lg);
+    margin-block-end: 0;
+  }
+
+  .site-main--checkout #order_review_heading,
+  .site-main--checkout #order_review {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .site-main--checkout #order_review_heading {
-    grid-column: 1;
-    grid-row: 2;
-    margin-block-end: var(--md-sys-space-sm);
+    align-self: start;
   }
 
   .site-main--checkout #order_review {
-    grid-column: 1;
-    grid-row: 3;
     align-self: start;
-    margin-block-start: 0;
+    margin-block-start: calc(var(--md-sys-space-md) * 2);
   }
 }
 
