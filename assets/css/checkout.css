@@ -8,6 +8,68 @@
   margin-block-end: var(--md-sys-space-md);
 }
 
+body.woocommerce-checkout .site-header .site-header__cart,
+body.woocommerce-order-received .site-header .site-header__cart {
+  display: none;
+}
+
+body.woocommerce-checkout .site-header__cart-link,
+body.woocommerce-order-received .site-header__cart-link {
+  position: relative;
+  display: inline-grid;
+  grid-area: cart;
+  width: var(--md-sys-layout-target-min);
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  flex: 0 0 var(--md-sys-layout-target-min);
+  place-items: center;
+  border-radius: 50%;
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  transition: background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
+}
+
+body.woocommerce-checkout .site-header__cart-link::before,
+body.woocommerce-order-received .site-header__cart-link::before {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: currentColor;
+  -webkit-mask: center / contain no-repeat url("../svg/icons/light/shopping-cart.svg");
+  mask: center / contain no-repeat url("../svg/icons/light/shopping-cart.svg");
+  content: "";
+}
+
+body.woocommerce-checkout .site-header__cart-label,
+body.woocommerce-order-received .site-header__cart-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+body.woocommerce-checkout .site-header__cart-link:focus-visible,
+body.woocommerce-order-received .site-header__cart-link:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  body.woocommerce-checkout .site-header__cart-link:hover,
+  body.woocommerce-order-received .site-header__cart-link:hover {
+    background: var(--md-sys-color-secondary-container);
+  }
+}
+
+body.woocommerce-checkout .site-header__cart-link:active,
+body.woocommerce-order-received .site-header__cart-link:active {
+  background: var(--md-sys-color-primary-container);
+}
+
 .wp-block-woocommerce-checkout,
 .site-main--checkout .woocommerce {
   margin-block-start: var(--md-sys-space-md);
