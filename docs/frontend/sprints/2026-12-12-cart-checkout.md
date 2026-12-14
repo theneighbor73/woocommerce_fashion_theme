@@ -134,6 +134,15 @@ The owner asked to restore the compact minus/plus appearance and distribute the 
 
 The filled native Cart preview was reviewed at 1440px and 840px, plus 375px and 320px; document width matched the viewport at each. At desktop widths, the group is separated from the line total; at 840px it remains inside the product cell. At 375px, clicking plus changed quantity 1→2 and line total 690,000 ₫→1,380,000 ₫, then minus restored quantity 1. Product Detail still measures 134×48px with 44×46px targets and the compact 12px icon artwork. Site Editor behavior and physical touch behavior remain unverified. No order was submitted.
 
+### Owner refinement — Cart row columns and totals — 2026-12-14
+
+The owner asked for stronger emphasis on Cart's Product and Total column headings, consistent start lines for row content, wrapping for long product names, and a clearer coupon control. The owner initially preferred the coupon open by default; after confirming WooCommerce does not provide a native default-open setting and the panel mounts its form only after activation, they chose to retain the native collapsed disclosure and make its control clearer. Auto-opening would need custom behavior outside this theme's current commerce constraints. The related native feature request remains open: https://woocommerce.com/feature-request/allow-the-cart-and-checkout-blocks-coupon-field-to-be-displayed-by-default/.
+
+- Rebuilt each native item detail wrapper as a responsive grid. At wide widths, product name/metadata, unit price, and quantity/remove occupy aligned columns; between 900px and 1359px, quantity/remove moves below while name and price keep stable columns; below 900px, content stacks in one column. Long names wrap within their assigned track.
+- Product and Total table headings and the Cart Totals heading now share 16px emphasized title typography. The native Add coupons control uses the same emphasis and a 48px minimum target, while its native collapsed/open interaction and aria state remain intact.
+- With three products in Cart, reviewed 1440, 1360, 1359, 1200, 1040, 900, 899, 840, 768, 599, 375, and 320px. Product names wrap at the narrower two-column breakpoint; column starts stay aligned, and document width remains within the viewport. At 900px the longest item name wraps cleanly while the unit price remains in its aligned second column.
+- Verified coupon starts collapsed (`aria-expanded=false`), opens with the native activation to reveal its actual input (`aria-expanded=true`), and collapses again. No coupon was applied and no order was submitted. Site Editor and physical touch behavior remain unverified.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
