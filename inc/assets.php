@@ -129,6 +129,13 @@ function alice_theme_enqueue_assets() {
 			array( 'alice-theme-product-cards', 'alice-theme-quantity-stepper', 'alice-theme-purchase-journey' ),
 			alice_theme_get_asset_version( 'assets/css/cart.css' )
 		);
+
+		wp_enqueue_script_module(
+			'alice-theme-cart-recommendation-images',
+			get_theme_file_uri( '/assets/js/cart-recommendation-images.js' ),
+			array(),
+			alice_theme_get_asset_version( 'assets/js/cart-recommendation-images.js' )
+		);
 	}
 
 	if ( function_exists( 'is_product' ) && is_product() ) {
