@@ -177,6 +177,15 @@ The owner noticed the recommendation price was misplaced. The legacy WooCommerce
 - At 900px, the image, title, price wrapper, and old-price amount all begin at x=32px; no horizontal overflow.
 - At 375px, the Cart price begins at x=16px with the product title and image. The old-price amount also begins at x=16px, and the current price follows it inline. Compared with Shop at 375px, the title and both sale-price amounts occupy the same horizontal starts. No horizontal overflow.
 
+### Owner correction — empty state after removing the last item — 2026-12-14
+
+The owner reported that recommendation cards appeared with WooCommerce's default layout immediately after deleting every Cart item, then corrected after a full refresh. The recommendations use the legacy Product New block. The theme's first pass depended on server-added card/list markers and a server-rendered empty-block wrapper; WooCommerce can insert that block client-side when the last item is removed, without those markers.
+
+- The shared card rules now also match the empty Cart's native Product New markup directly under `.site-main--cart`, and Cart's grid/reset rules no longer require the server-only empty-block wrapper. The existing `alice-product-card-grid` and `alice-scroll-card-list` markers remain on server output but are not required for the client-rendered card styles.
+- Extended the existing touch feedback selector to recognize the Cart-scoped native Product New cards when WooCommerce inserts them client-side. This adds only visual pressed/scroll-hover classes; it does not change Cart behavior.
+- Simulated the client-rendered structure by removing both server-added list markers and the empty-block wrapper class. At 900px the four cards retained the 3:4 image, shared title/price styles, left-aligned sale prices and badge, and hidden Add to Cart control, with no overflow. At 375px the grid had two 156×292px cards with 156×208px images, and price/name/image starts aligned at x=16px. Touch start, scroll-hover, and end states continued to work without the marker.
+- A full add/remove Cart sequence was not available in the isolated preview: the Product page's native Add to Cart updated the mini-cart count, but Cart did not expose the item remove control in that isolated session. The layout was verified against the exact missing-marker client-render structure; owner-side last-item removal remains the final live-flow check. Site Editor and physical touch-device behavior remain unverified.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)

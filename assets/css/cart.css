@@ -330,11 +330,11 @@
   mask: center / contain no-repeat url("../svg/icons/light/shopping-cart.svg");
 }
 
-.site-main--cart .wp-block-woocommerce-empty-cart-block > .wp-block-heading.has-text-align-center:not(.wc-block-cart__empty-cart__title) {
+.site-main--cart .wp-block-woocommerce-cart .wp-block-heading.has-text-align-center:not(.wc-block-cart__empty-cart__title) {
   text-align: start;
 }
 
-.site-main--cart .wp-block-woocommerce-empty-cart-block .wp-block-product-new .wc-block-grid__products {
+.site-main--cart .wp-block-product-new .wc-block-grid__products {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   column-gap: var(--md-sys-layout-product-grid-column-gap);
@@ -345,7 +345,7 @@
   list-style: none;
 }
 
-.site-main--cart .wp-block-woocommerce-empty-cart-block .wp-block-product-new .wc-block-grid__product {
+.site-main--cart .wp-block-product-new .wc-block-grid__product {
   min-width: 0;
   max-width: none;
   margin: 0;
@@ -354,12 +354,12 @@
 }
 
 /* Match the shared Shop and homepage card anatomy; the full card links to product detail. */
-.site-main--cart .wp-block-woocommerce-empty-cart-block .wp-block-product-new .wc-block-grid__product-add-to-cart {
+.site-main--cart .wp-block-product-new .wc-block-grid__product-add-to-cart {
   display: none;
 }
 
 @container (max-width: 699px) {
-  .site-main--cart .wp-block-woocommerce-empty-cart-block .wp-block-product-new .wc-block-grid__products {
+  .site-main--cart .wp-block-product-new .wc-block-grid__products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
