@@ -94,7 +94,7 @@ function alice_theme_empty_cart_recommendation_product_image( $image_markup, $pr
 add_filter( 'woocommerce_product_get_image', 'alice_theme_empty_cart_recommendation_product_image', 10, 6 );
 
 /**
- * Enable Alice's shared touch feedback on native empty-Cart recommendations.
+ * Enable Alice's shared card styling and touch feedback on empty-Cart recommendations.
  *
  * The Product New block uses a legacy product grid rather than Product
  * Collection markup, so add the existing scroll-card list marker to its list.
@@ -120,7 +120,7 @@ function alice_theme_empty_cart_recommendation_scroll_cards( $block_content, $bl
 			continue;
 		}
 
-		$processor->set_attribute( 'class', trim( $classes . ' alice-scroll-card-list' ) );
+		$processor->set_attribute( 'class', trim( $classes . ' alice-scroll-card-list alice-product-card-grid' ) );
 		break;
 	}
 
