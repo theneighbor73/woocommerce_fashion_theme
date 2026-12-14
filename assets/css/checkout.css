@@ -13,6 +13,17 @@
   margin-block-start: var(--md-sys-space-md);
 }
 
+body.woocommerce-checkout main.site-main--checkout .woocommerce {
+  width: 100%;
+  max-width: min(100%, var(--wp--style--global--wide-size));
+  margin-inline: auto;
+}
+
+.site-main--checkout form.woocommerce-checkout {
+  width: 100%;
+  max-width: none;
+}
+
 .site-main--checkout .woocommerce-checkout,
 .site-main--checkout #customer_details,
 .site-main--checkout #order_review_heading,
@@ -53,6 +64,10 @@
 .site-main--checkout #customer_details .col-2 {
   float: none;
   width: 100%;
+}
+
+.site-main--checkout #customer_details .woocommerce-billing-fields > h3 {
+  margin-block-start: 0;
 }
 
 .site-main--checkout .woocommerce .form-row > label {
