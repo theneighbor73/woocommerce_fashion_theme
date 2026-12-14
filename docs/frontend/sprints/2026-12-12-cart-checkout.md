@@ -170,6 +170,13 @@ The owner asked for the empty Cart recommendation card to match the cards used o
 - Compared Cart and Shop in the rendered preview: at 375px both cards measure 156×292px, with a 156×208px 3:4 image, 16px/24px medium title in a 44px area, and 12px/16px price. At 1440px the Cart card measures 328×541px versus Shop's 328.25×541.66px. At 1400px the selected image is the uncropped 600×800 source (350×466 CSS intrinsic size) rendered at 318×424px; no upscaling or horizontal overflow. The homepage product grid also remains overflow-free at 375 and 1440px.
 - Checked shared states on Cart: pointer hover underlines the product name and shows the shared card shadow; keyboard focus shows the shared one-pixel outline; touch start applies the shared pressed outline, scrolling switches to the shared shadow and title underline, and touch end clears the states. Sale badge and the old-price-before-current-price order match the Shop archive. The native card link targets the product detail page. Browser console reported no errors and three existing script warnings. Site Editor and physical-device behavior remain unverified.
 
+### Owner correction — recommendation price alignment — 2026-12-14
+
+The owner noticed the recommendation price was misplaced. The legacy WooCommerce Product New price wrapper retained centered text alignment, unlike Shop's shared product cards. Added a left-alignment rule through the shared `alice-product-card-grid` style path.
+
+- At 900px, the image, title, price wrapper, and old-price amount all begin at x=32px; no horizontal overflow.
+- At 375px, the Cart price begins at x=16px with the product title and image. The old-price amount also begins at x=16px, and the current price follows it inline. Compared with Shop at 375px, the title and both sale-price amounts occupy the same horizontal starts. No horizontal overflow.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)

@@ -186,6 +186,10 @@
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
 }
 
+.alice-product-card-grid .wc-block-grid__product-price {
+	text-align: left;
+}
+
 :is(.wc-block-product-template, .alice-product-card-grid) .wp-block-woocommerce-product-price .wc-block-components-product-price {
 	margin: 0;
 	text-align: left;
