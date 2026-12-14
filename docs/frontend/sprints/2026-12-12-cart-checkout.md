@@ -151,6 +151,16 @@ The owner noticed that the Cart Totals card grew vertically with the product lis
 - After adding four distinct products through the storefront, verified at 1400px that the item list is 736px tall while the summary stays at its content height of 378px. At 900px the row layout remains side-by-side and the summary follows its content. At 599px and 375px, the native layout stacks; the summary stays full width at 252px, and document width remains within the viewport.
 - The prior responsive review varied viewport width but did not vary item count while measuring the summary's height. Include one-item and multi-item carts when reviewing this flex layout in future; no order or coupon submission was part of this check.
 
+### Owner refinement — empty Cart recommendations — 2026-12-14
+
+The owner asked to replace WooCommerce's sad-face empty-cart icon with Alice's shopping cart icon, align “New in store” to the left, and restyle the recommendation product cards to match the Product card design system.
+
+- Replaced only the native empty-state pseudo-icon artwork with the existing Alice `shopping-cart.svg`; the empty-state message remains centered. The “New in store” heading is left aligned with the recommendations.
+- Styled the native Product New grid as Alice product cards: four columns at wide container widths and two columns below 700px, 3:4 portrait imagery, left-aligned 16px product titles and 12px prices, sale badge and current-before-former sale price order, left-aligned native Add to Cart action, restrained hover shadow, title underline on hover/touch scroll, visible keyboard focus, and neutral pressed feedback. Card and image content align to the same leading edge. WooCommerce retains product links and Add to Cart behavior.
+- Review found that WooCommerce's legacy Product New block always requests square catalog thumbnails, cropping the supplied portrait photos. For this block on the empty Cart only, the native product image filter now provides the uncropped `woocommerce_single` responsive source set; no product markup or commerce behavior is replaced. The existing `alice-scroll-card-list` touch interaction marker is added only to this empty-cart recommendation list.
+- Checked the rendered grid and image sources at 1400px, 900px, 599px, 375px, and 320px. Wide cards render around 318×424px from 350×466px sources; at 900px they render 193×257px from 225×300px sources. The grid changes to two columns at narrow widths (268px cards at 599px, 156px at 375px, and 128.5px at 320px); no horizontal overflow was observed. Product titles, sale prices, and actions remain within their card.
+- Rechecked touch feedback in the isolated Playwright context: touch start shows the neutral pressed outline, a scroll gesture changes to the documented hover shadow and underline, and touch end clears both state classes. Keyboard focus and pointer hover were checked in the earlier pass. A native Add to Cart action removed the empty-state block and returned the cart to its filled state; no order was submitted. Browser console reported no errors; three existing script warnings remain. Site Editor and physical touch-device behavior remain unverified.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
