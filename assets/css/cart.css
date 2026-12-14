@@ -247,6 +247,12 @@
   background: var(--md-sys-color-surface-container-lowest);
 }
 
+@container (min-width: 700px) {
+  .site-main--cart .wp-block-woocommerce-cart .wc-block-cart__sidebar {
+    align-self: flex-start;
+  }
+}
+
 .wp-block-woocommerce-cart .wc-block-cart-items__header th,
 .wp-block-woocommerce-cart .wc-block-cart-items__header th span,
 .wp-block-woocommerce-cart .wc-block-cart__sidebar h2 {

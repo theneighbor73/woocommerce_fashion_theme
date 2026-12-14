@@ -143,6 +143,14 @@ The owner asked for stronger emphasis on Cart's Product and Total column heading
 - With three products in Cart, reviewed 1440, 1360, 1359, 1200, 1040, 900, 899, 840, 768, 599, 375, and 320px. Product names wrap at the narrower two-column breakpoint; column starts stay aligned, and document width remains within the viewport. At 900px the longest item name wraps cleanly while the unit price remains in its aligned second column.
 - Verified coupon starts collapsed (`aria-expanded=false`), opens with the native activation to reveal its actual input (`aria-expanded=true`), and collapses again. No coupon was applied and no order was submitted. Site Editor and physical touch behavior remain unverified.
 
+### Owner correction — summary height follows its content — 2026-12-14
+
+The owner noticed that the Cart Totals card grew vertically with the product list, leaving a large empty bordered area below its own content. Reproduced this with four products at 1400px: WooCommerce's `.wc-block-components-sidebar-layout` is a flex row, and its default cross-axis stretch made the sidebar grow with the item list. At 900px the same row layout remained active; at 599px WooCommerce switched to a column layout, where the sidebar naturally follows its content and remains full width.
+
+- Scoped `align-self:flex-start` to the Cart sidebar within WooCommerce's existing 700px container query. This lets the summary card end after its own content while preserving full-width stacking below the native breakpoint.
+- After adding four distinct products through the storefront, verified at 1400px that the item list is 736px tall while the summary stays at its content height of 378px. At 900px the row layout remains side-by-side and the summary follows its content. At 599px and 375px, the native layout stacks; the summary stays full width at 252px, and document width remains within the viewport.
+- The prior responsive review varied viewport width but did not vary item count while measuring the summary's height. Include one-item and multi-item carts when reviewing this flex layout in future; no order or coupon submission was part of this check.
+
 ## Sources
 
 - [WooCommerce Cart block](https://woocommerce.com/document/woocommerce-store-editing/customizing-cart-and-checkout/cart-block/)
