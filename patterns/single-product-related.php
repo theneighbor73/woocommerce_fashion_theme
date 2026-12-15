@@ -38,7 +38,7 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 		<!-- /wp:paragraph -->
 		<?php if ( $shop_url ) : ?>
 			<!-- wp:paragraph -->
-			<p><a href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Browse the shop', 'alice-theme' ); ?></a></p>
+			<p><a href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Browse the shop', 'alice-theme' ); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		<?php endif; ?>
 	</div>

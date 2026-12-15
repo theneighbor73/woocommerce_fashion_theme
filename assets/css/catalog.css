@@ -17,6 +17,22 @@
 	align-items: center;
 	min-height: var(--md-sys-layout-target-min);
 	min-width: var(--md-sys-layout-target-min);
+	color: var(--md-sys-color-on-surface);
+	text-decoration: underline;
+	text-decoration-color: currentColor;
+	text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+	.catalog-breadcrumbs a:is(:hover, :active) {
+		text-decoration: none;
+	}
+}
+
+.catalog-breadcrumbs a:focus-visible {
+	text-decoration: underline;
+	outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+	outline-offset: 3px;
 }
 
 .catalog-introduction {

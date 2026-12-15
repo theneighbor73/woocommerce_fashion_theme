@@ -48,8 +48,26 @@
   text-underline-offset: 0.25em;
 }
 
-.homepage-section__action a:hover {
-  text-decoration-color: var(--md-sys-color-primary);
+/* The homepage action links use their documented prose link states. */
+.homepage-collection-features .homepage-section__action a[href="/shop/"],
+.homepage-featured-products .homepage-section__action a[href="/shop/"],
+.homepage-recent-posts .homepage-section__action a[href="/blog/"] {
+  color: var(--md-sys-color-on-surface);
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .homepage-collection-features .homepage-section__action a[href="/shop/"]:is(:hover, :active),
+  .homepage-featured-products .homepage-section__action a[href="/shop/"]:is(:hover, :active),
+  .homepage-recent-posts .homepage-section__action a[href="/blog/"]:is(:hover, :active) {
+    text-decoration: none;
+  }
+}
+
+.homepage-collection-features .homepage-section__action a[href="/shop/"]:focus-visible,
+.homepage-featured-products .homepage-section__action a[href="/shop/"]:focus-visible,
+.homepage-recent-posts .homepage-section__action a[href="/blog/"]:focus-visible {
+  text-decoration: underline;
 }
 
 .homepage-section__action a:focus-visible,
