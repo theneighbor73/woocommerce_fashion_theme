@@ -924,16 +924,31 @@
   .wc-block-mini-cart__items
   table.wc-block-cart-items
   .wc-block-cart-items__row {
-  grid-template-columns: 6rem 132px;
+  grid-template-columns: 6.5rem 132px;
   border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
 
 .wc-block-mini-cart__drawer .wc-block-cart-item__image img:not([hidden]) {
   display: block;
-  width: 5rem;
+  width: 5.5rem;
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
+}
+
+@media (max-width: 339px) {
+  .wc-block-mini-cart__drawer
+    .wc-block-mini-cart__items
+    table.wc-block-cart-items
+    .wc-block-cart-items__row {
+    grid-template-columns: 6rem 132px;
+    /* Keep the native amount column inside the narrow drawer. */
+    margin-inline-start: -5px;
+  }
+
+  .wc-block-mini-cart__drawer .wc-block-cart-item__image img:not([hidden]) {
+    width: 5rem;
+  }
 }
 
 .wc-block-mini-cart__drawer
@@ -1270,6 +1285,7 @@
     border-color: var(--md-sys-color-primary);
     background: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
+    box-shadow: none;
   }
 
   .wc-block-mini-cart__drawer
@@ -1305,6 +1321,10 @@
   line-height: var(--md-sys-typescale-title-medium-line-height);
   font-weight: var(--md-sys-typescale-body-medium-weight);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+}
+
+.wc-block-mini-cart__drawer .wc-block-mini-cart__empty-cart-wrapper > p > strong {
+  font-weight: var(--md-sys-typescale-body-medium-weight);
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button {
