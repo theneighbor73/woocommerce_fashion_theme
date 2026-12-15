@@ -44,6 +44,7 @@
 						<!-- wp:post-date {"format":"M j, Y","className":"blog-post-card__date"} /-->
 					</div>
 					<!-- /wp:group -->
+					<!-- wp:post-excerpt {"excerptLength":22,"moreText":"","showMoreOnNewLine":false,"className":"blog-post-card__excerpt"} /-->
 				</article>
 				<!-- /wp:group -->
 			<!-- /wp:post-template -->
