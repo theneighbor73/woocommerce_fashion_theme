@@ -19,14 +19,14 @@ Relevant rules: [Text fields and search](../component-design-system.html) requir
 
 ## Implementation
 
-Added `assets/css/account.css`, scoped to WooCommerce's native `.woocommerce-form-login.login` markup and enqueued on `is_account_page()` via `inc/assets.php`. The form has a 24rem maximum width, no enclosing border/padding, 14px labels, 48px square inputs, 4px row spacing and 2px label spacing, the existing filled primary login action, and an underlined password-reset link with a 44px target. Password visibility, remember-me, and authentication remain native.
+Added `assets/css/account.css`, scoped to WooCommerce's native `.woocommerce-form-login.login` markup and enqueued on `is_account_page()` via `inc/assets.php`. The form has a 24rem maximum width, no enclosing border/padding, 14px labels, 48px square inputs, 16px row spacing and 8px label spacing, the existing filled primary login action, and an underlined password-reset link with a 44px target. Password visibility, remember-me, and authentication remain native.
 
-The Component Design System does not document a checkbox appearance. The native checkbox appearance is preserved; its nested label retains the documented 44px target.
+The Component Design System does not document a checkbox appearance. Keep the native checkbox appearance and native checked behavior; enlarge its visible control to 18 × 18px per owner feedback, with a 24px gap after the Login button and the documented 44px label target.
 
 ## Rendered review
 
-- Desktop: 1021 × 720 CSS px. After further owner feedback, the form was reduced from 32rem to 24rem and its row/label gaps tightened again. It now measures 384 × 250px at x=311; each text input measures 384 × 48px. This is 61% narrower and about 221px shorter than the owner screenshot's approximately 995 × 471px bordered presentation.
-- Compact: 390 × 844 CSS px. The form measures 343 × 250px at x=16; both fields remain 48px high and fit without horizontal overflow.
+- Desktop: 1021 × 720 CSS px. After owner feedback, left-align the form with both account headings and use 16px row spacing and 8px label spacing. At 1021px the form measures 384 × 298px at x=105; each text input measures 384 × 48px. The checkbox is 18 × 18px, 24px after the button, and its label preserves a 44px target.
+- Compact: 390 × 844 CSS px. The form measures 343 × 298px at x=16; both fields remain 48px high and fit without horizontal overflow.
 - Password visibility toggled `password` → `text` → `password`; its accessible label changed to “Hide password” while revealed. Remember-me toggled on and back off.
 - Username field keyboard-visible focus ring was present and unobscured. Login button default and hover appearances match the filled-primary rule; hover resolves to the outlined neutral treatment. No credentials were submitted, so its pressed state and login validation response were not exercised.
 - Lost-password link opened `/my-account/lost-password/` on port 8083. The account stylesheet loaded from port 8083 with the file-modification version. Console showed only normal WooCommerce dependency-detection and jQuery Migrate informational messages.
