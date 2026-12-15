@@ -912,7 +912,8 @@
 .wc-block-mini-cart__drawer .wc-block-cart-item__image img:not([hidden]) {
   display: block;
   width: 4rem;
-  height: 4rem;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
