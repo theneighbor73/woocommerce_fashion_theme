@@ -222,3 +222,40 @@ function alice_theme_blog_pagination_number_links( $block_content, $block, $inst
 	return $processor->get_updated_html();
 }
 add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_blog_pagination_number_links', 10, 3 );
+
+/**
+ * Limit native pagination numbers to a three-page window around the current page.
+ *
+ * @param string   $block_content Rendered pagination links.
+ * @param array    $block         Parsed block data.
+ * @param WP_Block $instance      Rendered block instance.
+ * @return string
+ */
+function alice_theme_limit_pagination_number_links( $block_content, $block, $instance ) {
+	if ( ! preg_match_all( '/<(?:a|span)\b[^>]*aria-label="Page ([0-9]+)"[^>]*>.*?<\/(?:a|span)>/s', $block_content, $matches, PREG_SET_ORDER ) ) {
+		return $block_content;
+	}
+
+	$current_page = 1;
+	$page_numbers = array();
+	foreach ( $matches as $match ) {
+		$page_numbers[] = absint( $match[1] );
+		if ( false !== strpos( $match[0], 'aria-current="page"' ) ) {
+			$current_page = absint( $match[1] );
+		}
+	}
+
+	$total_pages = max( $page_numbers );
+	$start_page  = max( 1, min( $current_page - 1, $total_pages - 2 ) );
+	$end_page    = min( $total_pages, $start_page + 2 );
+
+	return preg_replace_callback(
+		'/(<(?:a|span)\b[^>]*aria-label="Page ([0-9]+)"[^>]*>.*?<\/(?:a|span)>)/s',
+		static function ( $match ) use ( $start_page, $end_page ) {
+			$page_number = absint( $match[2] );
+			return $page_number < $start_page || $page_number > $end_page ? '' : $match[1];
+		},
+		$block_content
+	);
+}
+add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pagination_number_links', 20, 3 );
