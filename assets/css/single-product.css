@@ -9,7 +9,6 @@
 
 .alice-product-detail .woocommerce-breadcrumb a {
   display: inline-block;
-  min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-layout-target-min);
   align-content: center;
   color: var(--md-sys-color-on-surface);
