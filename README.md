@@ -1,6 +1,6 @@
 # Alice — WordPress Fashion Theme
 
-Alice is a lifestyle-editorial WordPress Block Theme for fashion stores. It provides presentation for WordPress and WooCommerce's native content and store functionality. WooCommerce is needed for ecommerce features; without it, general WordPress pages remain usable.
+Alice is a lifestyle-editorial WordPress Block Theme for fashion stores. It provides presentation for WordPress and WooCommerce's native content and store functionality. For Alice's intended ecommerce storefront, install and activate WooCommerce before activating Alice. General WordPress pages remain usable without WooCommerce; store features require it to be active.
 
 The theme uses native blocks, templates, template parts, patterns, `theme.json`, and CSS. It does not add custom blocks, business logic, or external-service integrations.
 
