@@ -161,6 +161,42 @@
         gap: 0.75rem;
         margin: 1rem 0;
       }
+      .feedback-toast-stage {
+        display: grid;
+        min-height: 9rem;
+        place-items: center;
+        margin-block: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+      }
+      .feedback-toast-example {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: min(100%, 38rem);
+        min-width: 0;
+        margin: 0;
+        border: 1px solid #4ab866;
+        border-radius: 4px;
+        padding: 1rem;
+        background: #f4fff7;
+        color: #2f2f2f;
+        font-size: 1rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .feedback-toast-example svg {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4ab866;
+        fill: #fff;
+      }
+      .feedback-toast-example span {
+        min-width: 0;
+      }
       .button {
         min-height: 44px;
         display: inline-flex;
@@ -408,6 +444,57 @@
       .text-link-sample.card-title-link.is-touch-pressed {
         text-decoration: underline;
         text-underline-offset: 0.2em;
+      }
+      .pagination-specimen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .pagination-specimen .pagination-link,
+      .pagination-specimen .pagination-current {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        color: var(--strong);
+        font: 400 1rem/1.5 var(--sans);
+        text-decoration: none;
+        text-underline-offset: 0.2em;
+      }
+      .pagination-specimen .pagination-current {
+        text-decoration: underline;
+      }
+      .pagination-specimen .pagination-arrow {
+        display: inline;
+      }
+      .pagination-specimen .pagination-link.is-hovered,
+      .pagination-specimen .pagination-link.is-pressed {
+        text-decoration: underline;
+      }
+      .pagination-specimen .pagination-link.is-focused {
+        outline: 2px solid var(--strong);
+        outline-offset: 3px;
+      }
+      .card .pagination-states {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .pagination-states .state p {
+        display: flex;
+        min-height: 56px;
+        align-items: center;
+        margin: 0;
+      }
+      @media (min-width: 1000px) {
+        .card .pagination-states {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
       }
       .text-link-sample.is-focused {
         outline: 2px solid var(--strong);
@@ -2196,8 +2283,10 @@
       <div class="wrap">
         <a class="brand" href="../../index.html">Alice</a>
         <nav aria-label="Component sections">
-          <a href="#actions">Actions</a><a href="#fields">Fields</a
+          <a href="#pagination">Pagination</a><a href="#actions">Actions</a
+          ><a href="#fields">Fields</a
           ><a href="#navigation">Navigation</a
+          ><a href="#feedback">Feedback</a
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
           ><a href="#galleries">Galleries</a><a href="#quantity-stepper">Quantity</a
@@ -2223,6 +2312,53 @@
           <a href="09.ui-implementation-guide.md">UI Implementation Guide</a>
         </p>
       </div>
+      <section class="wrap" id="pagination">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Compact navigation</p>
+            <h2>Pagination</h2>
+          </div>
+          <p class="muted">
+            Keep long result lists easy to scan with a small, predictable set
+            of destinations and clear previous/next navigation.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Appearance and behavior</h3>
+            <ul>
+              <li>Show up to three consecutive page numbers centered on the current page; clamp the window at the first or last page.</li>
+              <li>Render the current page as regular-weight text with one underline and <code>aria-current="page"</code>; it is not a link.</li>
+              <li>Other page numbers and the Previous Page / Next Page links use the standalone text-link treatment: regular weight, no underline at rest, and underline on hover or press. Touch keeps the default; keyboard focus adds the visible outline.</li>
+              <li>Place a left arrow before Previous Page and a right arrow after Next Page. Keep arrows decorative and within each link’s underlined text on interaction.</li>
+              <li>Keep each clickable target at least 44px by 44px. Preserve visible keyboard focus and native pagination destinations.</li>
+            </ul>
+            <nav class="pagination-specimen" aria-label="Pagination example">
+              <a class="pagination-link pagination-previous" href="#">
+                <span class="pagination-arrow" aria-hidden="true">←</span>&nbsp;Previous Page
+              </a>
+              <a class="pagination-link" href="#">1</a>
+              <span class="pagination-current" aria-current="page">2</span>
+              <a class="pagination-link" href="#">3</a>
+              <a class="pagination-link pagination-next" href="#">
+                Next Page&nbsp;<span class="pagination-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+            <p class="note">
+              This example shows page 2 of a longer list. Near either end,
+              shift the three-number window inward while keeping the current
+              page in view. For lists with fewer than three pages, show the
+              available page numbers.
+            </p>
+            <div class="pagination-states" role="group" aria-label="Pagination link states; examples are simulated">
+              <div class="state"><strong>Default link</strong><p><span class="pagination-specimen"><span class="pagination-link">3</span></span></p></div>
+              <div class="state"><strong>Hover / press</strong><p><span class="pagination-specimen"><span class="pagination-link is-hovered">Next Page →</span></span></p></div>
+              <div class="state"><strong>Keyboard focus</strong><p><span class="pagination-specimen"><span class="pagination-link is-focused">Previous Page</span></span></p></div>
+              <div class="state"><strong>Current page</strong><p><span class="pagination-specimen"><span class="pagination-current" aria-current="page">2</span></span></p></div>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="wrap" id="actions">
         <div class="section-head">
           <div>
@@ -2587,6 +2723,62 @@
             </p>
           </article>
         </div>
+      </section>
+      <section class="wrap" id="feedback">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Brief state confirmation</p>
+            <h2>Feedback</h2>
+          </div>
+          <p class="muted">
+            Keep status feedback clear, short, and outside the page flow when it
+            appears temporarily over the storefront.
+          </p>
+        </div>
+        <article class="card">
+          <h3>WooCommerce add-to-cart success toast</h3>
+          <div class="feedback-toast-stage">
+            <div
+              class="feedback-toast-example"
+              role="img"
+              aria-label="Static illustration of a native product-added success toast"
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                height="24"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M16.7 7.1l-6.3 8.5-3.3-2.5-.9 1.2 4.5 3.4L17.9 8z"></path>
+              </svg>
+              <span>“Oxford Shirt” has been added to your cart.</span>
+            </div>
+          </div>
+          <p class="muted">
+            Static specimen of WooCommerce's native success banner; its green
+            surface and check icon remain plugin-owned.
+          </p>
+          <p>
+            <strong>Anatomy and placement:</strong> pair the decorative 24px
+            success icon with the message text. For single-product add-to-cart
+            confirmation, omit the View cart action. Center the toast below the
+            sticky header, keep it within the safe area, cap it at 38rem, and
+            place it on the toast layer (z-index 400). Position it outside
+            document flow so it does not move product content or cover header
+            controls.
+          </p>
+          <p>
+            <strong>State and behavior:</strong> WooCommerce retains its native
+            <code>role="alert"</code> announcement and programmatic focus. The
+            non-interactive message keeps its default appearance without a
+            control focus ring; links and buttons elsewhere retain visible
+            keyboard focus. Show the success message for five seconds, then
+            fade it away. With reduced motion, hide it after the same interval
+            without the fade. Cart state and add-to-cart behavior remain native.
+          </p>
+        </article>
       </section>
       <section class="wrap" id="fields">
         <div class="section-head">

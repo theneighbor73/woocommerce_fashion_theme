@@ -106,6 +106,13 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/product-cards.css' )
 	);
 
+	wp_enqueue_style(
+		'alice-theme-pagination',
+		get_theme_file_uri( '/assets/css/pagination.css' ),
+		array( 'alice-theme-product-cards' ),
+		alice_theme_get_asset_version( 'assets/css/pagination.css' )
+	);
+
 	$is_cart     = function_exists( 'is_cart' ) && is_cart();
 	$is_checkout = function_exists( 'is_checkout' ) && is_checkout();
 
@@ -171,7 +178,7 @@ function alice_theme_enqueue_assets() {
 		wp_enqueue_style(
 			'alice-theme-catalog',
 			get_theme_file_uri( '/assets/css/catalog.css' ),
-			array( 'alice-theme-product-cards' ),
+			array( 'alice-theme-pagination' ),
 			alice_theme_get_asset_version( 'assets/css/catalog.css' )
 		);
 	}
