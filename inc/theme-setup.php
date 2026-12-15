@@ -40,6 +40,7 @@ function alice_theme_setup() {
 			'assets/css/content.css',
 			'assets/css/site-footer.css',
 			'assets/css/product-cards.css',
+			'assets/css/pagination.css',
 			'assets/css/catalog.css',
 			'assets/css/front-page.css',
 			'assets/css/search-404.css',

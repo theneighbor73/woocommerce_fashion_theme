@@ -357,25 +357,6 @@
 	text-underline-offset: 0.2em;
 }
 
-.catalog-pagination {
-	gap: var(--md-sys-space-xs);
-	margin-block-start: var(--md-sys-space-lg);
-}
-
-.catalog-pagination :is(a, .page-numbers) {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-width: var(--md-sys-layout-target-min);
-	min-height: var(--md-sys-layout-target-min);
-	padding: var(--md-sys-space-xs);
-	color: var(--md-sys-color-on-surface);
-}
-
-.catalog-pagination .current {
-	border-block-end: var(--md-sys-border-width-thin) solid currentColor;
-}
-
 @media (prefers-reduced-motion: reduce) {
 	.catalog-filters :is(.wc-block-product-filters__overlay, .wc-block-product-filters__overlay-dialog) {
 		transition: none;
