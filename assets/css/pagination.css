@@ -55,7 +55,7 @@
 .site-main--blog .wp-block-query-pagination .wp-block-query-pagination-previous-arrow::after,
 .catalog-pagination .wp-block-query-pagination-next-arrow::before,
 .site-main--blog .wp-block-query-pagination .wp-block-query-pagination-next-arrow::before {
-	content: " ";
+	content: "\00a0";
 }
 
 @media (hover: hover) {
