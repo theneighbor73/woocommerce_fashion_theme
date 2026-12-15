@@ -22,7 +22,19 @@ Checked `http://localhost:8080/oxford-shirt/` against the supplied “Home / Men
 - Link widths follow natural text widths (Home 39.89px, Men 27.81px, Shirts 37.89px); all links remain 44px high. This compact inline treatment is the owner's explicitly requested exception to the 44px minimum width.
 - Keyboard focus on Men retains its underline and visible 2px outline; destinations remain Home, Men, and Shirts.
 
-The 320px screenshot and 462px rendered breadcrumb match the compact reference. Authenticated Site Editor behavior remains unverified; owner acceptance of the final render is pending.
+The 320px screenshot and 462px rendered breadcrumb match the compact reference. The owner accepted the product treatment and asked for the blog trail to match.
+
+## Blog extension
+On the 8080 single-post route, `.blog-breadcrumbs` also used 44px minimum link widths and 8px margins on both sides of slash separators. Remove the link width minimum and reduce separator margins to `0.2em` each (2.6px at the shared 13px type size). Combined with the 6.08px slash, this gives an 11.28px separator span, matching WooCommerce's 11.5px `&nbsp;/&nbsp;` delimiter.
+
+At `http://localhost:8080/three-outfit-formulas-early-days/`:
+- 320px: breadcrumb x=16, width=273, height=92; document scroll width equals its 305px client width.
+- 462px: breadcrumb x=16, width=415, height=68; document scroll width equals its 447px client width.
+- 670px: breadcrumb x=24, width=607, height=44; the full trail fits on one line.
+- 1440px: breadcrumb x=314.30, width=796.41, height=44.
+- Home, Journal, and summer links are natural width and 44px high; focus on Journal retains its underline and 2px outline.
+
+The 670px rendered trail visually matches the compact product treatment. Owner acceptance of the blog extension is pending. The Component Design System remains reserved by sprint #85; no shared design-system page is edited here. Authenticated Site Editor behavior remains unverified.
 
 ## Nearby behavior to recheck
 - Product breadcrumb destinations and current location text.

@@ -29,7 +29,8 @@
 }
 
 .blog-breadcrumbs__separator {
-	margin-inline: var(--md-sys-space-xs);
+	/* Match the natural spaces around WooCommerce's breadcrumb slash. */
+	margin-inline: 0.2em;
 	color: var(--md-sys-color-on-surface-variant);
 }
 
@@ -43,6 +44,10 @@
 	color: var(--md-sys-color-on-surface);
 	text-decoration: underline;
 	text-underline-offset: 0.2em;
+}
+
+.blog-breadcrumbs a {
+	min-width: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {
