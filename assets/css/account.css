@@ -68,6 +68,8 @@ body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) >
 .site-main .woocommerce .woocommerce-form-login.login .password-input .show-password-input {
   display: flex;
   right: 0;
+  border: 1px solid transparent;
+  background-clip: padding-box;
   align-items: center;
   justify-content: center;
 }
