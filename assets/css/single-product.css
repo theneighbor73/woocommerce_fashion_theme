@@ -520,6 +520,27 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   margin-top: var(--md-sys-space-section-y);
 }
 
+/* The empty-state shop link is prose within the related-products section. */
+.alice-product-detail__related-empty a {
+  display: inline-block;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  align-content: center;
+  color: var(--md-sys-color-on-surface);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .alice-product-detail__related-empty a:is(:hover, :active) {
+    text-decoration: none;
+  }
+}
+
+.alice-product-detail__related-empty a:focus-visible {
+  text-decoration: underline;
+}
+
 .alice-product-detail__related:has(.wc-block-product-template > li) > .alice-product-detail__related-empty {
   display: none;
 }

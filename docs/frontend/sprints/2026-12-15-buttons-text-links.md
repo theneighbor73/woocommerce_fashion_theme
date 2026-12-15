@@ -4,9 +4,9 @@
 
 Bring storefront buttons into line with the existing Component Design System, and correct the two owner-selected homepage links. This focused refinement uses approved variants and does not introduce design rules.
 
-The owner explicitly excludes the header, footer, and mini-cart drawer. Button families throughout the storefront are in scope, including product detail, cart, catalog filters, checkout, search, and editorial pages. For text links, scope is limited to “Shop all products →” and “Read all stories →” on the homepage.
+The owner explicitly excludes the header, footer, and mini-cart drawer. Button families throughout the storefront are in scope, including product detail, cart, catalog filters, checkout, search, and editorial pages. For text links, scope includes the three homepage section actions and the empty related-products “Browse the shop” link on product detail.
 
-The two homepage links already have an underline at rest, so they use the prose text-link states: underline at rest and on touch, no underline on pointer hover/press, with visible keyboard focus.
+The selected homepage actions and empty related-products link use prose text-link states: underline at rest and on touch, no underline on pointer hover/press, with visible keyboard focus.
 
 ## Reproduction and intended result
 
@@ -32,7 +32,7 @@ Before CSS changes, compare every in-scope button family and text-link variant w
 
 ### Findings and changes
 
-- `assets/css/front-page.css`: only “Shop all products →” inside `.homepage-featured-products` and “Read all stories →” inside `.homepage-recent-posts` use the corrected prose text-link states. “Shop all collections →” retains its previous styling. The two corrected links have a 44px target, on-surface color, underline at rest, underline on touch, no underline on pointer hover/press, and visible keyboard focus. Other text links retain their prior styling.
+- `assets/css/front-page.css`: the three homepage actions (“Shop all collections →”, “Shop all products →”, and “Read all stories →”) use prose text-link states. The empty related-products “Browse the shop” link on product detail uses the same states. These links have 44px minimum targets, on-surface color, underline at rest, underline on touch, no underline on pointer hover/press, and visible keyboard focus. Other text links retain their prior styling.
 - `assets/css/buttons.css`: WordPress block buttons use square corners and the documented outline color for secondary/outline variants. In-page WooCommerce buttons follow the shared 48px primary/secondary hierarchy, state colors, focus ring, and disabled treatment. Password reveal controls receive a 44px target. The mini-cart drawer is outside `.site-main` and remains excluded.
 - `assets/css/single-product.css`: Add to cart and review submission now match button typography, dimensions, variants, and interaction states. Product image zoom now has a 48px control target and matching hover/pressed states.
 - `assets/css/editorial-hero-image-gallery.css`: removed the narrow-landscape override that reduced hero CTA labels and weakened the shared button appearance.
