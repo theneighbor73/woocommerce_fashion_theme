@@ -346,6 +346,49 @@
       .text-link-sample.inline-link.is-pressed {
         text-decoration: none;
       }
+      .breadcrumb-demo ol {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .breadcrumb-demo li {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+      }
+      .breadcrumb-demo a {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        color: var(--strong);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .breadcrumb-demo .separator {
+        margin-inline: 0.5rem;
+        color: var(--muted);
+      }
+      .breadcrumb-demo .current {
+        overflow-wrap: anywhere;
+      }
+      .breadcrumb-link-states {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .breadcrumb-link-states p {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        margin: 0;
+      }
+      @media (max-width: 599px) {
+        .breadcrumb-link-states {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       .text-link-sample.card-title-link {
         display: inline-flex;
         min-height: 44px;
@@ -2500,6 +2543,30 @@
                 </div>
               </section>
             </div>
+            <section class="text-link-variant" aria-labelledby="breadcrumb-link-pattern">
+              <h4 id="breadcrumb-link-pattern">Breadcrumb navigation</h4>
+              <p>
+                Breadcrumb links use the inline prose-link treatment. Keep the
+                underline at rest; remove it on fine-pointer hover and press;
+                retain it on keyboard focus and touch. Show the current
+                location as text, not a link.
+              </p>
+              <nav class="breadcrumb-demo" aria-label="Breadcrumb example">
+                <ol>
+                  <li><a href="#">Home</a></li>
+                  <li><span class="separator" aria-hidden="true">/</span><a href="#">Journal</a></li>
+                  <li><span class="separator" aria-hidden="true">/</span><a href="#">Summer coats</a></li>
+                  <li><span class="separator" aria-hidden="true">/</span><span class="current" aria-current="page">A considered guide to the season</span></li>
+                </ol>
+              </nav>
+              <div class="states breadcrumb-link-states" role="group" aria-label="Breadcrumb link visual states">
+                <div class="state"><strong>Default</strong><p><span class="text-link-sample inline-link">Journal</span></p></div>
+                <div class="state"><strong>Pointer hover</strong><p><span class="text-link-sample inline-link is-hovered">Journal</span></p></div>
+                <div class="state"><strong>Pointer pressed</strong><p><span class="text-link-sample inline-link is-pressed">Journal</span></p></div>
+                <div class="state"><strong>Keyboard focus</strong><p><span class="text-link-sample inline-link is-focused">Journal</span></p></div>
+                <div class="state"><strong>Touch (default retained)</strong><p><span class="text-link-sample inline-link">Journal</span></p></div>
+              </div>
+            </section>
             <p class="note">
               These static specimens illustrate visual states. Production
               anchors keep native link semantics, keyboard operation, and

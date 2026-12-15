@@ -25,9 +25,28 @@
 	color: var(--md-sys-color-on-surface-variant);
 }
 
-.blog-breadcrumbs a {
+.blog-breadcrumbs a,
+.woocommerce-breadcrumb a,
+.catalog-breadcrumbs a {
 	display: inline-flex;
 	align-items: center;
+	min-width: var(--md-sys-layout-target-min);
 	min-height: var(--md-sys-layout-target-min);
-	color: inherit;
+	color: var(--md-sys-color-on-surface);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.blog-breadcrumbs a:is(:hover, :active),
+	.woocommerce-breadcrumb a:is(:hover, :active),
+	.catalog-breadcrumbs a:is(:hover, :active) {
+		text-decoration: none;
+	}
+}
+
+.blog-breadcrumbs a:focus-visible,
+.woocommerce-breadcrumb a:focus-visible,
+.catalog-breadcrumbs a:focus-visible {
+	text-decoration: underline;
 }
