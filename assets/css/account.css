@@ -1,4 +1,10 @@
 /* The classic WooCommerce login form is the only account surface styled here. */
+body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) > .single-post {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+
 .site-main .woocommerce .woocommerce-form-login.login {
   box-sizing: border-box;
   width: 100%;
