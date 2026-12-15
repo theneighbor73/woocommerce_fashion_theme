@@ -920,13 +920,17 @@
   scrollbar-color: var(--md-sys-color-outline-variant) transparent;
 }
 
-.wc-block-mini-cart__drawer .wc-block-cart-items__row {
+.wc-block-mini-cart__drawer
+  .wc-block-mini-cart__items
+  table.wc-block-cart-items
+  .wc-block-cart-items__row {
+  grid-template-columns: 6rem 132px;
   border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
 
 .wc-block-mini-cart__drawer .wc-block-cart-item__image img:not([hidden]) {
   display: block;
-  width: 4rem;
+  width: 5rem;
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
@@ -1248,7 +1252,7 @@
 .wc-block-mini-cart__drawer
   .wc-block-mini-cart__footer-actions
   > .wc-block-components-button.wc-block-mini-cart__footer-cart {
-  border-color: var(--md-sys-color-secondary);
+  border-color: var(--md-sys-color-outline-variant);
   background: transparent;
   color: var(--md-sys-color-on-surface);
 }
