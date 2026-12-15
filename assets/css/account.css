@@ -1,0 +1,121 @@
+/* The classic WooCommerce login form is the only account surface styled here. */
+body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) > .single-post {
+  box-sizing: border-box;
+  width: min(100%, 24rem);
+  margin-inline: auto;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .form-row {
+  float: none;
+  clear: both;
+  width: auto;
+  margin: 0 0 var(--md-sys-space-sm);
+  padding: 0;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .form-row > label:not(.woocommerce-form-login__rememberme) {
+  display: block;
+  margin: 0 0 var(--md-sys-space-xs);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .form-row > label .required {
+  color: var(--md-sys-color-error);
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--md-sys-control-height);
+  padding: var(--md-sys-space-xs) var(--md-sys-control-padding-input-inline);
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-secondary);
+  border-radius: var(--md-sys-shape-corner-none);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text[aria-invalid="true"] {
+  border: var(--md-sys-border-width-thick) solid var(--md-sys-color-error);
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .password-input {
+  display: block;
+  width: 100%;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .password-input .show-password-input {
+  display: flex;
+  height: 100%;
+  min-height: 100%;
+  right: 0;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .woocommerce-form-login__submit {
+  margin: 0 var(--md-sys-space-md) 0 0;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .woocommerce-form-login__rememberme {
+  display: inline-flex;
+  min-height: var(--md-sys-control-height);
+  align-items: center;
+  gap: var(--md-sys-space-xs);
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .woocommerce-form-login__rememberme input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .woocommerce-LostPassword {
+  margin: 0;
+}
+
+.site-main .woocommerce .woocommerce-form-login.login .woocommerce-LostPassword a {
+  display: inline-flex;
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-medium-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-main .woocommerce .woocommerce-form-login.login * {
+    transition: none;
+  }
+}

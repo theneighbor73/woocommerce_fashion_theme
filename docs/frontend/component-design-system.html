@@ -529,6 +529,55 @@
         font-size: 0.875rem;
         font-weight: 500;
       }
+      .account-login-example {
+        display: grid;
+        width: min(100%, 24rem);
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .account-login-example__field {
+        display: grid;
+        gap: 0.5rem;
+      }
+      .account-login-example__field label {
+        color: var(--ink);
+        font: 500 0.875rem/1.25rem var(--sans);
+      }
+      .account-login-example__field .required {
+        color: #b3261e;
+      }
+      .account-login-example__field .field {
+        width: 100%;
+        margin: 0;
+      }
+      .account-login-example__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .account-login-example__submit {
+        min-height: 48px;
+      }
+      .account-login-example__remember {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .account-login-example__remember input {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        margin: 0;
+      }
+      .account-login-example__reset {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--strong);
+        text-underline-offset: 0.2em;
+      }
       .search-demo {
         display: flex;
         max-width: 34rem;
@@ -2916,6 +2965,63 @@
                 />
               </div>
             </div>
+          </article>
+          <article class="card">
+            <h3>Form composition illustration</h3>
+            <p class="muted">Simulated logged-out account form</p>
+            <div
+              class="account-login-example"
+              role="group"
+              aria-label="Simulated account login form"
+            >
+              <div class="account-login-example__field">
+                <label for="account-login-example-username">
+                  Username or email address <span class="required">*</span>
+                </label>
+                <input
+                  class="field"
+                  id="account-login-example-username"
+                  type="text"
+                  readonly
+                />
+              </div>
+              <div class="account-login-example__field">
+                <label for="account-login-example-password">
+                  Password <span class="required">*</span>
+                </label>
+                <input
+                  class="field"
+                  id="account-login-example-password"
+                  type="password"
+                  readonly
+                />
+              </div>
+              <div class="account-login-example__actions">
+                <span class="button primary account-login-example__submit">Log in</span>
+                <label
+                  class="account-login-example__remember"
+                  for="account-login-example-remember"
+                >
+                  <input
+                    id="account-login-example-remember"
+                    type="checkbox"
+                  />
+                  Remember me
+                </label>
+              </div>
+              <a class="account-login-example__reset" href="#fields">Lost your password?</a>
+            </div>
+            <p>
+              For this account-form example, center the 24rem content column in
+              the viewport and keep its form and headings left-aligned. Use an
+              8px label-to-field gap and 16px between
+              rows. Keep 48px fields, a 48px primary action, and 44px targets for
+              Remember me and the reset link. Align the 18px checkbox with the
+              center of the 48px action, with 24px between them. The 44px-wide
+              password visibility action fills the field height at its trailing
+              edge. Center its icon; inset its hover fill one pixel to preserve
+              the field outline. Login text fields have no separate focus outline.
+            </p>
           </article>
         </div>
       </section>
