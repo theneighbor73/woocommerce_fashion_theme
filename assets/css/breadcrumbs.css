@@ -1,0 +1,60 @@
+.blog-breadcrumbs {
+	overflow-wrap: anywhere;
+	margin-block: 0 var(--md-sys-space-md);
+	/* Keep blog breadcrumb type metrics in step with WooCommerce product breadcrumbs. */
+	font-size: 13px;
+	line-height: 24px;
+}
+
+.site-main--blog > .blog-breadcrumbs {
+	width: 100%;
+	max-width: var(--md-sys-layout-media-section-max);
+	margin-inline: auto;
+}
+
+.blog-breadcrumbs__list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.blog-breadcrumbs__item {
+	min-width: 0;
+	display: inline-flex;
+	align-items: center;
+}
+
+.blog-breadcrumbs__separator {
+	margin-inline: var(--md-sys-space-xs);
+	color: var(--md-sys-color-on-surface-variant);
+}
+
+.blog-breadcrumbs a,
+.woocommerce-breadcrumb a,
+.catalog-breadcrumbs a {
+	display: inline-flex;
+	align-items: center;
+	min-width: var(--md-sys-layout-target-min);
+	min-height: var(--md-sys-layout-target-min);
+	color: var(--md-sys-color-on-surface);
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.blog-breadcrumbs a:is(:hover, :active),
+	.woocommerce-breadcrumb a:is(:hover, :active),
+	.catalog-breadcrumbs a:is(:hover, :active) {
+		text-decoration: none;
+	}
+}
+
+.blog-breadcrumbs a:focus-visible,
+.woocommerce-breadcrumb a:focus-visible,
+.catalog-breadcrumbs a:focus-visible {
+	text-decoration: underline;
+}

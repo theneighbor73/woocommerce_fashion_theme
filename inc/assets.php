@@ -78,6 +78,20 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/content.css' )
 	);
 
+	$is_blog_breadcrumb_route = is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' );
+	$is_product_breadcrumb_route = is_search()
+		|| ( function_exists( 'is_product' ) && is_product() )
+		|| ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) );
+
+	if ( $is_blog_breadcrumb_route || $is_product_breadcrumb_route ) {
+		wp_enqueue_style(
+			'alice-theme-breadcrumbs',
+			get_theme_file_uri( '/assets/css/breadcrumbs.css' ),
+			array( 'alice-theme-content' ),
+			alice_theme_get_asset_version( 'assets/css/breadcrumbs.css' )
+		);
+	}
+
 	wp_enqueue_style(
 		'alice-theme-site-footer',
 		get_theme_file_uri( '/assets/css/site-footer.css' ),
