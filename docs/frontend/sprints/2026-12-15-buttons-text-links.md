@@ -4,7 +4,7 @@
 
 Bring storefront buttons into line with the existing Component Design System, and correct the two owner-selected homepage links. This focused refinement uses approved variants and does not introduce design rules.
 
-The owner explicitly excludes the header, footer, and mini-cart drawer. Button families throughout the storefront are in scope, including product detail, cart, catalog filters, checkout, search, and editorial pages. For text links, scope includes the three homepage section actions and the empty related-products “Browse the shop” link on product detail.
+The owner explicitly excludes the header, footer, and mini-cart drawer. Button families throughout the storefront are in scope, including product detail, cart, catalog filters, checkout, search, and editorial pages. For text links, scope includes the three homepage section actions, the empty related-products “Browse the shop” link on product detail, and product/catalog breadcrumb ancestors. Breadcrumbs use the prose treatment because their linked segments are underlined at rest; the current page label stays plain.
 
 The selected homepage actions and empty related-products link use prose text-link states: underline at rest and on touch, no underline on pointer hover/press, with visible keyboard focus.
 
@@ -32,7 +32,7 @@ Before CSS changes, compare every in-scope button family and text-link variant w
 
 ### Findings and changes
 
-- `assets/css/front-page.css`: the three homepage actions (“Shop all collections →”, “Shop all products →”, and “Read all stories →”) use prose text-link states. The empty related-products “Browse the shop” link on product detail uses the same states. These links have 44px minimum targets, on-surface color, underline at rest, underline on touch, no underline on pointer hover/press, and visible keyboard focus. Other text links retain their prior styling.
+- `assets/css/front-page.css`: the three homepage actions (“Shop all collections →”, “Shop all products →”, and “Read all stories →”), the empty related-products “Browse the shop” link, and linked ancestors in product/catalog breadcrumbs use prose text-link states. These links have 44px minimum targets, on-surface color, underline at rest, underline on touch, no underline on pointer hover/press, and visible keyboard focus. The current breadcrumb page label stays plain; other text links retain their prior styling.
 - `assets/css/buttons.css`: WordPress block buttons use square corners and the documented outline color for secondary/outline variants. In-page WooCommerce buttons follow the shared 48px primary/secondary hierarchy, state colors, focus ring, and disabled treatment. Password reveal controls receive a 44px target. The mini-cart drawer is outside `.site-main` and remains excluded.
 - `assets/css/single-product.css`: Add to cart and review submission now match button typography, dimensions, variants, and interaction states. Product image zoom now has a 48px control target and matching hover/pressed states.
 - `assets/css/editorial-hero-image-gallery.css`: removed the narrow-landscape override that reduced hero CTA labels and weakened the shared button appearance.
