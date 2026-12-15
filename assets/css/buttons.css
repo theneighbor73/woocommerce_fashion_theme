@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
-  border-radius: var(--md-sys-shape-corner-alice-small);
+  border-radius: var(--md-sys-shape-corner-none);
   padding-block: var(--md-sys-space-xs);
   padding-inline: var(--md-sys-control-padding-button-inline);
   font-family: var(--md-sys-typescale-label-large-font);
@@ -38,7 +38,7 @@
 /* Secondary: outlined at rest, with a quieter boundary than primary. */
 .wp-block-button.is-style-alice-secondary .wp-block-button__link {
   background-color: transparent;
-  border-color: var(--md-sys-color-secondary);
+  border-color: var(--md-sys-color-outline);
   color: var(--md-sys-color-on-surface);
   border-radius: var(--md-sys-shape-corner-none);
 }
@@ -46,9 +46,9 @@
 .wp-block-button.is-style-outline .wp-block-button__link,
 .wp-block-button .wp-block-button__link.is-style-outline {
   background-color: transparent;
-  border-color: var(--md-sys-color-secondary);
+  border-color: var(--md-sys-color-outline);
   color: var(--md-sys-color-on-surface);
-  border-radius: var(--md-sys-shape-corner-alice-small);
+  border-radius: var(--md-sys-shape-corner-none);
 }
 
 @media (hover: hover) {
@@ -59,7 +59,7 @@
     ):not(.is-style-outline)
     .wp-block-button__link:hover {
     background-color: transparent;
-    border-color: var(--md-sys-color-secondary);
+    border-color: var(--md-sys-color-outline);
     color: var(--md-sys-color-on-surface);
   }
 
@@ -149,6 +149,123 @@
 .alice-theme-inverse-surface .wp-block-button .wp-block-button__link:focus-visible {
   outline-color: var(--md-sys-color-inverse-on-surface);
   box-shadow: none;
+}
+
+/* WooCommerce primary actions in the page canvas follow the shared Button rules.
+   The mini-cart drawer is outside .site-main and keeps its own component styles. */
+.site-main .wc-block-components-button:not(.is-link),
+.site-main .woocommerce .button:not(.is-link) {
+  box-sizing: border-box;
+  min-height: var(--md-sys-control-height);
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-none);
+  padding-block: var(--md-sys-space-xs);
+  padding-inline: var(--md-sys-control-padding-button-inline);
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-transform: none;
+  transition:
+    background-color var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard),
+    border-color var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-fast)
+      var(--md-sys-motion-easing-standard);
+}
+
+.site-main .wc-block-components-button.is-secondary:not(.is-link) {
+  border-color: var(--md-sys-color-outline);
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface);
+}
+
+.site-main .woocommerce .button:not(.is-link, .alt, .woocommerce-form-login__submit) {
+  border-color: var(--md-sys-color-outline);
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface);
+}
+
+@media (hover: hover) {
+  .site-main .wc-block-components-button:not(.is-link, .is-secondary, :disabled, [aria-disabled="true"]):hover,
+  .site-main .woocommerce .button.alt:not(:disabled, .disabled, [aria-disabled="true"]):hover,
+  .site-main .woocommerce .woocommerce-form-login__submit:not(:disabled):hover {
+    border-color: var(--md-sys-color-outline);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .site-main .wc-block-components-button.is-secondary:not(.is-link, :disabled, [aria-disabled="true"]):hover {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .site-main .woocommerce .button:not(.is-link, .alt, .woocommerce-form-login__submit, :disabled, .disabled, [aria-disabled="true"]):hover {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+}
+
+.site-main .wc-block-components-button:not(.is-link, :disabled, [aria-disabled="true"]):active,
+.site-main .woocommerce .button:not(.is-link, :disabled, .disabled, [aria-disabled="true"]):active {
+  border-color: var(--md-sys-color-alice-brand-accent);
+  background-color: var(--md-sys-color-alice-brand-accent);
+  color: var(--md-sys-color-primary);
+  transform: translateY(1px);
+}
+
+.site-main .wc-block-components-button:focus-visible,
+.site-main .woocommerce .button:focus-visible,
+.site-main .woocommerce .password-input .show-password-input:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+}
+
+.site-main .wc-block-components-button:is(:disabled, [aria-disabled="true"]),
+.site-main .woocommerce .button:is(:disabled, .disabled, [aria-disabled="true"]) {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Password reveal is an icon action placed inside its field. */
+.site-main .woocommerce .password-input .show-password-input {
+  box-sizing: border-box;
+  width: var(--md-sys-layout-target-min);
+  min-width: var(--md-sys-layout-target-min);
+  height: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  border: 0;
+  border-radius: var(--md-sys-shape-corner-none);
+  padding: 0;
+  background-color: transparent;
+  color: var(--md-sys-color-on-surface);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .site-main .woocommerce .password-input .show-password-input:hover {
+    background-color: var(--md-sys-color-secondary-container);
+  }
+}
+
+.site-main .woocommerce .password-input .show-password-input:active {
+  background-color: var(--md-sys-color-alice-brand-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-main .wc-block-components-button:not(.is-link),
+  .site-main .woocommerce .button:not(.is-link) {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

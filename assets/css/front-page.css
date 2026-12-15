@@ -30,7 +30,7 @@
 
 .homepage-section__action {
   margin-block: 0;
-  color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-label-large-font);
   font-size: var(--md-sys-typescale-label-large-size);
   line-height: var(--md-sys-typescale-label-large-line-height);
@@ -43,13 +43,6 @@
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-color: var(--md-sys-color-outline);
-  text-underline-offset: 0.25em;
-}
-
-.homepage-section__action a:hover {
-  text-decoration-color: var(--md-sys-color-primary);
 }
 
 .homepage-section__action a:focus-visible,

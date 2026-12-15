@@ -16,6 +16,51 @@
   max-width: var(--md-sys-layout-measure-prose);
 }
 
+/* In-prose links use the inline variant: underline at rest and touch, with
+   the underline removed during pointer hover and press. */
+.site-main :where(p, li, blockquote, figcaption, td)
+  a:not(.wp-element-button):not(.wp-block-file__button):not(:has(img)) {
+  display: inline-block;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  max-width: 100%;
+  align-content: center;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Breadcrumb and Query Pagination links use the same inline link states. */
+.site-main .woocommerce-breadcrumb a,
+.site-main .wp-block-query-pagination a,
+.site-main :is(.woocommerce-info, .woocommerce-message, .woocommerce-error)
+  a:not(.wp-element-button) {
+  display: inline-block;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  align-content: center;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (hover: hover) {
+  .site-main :where(p, li, blockquote, figcaption, td)
+    a:not(.wp-element-button):not(.wp-block-file__button):not(:has(img)):is(:hover, :active),
+  .site-main :is(.woocommerce-breadcrumb, .wp-block-query-pagination) a:is(:hover, :active),
+  .site-main :is(.woocommerce-info, .woocommerce-message, .woocommerce-error)
+    a:not(.wp-element-button):is(:hover, :active) {
+    text-decoration: none;
+  }
+}
+
+.site-main :where(p, li, blockquote, figcaption, td)
+  a:not(.wp-element-button):not(.wp-block-file__button):not(:has(img)):focus-visible,
+.site-main :is(.woocommerce-breadcrumb, .wp-block-query-pagination) a:focus-visible,
+.site-main :is(.woocommerce-info, .woocommerce-message, .woocommerce-error)
+  a:not(.wp-element-button):focus-visible {
+  text-decoration: underline;
+}
+
 .site-main h1 {
   color: var(--md-sys-color-primary);
   font-family: var(--md-sys-typescale-headline-large-font);
