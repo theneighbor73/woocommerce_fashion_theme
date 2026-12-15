@@ -37,7 +37,7 @@
 	</section>
 	<!-- /wp:group -->
 	<!-- wp:paragraph {"className":"single-post-discovery__all"} -->
-	<p class="single-post-discovery__all"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All stories', 'alice-theme' ); ?></a></p>
+	<p class="single-post-discovery__all"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All stories', 'alice-theme' ); ?> →</a></p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

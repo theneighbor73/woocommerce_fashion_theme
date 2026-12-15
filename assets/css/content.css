@@ -527,7 +527,11 @@
 
 .single-post-discovery__all {
   margin-block: var(--md-sys-space-lg) 0;
-  font-size: var(--md-sys-typescale-body-medium-size);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
 .single-post-discovery__stories:not(:has(.wp-block-post)) + .single-post-discovery__all {
