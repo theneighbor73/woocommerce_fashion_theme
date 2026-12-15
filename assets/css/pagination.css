@@ -1,0 +1,54 @@
+/* Shared presentation for native product and blog pagination. */
+.catalog-pagination,
+.site-main--blog .wp-block-query-pagination {
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--md-sys-space-xs);
+}
+
+.catalog-pagination {
+	margin-block-start: var(--md-sys-space-lg);
+}
+
+.site-main--blog .wp-block-query-pagination {
+	margin-block-start: var(--md-sys-space-2xl);
+}
+
+.catalog-pagination .wp-block-query-pagination-numbers,
+.site-main--blog .wp-block-query-pagination-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--md-sys-space-xs);
+}
+
+.catalog-pagination :is(a, .page-numbers),
+.site-main--blog .wp-block-query-pagination :is(a, .page-numbers) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: var(--md-sys-layout-target-min);
+	min-height: var(--md-sys-layout-target-min);
+	padding: var(--md-sys-space-xs);
+	color: var(--md-sys-color-on-surface);
+	text-decoration: none;
+	text-underline-offset: 0.2em;
+}
+
+.catalog-pagination .current,
+.site-main--blog .wp-block-query-pagination .current {
+	font-weight: var(--md-sys-typescale-label-large-weight);
+	text-decoration: underline;
+}
+
+@media (hover: hover) {
+	.catalog-pagination a:hover,
+	.site-main--blog .wp-block-query-pagination a:hover {
+		text-decoration: underline;
+	}
+}
+
+.catalog-pagination a:active,
+.site-main--blog .wp-block-query-pagination a:active {
+	text-decoration: underline;
+}
