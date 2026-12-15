@@ -30,7 +30,7 @@
 
 .homepage-section__action {
   margin-block: 0;
-  color: var(--md-sys-color-on-surface);
+  color: var(--md-sys-color-primary);
   font-family: var(--md-sys-typescale-label-large-font);
   font-size: var(--md-sys-typescale-label-large-size);
   line-height: var(--md-sys-typescale-label-large-line-height);
@@ -43,6 +43,28 @@
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
   color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--md-sys-color-outline);
+  text-underline-offset: 0.25em;
+}
+
+/* These two action links were underlined and therefore use prose link states. */
+.homepage-featured-products .homepage-section__action a[href="/shop/"],
+.homepage-recent-posts .homepage-section__action a[href="/blog/"] {
+  color: var(--md-sys-color-on-surface);
+  text-decoration-color: currentColor;
+}
+
+@media (hover: hover) {
+  .homepage-featured-products .homepage-section__action a[href="/shop/"]:is(:hover, :active),
+  .homepage-recent-posts .homepage-section__action a[href="/blog/"]:is(:hover, :active) {
+    text-decoration: none;
+  }
+}
+
+.homepage-featured-products .homepage-section__action a[href="/shop/"]:focus-visible,
+.homepage-recent-posts .homepage-section__action a[href="/blog/"]:focus-visible {
+  text-decoration: underline;
 }
 
 .homepage-section__action a:focus-visible,

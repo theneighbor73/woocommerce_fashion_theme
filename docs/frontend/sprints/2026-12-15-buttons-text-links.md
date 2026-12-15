@@ -2,17 +2,17 @@
 
 ## Goal and boundary
 
-Bring theme-authored and WooCommerce buttons and text links across storefront pages into line with the existing Component Design System. This is a focused refinement using approved button and text-link variants; it does not introduce design rules.
+Bring storefront buttons into line with the existing Component Design System, and correct the two owner-selected homepage links. This focused refinement uses approved variants and does not introduce design rules.
 
-The owner explicitly excludes the header, footer, and mini-cart drawer. The rest of the storefront is in scope, including product detail, cart, catalog filters, checkout, search, editorial pages, and homepage actions.
+The owner explicitly excludes the header, footer, and mini-cart drawer. Button families throughout the storefront are in scope, including product detail, cart, catalog filters, checkout, search, and editorial pages. For text links, scope is limited to “Shop all products →” and “Read all stories →” on the homepage.
 
-Links with an underline at rest are prose links under the design system. Links outside prose use the standalone text-link treatment. “Shop all products →” and “Read all stories →” are standalone actions and should not be underlined at rest.
+The two homepage links already have an underline at rest, so they use the prose text-link states: underline at rest and on touch, no underline on pointer hover/press, with visible keyboard focus.
 
 ## Reproduction and intended result
 
 - Open the homepage on the dedicated preview and inspect “Shop all products →” and “Read all stories →”: they currently inherit a default underline. They are inside action paragraphs and currently underline at rest, so treat them as prose text links: keep the underline by default and on touch, remove it on pointer hover/press, and retain a visible keyboard focus outline.
 - Open a single product page and compare Add to cart and review submission controls with the documented light-surface primary/secondary hierarchy, sizes, focus, hover, and pressed states. Correct mismatched button appearance while retaining WooCommerce native behavior and states.
-- Audit all other in-scope button and text-link variants, including empty/populated and no-result states where present. Inline prose links keep their default underline; card/title/section actions outside prose use the standalone variant. Buttons retain their documented hierarchy and native disabled/busy behavior.
+- Audit in-scope button variants, including empty/populated and no-result states where present. Keep other links and text-link styles unchanged. Buttons retain their documented hierarchy and native disabled/busy behavior.
 
 ## Scope and nearby behavior to protect
 
@@ -32,17 +32,15 @@ Before CSS changes, compare every in-scope button family and text-link variant w
 
 ### Findings and changes
 
-- `assets/css/front-page.css`: the three homepage section actions (including “Shop all products →” and “Read all stories →”) now use the prose link states because their anchors are contained in action paragraphs and were underlined at rest. Rendered preview confirms 44px target height, on-surface color, and underline at rest; pointer hover removes it. Touch retains the default underline by media rule.
-- `assets/css/content.css`: prose links, WooCommerce breadcrumbs/notices, and WordPress query pagination links receive the 44px minimum target and consistent underline/focus states. This covers inline editorial text and checkout notice links.
-- `assets/css/catalog.css`: catalog pagination links now use the prose underline state and minimum target already applied by catalog component sizing.
+- `assets/css/front-page.css`: only “Shop all products →” inside `.homepage-featured-products` and “Read all stories →” inside `.homepage-recent-posts` use the corrected prose text-link states. “Shop all collections →” retains its previous styling. The two corrected links have a 44px target, on-surface color, underline at rest, underline on touch, no underline on pointer hover/press, and visible keyboard focus. Other text links retain their prior styling.
 - `assets/css/buttons.css`: WordPress block buttons use square corners and the documented outline color for secondary/outline variants. In-page WooCommerce buttons follow the shared 48px primary/secondary hierarchy, state colors, focus ring, and disabled treatment. Password reveal controls receive a 44px target. The mini-cart drawer is outside `.site-main` and remains excluded.
 - `assets/css/single-product.css`: Add to cart and review submission now match button typography, dimensions, variants, and interaction states. Product image zoom now has a 48px control target and matching hover/pressed states.
 - `assets/css/editorial-hero-image-gallery.css`: removed the narrow-landscape override that reduced hero CTA labels and weakened the shared button appearance.
 
 ### Rendered review
 
-Reviewed the dedicated preview at `http://localhost:8083/` on homepage, shop/catalog, product detail, product search, general search, blog archive, standard content page, 404, cart, checkout, and unauthenticated My Account. Verified the product detail at desktop and 390px mobile; no horizontal overflow at mobile width. Verified catalog filters/sort controls, search submit, account login/show-password, cart checkout CTA, PayPal checkout CTA, product Add to cart/review submission/gallery zoom, and homepage section actions. Hover state checks covered homepage text links, product buttons/zoom, account/cart/checkout primary actions. Product detail keyboard focus screenshot captured at `/tmp/alice-79-playwright/product-add-to-cart-focus.png`.
+Reviewed the dedicated preview at `http://localhost:8083/` on homepage, shop/catalog, product detail, product search, general search, blog archive, standard content page, 404, cart, checkout, and unauthenticated My Account. Verified the product detail at desktop and 390px mobile; no horizontal overflow at mobile width. Verified catalog filters/sort controls, search submit, account login/show-password, cart checkout CTA, PayPal checkout CTA, product Add to cart/review submission/gallery zoom, and homepage section actions. Hover state checks covered the two selected homepage links, product buttons/zoom, account/cart/checkout primary actions. Product detail keyboard focus screenshot captured at `/tmp/alice-79-playwright/product-add-to-cart-focus.png`.
 
-Cart empty and populated states were inspected. A product was added through the UI to verify the populated cart CTA; checkout was opened without submitting an order. The checkout route redirects to cart when the isolated preview has no populated cart session, so the coupon notice link could not be rechecked after its 44px rule was added. Single post, authenticated My Account, and order-received screens were not verified. Site Editor behavior remains unverified per project guidance. Header, footer, and mini-cart drawer were not changed.
+Cart empty and populated states were inspected. A product was added through the UI to verify the populated cart CTA; checkout was opened without submitting an order. The checkout route redirects to cart when the isolated preview has no populated cart session. No checkout link styles were changed in the final scope. Single post, authenticated My Account, and order-received screens were not verified. Site Editor behavior remains unverified per project guidance. Header, footer, and mini-cart drawer were not changed.
 
-`git diff --check` passes. No automated test suite was run.
+The initial broad text-link refinements to prose, breadcrumb, notice, and pagination links were reverted after owner direction. `git diff --check` passes. No automated test suite was run.

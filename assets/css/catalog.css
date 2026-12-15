@@ -356,21 +356,6 @@
 	color: var(--md-sys-color-on-surface);
 }
 
-.catalog-pagination a {
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
-}
-
-@media (hover: hover) {
-	.catalog-pagination a:is(:hover, :active) {
-		text-decoration: none;
-	}
-}
-
-.catalog-pagination a:focus-visible {
-	text-decoration: underline;
-}
-
 .catalog-pagination .current {
 	border-block-end: var(--md-sys-border-width-thin) solid currentColor;
 }
