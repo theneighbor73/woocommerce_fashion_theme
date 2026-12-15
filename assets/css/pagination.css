@@ -37,14 +37,12 @@
 
 .catalog-pagination .current,
 .site-main--blog .wp-block-query-pagination .current {
-	font-weight: var(--md-sys-typescale-label-large-weight);
 	text-decoration: underline;
 }
 
 .catalog-pagination :is(.wp-block-query-pagination-previous, .wp-block-query-pagination-next),
 .site-main--blog .wp-block-query-pagination :is(.wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
 	display: inline-block;
-	text-decoration: underline;
 }
 
 .catalog-pagination :is(.wp-block-query-pagination-previous-arrow, .wp-block-query-pagination-next-arrow),
