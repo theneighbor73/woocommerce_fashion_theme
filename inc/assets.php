@@ -134,6 +134,17 @@ function alice_theme_enqueue_assets() {
 		);
 	}
 
+	$is_account = function_exists( 'is_account_page' ) && is_account_page();
+
+	if ( $is_account ) {
+		wp_enqueue_style(
+			'alice-theme-account',
+			get_theme_file_uri( '/assets/css/account.css' ),
+			array( 'alice-theme-buttons' ),
+			alice_theme_get_asset_version( 'assets/css/account.css' )
+		);
+	}
+
 	if ( ( function_exists( 'is_product' ) && is_product() ) || $is_cart ) {
 		wp_enqueue_style(
 			'alice-theme-quantity-stepper',
