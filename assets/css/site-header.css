@@ -1241,6 +1241,7 @@
   box-sizing: border-box;
   flex: 1 1 0;
   min-width: 0;
+  height: var(--md-sys-control-height);
   min-height: var(--md-sys-control-height);
   justify-content: center;
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
@@ -1253,6 +1254,7 @@
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
   text-transform: none;
   text-align: center;
+  box-shadow: none;
   transition:
     background-color var(--md-sys-motion-duration-fast)
       var(--md-sys-motion-easing-standard),
@@ -1276,6 +1278,13 @@
   border-color: var(--md-sys-color-primary);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
+}
+
+.wc-block-mini-cart__drawer
+  .wc-block-mini-cart__footer-actions
+  > .wc-block-components-button.is-style-outline {
+  /* WooCommerce adds an inset shadow to outline buttons outside keyboard focus. */
+  box-shadow: none;
 }
 
 @media (hover: hover) {
