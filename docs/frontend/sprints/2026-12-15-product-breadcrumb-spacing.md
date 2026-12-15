@@ -36,6 +36,9 @@ At `http://localhost:8080/three-outfit-formulas-early-days/`:
 
 The 670px rendered trail visually matches the compact product treatment. Owner acceptance of the blog extension is pending. The Component Design System remains reserved by sprint #85; no shared design-system page is edited here. Authenticated Site Editor behavior remains unverified.
 
+## Closeout status
+Owner accepted both product and blog breadcrumb spacing on 2026-12-15. The remaining permanent guidance update must place the scoped 44px-width exception beside the breadcrumb rule in `docs/frontend/component-design-system.html`. Sprint #85 still holds a whole-file reservation for that document, so this closeout is waiting for that reservation to be released. Keep this record, issue #87, and PR #88 open until the guidance is filed and integration is verified.
+
 ## Nearby behavior to recheck
 - Product breadcrumb destinations and current location text.
 - Underline, hover, active, and keyboard-focus states.
