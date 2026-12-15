@@ -17,6 +17,10 @@
   text-underline-offset: 0.2em;
 }
 
+.alice-product-detail .woocommerce-breadcrumb a:not(:first-of-type) {
+  text-align: center;
+}
+
 @media (hover: hover) {
   .alice-product-detail .woocommerce-breadcrumb a:is(:hover, :active) {
     text-decoration: none;
