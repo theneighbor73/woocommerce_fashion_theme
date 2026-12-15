@@ -854,16 +854,22 @@
   color: var(--md-sys-color-on-surface);
 }
 
-.wc-block-mini-cart__drawer .wc-block-components-drawer__close {
+.wc-block-mini-cart__drawer
+  button.wc-block-components-button.wc-block-components-drawer__close {
   inset-block-start: 0;
   inset-inline-end: 0;
   inset-inline-start: auto;
+  box-sizing: border-box;
   width: 3rem;
   min-width: 3rem;
   height: 3rem;
   min-height: 3rem;
   margin: 0;
-  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--md-sys-shape-corner-full);
+  /* WooCommerce pins the native close padding with !important. */
+  padding: 0 !important;
+  opacity: 1;
   color: var(--md-sys-color-on-surface);
 }
 
@@ -873,15 +879,24 @@
 }
 
 .wc-block-mini-cart__drawer :is(a, button, input):focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--md-sys-color-focus);
+  outline-offset: 3px;
 }
 
 .wc-block-mini-cart__drawer
   .wc-block-components-button:not(.is-link):focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
+  outline: 3px solid var(--md-sys-color-focus);
+  outline-offset: 3px;
   box-shadow: none;
+}
+
+.wc-block-mini-cart__drawer
+  .wc-block-components-quantity-selector :is(
+    .wc-block-components-quantity-selector__button,
+    .wc-block-components-quantity-selector__input
+  ):focus-visible {
+  outline-width: var(--md-sys-border-width-thick);
+  outline-offset: 3px;
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__title {
@@ -1111,32 +1126,60 @@
   appearance: none;
 }
 
-.wc-block-mini-cart__drawer .wc-block-cart-item__remove-link {
+.wc-block-mini-cart__drawer
+  table.wc-block-cart-items
+  .wc-block-cart-items__row
+  .wc-block-cart-item__quantity
+  .wc-block-cart-item__remove-link {
+  box-sizing: border-box;
   display: grid;
-  width: var(--md-sys-layout-target-min);
-  min-width: var(--md-sys-layout-target-min);
-  height: var(--md-sys-layout-target-min);
-  min-height: var(--md-sys-layout-target-min);
+  width: var(--md-sys-control-height);
+  min-width: var(--md-sys-control-height);
+  height: var(--md-sys-control-height);
+  min-height: var(--md-sys-control-height);
   place-items: center;
   margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--md-sys-shape-corner-full);
   padding: 0;
   color: var(--md-sys-color-on-surface);
 }
 
-.wc-block-mini-cart__drawer .wc-block-cart-item__remove-link svg {
-  width: 1.25rem;
-  height: 1.25rem;
+.wc-block-mini-cart__drawer
+  table.wc-block-cart-items
+  .wc-block-cart-items__row
+  .wc-block-cart-item__quantity
+  .wc-block-cart-item__remove-link svg {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 @media (hover: hover) {
   .wc-block-mini-cart__drawer
-    :is(.wc-block-components-drawer__close, .wc-block-cart-item__remove-link):hover {
+    table.wc-block-cart-items
+    .wc-block-cart-items__row
+    .wc-block-cart-item__quantity
+    .wc-block-cart-item__remove-link:hover {
     background: var(--md-sys-color-secondary-container);
+  }
+
+  .wc-block-mini-cart__drawer
+    button.wc-block-components-button.wc-block-components-drawer__close:hover {
+    background: var(--md-sys-color-secondary-container) !important;
   }
 }
 
-.wc-block-mini-cart__drawer .wc-block-cart-item__remove-link:active {
+.wc-block-mini-cart__drawer
+  table.wc-block-cart-items
+  .wc-block-cart-items__row
+  .wc-block-cart-item__quantity
+  .wc-block-cart-item__remove-link:active {
   background: var(--md-sys-color-primary-container);
+}
+
+.wc-block-mini-cart__drawer
+  button.wc-block-components-button.wc-block-components-drawer__close:active {
+  background: var(--md-sys-color-primary-container) !important;
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer {
@@ -1189,6 +1232,7 @@
   line-height: var(--md-sys-typescale-label-large-line-height);
   font-weight: var(--md-sys-typescale-label-large-weight);
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-transform: none;
   text-align: center;
   transition:
     background-color var(--md-sys-motion-duration-fast)
@@ -1201,7 +1245,9 @@
       var(--md-sys-motion-easing-standard);
 }
 
-.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-cart {
+.wc-block-mini-cart__drawer
+  .wc-block-mini-cart__footer-actions
+  > .wc-block-components-button.wc-block-mini-cart__footer-cart {
   border-color: var(--md-sys-color-secondary);
   background: transparent;
   color: var(--md-sys-color-on-surface);
@@ -1214,19 +1260,24 @@
 }
 
 @media (hover: hover) {
-  .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-cart:hover {
+  .wc-block-mini-cart__drawer
+    .wc-block-mini-cart__footer-actions
+    > .wc-block-components-button.wc-block-mini-cart__footer-cart:hover {
     border-color: var(--md-sys-color-primary);
     background: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
   }
 
-  .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-checkout:hover {
+  .wc-block-mini-cart__drawer
+    .wc-block-mini-cart__footer-actions
+    > .wc-block-components-button.wc-block-mini-cart__footer-checkout:hover {
     border-color: var(--md-sys-color-secondary);
     background: transparent;
     color: var(--md-sys-color-on-surface);
   }
 
-  .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:hover {
+  .wc-block-mini-cart__drawer
+    .wc-block-components-button.wc-block-mini-cart__shopping-button:hover {
     border-color: var(--md-sys-color-secondary);
     background: transparent;
     color: var(--md-sys-color-on-surface);
@@ -1253,9 +1304,11 @@
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button {
+  box-sizing: border-box;
   min-height: var(--md-sys-control-height);
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
   border-radius: var(--md-sys-shape-corner-none);
+  padding: var(--md-sys-space-xs) var(--md-sys-control-padding-button-inline);
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
   font-family: var(--md-sys-typescale-label-large-font);
@@ -1263,6 +1316,7 @@
   line-height: var(--md-sys-typescale-label-large-line-height);
   font-weight: var(--md-sys-typescale-label-large-weight);
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  text-transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
