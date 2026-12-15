@@ -51,9 +51,9 @@ body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) >
   line-height: var(--md-sys-typescale-body-large-line-height);
 }
 
-.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text:focus-visible {
-  outline: 3px solid var(--md-sys-color-focus);
-  outline-offset: 3px;
+.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
 }
 
 .site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text[aria-invalid="true"] {
@@ -65,15 +65,20 @@ body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) >
   width: 100%;
 }
 
+.site-main .woocommerce .woocommerce-form-login.login .password-input .show-password-input {
+  right: 0;
+}
+
 .site-main .woocommerce .woocommerce-form-login.login .woocommerce-form-login__submit {
   margin: 0 var(--md-sys-space-md) 0 0;
 }
 
 .site-main .woocommerce .woocommerce-form-login.login .woocommerce-form-login__rememberme {
   display: inline-flex;
-  min-height: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-control-height);
   align-items: center;
   gap: var(--md-sys-space-xs);
+  margin: 0;
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-body-medium-font);
   font-size: var(--md-sys-typescale-body-medium-size);
