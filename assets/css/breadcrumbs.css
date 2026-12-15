@@ -1,8 +1,9 @@
 .blog-breadcrumbs {
 	overflow-wrap: anywhere;
 	margin-block: 0 var(--md-sys-space-md);
-	font-size: var(--md-sys-typescale-body-small-size);
-	line-height: var(--md-sys-typescale-body-small-line-height);
+	/* Keep blog breadcrumb type metrics in step with WooCommerce product breadcrumbs. */
+	font-size: 13px;
+	line-height: 24px;
 }
 
 .blog-breadcrumbs__list {
