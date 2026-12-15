@@ -9,16 +9,13 @@
 
 .alice-product-detail .woocommerce-breadcrumb a {
   display: inline-block;
+  min-width: 0;
   min-height: var(--md-sys-layout-target-min);
   align-content: center;
   color: var(--md-sys-color-on-surface);
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 0.2em;
-}
-
-.alice-product-detail .woocommerce-breadcrumb a:not(:first-of-type) {
-  text-align: center;
 }
 
 @media (hover: hover) {
