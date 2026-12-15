@@ -368,7 +368,6 @@
       }
       .breadcrumb-demo a {
         display: inline-flex;
-        min-width: 44px;
         min-height: 44px;
         align-items: center;
         color: var(--strong);
@@ -376,7 +375,7 @@
         text-underline-offset: 0.2em;
       }
       .breadcrumb-demo .separator {
-        margin-inline: 0.5rem;
+        margin-inline: 0.2em;
         color: var(--muted);
       }
       .breadcrumb-demo .current {
@@ -2559,6 +2558,10 @@
                 location as text, not a link. Match the product breadcrumb
                 type metrics: 13px text on a 24px line height. Align its start
                 edge with the page heading within the same content column.
+                Keep a 44px square target generally. Product-detail and blog
+                trails use natural link widths to stay close to their slash
+                separators, while retaining a 44px minimum height. This
+                narrow exception keeps those inline trails compact.
               </p>
               <nav class="breadcrumb-demo" aria-label="Breadcrumb example">
                 <ol>
