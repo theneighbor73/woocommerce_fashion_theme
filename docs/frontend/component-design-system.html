@@ -1656,6 +1656,201 @@
       .cart-row-total {
         margin: 0;
       }
+      .mini-cart-showcase {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 30rem));
+        align-items: start;
+        gap: 1rem;
+        margin-block-start: 1rem;
+      }
+      .mini-cart-drawer-example {
+        display: grid;
+        width: 100%;
+        max-width: 30rem;
+        height: 31rem;
+        min-width: 0;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        border-inline-start: 1px solid var(--line);
+        background: var(--canvas);
+      }
+      .mini-cart-drawer-head {
+        display: flex;
+        min-height: 4.5rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 1rem;
+      }
+      .mini-cart-drawer-head h4 {
+        margin: 0;
+        font: 400 1.5rem/1.15 var(--serif);
+      }
+      .mini-cart-drawer-head span {
+        min-width: 3rem;
+        text-align: end;
+      }
+      .mini-cart-scroll-region {
+        min-height: 0;
+        padding-inline: 1rem;
+        overflow: auto;
+      }
+      .mini-cart-item-example {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        align-items: center;
+        gap: 0;
+        padding-block: 0.5rem 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .mini-cart-item-example > img {
+        display: block;
+        width: 88px;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+      .mini-cart-item-copy {
+        display: grid;
+        min-width: 0;
+        align-content: start;
+        gap: 0.25rem;
+      }
+      .mini-cart-item-copy > a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .mini-cart-item-copy > a:hover {
+        text-decoration: underline;
+      }
+      .mini-cart-item-price {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .mini-cart-item-price del,
+      .mini-cart-item-description {
+        color: var(--muted);
+      }
+      .mini-cart-row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-block-start: 0.25rem;
+      }
+      .mini-cart-stepper-example {
+        display: inline-flex;
+        width: 8.375rem;
+        min-height: 48px;
+        flex: 0 0 8.375rem;
+        align-items: center;
+        justify-content: space-around;
+        border: 1px solid var(--muted);
+        white-space: nowrap;
+      }
+      .mini-cart-remove-example {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+      }
+      .mini-cart-remove-example img {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+      .mini-cart-drawer-footer {
+        padding: 1rem;
+        border-top: 1px solid #bdbdbd;
+        background: var(--paper);
+      }
+      .mini-cart-subtotal {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 500;
+      }
+      .mini-cart-footer-note {
+        margin-block: 0.25rem 1rem;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .mini-cart-action-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .mini-cart-action {
+        display: flex;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid;
+        padding: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .mini-cart-action.secondary {
+        border-color: var(--muted);
+        background: transparent;
+        color: var(--ink);
+      }
+      .mini-cart-action.primary {
+        border-color: var(--strong);
+        background: var(--strong);
+        color: var(--canvas);
+      }
+      .mini-cart-action.primary.is-hovered {
+        border-color: var(--muted);
+        background: transparent;
+        color: var(--ink);
+      }
+      .mini-cart-state-column {
+        display: grid;
+        width: min(100%, 30rem);
+        gap: 1rem;
+      }
+      .mini-cart-empty-example {
+        display: grid;
+        min-height: 12rem;
+        align-content: center;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        text-align: center;
+      }
+      .mini-cart-empty-example p {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 400;
+      }
+      .mini-cart-hover-example {
+        display: grid;
+        gap: 0.5rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+      }
+      .mini-cart-hover-example .eyebrow {
+        margin: 0;
+      }
+      .mini-cart-state-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
       .cart-row-actions {
         display: flex;
         align-items: center;
@@ -1898,6 +2093,22 @@
         }
         .cart-summary-example {
           padding: 0.75rem;
+        }
+      }
+      @media (max-width: 899px) {
+        .mini-cart-showcase {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 339px) {
+        .mini-cart-action-pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .mini-cart-item-example {
+          grid-template-columns: 96px minmax(0, 1fr);
+        }
+        .mini-cart-item-example > img {
+          width: 80px;
         }
       }
       @media (max-width: 374px) {
@@ -3273,6 +3484,77 @@
             around the supplied 24px icon. Keep native names, focus, disabled
             states, and Cart updates intact.
           </p>
+        </article>
+        <article class="card">
+          <h3>Mini-Cart drawer</h3>
+          <p>
+            <strong>Composition:</strong> follow the shared drawer width and
+            fixed-header/fixed-footer pattern in Filter and sort drawer. Keep
+            product content scrollable above the footer. Use a portrait 3:4
+            thumbnail (88px wide, or 80px below 340px) beside the linked product
+            name, price, quantity control, and remove action. Keep product names
+            on the standalone text-link treatment. In a paired footer action
+            group, make View my cart secondary and Go to checkout primary; both
+            use the same 48px height and equal width. The secondary uses a clear
+            1px #666 outline, matching the primary hover border.
+          </p>
+          <div class="mini-cart-showcase">
+            <div class="mini-cart-drawer-example" role="group" aria-label="Illustrated filled Mini-Cart drawer">
+              <div class="mini-cart-drawer-head">
+                <h4>Your cart <span>(items: 1)</span></h4>
+                <span aria-hidden="true">×</span>
+              </div>
+              <div class="mini-cart-scroll-region">
+                <div class="mini-cart-item-example">
+                  <img
+                    src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                    alt="Two models wearing neutral knitwear"
+                  />
+                  <div class="mini-cart-item-copy">
+                    <a href="#content-cards">Neutral knitwear</a>
+                    <div class="mini-cart-item-price"><del>20 $</del><span>10 $</span></div>
+                    <span class="mini-cart-item-description">Simple product.</span>
+                    <div class="mini-cart-row-actions" aria-label="Illustrated quantity and remove controls">
+                      <span class="mini-cart-stepper-example" aria-hidden="true">− &nbsp; 1 &nbsp; +</span>
+                      <span class="mini-cart-remove-example" aria-hidden="true">
+                        <img src="../../assets/svg/icons/light/remove-light.svg" alt="" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-cart-drawer-footer">
+                <p class="mini-cart-subtotal"><span>Subtotal</span><span>10 $</span></p>
+                <p class="mini-cart-footer-note">Shipping and discounts calculated at checkout.</p>
+                <div class="mini-cart-action-pair" aria-label="Illustrated footer actions">
+                  <span class="mini-cart-action secondary">View my cart</span>
+                  <span class="mini-cart-action primary">Go to checkout</span>
+                </div>
+              </div>
+            </div>
+            <div class="mini-cart-state-column">
+              <div class="mini-cart-empty-example" role="group" aria-label="Illustrated empty Mini-Cart state">
+                <p>Your cart is currently empty!</p>
+                <span class="mini-cart-action primary">Start shopping</span>
+              </div>
+              <div class="mini-cart-hover-example" role="group" aria-label="Simulated primary hover state">
+                <p class="eyebrow">Primary hover · simulated</p>
+                <div class="mini-cart-action-pair">
+                  <span class="mini-cart-action secondary">View my cart</span>
+                  <span class="mini-cart-action primary is-hovered">Go to checkout</span>
+                </div>
+                <p class="mini-cart-state-note">
+                  The outline, label, and transparent fill match the secondary
+                  default state; the border is 1px in both states.
+                </p>
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>Below 600px, the drawer fills the viewport; at wider sizes, cap it at 480px. Keep the heading and footer available while item content scrolls.</li>
+            <li>Use a 16px regular (400-weight) empty message and a single primary Start shopping action. Product names use the standalone link treatment defined above.</li>
+            <li>Keep both footer actions equal in size; the checkout action is the only primary. On pointer hover, each action takes the other variant's default visual appearance.</li>
+          </ul>
         </article>
         <div class="grid cart-presentation-panels">
           <article class="card">
