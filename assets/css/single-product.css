@@ -95,31 +95,6 @@
 .alice-product-detail__purchase .wc-block-add-to-cart-form :is(
   form.cart:not(.variations_form, .grouped_form),
   .woocommerce-variation-add-to-cart
-) > .quantity.wc-block-components-quantity-selector {
-  min-height: var(--md-sys-control-height);
-  margin: 0;
-  border-radius: var(--md-sys-shape-corner-none);
-}
-
-.alice-product-detail__purchase .wc-block-add-to-cart-form .quantity button {
-  min-width: var(--md-sys-layout-target-min);
-  min-height: var(--md-sys-layout-target-min);
-  color: var(--md-sys-color-primary);
-  font-size: var(--md-sys-typescale-body-medium-size);
-}
-
-.alice-product-detail__purchase .wc-block-add-to-cart-form form.cart .quantity input.qty.wc-block-components-quantity-selector__input {
-  box-sizing: border-box;
-  width: var(--md-sys-layout-target-min);
-  height: auto;
-  padding-block: 0;
-  font-family: inherit;
-  font-size: var(--md-sys-typescale-body-medium-size);
-}
-
-.alice-product-detail__purchase .wc-block-add-to-cart-form :is(
-  form.cart:not(.variations_form, .grouped_form),
-  .woocommerce-variation-add-to-cart
 ) > .single_add_to_cart_button {
   flex: 0 1 auto;
   width: auto;

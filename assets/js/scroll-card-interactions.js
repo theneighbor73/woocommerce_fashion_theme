@@ -4,7 +4,11 @@
  * @package Alice
  */
 
-const cardSelector = '.alice-scroll-card, .alice-scroll-card-list > *';
+const cardSelector = [
+	'.alice-scroll-card',
+	'.alice-scroll-card-list > *',
+	'.site-main--cart .wp-block-product-new .wc-block-grid__products > *',
+].join( ', ' );
 const scrollThreshold = 8;
 
 let activeTouch = null;

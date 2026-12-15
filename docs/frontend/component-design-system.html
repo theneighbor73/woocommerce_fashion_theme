@@ -1609,6 +1609,326 @@
           gap: 2rem;
         }
       }
+      .cart-row-labels {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--strong);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .cart-item-row-example {
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr) 7rem 14rem 6rem;
+        align-items: center;
+        gap: 1rem;
+        padding-block: 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-item-row-example > img {
+        display: block;
+        width: 80px;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+      .cart-row-copy {
+        display: grid;
+        min-width: 0;
+        gap: 0.25rem;
+      }
+      .cart-row-copy a {
+        min-width: 0;
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+        text-underline-offset: 0.2em;
+      }
+      .cart-row-copy span,
+      .cart-row-unit {
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .cart-row-unit,
+      .cart-row-total {
+        margin: 0;
+      }
+      .cart-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .cart-row-actions .quantity-example {
+        display: inline-flex;
+        width: 8.375rem;
+        min-height: 48px;
+        flex: 0 0 8.375rem;
+        align-items: center;
+        justify-content: space-around;
+        border: 1px solid var(--muted);
+        white-space: nowrap;
+      }
+      .cart-remove-example {
+        display: grid;
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid transparent;
+        background: var(--paper);
+      }
+      .cart-remove-example img {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+      .cart-row-total {
+        text-align: end;
+      }
+      .cart-summary-example {
+        display: grid;
+        gap: 0.75rem;
+        width: min(100%, 32rem);
+        margin-inline-start: auto;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .cart-summary-example h4 {
+        margin: 0;
+        color: var(--strong);
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .cart-summary-coupon,
+      .cart-summary-shipping,
+      .cart-summary-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 48px;
+        border-top: 1px solid var(--line);
+      }
+      .cart-summary-coupon {
+        text-align: start;
+        font-weight: 600;
+      }
+      .cart-coupon-expanded-example {
+        display: grid;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .cart-coupon-expanded-example label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .cart-coupon-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.5rem;
+      }
+      .cart-coupon-fields input {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        border: 1px solid var(--muted);
+        padding-inline: 0.5rem;
+        font: inherit;
+      }
+      .cart-coupon-apply-example {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        padding-inline: 0.75rem;
+        background: var(--strong);
+        color: white;
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .cart-summary-chevron {
+        width: 8px;
+        height: 8px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+      }
+      .cart-summary-shipping img {
+        width: 20px;
+        height: 20px;
+        margin-inline-end: 0.5rem;
+        vertical-align: middle;
+      }
+      .cart-summary-total {
+        font-size: 1.25rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-summary-button {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        background: var(--strong);
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .empty-cart-example {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .cart-empty-note {
+        margin-block-start: 0.75rem;
+      }
+      .cart-presentation-panels {
+        align-items: start;
+      }
+      .empty-cart-message-example {
+        display: grid;
+        justify-items: center;
+        gap: 0.75rem;
+        text-align: center;
+      }
+      .empty-cart-icon-example {
+        display: block;
+        width: 48px;
+        height: 48px;
+        background: var(--strong);
+        -webkit-mask: center / contain no-repeat url("../../assets/svg/icons/light/shopping-cart.svg");
+        mask: center / contain no-repeat url("../../assets/svg/icons/light/shopping-cart.svg");
+      }
+      .empty-cart-message-example p,
+      .empty-cart-example h4 {
+        margin: 0;
+      }
+      .empty-cart-example h4 {
+        color: var(--strong);
+        font: 400 1.25rem/1.3 var(--serif);
+      }
+      .empty-cart-product-example {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .empty-cart-product-example img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+      @media (max-width: 1359px) and (min-width: 900px) {
+        .cart-item-row-example {
+          grid-template-columns: 64px minmax(0, 1fr) 7rem 6rem;
+          grid-template-rows: auto auto;
+        }
+        .cart-item-row-example > img {
+          grid-column: 1;
+          grid-row: 1 / span 2;
+          width: 64px;
+        }
+        .cart-row-copy {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .cart-row-unit {
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
+        .cart-row-actions {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .cart-row-total {
+          grid-column: 4;
+          grid-row: 1 / span 2;
+        }
+      }
+      @media (max-width: 899px) {
+        .cart-item-row-example {
+          grid-template-columns: 64px minmax(0, 1fr) 6rem;
+          grid-template-rows: auto auto auto auto;
+          gap: 0.75rem;
+        }
+        .cart-item-row-example > img {
+          grid-column: 1;
+          grid-row: 1 / span 4;
+          width: 64px;
+        }
+        .cart-row-copy {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .cart-row-unit {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .cart-row-actions {
+          grid-column: 2;
+          grid-row: 3;
+        }
+        .cart-row-total {
+          grid-column: 3;
+          grid-row: 1 / span 3;
+        }
+      }
+      @media (max-width: 599px) {
+        .cart-row-labels,
+        .cart-item-row-example {
+          width: calc(100% + 2rem);
+          margin-inline: -1rem;
+        }
+        .cart-item-row-example {
+          grid-template-columns: 64px minmax(0, 1fr) 4rem;
+          gap: 0.5rem;
+        }
+        .cart-item-row-example > img {
+          width: 64px;
+        }
+        .cart-row-total {
+          grid-column: 3;
+        }
+        .cart-summary-example {
+          padding: 0.75rem;
+        }
+      }
+      @media (max-width: 374px) {
+        .cart-item-row-example {
+          grid-template-columns: minmax(0, 1fr) 5rem;
+          grid-template-rows: auto auto auto auto;
+          gap: 0.5rem;
+        }
+        .cart-item-row-example > img {
+          display: none;
+        }
+        .cart-row-copy,
+        .cart-row-unit,
+        .cart-row-actions {
+          grid-column: 1;
+        }
+        .cart-row-copy {
+          grid-row: 1;
+        }
+        .cart-row-unit {
+          grid-row: 2;
+        }
+        .cart-row-actions {
+          grid-row: 3;
+        }
+        .cart-row-total {
+          grid-column: 2;
+          grid-row: 1 / span 3;
+          overflow-wrap: anywhere;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1620,7 +1940,8 @@
           ><a href="#navigation">Navigation</a
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
-          ><a href="#galleries">Galleries</a><a href="#tabs">Tabs</a>
+          ><a href="#galleries">Galleries</a><a href="#quantity-stepper">Quantity</a
+          ><a href="#cart-presentation">Cart rows</a><a href="#tabs">Tabs</a>
           ><a href="#shell">Site shell</a>
         </nav>
       </div>
@@ -2876,6 +3197,151 @@
             <li>Pair the compact quantity stepper with a square primary action of the same height. Let the action size to its label and wrap the controls when needed.</li>
           </ul>
         </article>
+      </section>
+
+      <section class="wrap" id="quantity-stepper">
+        <div class="section-head">
+          <div><h2>Quantity stepper</h2></div>
+          <p class="muted">A compact, labeled control for choosing how many units to purchase. WooCommerce owns quantity limits and updates.</p>
+        </div>
+        <article class="card">
+          <h3>Shared product and Cart control</h3>
+          <p><strong>Anatomy:</strong> one outlined horizontal group contains a decrease button, centered quantity field, and increase button. Each icon button has a product-specific accessible name; the number field retains its visible or programmatic product label and native minimum, maximum, and step values.</p>
+          <p><strong>Hierarchy and appearance:</strong> use the 48px control height, 44px minimum hit area, 134px compact width, square corners, a 1px outline, surface fill, and centered body text. The +/- symbols are visual action cues, not the only accessible names. On product detail, align the group with the Add to cart button and allow wrapping. In Cart, keep it beside its line item without hiding the product identity or price.</p>
+          <p><strong>States:</strong> default uses the surface and outline roles. Pointer hover uses the neutral secondary-container surface, matching the Product Search search icon; pressed uses the gold primary-container surface. Pointer clicks do not leave a focus halo after release; the quantity change confirms the action. Keyboard focus keeps a 2px focus-colored outline with a 3px gap and must not be clipped. Disabled buttons keep native disabled semantics and use muted foreground; read-only fields retain their native state and the control remains hidden when WooCommerce marks it hidden. Hover and pressed feedback end on pointer exit/release, while focus remains until focus moves. Limit and busy states follow WooCommerce updates without added animation. Native validation feedback remains visible and textual.</p>
+          <p><strong>Behavior:</strong> retain WooCommerce's native number input, keyboard editing, min/max/step constraints, accessible names, and update flow. The product Add to Cart block's boundary buttons may remain enabled and do nothing at a limit; the Cart block disables the corresponding boundary button. WooCommerce may omit the control when quantity is not applicable. Do not add custom quantity state or commerce JavaScript.</p>
+          <p><strong>Classic Cart fallback:</strong> shortcode Cart markup supplies a number field without +/- buttons. Give that field the same height, width, border, and typography; do not add decorative fake buttons. When the Cart page uses the native Cart block, its real +/- controls receive the complete shared stepper treatment.</p>
+        </article>
+      </section>
+
+      <section class="wrap" id="cart-presentation">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Clear item relationships</p>
+            <h2>Cart components</h2>
+          </div>
+          <p class="muted">
+            Cart information stays connected to its product while prices,
+            quantity controls, removal, and totals remain easy to scan.
+          </p>
+        </div>
+        <article class="card">
+          <h3>Cart item row</h3>
+          <p>
+            <strong>Anatomy:</strong> the Product column begins with the
+            thumbnail, product name, and any selected options. Keep the product
+            name as a standalone text link and let long names wrap. Show unit
+            price as its own value, then group the quantity stepper with the
+            remove icon button. Align the line total at the opposite edge and
+            vertically center it against the full row. Use one quiet divider
+            between items.
+          </p>
+          <p>
+            <strong>Responsive layout:</strong> at expanded widths, keep product
+            identity, unit price, quantity/removal, and line total in distinct
+            columns. Between 900px and 1359px, move quantity/removal below the
+            product name while keeping unit price and total vertically centered.
+            Below 900px, stack product details, unit price, and quantity/removal
+            together, with line total at the row edge. At widths below 375px,
+            hide the thumbnail to protect the product name and total. Keep the
+            Product and Total headings aligned with their respective columns.
+          </p>
+          <div class="cart-row-labels">
+            <span>Product</span><span>Total</span>
+          </div>
+          <div class="cart-item-row-example" role="group" aria-label="Illustrated Cart item row">
+            <img
+              src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+              alt="Two models wearing neutral knitwear"
+            />
+            <div class="cart-row-copy">
+              <a href="#content-cards">Neutral knitwear</a>
+              <span>Size M · Sand</span>
+            </div>
+            <p class="cart-row-unit">14 $ each</p>
+            <div class="cart-row-actions" role="group" aria-label="Illustrated quantity and remove controls">
+              <span class="quantity-example" aria-hidden="true">− &nbsp; 3 &nbsp; +</span>
+              <span class="cart-remove-example" aria-hidden="true">
+                <img src="../../assets/svg/icons/light/remove-light.svg" alt="" />
+              </span>
+            </div>
+            <p class="cart-row-total">42 $</p>
+          </div>
+          <p class="muted">
+            The quantity control follows the shared Quantity stepper rules above.
+            The remove action follows Icon button states and uses a 48px target
+            around the supplied 24px icon. Keep native names, focus, disabled
+            states, and Cart updates intact.
+          </p>
+        </article>
+        <div class="grid cart-presentation-panels">
+          <article class="card">
+            <h3>Cart summary</h3>
+            <p>
+              <strong>Hierarchy:</strong> emphasize “Cart Totals” like the Product
+              and Total column headings. Keep the coupon disclosure full-width
+              with a trailing chevron and a minimum 48px target; it remains
+              collapsed by default and opens through WooCommerce's native
+              disclosure. Pair shipping information with its truck icon while
+              keeping the shipping label and status in text. Give the estimated
+              total the strongest type emphasis and make the checkout action
+              full-width. On wide layouts, let the summary fit its own content
+              instead of stretching to match a long item list.
+            </p>
+            <aside class="cart-summary-example" aria-label="Illustrated Cart Totals summary">
+              <h4>Cart Totals</h4>
+              <div class="cart-summary-coupon">
+                <span>Add coupons</span><span class="cart-summary-chevron" aria-hidden="true"></span>
+              </div>
+              <div class="cart-summary-shipping">
+                <span><img src="../../assets/svg/icons/light/truck.svg" alt="" />Free shipping</span>
+                <strong>FREE</strong>
+              </div>
+              <div class="cart-summary-total"><span>Estimated total</span><span>42 $</span></div>
+              <span class="cart-summary-button">Proceed to checkout</span>
+            </aside>
+            <p class="muted">Illustrated collapsed coupon state; the native panel opens on activation.</p>
+            <div class="cart-coupon-expanded-example" aria-label="Expanded coupon panel example, simulated">
+              <p class="eyebrow">Expanded coupon panel · simulated</p>
+              <label for="cart-coupon-example">Coupon code</label>
+              <div class="cart-coupon-fields">
+                <input id="cart-coupon-example" type="text" value="SAVE10" readonly />
+                <span class="cart-coupon-apply-example">Apply</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Empty Cart state</h3>
+            <p>
+              Use the supplied shopping-cart icon as a visual cue above the
+              explicit empty-cart message. Keep that message centered, then
+              align the recommendations heading and shared Product card grid
+              with the content margin. Recommendations retain the same card
+              anatomy, image treatment, typography, and states as other product
+              collections.
+            </p>
+            <div class="empty-cart-example" aria-label="Illustrated empty Cart state">
+              <div class="empty-cart-message-example">
+                <span class="empty-cart-icon-example" aria-hidden="true"></span>
+                <p>Your cart is currently empty!</p>
+              </div>
+              <h4>New in store</h4>
+              <div class="empty-cart-product-example" aria-label="Two shared Product cards">
+                <div>
+                  <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" />
+                  <p class="product-name"><a href="#content-cards">Neutral knitwear</a></p>
+                  <p class="product-price">14 $</p>
+                </div>
+                <div>
+                  <img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit" />
+                  <p class="product-name"><a href="#content-cards">Dark knit layer</a></p>
+                  <p class="product-price">18 $</p>
+                </div>
+              </div>
+            </div>
+            <p class="muted cart-empty-note">The icon supplements the message; it does not replace it. Product cards remain the shared component defined above.</p>
+          </article>
+        </div>
       </section>
 
       <section class="wrap" id="tabs">

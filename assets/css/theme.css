@@ -214,6 +214,10 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.site-header__cart-link {
+  display: none;
+}
+
 :focus-visible {
   outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
   outline-offset: 3px;
