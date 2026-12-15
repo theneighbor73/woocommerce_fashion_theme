@@ -21,6 +21,7 @@ Use the existing native WooCommerce success banner as Alice's toast surface. Anc
 - At both widths, the WooCommerce success message retains `role="alert"`; the View cart link has `display:none` and no rendered box.
 - The native mini-cart count updates to 1 after adding the product. A second add reloads the native notice and restarts the toast timer.
 - The notice is hidden after five seconds. With reduced motion enabled, it remains visible for the same interval and hides without the opacity fade.
+- Owner feedback: remove the redundant black focus outline from the non-interactive toast. A scoped `:focus-visible` override keeps WooCommerce's programmatic focus and `role="alert"` while restoring the default success-banner appearance. The focused alert was rechecked at 1000×650; computed outline is `none` and the screenshot shows no black ring.
 - Site Editor behavior remains unverified.
 
 ## Outcome
