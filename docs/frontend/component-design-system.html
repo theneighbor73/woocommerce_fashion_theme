@@ -161,6 +161,42 @@
         gap: 0.75rem;
         margin: 1rem 0;
       }
+      .feedback-toast-stage {
+        display: grid;
+        min-height: 9rem;
+        place-items: center;
+        margin-block: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+      }
+      .feedback-toast-example {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: min(100%, 38rem);
+        min-width: 0;
+        margin: 0;
+        border: 1px solid #4ab866;
+        border-radius: 4px;
+        padding: 1rem;
+        background: #f4fff7;
+        color: #2f2f2f;
+        font-size: 1rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .feedback-toast-example svg {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4ab866;
+        fill: #fff;
+      }
+      .feedback-toast-example span {
+        min-width: 0;
+      }
       .button {
         min-height: 44px;
         display: inline-flex;
@@ -2250,6 +2286,7 @@
           <a href="#pagination">Pagination</a><a href="#actions">Actions</a
           ><a href="#fields">Fields</a
           ><a href="#navigation">Navigation</a
+          ><a href="#feedback">Feedback</a
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
           ><a href="#galleries">Galleries</a><a href="#quantity-stepper">Quantity</a
@@ -2686,6 +2723,62 @@
             </p>
           </article>
         </div>
+      </section>
+      <section class="wrap" id="feedback">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Brief state confirmation</p>
+            <h2>Feedback</h2>
+          </div>
+          <p class="muted">
+            Keep status feedback clear, short, and outside the page flow when it
+            appears temporarily over the storefront.
+          </p>
+        </div>
+        <article class="card">
+          <h3>WooCommerce add-to-cart success toast</h3>
+          <div class="feedback-toast-stage">
+            <div
+              class="feedback-toast-example"
+              role="img"
+              aria-label="Static illustration of a native product-added success toast"
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                height="24"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M16.7 7.1l-6.3 8.5-3.3-2.5-.9 1.2 4.5 3.4L17.9 8z"></path>
+              </svg>
+              <span>“Oxford Shirt” has been added to your cart.</span>
+            </div>
+          </div>
+          <p class="muted">
+            Static specimen of WooCommerce's native success banner; its green
+            surface and check icon remain plugin-owned.
+          </p>
+          <p>
+            <strong>Anatomy and placement:</strong> pair the decorative 24px
+            success icon with the message text. For single-product add-to-cart
+            confirmation, omit the View cart action. Center the toast below the
+            sticky header, keep it within the safe area, cap it at 38rem, and
+            place it on the toast layer (z-index 400). Position it outside
+            document flow so it does not move product content or cover header
+            controls.
+          </p>
+          <p>
+            <strong>State and behavior:</strong> WooCommerce retains its native
+            <code>role="alert"</code> announcement and programmatic focus. The
+            non-interactive message keeps its default appearance without a
+            control focus ring; links and buttons elsewhere retain visible
+            keyboard focus. Show the success message for five seconds, then
+            fade it away. With reduced motion, hide it after the same interval
+            without the fade. Cart state and add-to-cart behavior remain native.
+          </p>
+        </article>
       </section>
       <section class="wrap" id="fields">
         <div class="section-head">

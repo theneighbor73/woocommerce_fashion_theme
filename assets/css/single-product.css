@@ -2,6 +2,89 @@
   padding-top: var(--md-sys-space-md);
 }
 
+/* Keep WooCommerce's native success notice out of product-page flow. */
+.single-product
+  .wp-block-woocommerce-store-notices:has(
+    .wc-block-components-notice-banner.is-success
+  ) {
+  position: fixed;
+  inset-block-start: calc(
+    var(--md-sys-layout-safe-area-top) + 5.5rem + var(--md-sys-space-xs)
+  );
+  inset-inline-start: 50%;
+  z-index: var(--md-sys-layer-toast);
+  width: min(
+    38rem,
+    calc(
+      100vw - 2 * var(--md-sys-layout-margin) -
+        var(--md-sys-layout-safe-area-left) -
+        var(--md-sys-layout-safe-area-right)
+    )
+  );
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: alice-product-success-notice-dismiss 5s both;
+}
+
+.single-product
+  .wp-block-woocommerce-store-notices
+  .wc-block-components-notice-banner.is-success
+  .wc-forward {
+  display: none;
+}
+
+/* Keep WooCommerce's programmatic live-region focus, without a control ring. */
+.single-product
+  .wp-block-woocommerce-store-notices
+  .wc-block-components-notice-banner.is-success:focus-visible {
+  outline: none;
+}
+
+@keyframes alice-product-success-notice-dismiss {
+  0%,
+  92% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 839px) {
+  .single-product
+    .wp-block-woocommerce-store-notices:has(
+      .wc-block-components-notice-banner.is-success
+    ) {
+    inset-block-start: calc(
+      var(--md-sys-layout-safe-area-top) + 4.75rem + var(--md-sys-space-xs)
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .single-product
+    .wp-block-woocommerce-store-notices:has(
+      .wc-block-components-notice-banner.is-success
+    ) {
+    animation-name: alice-product-success-notice-dismiss-reduced;
+  }
+}
+
+@keyframes alice-product-success-notice-dismiss-reduced {
+  0%,
+  99.9% {
+    visibility: visible;
+  }
+
+  100% {
+    visibility: hidden;
+  }
+}
+
 .alice-product-detail .woocommerce-breadcrumb {
   margin-block: 0 var(--md-sys-space-md);
   overflow-wrap: anywhere;
