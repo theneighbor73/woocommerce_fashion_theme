@@ -78,6 +78,15 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/content.css' )
 	);
 
+	if ( is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' ) ) {
+		wp_enqueue_style(
+			'alice-theme-blog-breadcrumbs',
+			get_theme_file_uri( '/assets/css/blog-breadcrumbs.css' ),
+			array( 'alice-theme-content' ),
+			alice_theme_get_asset_version( 'assets/css/blog-breadcrumbs.css' )
+		);
+	}
+
 	wp_enqueue_style(
 		'alice-theme-site-footer',
 		get_theme_file_uri( '/assets/css/site-footer.css' ),

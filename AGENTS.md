@@ -32,7 +32,7 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |     8 | Cart                               | Reviewed |
 |     9 | Checkout                           | Reviewed |
 |    10 | My Account                         | Deferred |
-|    11 | Blog and post archives             | Reviewed |
+|    11 | Blog and post archives             | Building |
 |    12 | Single post                        | Reviewed |
 |    13 | Standard content page              | Reviewed |
 |    14 | General search and 404             | Reviewed |
