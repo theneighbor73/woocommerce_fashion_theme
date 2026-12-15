@@ -362,6 +362,13 @@
 	margin-block-start: var(--md-sys-space-lg);
 }
 
+.catalog-pagination .wp-block-query-pagination-numbers {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--md-sys-space-xs);
+}
+
 .catalog-pagination :is(a, .page-numbers) {
 	display: inline-flex;
 	align-items: center;
@@ -370,10 +377,23 @@
 	min-height: var(--md-sys-layout-target-min);
 	padding: var(--md-sys-space-xs);
 	color: var(--md-sys-color-on-surface);
+	text-decoration: none;
+	text-underline-offset: 0.2em;
 }
 
 .catalog-pagination .current {
-	border-block-end: var(--md-sys-border-width-thin) solid currentColor;
+	font-weight: var(--md-sys-typescale-label-large-weight);
+	text-decoration: underline;
+}
+
+@media (hover: hover) {
+	.catalog-pagination a:hover {
+		text-decoration: underline;
+	}
+}
+
+.catalog-pagination a:active {
+	text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: reduce) {
