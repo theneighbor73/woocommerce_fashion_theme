@@ -6,10 +6,17 @@
 	line-height: 24px;
 }
 
+.site-main--blog > .blog-breadcrumbs {
+	width: 100%;
+	max-width: var(--md-sys-layout-media-section-max);
+	margin-inline: auto;
+}
+
 .blog-breadcrumbs__list {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: flex-start;
 	margin: 0;
 	padding: 0;
 	list-style: none;
