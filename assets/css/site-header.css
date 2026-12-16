@@ -1276,7 +1276,7 @@
 @media (hover: hover) {
   .wc-block-mini-cart__drawer
     .wc-block-mini-cart__footer-actions
-    > .wc-block-components-button.wc-block-mini-cart__footer-cart:hover {
+    > .wc-block-components-button.wc-block-mini-cart__footer-cart:hover:not(:active, :focus) {
     border-color: transparent;
     background: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
@@ -1285,14 +1285,14 @@
 
   .wc-block-mini-cart__drawer
     .wc-block-mini-cart__footer-actions
-    > .wc-block-components-button.wc-block-mini-cart__footer-checkout:hover {
+    > .wc-block-components-button.wc-block-mini-cart__footer-checkout:hover:not(:active, :focus) {
     border-color: var(--md-sys-color-secondary);
     background: transparent;
     color: var(--md-sys-color-on-surface);
   }
 
   .wc-block-mini-cart__drawer
-    .wc-block-components-button.wc-block-mini-cart__shopping-button:hover {
+    .wc-block-components-button.wc-block-mini-cart__shopping-button:hover:not(:active, :focus) {
     border-color: var(--md-sys-color-secondary);
     background: transparent;
     color: var(--md-sys-color-on-surface);

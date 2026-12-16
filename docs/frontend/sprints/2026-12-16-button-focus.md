@@ -19,3 +19,5 @@ Follow-up: reproduced the WordPress outline after a pointer click. The pressed t
 Owner refinement: light-surface action buttons use light gold without a contrasting border. Cart drawer actions and icons use light gold on focus and press. Dark-surface buttons retain brand gold.
 
 Owner refinement: filled buttons have no contrasting border in any state. Transparent buttons retain their outline.
+
+Follow-up: mini-cart hover rules could override focused footer buttons while the pointer remained over them. Hover now applies only outside active and focus states.
