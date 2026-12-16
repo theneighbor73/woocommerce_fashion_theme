@@ -125,12 +125,6 @@
   letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 
-.site-main--search .general-search__form .wp-block-search__input:focus-visible,
-.site-main--not-found .general-search__form .wp-block-search__input:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-}
-
 .site-main--search .general-search__form .wp-block-search__button,
 .site-main--not-found .general-search__form .wp-block-search__button {
   flex: 0 0 var(--md-sys-layout-target-min);

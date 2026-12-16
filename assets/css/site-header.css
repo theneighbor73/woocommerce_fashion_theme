@@ -409,7 +409,7 @@
 .site-header__account :focus-visible,
 .site-header__cart :focus-visible,
 .site-header__navigation :focus-visible,
-.site-header__search :focus-visible {
+.site-header__search button:focus-visible {
   outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
   outline-offset: 2px;
 }
@@ -878,7 +878,7 @@
   height: 1.5rem;
 }
 
-.wc-block-mini-cart__drawer :is(a, button, input):focus-visible {
+.wc-block-mini-cart__drawer :is(a, button):focus-visible {
   outline: 3px solid var(--md-sys-color-focus);
   outline-offset: 3px;
 }
@@ -891,10 +891,8 @@
 }
 
 .wc-block-mini-cart__drawer
-  .wc-block-components-quantity-selector :is(
-    .wc-block-components-quantity-selector__button,
-    .wc-block-components-quantity-selector__input
-  ):focus-visible {
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button:focus-visible {
   outline-width: var(--md-sys-border-width-thick);
   outline-offset: 3px;
 }

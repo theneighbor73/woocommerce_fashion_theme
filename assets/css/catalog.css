@@ -312,11 +312,6 @@
 	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
 }
 
-.catalog-search-no-results__form .wp-block-search__input:focus-visible {
-	outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-	outline-offset: 2px;
-}
-
 .catalog-search-no-results__form .wp-block-search__button {
 	flex: 0 0 var(--md-sys-layout-target-min);
 	width: var(--md-sys-layout-target-min);
@@ -546,9 +541,8 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
 .catalog-filters--drawer .catalog-sorting select.orderby:hover {
 	background: var(--md-sys-color-surface-container);
 }
-.catalog-filters--drawer .catalog-sorting select.orderby:focus-visible {
-	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
-	outline-offset: 2px;
+.catalog-filters--drawer .catalog-sorting select.orderby:focus {
+  border-color: var(--md-sys-color-focus);
 }
 
 /* Keep the archive utility visually continuous with Alice's returning header. */
