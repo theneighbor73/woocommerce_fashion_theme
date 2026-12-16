@@ -1376,14 +1376,6 @@
   }
 }
 
-/* Menu controls use the same feedback as the other header icon buttons. */
-.site-header__categories-toggle:is(:active, :focus),
-.site-header__navigation :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close):is(:active, :focus) {
-  background-color: var(--md-sys-color-primary-container);
-  outline: none;
-  box-shadow: none;
-}
-
 /* WooCommerce's outline button keeps its pointer focus fill. Keep the
    drawer's native links on the shared secondary and primary states. */
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
