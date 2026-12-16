@@ -185,7 +185,7 @@ function resizeHeroes() {
 
 		const stageHeight = Math.max( 1, window.innerHeight );
 		const isHomepageHero = Boolean( hero.closest( 'body.home .site-main--home' ) );
-		heroState.scrollInterval = stageHeight * ( isHomepageHero ? 0.3 : 1 );
+		heroState.scrollInterval = stageHeight * ( isHomepageHero ? 0.2 : 1 );
 		hero.style.setProperty( '--editorial-hero-image-gallery-stage-height', `${ stageHeight }px` );
 		hero.style.setProperty(
 			'--editorial-hero-image-gallery-scroll-height',
