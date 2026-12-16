@@ -2381,6 +2381,85 @@
           overflow-wrap: anywhere;
         }
       }
+      .account-navigation-example-card {
+        grid-column: 1 / -1;
+      }
+      .account-navigation-example {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr);
+        gap: 2rem;
+        margin-block: 1rem;
+      }
+      .account-navigation-example__destinations {
+        display: grid;
+        gap: 0.5rem;
+        align-content: start;
+      }
+      .account-navigation-example__destination {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-inline-start: 2px solid transparent;
+        color: var(--muted);
+      }
+      .account-navigation-example__destination.is-current {
+        border-inline-start-color: var(--strong);
+        color: var(--strong);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .account-navigation-example__action {
+        justify-self: start;
+        margin-block-start: 1rem;
+      }
+      .account-navigation-example__content {
+        padding-block-start: 0.75rem;
+      }
+      .account-navigation-example__addresses {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-block-start: 2rem;
+      }
+      .account-navigation-example__address {
+        padding-block-start: 1.5rem;
+        border-block-start: 1px solid var(--line);
+      }
+      .account-navigation-example__title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-block-end: 1.5rem;
+      }
+      .account-navigation-example__title strong {
+        font: 500 1.25rem/1.4 var(--sans);
+      }
+      .account-navigation-example__address p {
+        margin: 0;
+      }
+      @media (max-width: 700px) {
+        .account-navigation-example,
+        .account-navigation-example__addresses {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .account-navigation-example {
+          gap: 1.5rem;
+        }
+        .account-navigation-example__destinations {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+        .account-navigation-example__action {
+          margin-block-start: 0;
+        }
+        .account-navigation-example__content {
+          padding-block-start: 0;
+        }
+      }
     </style>
   </head>
   <body>
@@ -3154,6 +3233,41 @@
                 abruptly close an open submenu.
               </li>
             </ul>
+          </article>
+          <article class="card account-navigation-example-card">
+            <h3>Destinations and actions</h3>
+            <p class="muted">Simulated account navigation and content</p>
+            <div class="account-navigation-example">
+              <div class="account-navigation-example__destinations">
+                <span class="account-navigation-example__destination">Dashboard</span>
+                <span class="account-navigation-example__destination">Orders</span>
+                <span class="account-navigation-example__destination is-current">Addresses</span>
+                <span class="account-navigation-example__destination">Payment methods</span>
+                <span class="account-navigation-example__destination">Account details</span>
+                <span class="button secondary account-navigation-example__action">Log out</span>
+              </div>
+              <div class="account-navigation-example__content">
+                <p>The following addresses will be used on the checkout page by default.</p>
+                <div class="account-navigation-example__addresses">
+                  <div class="account-navigation-example__address">
+                    <div class="account-navigation-example__title"><strong>Billing address</strong><span class="button secondary">Edit</span></div>
+                    <p>Alex Morgan<br />36 Example Street<br />Ho Chi Minh 70000</p>
+                  </div>
+                  <div class="account-navigation-example__address">
+                    <div class="account-navigation-example__title"><strong>Shipping address</strong><span class="button secondary">Edit</span></div>
+                    <p>Alex Morgan<br />36 Example Street<br />Ho Chi Minh 70000</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p>
+              Keep destination labels aligned and expose the current page.
+              Separate commands such as Log out with a secondary button.
+              Align the first content line with the navigation labels on wide
+              layouts. Equal information columns share a top edge and use
+              plain type for headings. Place each Edit action beside its
+              heading and stack the columns when space is limited.
+            </p>
           </article>
           <article class="card">
             <h3>Compact drawer content</h3>
