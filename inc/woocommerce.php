@@ -10,6 +10,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Add a presentation switch for the native My Account forms.
+ *
+ * Native radio controls let visitors switch views with a keyboard, even when
+ * JavaScript is unavailable. WooCommerce continues to process both forms.
+ */
+function alice_theme_account_form_switch() {
+	if ( ! function_exists( 'is_account_page' ) || ! is_account_page() || is_user_logged_in() || 'yes' !== get_option( 'woocommerce_enable_myaccount_registration' ) ) {
+		return;
+	}
+
+	// Keep the signup view open when WooCommerce redisplays a failed submission.
+	$is_registration = isset( $_POST['register'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Display state only.
+	?>
+	<fieldset class="alice-account-switch">
+		<legend class="screen-reader-text"><?php esc_html_e( 'Account form', 'alice-theme' ); ?></legend>
+		<input type="radio" name="alice_account_view" id="alice-account-login" value="login" <?php checked( ! $is_registration ); ?>>
+		<label for="alice-account-login"><?php esc_html_e( 'Log in', 'alice-theme' ); ?></label>
+		<input type="radio" name="alice_account_view" id="alice-account-signup" value="signup" <?php checked( $is_registration ); ?>>
+		<label for="alice-account-signup"><?php esc_html_e( 'Sign up', 'alice-theme' ); ?></label>
+	</fieldset>
+	<?php
+}
+add_action( 'woocommerce_before_customer_login_form', 'alice_theme_account_form_switch' );
+
+/**
  * Use the uncropped, responsive product image source in the native Cart block.
  *
  * WooCommerce uses its square catalog thumbnail for Cart item images by

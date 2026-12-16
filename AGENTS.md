@@ -31,7 +31,7 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |     7 | Product search                   | Reviewed |
 |     8 | Cart                               | Reviewed |
 |     9 | Checkout                           | Reviewed |
-|    10 | My Account                         | Reviewed |
+|    10 | My Account                         | Owner review |
 |    11 | Blog and post archives             | Reviewed |
 |    12 | Single post                        | Reviewed |
 |    13 | Standard content page              | Reviewed |
