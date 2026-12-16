@@ -51,9 +51,9 @@ body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) >
   line-height: var(--md-sys-typescale-body-large-line-height);
 }
 
-.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text:is(:focus, :focus-visible) {
-  outline: none;
-  box-shadow: none;
+.site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text:focus:not([aria-invalid="true"]),
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register input.input-text:focus:not([aria-invalid="true"]) {
+  border-color: var(--md-sys-color-focus);
 }
 
 .site-main .woocommerce .woocommerce-form-login.login .form-row input.input-text[aria-invalid="true"] {

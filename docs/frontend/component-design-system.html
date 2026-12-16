@@ -519,6 +519,40 @@
         color: var(--ink);
         font: 400 1rem/1.4 var(--sans);
       }
+      .field:focus,
+      .field.focus-demo {
+        border-color: var(--strong);
+        outline: none;
+        box-shadow: none;
+      }
+      .search-demo {
+        border: 1px solid #666;
+      }
+      .search-demo:has(:focus) {
+        border-color: var(--strong);
+      }
+      @media (forced-colors: active) {
+        .search-demo:has(:focus) {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
+      .search-demo .field,
+      .search-demo .field:focus {
+        border: 0;
+        outline: none;
+        box-shadow: none;
+      }
+      .field.invalid:focus {
+        border-color: #b3261e;
+      }
+      @media (forced-colors: active) {
+        .field:focus,
+        .field.focus-demo {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
       .field::placeholder {
         color: #666;
         opacity: 1;
@@ -589,7 +623,7 @@
       .search-demo button {
         min-width: 48px;
         min-height: 48px;
-        border: 1px solid var(--strong);
+        border: 0;
         background: var(--paper);
         color: var(--strong);
       }
@@ -601,9 +635,11 @@
         outline: none;
         box-shadow: none;
       }
-      .search-demo button.is-pressed:focus-visible {
-        outline: 3px solid var(--strong);
-        outline-offset: 3px;
+      .search-demo button:focus,
+      .search-demo button.is-pressed {
+        background: var(--accent-soft);
+        outline: none;
+        box-shadow: none;
       }
       .search-states {
         display: grid;
@@ -2858,8 +2894,14 @@
             <ul>
               <li>Placeholder is an example or hint, never the only label.</li>
               <li>
-                Focus has a clear, unobscured ring; error pairs a visible cue
-                with explanatory text.
+                Text fields, search, text areas and select fields emphasize their
+                existing boundary on focus. Keep the caret and native behavior.
+                Change the existing border to the focus color without changing
+                its width or adding a shadow or outer outline. Search and
+                quantity inputs use their container border. The search button
+                uses its pressed appearance on focus. Keep error borders and
+                explanatory text visible. In forced colors, use an inset system
+                highlight outline.
               </li>
               <li>Disabled and invalid states use native semantics.</li>
             </ul>
@@ -3023,7 +3065,7 @@
               center of the 48px action, with 24px between them. The 44px-wide
               password visibility action fills the field height at its trailing
               edge. Center its icon; inset its hover fill one pixel to preserve
-              the field outline. Login text fields have no separate focus outline.
+              the field outline. Text fields use the shared focused boundary without an outer outline.
             </p>
             <p class="muted">Simulated account form with Sign up selected</p>
             <div class="tabs-example" aria-label="Simulated account form tabs">
