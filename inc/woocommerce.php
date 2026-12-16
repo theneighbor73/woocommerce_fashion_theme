@@ -270,6 +270,7 @@ function alice_theme_catalog_drawer_labels( $block_content, $block ) {
 		return $block_content;
 	}
 	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'alice-theme/catalog-drawer::actions.open', 'alice-theme/catalog-drawer::actions.escape', 'alice-theme/catalog-drawer::actions.close' ), $block_content );
+	$block_content = str_replace( 'class="wc-block-product-filters__overlay-wrapper"', 'class="wc-block-product-filters__overlay-wrapper" data-wp-on--click="alice-theme/catalog-drawer::actions.closeOnBackdrop"', $block_content );
 	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'alice-theme' ), $block_content );
 	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'alice-theme' ), $block_content );
 	return $block_content;
@@ -558,37 +559,6 @@ function alice_theme_catalog_attribute_filter_data( $block ) {
 	return $block;
 }
 add_filter( 'render_block_data', 'alice_theme_catalog_attribute_filter_data' );
-
-/**
- * Limit the native catalog and product-search query to in-stock products.
- *
- * @param WP_Query $query WordPress query.
- */
-function alice_theme_catalog_in_stock_query( $query ) {
-	if ( is_admin() || ! $query->is_main_query() || ! function_exists( 'wc_get_product' ) ) {
-		return;
-	}
-
-	$is_catalog = $query->is_post_type_archive( 'product' ) || $query->is_tax( array( 'product_cat', 'product_tag' ) );
-	$is_product_search = $query->is_search() && 'product' === $query->get( 'post_type' );
-
-	if ( ! $is_catalog && ! $is_product_search ) {
-		return;
-	}
-
-	$stock_query = array(
-		'key'     => '_stock_status',
-		'value'   => 'instock',
-		'compare' => '=',
-	);
-	$meta_query = $query->get( 'meta_query' );
-	$query->set( 'meta_query', empty( $meta_query ) ? array( $stock_query ) : array(
-		'relation' => 'AND',
-		$meta_query,
-		$stock_query,
-	) );
-}
-add_action( 'pre_get_posts', 'alice_theme_catalog_in_stock_query', 99 );
 
 /**
  * Show selected terms beside each catalog attribute label.

@@ -497,7 +497,37 @@
 	box-shadow: none;
 	border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
-.catalog-filters--drawer .wc-block-product-filters__apply { width: 100%; }
+.catalog-filters--drawer .wc-block-product-filters__apply {
+	box-sizing: border-box;
+	display: inline-flex;
+	width: 100%;
+	min-height: var(--md-sys-control-height);
+	align-items: center;
+	justify-content: center;
+	border: var(--md-sys-border-width-thin) solid transparent;
+	border-radius: var(--md-sys-shape-corner-none);
+	padding: var(--md-sys-space-xs) var(--md-sys-control-padding-button-inline);
+	background: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary);
+	font-family: var(--md-sys-typescale-label-large-font);
+	font-size: var(--md-sys-typescale-label-large-size);
+	font-weight: var(--md-sys-typescale-label-large-weight);
+	line-height: var(--md-sys-typescale-label-large-line-height);
+	letter-spacing: var(--md-sys-typescale-label-large-tracking);
+	text-transform: none;
+	cursor: pointer;
+}
+@media (hover: hover) {
+	.catalog-filters--drawer .wc-block-product-filters__apply:hover {
+		border-color: var(--md-sys-color-outline);
+		background: transparent;
+		color: var(--md-sys-color-on-surface);
+	}
+}
+.catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus-visible) {
+	background: var(--md-sys-color-alice-button-pressed);
+	color: var(--md-sys-color-primary);
+}
 html:has(.catalog-filters--drawer) { scrollbar-gutter: stable; }
 body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; }
 @media (prefers-reduced-motion: reduce) {
@@ -625,11 +655,11 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	pointer-events: none;
 }
 
-/* Filter drawer buttons keep pressed feedback for visible keyboard focus. */
-.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:active, :focus-visible) {
-  background: var(--md-sys-color-primary-container);
-  outline: none;
-  box-shadow: none;
+/* Opening and closing provide sufficient pointer feedback; keep keyboard focus visible. */
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):focus-visible {
+	outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+	outline-offset: 2px;
+	box-shadow: none;
 }
 
 .catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):focus:not(:focus-visible) {

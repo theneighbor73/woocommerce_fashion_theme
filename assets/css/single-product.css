@@ -205,6 +205,7 @@
   flex: 0 1 auto;
   width: auto;
   min-width: var(--md-sys-layout-target-min);
+  height: var(--md-sys-control-height);
   min-height: var(--md-sys-control-height);
   margin: 0;
   border: var(--md-sys-border-width-thin) solid transparent;
@@ -375,6 +376,37 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 .alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes td p {
   margin: 0;
   padding: 0;
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes td a {
+  color: var(--md-sys-color-on-surface);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes td a:is(:hover, :active) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (hover: none) {
+  .alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes td a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.alice-product-detail .alice-product-detail__information table.woocommerce-product-attributes td a:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 3px;
+}
+
+/* WooCommerce star glyphs use a fixed-width font; extra tracking clips the last glyph. */
+.alice-product-detail__information #reviews .star-rating,
+.alice-product-detail__information #reviews .star-rating::before,
+.alice-product-detail__information #reviews .star-rating span::before {
+  letter-spacing: 0;
 }
 
 .alice-product-detail__information .woocommerce-noreviews,
