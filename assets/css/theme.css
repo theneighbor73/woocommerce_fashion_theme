@@ -248,10 +248,28 @@ a {
   box-shadow: inset 0 0 0 1px var(--md-sys-color-focus);
 }
 
-/* Search and quantity inputs can have no border of their own. */
+/* Search uses the existing container border. Quantity inputs have no border. */
 :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
-  :is(input.wp-block-search__input, input.wc-block-components-quantity-selector__input):focus {
+  input.wc-block-components-quantity-selector__input:focus {
   box-shadow: inset 0 -2px var(--md-sys-color-focus);
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus, .wp-block-search__button:focus) {
+  border-color: var(--md-sys-color-focus);
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper input.wp-block-search__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper .wp-block-search__button:focus {
+  background-color: var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 @media (forced-colors: active) {
@@ -262,6 +280,18 @@ a {
       textarea, select:not(.select2-hidden-accessible)):focus {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+    .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus, .wp-block-search__button:focus) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+    .wp-block-search__inside-wrapper .wp-block-search__button:focus {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
   }
 }
 

@@ -408,8 +408,7 @@
 
 .site-header__account :focus-visible,
 .site-header__cart :focus-visible,
-.site-header__navigation :focus-visible,
-.site-header__search button:focus-visible {
+.site-header__navigation :focus-visible {
   outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
   outline-offset: 2px;
 }
