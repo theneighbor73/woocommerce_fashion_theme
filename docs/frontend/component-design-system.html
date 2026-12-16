@@ -217,7 +217,7 @@
       }
       .button.primary.is-pressed {
         border-color: transparent;
-        background: #dcc69b;
+        background: #f2e8d4;
         color: #111;
         transform: translateY(1px);
       }
@@ -258,7 +258,7 @@
       }
       .button.focus-demo {
         border-color: transparent;
-        background: #dcc69b;
+        background: #f2e8d4;
         color: #111;
         outline: none;
         box-shadow: none;
@@ -306,14 +306,14 @@
       }
       .light-button-board .button.is-pressed {
         border-color: transparent;
-        background: #dcc69b;
+        background: #f2e8d4;
         color: #111;
         transform: translateY(1px);
       }
 
       .light-button-board .button.focus-demo {
         border-color: transparent;
-        background: #dcc69b;
+        background: #f2e8d4;
         color: #111;
         outline: none;
         box-shadow: none;
@@ -2549,7 +2549,7 @@
               Keep one primary action per group and use the same hierarchy
               across light surface containers. On hover, each button takes the
               other variant's default appearance. Pressed and focused buttons
-              use light gold with a dark label and no contrasting border.
+              use soft gold with a dark label and no contrasting border.
             </p>
             <div class="light-button-board" aria-label="Buttons on a light surface">
               <h4>Default</h4>
@@ -2573,12 +2573,12 @@
               <li>
                 Primary: <code>primary</code> fill with <code>on-primary</code>
                 label. Hover takes the outlined secondary default appearance;
-                pressed and focused use light gold.
+                pressed and focused use soft gold.
               </li>
               <li>
                 Secondary: transparent fill, <code>outline</code> border, and
                 <code>on-surface</code> label. Hover takes the filled primary
-                default appearance; pressed and focused use light gold.
+                default appearance; pressed and focused use soft gold.
               </li>
               <li>
                 Focus uses the pressed appearance for both variants and
@@ -3876,7 +3876,7 @@
           <h3>Shared product and Cart control</h3>
           <p><strong>Anatomy:</strong> one outlined horizontal group contains a decrease button, centered quantity field, and increase button. Each icon button has a product-specific accessible name; the number field retains its visible or programmatic product label and native minimum, maximum, and step values.</p>
           <p><strong>Hierarchy and appearance:</strong> use the 48px control height, 44px minimum hit area, 134px compact width, square corners, a 1px outline, surface fill, and centered body text. The +/- symbols are visual action cues, not the only accessible names. On product detail, align the group with the Add to cart button and allow wrapping. In Cart, keep it beside its line item without hiding the product identity or price.</p>
-          <p><strong>States:</strong> default uses the surface and outline roles. Pointer hover uses the neutral secondary-container surface, matching the Product Search search icon; pressed and focused use light gold. Pointer clicks do not leave a focus halo after release; the quantity change confirms the action. Focus uses the same gold surface as pressed and remains until focus moves. Disabled buttons keep native disabled semantics and use muted foreground; read-only fields retain their native state and the control remains hidden when WooCommerce marks it hidden. Hover and pressed feedback end on pointer exit/release, while focus remains until focus moves. Limit and busy states follow WooCommerce updates without added animation. Native validation feedback remains visible and textual.</p>
+          <p><strong>States:</strong> default uses the surface and outline roles. Pointer hover uses the neutral secondary-container surface, matching the Product Search search icon; pressed and focused use soft gold. Pointer clicks do not leave a focus halo after release; the quantity change confirms the action. Focus uses the same gold surface as pressed and remains until focus moves. Disabled buttons keep native disabled semantics and use muted foreground; read-only fields retain their native state and the control remains hidden when WooCommerce marks it hidden. Hover and pressed feedback end on pointer exit/release, while focus remains until focus moves. Limit and busy states follow WooCommerce updates without added animation. Native validation feedback remains visible and textual.</p>
           <p><strong>Behavior:</strong> retain WooCommerce's native number input, keyboard editing, min/max/step constraints, accessible names, and update flow. The product Add to Cart block's boundary buttons may remain enabled and do nothing at a limit; the Cart block disables the corresponding boundary button. WooCommerce may omit the control when quantity is not applicable. Do not add custom quantity state or commerce JavaScript.</p>
           <p><strong>Classic Cart fallback:</strong> shortcode Cart markup supplies a number field without +/- buttons. Give that field the same height, width, border, and typography; do not add decorative fake buttons. When the Cart page uses the native Cart block, its real +/- controls receive the complete shared stepper treatment.</p>
         </article>
