@@ -1104,7 +1104,7 @@
   }
 }
 
-.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus) {
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
   background: var(--md-sys-color-alice-button-pressed);
   outline: none;
   box-shadow: none;
@@ -1397,4 +1397,9 @@
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
   > .wc-block-components-button.wc-block-mini-cart__footer-cart:not(.is-link):not(:disabled):not([aria-disabled="true"]):active {
   transition: none;
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:focus:not(:focus-visible, :active, :hover) {
+  background: transparent;
+  box-shadow: none;
 }

@@ -37,3 +37,9 @@ Playwright verified the purchase button's hover and keyboard focus, the Cart but
 Compared the read-only 8080 gallery with the sprint preview. The original main-image-to-thumbnail gap measured 8px; the new block had a 24px gap. The preview now measures 8px.
 
 Selection outlines now sit 4px outside each swatch on every side. The Cart footer action applies its pressed fill immediately on pointer down. Playwright checked the gallery gap, swatch outline values and held Cart press.
+
+## Quantity and fullscreen follow-up
+
+Selection outline offsets are now 2px. Quantity buttons previously used :focus for the gold pressed fill, which persisted after pointer clicks. Product and Mini-Cart steppers now use :focus-visible for keyboard focus and release the pressed fill after pointer release. The component guidance explicitly distinguishes pointer focus from keyboard focus.
+
+The fullscreen gallery dialog had a native 3px border. The preview removes the dialog border while retaining native gallery controls. Playwright verified pointer focus clears the gold fill in both steppers, keyboard focus retains it, and the open dialog has no border.
