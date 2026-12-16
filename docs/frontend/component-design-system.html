@@ -523,7 +523,7 @@
       .field.focus-demo {
         border-color: var(--strong);
         outline: none;
-        box-shadow: inset 0 0 0 1px var(--strong);
+        box-shadow: none;
       }
       .search-demo {
         border: 1px solid #666;
@@ -2896,12 +2896,12 @@
               <li>
                 Text fields, search, text areas and select fields emphasize their
                 existing boundary on focus. Keep the caret and native behavior.
-                Use a 1px inset focus-colored shadow with the focused border
-                to show a 2px boundary without an outer ring. Borderless quantity
-                inputs use an inset underline. Search uses its existing container
-                border on focus without an underline. The search button uses its
-                pressed appearance on focus. Keep error borders and explanatory
-                text visible. In forced colors, use an inset system highlight outline.
+                Change the existing border to the focus color without changing
+                its width or adding a shadow or outer outline. Search and
+                quantity inputs use their container border. The search button
+                uses its pressed appearance on focus. Keep error borders and
+                explanatory text visible. In forced colors, use an inset system
+                highlight outline.
               </li>
               <li>Disabled and invalid states use native semantics.</li>
             </ul>

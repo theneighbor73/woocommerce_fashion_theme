@@ -436,6 +436,12 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   font: inherit;
 }
 
+.alice-product-detail .alice-product-detail__information #review_form .comment-form :is(
+  input[type="text"], input[type="email"], textarea
+):focus {
+  border-color: var(--md-sys-color-focus);
+}
+
 .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link {
   border-color: var(--md-sys-color-primary);
   border-radius: var(--md-sys-shape-corner-none);

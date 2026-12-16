@@ -4,7 +4,7 @@ Issue [#98](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/98
 
 ## Scope
 
-Text entry and select fields should retain native behavior and visible focus without an outer outline. Update the shared component guidance first. Use an inset boundary for bordered fields and an inset underline for borderless search and quantity inputs. Keep native choice controls and buttons visibly focused. Preserve validation and system high-contrast support.
+Text entry and select fields should retain native behavior and visible focus without an outer outline. Update the shared component guidance first. Use the existing field or container border for focus without a shadow or underline. Keep native choice controls and buttons visibly focused. Preserve validation and system high-contrast support.
 
 ## Review
 
@@ -14,4 +14,4 @@ Chromium checks covered search, login and password keyboard navigation, catalog 
 
 ## Search review feedback
 
-Remove the dark underline from search. Focus the existing container border and use the pressed appearance for the search button on focus. Verify header and general search with keyboard navigation, compact width and forced colors.
+The owner requested the same border-only focus treatment for all fields. Search and quantity use their container borders. The search button retains its pressed appearance on focus.

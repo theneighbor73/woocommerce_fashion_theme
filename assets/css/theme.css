@@ -223,8 +223,7 @@ a {
   outline-offset: 3px;
 }
 
-/* Keep text entry focus inside the field, including when the browser matches
-   :focus-visible after a pointer click. Buttons and choice controls retain rings. */
+/* Focus changes the existing field border without adding a ring or shadow. */
 :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
   :is(
     input:not([type]),
@@ -245,13 +244,13 @@ a {
   ):focus {
   border-color: var(--md-sys-color-focus);
   outline: none;
-  box-shadow: inset 0 0 0 1px var(--md-sys-color-focus);
+  box-shadow: none;
 }
 
-/* Search uses the existing container border. Quantity inputs have no border. */
+/* Quantity and search inputs use their container border. */
 :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
-  input.wc-block-components-quantity-selector__input:focus {
-  box-shadow: inset 0 -2px var(--md-sys-color-focus);
+  .wc-block-components-quantity-selector:has(.wc-block-components-quantity-selector__input:focus) {
+  border-color: var(--md-sys-color-focus);
 }
 
 :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
