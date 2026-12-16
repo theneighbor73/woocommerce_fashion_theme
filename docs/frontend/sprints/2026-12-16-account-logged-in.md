@@ -23,3 +23,9 @@ Authenticated endpoint rendering, live form submissions, saved payment methods, 
 The owner requested short Edit buttons beside the relevant address headings. Use the shared secondary button appearance and retain native address destinations. The native Add action is shortened similarly for an unset address. A template-scoped translation filter limits the label change to the account address template.
 
 Playwright reviewed representative address markup at 1024px and 390px. Both buttons measured 48px high and the compact layout had no document overflow. Authenticated rendering remains unverified.
+
+## Follow-up feedback
+
+Apply the shared inline prose-link treatment to account content links, separate order action buttons, and align billing and shipping sections in equal columns. Address headings use the plain information type role. The address grid suppresses WooCommerce clearfix pseudo-elements so they do not occupy grid cells.
+
+Playwright checked representative native-class markup at 1280px and 390px. Address sections shared the same top edge and width, order actions had 16px spacing, and the compact order row remained within the viewport. Authenticated rendering remains unverified.

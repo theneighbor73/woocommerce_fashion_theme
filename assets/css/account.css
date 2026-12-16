@@ -366,15 +366,23 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   line-height: var(--md-sys-typescale-headline-small-line-height);
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content a:not(.button) {
+.site-main .woocommerce .woocommerce-MyAccount-content a:not(.button, .edit) {
   color: var(--md-sys-color-on-surface);
   text-decoration: underline;
+  text-decoration-thickness: var(--md-sys-border-width-thin);
   text-underline-offset: 0.2em;
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content a:not(.button):hover {
-  color: var(--md-sys-color-primary);
-  text-decoration-thickness: var(--md-sys-border-width-thick);
+@media (hover: hover) {
+  .site-main .woocommerce .woocommerce-MyAccount-content a:not(.button, .edit):hover {
+    text-decoration: none;
+  }
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content a:not(.button, .edit):focus-visible {
+  text-decoration: underline;
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 3px;
 }
 
 /* Keep the native order table and its actions readable within the account column. */
@@ -395,15 +403,23 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   vertical-align: middle;
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content .shop_table th {
+.site-main .woocommerce .woocommerce-MyAccount-content .shop_table thead th {
   color: var(--md-sys-color-on-surface-variant);
   font-family: var(--md-sys-typescale-label-large-font);
   font-weight: var(--md-sys-typescale-label-large-weight);
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content .shop_table td.order-actions .button {
+.site-main .woocommerce .woocommerce-MyAccount-content .shop_table th[scope="row"] {
+  font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .shop_table :is(.order-actions, .woocommerce-orders-table__cell-order-actions) .button {
   float: none;
-  margin: var(--md-sys-space-xs) var(--md-sys-space-xs) var(--md-sys-space-xs) 0;
+  margin: var(--md-sys-space-xs) var(--md-sys-space-sm) var(--md-sys-space-xs) 0;
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .shop_table :is(.order-actions, .woocommerce-orders-table__cell-order-actions) .button:last-child {
+  margin-inline-end: 0;
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Addresses {
@@ -411,6 +427,11 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--md-sys-space-md);
   margin-block-start: var(--md-sys-space-lg);
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Addresses::before,
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Addresses::after {
+  display: none;
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address {
@@ -431,7 +452,13 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title h2 {
+  float: none;
   margin: 0;
+  font-family: var(--md-sys-typescale-title-large-font);
+  font-size: var(--md-sys-typescale-title-large-size);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  line-height: var(--md-sys-typescale-title-large-line-height);
+  text-align: start;
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit {
@@ -532,7 +559,8 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive,
   .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive tbody,
   .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive tr,
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td,
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive th[scope="row"] {
     display: block;
   }
 
@@ -545,20 +573,20 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
     border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive :is(td, th[scope="row"]) {
     padding: var(--md-sys-space-xs) 0;
     border: 0;
     text-align: start;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td::before {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive :is(td, th[scope="row"])::before {
     content: attr(data-title) ": ";
     display: inline;
     float: none;
     font-weight: var(--md-sys-typescale-label-large-weight);
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td.order-actions::before {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive :is(.order-actions, .woocommerce-orders-table__cell-order-actions)::before {
     content: none;
   }
 
@@ -691,11 +719,11 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
 
 @container (max-width: 40rem) {
   /* WooCommerce sets right alignment with !important on responsive tables. */
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive :is(td, th[scope="row"]) {
     text-align: start !important;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td:not(.order-actions)::before {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive :is(td, th[scope="row"]):not(.order-actions, .woocommerce-orders-table__cell-order-actions)::before {
     display: inline-block;
     min-width: 6rem;
     padding-inline-end: var(--md-sys-space-xs);
@@ -798,7 +826,8 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title {
-  align-items: baseline;
+  align-items: center;
+  text-align: start;
   margin-block-end: var(--md-sys-space-md);
 }
 
