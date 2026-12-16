@@ -49,3 +49,7 @@ The fullscreen gallery dialog had a native 3px border. The preview removes the d
 Compared the 8080 product stepper with the preview. Both measure 134 × 48px. The preview now matches the 13px number and lighter icons while preserving the native quantity limits and keyboard feedback.
 
 The Mini-Cart image cell now provides a 3:4 crop container. Playwright verified equal container and image sizes for Smart Pants and Shirt – Green at 1440px, and checked the narrower 390px and 320px layouts.
+
+## Duplicate quantity border
+
+The owner's border feedback revealed that Add to Cart + Options wraps the stepper in another bordered block. The earlier review measured only the inner control and missed this extra border. Removed the wrapper border and verified that the visible stepper has the same single 1px #666 border as 8080. Future quantity comparisons must include the enclosing block.

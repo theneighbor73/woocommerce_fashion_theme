@@ -160,3 +160,11 @@
   background: transparent;
   box-shadow: none;
 }
+
+/* Add to Cart + Options wraps the shared stepper in its own bordered block. */
+.alice-product-detail__purchase .wp-block-woocommerce-add-to-cart-with-options-quantity-selector {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
