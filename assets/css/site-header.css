@@ -965,17 +965,21 @@
   .wc-block-cart-items__row
   a.wc-block-components-product-name {
   box-sizing: border-box;
-  display: inline-flex;
+  display: block;
   min-height: var(--md-sys-layout-target-min);
   align-items: flex-start;
   padding-block: var(--md-sys-space-xs);
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-title-medium-font);
-  font-size: var(--md-sys-typescale-title-medium-size);
-  line-height: var(--md-sys-typescale-title-medium-line-height);
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
   font-weight: var(--md-sys-typescale-title-medium-weight);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   text-decoration: none;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 @media (hover: hover) {
@@ -1425,4 +1429,25 @@
 .wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:focus:not(:focus-visible, :active, :hover) {
   background: transparent;
   box-shadow: none;
+}
+
+/* Keep each item summary compact while retaining its complete accessible text. */
+.wc-block-mini-cart__drawer .wc-block-cart-item__product,
+.wc-block-mini-cart__drawer .wc-block-cart-item__wrap {
+  min-width: 0;
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-product-metadata {
+  display: block;
+  max-width: 100%;
+  height: var(--md-sys-typescale-body-small-line-height);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wc-block-mini-cart__drawer .wc-block-components-product-metadata :is(div, p, ul, li):not([hidden]) {
+  display: inline;
+  margin: 0;
+  white-space: nowrap;
 }

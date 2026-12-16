@@ -57,3 +57,7 @@ The owner's border feedback revealed that Add to Cart + Options wraps the steppe
 ## Definite Mini-Cart image dimensions
 
 Replaced the image cell's preferred aspect ratio with a definite height and positioned its image inside that crop. Intrinsic media dimensions can no longer expand the container. Smart Pants and Shirt – Green have different source proportions; both measured 104 × 138.656px at desktop and 390px, and 80 × 106.656px at 320px. Their rendered images matched their containers.
+
+## Compact Mini-Cart text
+
+The owner identified wrapping product metadata as the cause of inconsistent item heights. Product names now use 14px type and truncate to one line with an ellipsis. Supporting descriptions and variation metadata also occupy one line with ellipsis overflow. Full text remains in the markup. Checked the real variation summary at 1440px, 390px and 320px, plus a temporary long product name in the browser.
