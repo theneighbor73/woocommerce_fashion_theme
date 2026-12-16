@@ -215,6 +215,11 @@
 	justify-self: stretch;
 	}
 
+	/* Fill the two-row card so its image ends with the lower regular cards. */
+	.catalog-products .wc-block-product-template > :nth-child(9n) > .wc-block-components-product-image {
+		flex: 1 0 auto;
+	}
+
 	.catalog-products .wc-block-product-template > :nth-child(18n) {
 		grid-column: 3 / span 2;
 		grid-row: 6 / span 2;
@@ -238,6 +243,14 @@
 	.catalog-products .wc-block-product-template > :nth-child(22) {
 		grid-column: 2;
 		grid-row: 7;
+	}
+}
+
+/* Reserve two title lines where four-column cards are narrow enough to wrap.
+   This keeps the feature and regular card captions the same height. */
+@media (min-width: 840px) and (max-width: 999px) {
+	.catalog-products .wc-block-product-template > * > .wp-block-post-title {
+		min-height: calc(2 * var(--md-sys-typescale-title-medium-line-height) + 2 * var(--md-sys-space-xs));
 	}
 }
 
