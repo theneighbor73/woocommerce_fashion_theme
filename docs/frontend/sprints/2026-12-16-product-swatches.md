@@ -53,3 +53,7 @@ The Mini-Cart image cell now provides a 3:4 crop container. Playwright verified 
 ## Duplicate quantity border
 
 The owner's border feedback revealed that Add to Cart + Options wraps the stepper in another bordered block. The earlier review measured only the inner control and missed this extra border. Removed the wrapper border and verified that the visible stepper has the same single 1px #666 border as 8080. Future quantity comparisons must include the enclosing block.
+
+## Definite Mini-Cart image dimensions
+
+Replaced the image cell's preferred aspect ratio with a definite height and positioned its image inside that crop. Intrinsic media dimensions can no longer expand the container. Smart Pants and Shirt – Green have different source proportions; both measured 104 × 138.656px at desktop and 390px, and 80 × 106.656px at 320px. Their rendered images matched their containers.

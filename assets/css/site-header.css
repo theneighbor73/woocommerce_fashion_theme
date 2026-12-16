@@ -915,21 +915,28 @@
   border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
 
-.wc-block-mini-cart__drawer .wc-block-cart-item__image {
+/* A definite height prevents intrinsic image sizes from expanding the crop. */
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-item__image {
   box-sizing: border-box;
+  position: relative;
   display: block;
   align-self: start;
   width: 6.5rem;
+  height: calc(6.5rem * 4 / 3);
   max-width: 100%;
-  aspect-ratio: 3 / 4;
+  padding: 0;
   overflow: hidden;
 }
 
-.wc-block-mini-cart__drawer .wc-block-cart-item__image a:not([hidden]),
-.wc-block-mini-cart__drawer .wc-block-cart-item__image img:not([hidden]) {
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-item__image a:not([hidden]),
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-item__image img:not([hidden]) {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
+  margin: 0;
 }
 
 .wc-block-mini-cart__drawer .wc-block-cart-item__image img:not([hidden]) {
@@ -947,8 +954,9 @@
     margin-inline-start: -5px;
   }
 
-  .wc-block-mini-cart__drawer .wc-block-cart-item__image {
+  .wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-item__image {
     width: 5rem;
+    height: calc(5rem * 4 / 3);
   }
 }
 
