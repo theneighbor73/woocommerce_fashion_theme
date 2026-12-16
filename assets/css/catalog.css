@@ -613,7 +613,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 }
 
 /* Filter drawer buttons keep their pressed feedback while keyboard focused. */
-.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:active, :focus-visible) {
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:active, :focus) {
   background: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;

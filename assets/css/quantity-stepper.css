@@ -101,7 +101,7 @@
 
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
-  .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
+  .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus) {
   background: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;

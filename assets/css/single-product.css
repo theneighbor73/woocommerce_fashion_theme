@@ -238,7 +238,7 @@
   }
 }
 
-body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:not(.disabled, :disabled):is(:active, :focus-visible) {
+body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:not(.disabled, :disabled):is(:active, :focus) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -462,7 +462,7 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   }
 }
 
-.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus-visible) {
+.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -472,7 +472,7 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus-visible) {
+  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus) {
     transform: none;
   }
 }
@@ -614,7 +614,7 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   }
 }
 
-.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:is(:active, :focus-visible) {
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:is(:active, :focus) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   background-image: url('../svg/icons/light/plus-light.svg');

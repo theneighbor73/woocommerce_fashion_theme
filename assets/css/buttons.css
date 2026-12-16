@@ -73,12 +73,12 @@
 }
 
 /* Pressed buttons use Alice gold on either surface. */
-.wp-block-button.is-style-alice-primary .wp-block-button__link:is(:active, :focus-visible),
-.wp-block-button.is-style-fill .wp-block-button__link:is(:active, :focus-visible),
+.wp-block-button.is-style-alice-primary .wp-block-button__link:is(:active, :focus),
+.wp-block-button.is-style-fill .wp-block-button__link:is(:active, :focus),
 .wp-block-button:not(.is-style-alice-primary):not(
     .is-style-alice-secondary
   ):not(.is-style-outline)
-  .wp-block-button__link:is(:active, :focus-visible) {
+  .wp-block-button__link:is(:active, :focus) {
   background-color: var(--md-sys-color-alice-brand-accent);
   border-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -87,9 +87,9 @@
   box-shadow: none;
 }
 
-.wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus-visible),
-.wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus-visible),
-.wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus-visible) {
+.wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus),
+.wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus),
+.wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus) {
   background-color: var(--md-sys-color-alice-brand-accent);
   border-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -134,10 +134,10 @@
   }
 }
 
-.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:is(:active, :focus-visible),
-.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus-visible),
-.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus-visible),
-.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus-visible) {
+.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:is(:active, :focus),
+.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus),
+.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus),
+.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -209,8 +209,8 @@
   }
 }
 
-.site-main .wc-block-components-button:not(.is-link, :disabled, [aria-disabled="true"]):is(:active, :focus-visible),
-.site-main .woocommerce .button:not(.is-link, :disabled, .disabled, [aria-disabled="true"]):is(:active, :focus-visible) {
+.site-main .wc-block-components-button:not(.is-link, :disabled, [aria-disabled="true"]):is(:active, :focus),
+.site-main .woocommerce .button:not(.is-link, :disabled, .disabled, [aria-disabled="true"]):is(:active, :focus) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -246,7 +246,7 @@
   }
 }
 
-.site-main .woocommerce .password-input .show-password-input:is(:active, :focus-visible) {
+.site-main .woocommerce .password-input .show-password-input:is(:active, :focus) {
   background-color: var(--md-sys-color-alice-brand-accent);
   outline: none;
   box-shadow: none;
@@ -266,7 +266,7 @@
 }
 
 /* Registration uses a more specific native form style. */
-.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:is(:active, :focus-visible):not(:disabled) {
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:is(:active, :focus):not(:disabled) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);

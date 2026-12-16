@@ -4,7 +4,7 @@
 
 ## Scope
 
-Use each button's pressed appearance for keyboard focus, including primary, secondary, outline, inverse and icon controls. Keep links, fields, tabs and native disabled behavior distinct. Preserve a system focus outline in forced-colors mode.
+Use each button's pressed appearance for pointer and keyboard focus, including primary, secondary, outline, inverse and icon controls. Keep links, fields, tabs and native disabled behavior distinct. Preserve a system focus outline in forced-colors mode.
 
 ## Review
 
@@ -13,3 +13,5 @@ Use each button's pressed appearance for keyboard focus, including primary, seco
 Branch `codex/101-button-focus`, based on `b994e0d`. At 390px and 1024px, Playwright checked keyboard focus on visible homepage actions, header icons, catalog filter, product actions and quantity controls, and the login submit button. Focus uses the pressed fill without an outer outline or shadow. The preview remains running. Checkout and populated cart drawer require cart data and remain unverified. Site Editor and forced-colors rendering remain unverified.
 
 Owner review is pending.
+
+Follow-up: reproduced the WordPress outline after a pointer click. The pressed treatment now applies to all focus, including pointer focus.

@@ -394,9 +394,9 @@
   }
 }
 
-.site-header__search .wp-block-search__button:is(:active, :focus-visible),
-.site-header__account .wc-block-customer-account__link:is(:active, :focus-visible),
-.site-header__cart .wc-block-mini-cart__button:is(:active, :focus-visible) {
+.site-header__search .wp-block-search__button:is(:active, :focus),
+.site-header__account .wc-block-customer-account__link:is(:active, :focus),
+.site-header__cart .wc-block-mini-cart__button:is(:active, :focus) {
   background-color: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;
@@ -1097,7 +1097,7 @@
   }
 }
 
-.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
+.wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus) {
   background: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;
@@ -1179,7 +1179,7 @@
 }
 
 .wc-block-mini-cart__drawer
-  button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus-visible) {
+  button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus) {
   background: var(--md-sys-color-primary-container) !important;
   outline: none;
   box-shadow: none;
@@ -1299,8 +1299,8 @@
 
 .wc-block-mini-cart__drawer
   .wc-block-mini-cart__footer-actions
-  > .wc-block-components-button:is(:active, :focus-visible),
-.wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus-visible) {
+  > .wc-block-components-button:is(:active, :focus),
+.wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
@@ -1360,8 +1360,8 @@
 }
 
 /* Menu controls use the same feedback as the other header icon buttons. */
-.site-header__categories-toggle:is(:active, :focus-visible),
-.site-header__navigation :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close):is(:active, :focus-visible) {
+.site-header__categories-toggle:is(:active, :focus),
+.site-header__navigation :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close):is(:active, :focus) {
   background-color: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;
