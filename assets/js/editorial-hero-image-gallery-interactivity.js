@@ -148,12 +148,12 @@ function updateActiveSlides() {
 		}
 
 		const heroTop = hero.getBoundingClientRect().top + window.scrollY;
-		const stageHeight = Math.max( 1, heroState.stage.offsetHeight );
+		const scrollInterval = heroState.scrollInterval;
 		const scrolledThroughHero = Math.max( 0, window.scrollY - heroTop );
-		// Keep each image active through 95% of its viewport interval.
+		// Keep each image active through 95% of its scroll interval.
 		const nextSlide = Math.min(
 			heroState.slides.length - 1,
-			Math.floor( scrolledThroughHero / stageHeight + 0.05 )
+			Math.floor( scrolledThroughHero / scrollInterval + 0.05 )
 		);
 
 		if ( heroState.activeSlide !== nextSlide ) {
@@ -183,11 +183,13 @@ function resizeHeroes() {
 			return;
 		}
 
-		const stageHeight = window.innerHeight;
+		const stageHeight = Math.max( 1, window.innerHeight );
+		const isHomepageHero = Boolean( hero.closest( 'body.home .site-main--home' ) );
+		heroState.scrollInterval = stageHeight * ( isHomepageHero ? 0.3 : 1 );
 		hero.style.setProperty( '--editorial-hero-image-gallery-stage-height', `${ stageHeight }px` );
 		hero.style.setProperty(
 			'--editorial-hero-image-gallery-scroll-height',
-			`${ ( heroState.slides.length + 1 ) * stageHeight }px`
+			`${ stageHeight + heroState.slides.length * heroState.scrollInterval }px`
 		);
 	} );
 
