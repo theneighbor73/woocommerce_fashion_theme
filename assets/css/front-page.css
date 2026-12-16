@@ -507,8 +507,8 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
 
 @media (min-width: 740px) and (max-width: 1439px) and (min-height: 360px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference) {
   body.home.is-immersive-enhanced .site-main--home > :is(.homepage-collection-features, .homepage-brand-editorial) {
-    /* The extra 45svh is the scroll runway around the sticky image stage. */
-    height: calc(145svh - 2 * var(--md-sys-layout-margin));
+    /* The extra 20svh is the scroll runway around the sticky image stage. */
+    height: calc(120svh - 2 * var(--md-sys-layout-margin));
     min-height: 0;
   }
 
