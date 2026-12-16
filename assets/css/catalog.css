@@ -456,6 +456,8 @@
 	min-height: var(--md-sys-layout-target-min);
 	min-width: var(--md-sys-layout-target-min);
 	justify-content: center;
+	/* Center the 24px icon on the content's right edge without shrinking its target. */
+	margin-inline-end: -10px;
 	cursor: pointer;
 }
 .catalog-filters--drawer .wc-block-product-filters__overlay-content {
@@ -502,6 +504,7 @@
 	box-sizing: border-box;
 	display: inline-flex;
 	width: 100%;
+	height: var(--md-sys-control-height);
 	min-height: var(--md-sys-control-height);
 	align-items: center;
 	justify-content: center;
@@ -517,17 +520,30 @@
 	letter-spacing: var(--md-sys-typescale-label-large-tracking);
 	text-transform: none;
 	cursor: pointer;
+	transform: none;
+	box-shadow: none;
+	transition:
+		background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
+		color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
+		transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
 }
 @media (hover: hover) {
-	.catalog-filters--drawer .wc-block-product-filters__apply:hover {
+	.catalog-filters--drawer .wc-block-product-filters__apply:hover:not(:active, :focus-visible) {
 		border-color: var(--md-sys-color-outline);
 		background: transparent;
 		color: var(--md-sys-color-on-surface);
 	}
 }
-.catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus) {
+.catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus-visible) {
+	border-color: transparent;
 	background: var(--md-sys-color-alice-button-pressed);
 	color: var(--md-sys-color-primary);
+	transform: translateY(1px);
+	outline: none;
+	box-shadow: none;
+}
+.catalog-filters--drawer .wc-block-product-filters__apply:focus:not(:focus-visible) {
 	outline: none;
 	box-shadow: none;
 }
@@ -535,6 +551,7 @@ html:has(.catalog-filters--drawer) { scrollbar-gutter: stable; }
 body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; }
 @media (prefers-reduced-motion: reduce) {
 	.catalog-filters--drawer.is-overlay-opened .wc-block-product-filters__overlay-dialog { transition: none; }
+	.catalog-filters--drawer .wc-block-product-filters__apply { transition: none; }
 }
 
 /* Native 60px input caps truncate common VND prices. Share the available row. */

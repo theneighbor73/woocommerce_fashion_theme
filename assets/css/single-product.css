@@ -196,9 +196,18 @@
   font-size: inherit;
 }
 
+.alice-product-detail__purchase .wc-block-components-product-rating__stars {
+  width: calc(5.3em + 5px);
+}
+
+.alice-product-detail__purchase .wc-block-components-product-rating__stars::before,
+.alice-product-detail__purchase .wc-block-components-product-rating__stars span::before {
+  letter-spacing: 1px;
+}
+
 .alice-product-detail__purchase .wc-block-components-product-rating__stars span::before,
 .alice-product-detail__information #reviews .star-rating span::before {
-  color: var(--md-sys-color-alice-brand-accent);
+  color: color-mix(in srgb, var(--md-sys-color-alice-brand-accent) 75%, var(--md-sys-color-surface));
 }
 
 .alice-product-detail__purchase .woocommerce-review-link {

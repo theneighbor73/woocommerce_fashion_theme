@@ -894,11 +894,17 @@
   padding: 0 !important;
   opacity: 1;
   color: var(--md-sys-color-on-surface);
+  background: transparent !important;
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-drawer__close svg {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.wc-block-mini-cart__drawer button.wc-block-components-button.wc-block-components-drawer__close:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus) !important;
+  outline-offset: 3px;
 }
 
 .wc-block-mini-cart__drawer :is(a, button):focus-visible {
@@ -1218,10 +1224,6 @@
     background: var(--md-sys-color-secondary-container);
   }
 
-  .wc-block-mini-cart__drawer
-    button.wc-block-components-button.wc-block-components-drawer__close:hover {
-    background: var(--md-sys-color-secondary-container) !important;
-  }
 }
 
 .wc-block-mini-cart__drawer
