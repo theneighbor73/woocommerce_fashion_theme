@@ -10,10 +10,16 @@ The owner requested small, borderless rectangular color swatches on product card
 
 Cards retain their existing visual-only hover previews. The product template uses WooCommerce's Product Gallery and Add to Cart + Options blocks. Native controls own selection, availability and cart behavior. A caption displays the selected term label using the Interactivity API. CSS alone cannot retrieve the selected term's label from WooCommerce's interactive context. Older installations without the new blocks retain the previous template blocks.
 
-The owner requested a change to the card's previously circular swatches. Update the Component Design System after acceptance.
+The owner accepted the card swatches. Update the Component Design System after overall acceptance.
+
+The owner requested transparent gallery controls using the supplied next and previous icons, a zoom button, no gallery sale badge, square size images, no caption dot, and closer 1 px selection outlines. Gallery thumbnails retain the existing portrait proportions and active opacity treatment.
 
 ## Rendered review
 
 Playwright checked desktop at 1440 × 900 and mobile at 390 × 844. The Shop swatches measure 16 × 10 px with no border or shadow. On Smart Pants, selecting Wool updates the caption and native selection. Changing Size updates its caption. Unavailable options remain disabled. Focus is visible and the mobile page has no horizontal overflow. The gallery uses the assigned preview host and the main image uses a source wide enough for the desktop display.
 
 The store has only a subset of color and size combinations for this product. Additional combinations and other product types were not verified. Site Editor behavior remains unverified.
+
+## Feedback verification
+
+The revised preview was checked at 1440 × 900 and 390 × 844. The next button changed the gallery image and the zoom button opened the native dialog. Gallery sale badges are absent. Size controls use the configured PNGs in 44 × 44 px squares and selecting Medium updates the caption. Mobile layout has no horizontal overflow. Keyboard focus remains visible.

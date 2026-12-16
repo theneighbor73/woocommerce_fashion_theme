@@ -97,3 +97,24 @@ function alice_theme_product_detail_block_fallback( $block ) {
 	return $block;
 }
 add_filter( 'render_block_data', 'alice_theme_product_detail_block_fallback' );
+
+/**
+ * Add an accessible zoom button to the native gallery viewer.
+ *
+ * @param string $content Rendered gallery viewer.
+ * @return string
+ */
+function alice_theme_gallery_zoom_button( $content ) {
+	$end = strrpos( $content, '</div>' );
+	if ( false === $end ) {
+		return $content;
+	}
+
+	$button = sprintf(
+		'<button type="button" class="alice-product-gallery-zoom" aria-label="%s" data-wp-interactive="woocommerce/product-gallery" data-wp-on--click="actions.openDialog"><span aria-hidden="true"></span></button>',
+		esc_attr__( 'Zoom product image', 'alice-theme' )
+	);
+
+	return substr_replace( $content, $button, $end, 0 );
+}
+add_filter( 'render_block_woocommerce/product-gallery-large-image', 'alice_theme_gallery_zoom_button' );
