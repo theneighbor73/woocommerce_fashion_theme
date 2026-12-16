@@ -396,11 +396,18 @@
 
 .site-header__search .wp-block-search__button:is(:active, :focus),
 .site-header__account .wc-block-customer-account__link:is(:active, :focus),
-.site-header__cart .wc-block-mini-cart__button:is(:active, :focus) {
+.site-header__cart .wc-block-mini-cart__button:is(:active, :focus-visible) {
   background-color: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;
   transition: none;
+}
+
+/* Drawer focus can return to the trigger after pointer interaction. */
+.site-header__cart .wc-block-mini-cart__button:focus:not(:focus-visible),
+.wc-block-mini-cart__drawer .wc-block-components-drawer__close:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
 }
 
 .site-header__account :focus-visible,
@@ -1181,7 +1188,7 @@
 }
 
 .wc-block-mini-cart__drawer
-  button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus) {
+  button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus-visible) {
   background: var(--md-sys-color-alice-button-pressed) !important;
   outline: none;
   box-shadow: none;
