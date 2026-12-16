@@ -348,7 +348,7 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
   min-height: var(--md-sys-control-height);
   align-items: center;
   justify-content: center;
-  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  border: var(--md-sys-border-width-thin) solid transparent;
   border-radius: var(--md-sys-shape-corner-none);
   padding-block: var(--md-sys-space-xs);
   padding-inline: var(--md-sys-control-padding-button-inline);
@@ -373,17 +373,13 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
   }
 }
 
-.site-main--checkout .woocommerce #payment #place_order:active:not(:disabled) {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background: var(--md-sys-color-alice-brand-accent);
+.site-main--checkout .woocommerce #payment #place_order:is(:active, :focus):not(:disabled) {
+  border-color: transparent;
+  background: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-}
-
-.site-main--checkout .woocommerce #payment #place_order:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 .site-main--checkout .woocommerce #payment #place_order:disabled,

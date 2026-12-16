@@ -208,6 +208,7 @@
         text-decoration: none;
       }
       .button.primary {
+        border-color: transparent;
         color: #fff;
         background: var(--strong);
       }
@@ -215,7 +216,9 @@
         background: var(--ink);
       }
       .button.primary.is-pressed {
-        background: var(--ink);
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
         transform: translateY(1px);
       }
       .button.secondary {
@@ -234,7 +237,7 @@
         font: 500 0.875rem/1.4 var(--sans);
       }
       .dark-button-board .button.primary {
-        border-color: #f9f8f6;
+        border-color: transparent;
         background: #f9f8f6;
         color: #111;
       }
@@ -249,13 +252,17 @@
         color: #f9f8f6;
       }
       .dark-button-board .button.secondary.is-hovered {
-        border-color: #f9f8f6;
+        border-color: transparent;
         background: #f9f8f6;
         color: #111;
       }
-      .dark-button-board .button.focus-demo {
-        outline: 3px solid #f9f8f6;
-        outline-offset: 3px;
+      .button.focus-demo {
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transform: translateY(1px);
       }
       .dark-button-board .button.disabled {
         border-color: #999;
@@ -278,7 +285,7 @@
         font: 500 0.875rem/1.4 var(--sans);
       }
       .light-button-board .button.primary {
-        border-color: #111;
+        border-color: transparent;
         background: #111;
         color: #f9f8f6;
       }
@@ -293,20 +300,33 @@
         color: #222;
       }
       .light-button-board .button.secondary.is-hovered {
-        border-color: #111;
+        border-color: transparent;
         background: #111;
         color: #f9f8f6;
       }
-      .light-button-board .button.is-pressed,
-      .dark-button-board .button.is-pressed {
-        border-color: #c5a059;
-        background: #c5a059;
+      .light-button-board .button.is-pressed {
+        border-color: transparent;
+        background: #dcc69b;
         color: #111;
         transform: translateY(1px);
       }
+
       .light-button-board .button.focus-demo {
-        outline: 3px solid #111;
-        outline-offset: 3px;
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transform: translateY(1px);
+      }
+      .dark-button-board .button.is-pressed,
+      .dark-button-board .button.focus-demo {
+        border-color: transparent;
+        background: #c5a059;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transform: translateY(1px);
       }
       .light-button-board .button.disabled {
         border-color: #999;
@@ -950,8 +970,11 @@
       .icon-control.is-hovered {
         background: var(--line);
       }
-      .icon-control.is-pressed {
+      .icon-control.is-pressed,
+      .icon-control.focus-demo {
         background: var(--accent-soft);
+        outline: none;
+        box-shadow: none;
       }
       .icon-control.search-shape {
         border-radius: 0;
@@ -989,13 +1012,10 @@
       .icon-surface-dark .icon-control.is-hovered {
         background: #444;
       }
-      .icon-surface-dark .icon-control.is-pressed {
-        border-color: #c5a059;
-        background: #c5a059;
-      }
+      .icon-surface-dark .icon-control.is-pressed,
       .icon-surface-dark .icon-control.focus-demo {
-        outline-color: #f9f8f6;
-        box-shadow: 0 0 0 4px #222;
+        border-color: transparent;
+        background: #c5a059;
       }
       .badge {
         position: relative;
@@ -2479,6 +2499,8 @@
                 fill background color. Saved settings must display in the editor
                 and frontend.
               </li>
+              <li>Use a visible border only when the button background is transparent. Filled buttons have no contrasting border in any state, including hover, press and focus. Preserve system focus indicators in forced-colors mode.</li>
+              <li>Pressed and focused appearances take precedence over hover while those states are active.</li>
               <li>Retain other available native block customization.</li>
             </ul>
           </article>
@@ -2526,7 +2548,8 @@
               its paired foreground. Secondary is outlined and transparent.
               Keep one primary action per group and use the same hierarchy
               across light surface containers. On hover, each button takes the
-              other variant's default appearance. Pressed buttons use Alice gold.
+              other variant's default appearance. Pressed and focused buttons
+              use light gold with a dark label and no contrasting border.
             </p>
             <div class="light-button-board" aria-label="Buttons on a light surface">
               <h4>Default</h4>
@@ -2550,17 +2573,16 @@
               <li>
                 Primary: <code>primary</code> fill with <code>on-primary</code>
                 label. Hover takes the outlined secondary default appearance;
-                pressed uses Alice gold.
+                pressed and focused use light gold.
               </li>
               <li>
                 Secondary: transparent fill, <code>outline</code> border, and
                 <code>on-surface</code> label. Hover takes the filled primary
-                default appearance; pressed uses Alice gold.
+                default appearance; pressed and focused use light gold.
               </li>
               <li>
-                Verify each pairing and focus indicator against the actual
-                light surface. Use a stronger outline when a control boundary
-                would otherwise disappear.
+                Focus uses the pressed appearance for both variants and
+                remains until focus moves. Verify visibility against the actual light surface.
               </li>
             </ul>
           </article>
@@ -2604,8 +2626,9 @@
               </li>
               <li>Pressed primary or secondary uses Alice gold with a dark label.</li>
               <li>
-                Verify each pairing and the focus ring against the actual
-                surface. These roles are for dark surfaces; do not infer that a
+                Focus uses the pressed appearance for both variants.
+                Verify visibility against the actual surface. These roles are for
+                dark surfaces; do not infer that a
                 component sits on a dark surface from an inverse class alone.
                 In theme markup, add
                 <code>alice-theme-inverse-surface</code> to a container only
@@ -2858,7 +2881,7 @@
             <strong>State and behavior:</strong> WooCommerce retains its native
             <code>role="alert"</code> announcement and programmatic focus. The
             non-interactive message keeps its default appearance without a
-            control focus ring; links and buttons elsewhere retain visible
+            control focus ring; links elsewhere retain visible
             keyboard focus. Show the success message for five seconds, then
             fade it away. With reduced motion, hide it after the same interval
             without the fade. Cart state and add-to-cart behavior remain native.
@@ -3291,8 +3314,8 @@
               On a dark surface, use the light-foreground SVG from
               <code>dark/</code>. Keep the circular target transparent at rest;
               use a visibly lighter neutral fill on hover. Pressed uses Alice
-              gold with the dark-foreground icon. Keyboard focus uses a light
-              outline that remains visible against the surface. Keep the
+              gold with the dark-foreground icon. Focus uses the pressed
+              appearance and dark-foreground icon until focus moves. Keep the
               48 × 48 CSS-pixel target and check cart badges against the same
               backdrop.
             </p>
@@ -3312,7 +3335,7 @@
                 </div>
                 <div class="icon-plate">
                   <p class="eyebrow">Focus</p>
-                  <span class="icon-control focus-demo" role="img" aria-label="Focused dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                  <span class="icon-control focus-demo" role="img" aria-label="Focused dark-surface icon button"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span>
                 </div>
               </div>
             </div>
@@ -3853,7 +3876,7 @@
           <h3>Shared product and Cart control</h3>
           <p><strong>Anatomy:</strong> one outlined horizontal group contains a decrease button, centered quantity field, and increase button. Each icon button has a product-specific accessible name; the number field retains its visible or programmatic product label and native minimum, maximum, and step values.</p>
           <p><strong>Hierarchy and appearance:</strong> use the 48px control height, 44px minimum hit area, 134px compact width, square corners, a 1px outline, surface fill, and centered body text. The +/- symbols are visual action cues, not the only accessible names. On product detail, align the group with the Add to cart button and allow wrapping. In Cart, keep it beside its line item without hiding the product identity or price.</p>
-          <p><strong>States:</strong> default uses the surface and outline roles. Pointer hover uses the neutral secondary-container surface, matching the Product Search search icon; pressed uses the gold primary-container surface. Pointer clicks do not leave a focus halo after release; the quantity change confirms the action. Keyboard focus keeps a 2px focus-colored outline with a 3px gap and must not be clipped. Disabled buttons keep native disabled semantics and use muted foreground; read-only fields retain their native state and the control remains hidden when WooCommerce marks it hidden. Hover and pressed feedback end on pointer exit/release, while focus remains until focus moves. Limit and busy states follow WooCommerce updates without added animation. Native validation feedback remains visible and textual.</p>
+          <p><strong>States:</strong> default uses the surface and outline roles. Pointer hover uses the neutral secondary-container surface, matching the Product Search search icon; pressed and focused use light gold. Pointer clicks do not leave a focus halo after release; the quantity change confirms the action. Focus uses the same gold surface as pressed and remains until focus moves. Disabled buttons keep native disabled semantics and use muted foreground; read-only fields retain their native state and the control remains hidden when WooCommerce marks it hidden. Hover and pressed feedback end on pointer exit/release, while focus remains until focus moves. Limit and busy states follow WooCommerce updates without added animation. Native validation feedback remains visible and textual.</p>
           <p><strong>Behavior:</strong> retain WooCommerce's native number input, keyboard editing, min/max/step constraints, accessible names, and update flow. The product Add to Cart block's boundary buttons may remain enabled and do nothing at a limit; the Cart block disables the corresponding boundary button. WooCommerce may omit the control when quantity is not applicable. Do not add custom quantity state or commerce JavaScript.</p>
           <p><strong>Classic Cart fallback:</strong> shortcode Cart markup supplies a number field without +/- buttons. Give that field the same height, width, border, and typography; do not add decorative fake buttons. When the Cart page uses the native Cart block, its real +/- controls receive the complete shared stepper treatment.</p>
         </article>

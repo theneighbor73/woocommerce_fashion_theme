@@ -207,7 +207,7 @@
   min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-control-height);
   margin: 0;
-  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  border: var(--md-sys-border-width-thin) solid transparent;
   border-radius: var(--md-sys-shape-corner-none);
   padding-block: var(--md-sys-space-xs);
   padding-inline: var(--md-sys-control-padding-button-inline);
@@ -238,17 +238,13 @@
   }
 }
 
-body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:not(.disabled, :disabled):active {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background-color: var(--md-sys-color-alice-brand-accent);
+body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:not(.disabled, :disabled):is(:active, :focus) {
+  border-color: transparent;
+  background-color: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-}
-
-body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:is(.disabled, :disabled) {
@@ -443,7 +439,7 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 }
 
 .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link {
-  border-color: var(--md-sys-color-primary);
+  border-color: transparent;
   border-radius: var(--md-sys-shape-corner-none);
   background-color: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
@@ -466,15 +462,17 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   }
 }
 
-.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):active {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background-color: var(--md-sys-color-alice-brand-accent);
+.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus) {
+  border-color: transparent;
+  background-color: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
+  outline: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):active {
+  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus) {
     transform: none;
   }
 }
@@ -592,7 +590,7 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   box-sizing: border-box;
   width: var(--md-sys-control-height);
   height: var(--md-sys-control-height);
-  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  border: var(--md-sys-border-width-thin) solid transparent;
   border-radius: var(--md-sys-shape-corner-none);
   background: var(--md-sys-color-primary) url('../svg/icons/dark/plus-dark.svg')
     center / var(--md-sys-space-md) no-repeat;
@@ -610,16 +608,18 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 
 @media (hover: hover) {
   .alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:hover {
-    border-color: var(--md-sys-color-outline);
+    border-color: transparent;
     background-color: var(--md-sys-color-surface-container);
     background-image: url('../svg/icons/light/plus-light.svg');
   }
 }
 
-.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:active {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background-color: var(--md-sys-color-alice-brand-accent);
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:is(:active, :focus) {
+  border-color: transparent;
+  background-color: var(--md-sys-color-alice-button-pressed);
   background-image: url('../svg/icons/light/plus-light.svg');
+  outline: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
