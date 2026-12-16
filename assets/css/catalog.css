@@ -625,9 +625,14 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	pointer-events: none;
 }
 
-/* Filter drawer buttons keep their pressed feedback while keyboard focused. */
-.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:active, :focus) {
+/* Filter drawer buttons keep pressed feedback for visible keyboard focus. */
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:active, :focus-visible) {
   background: var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
+}
+
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):focus:not(:focus-visible) {
   outline: none;
   box-shadow: none;
 }
