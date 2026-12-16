@@ -398,7 +398,7 @@
 .catalog-filters--drawer .wc-block-product-filters__open-overlay svg {
 	display: none;
 }
-.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:hover, :focus-visible) {
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):hover {
 	background: var(--md-sys-color-surface-container);
 }
 .catalog-filters--drawer .wc-block-product-filters__overlay {
@@ -580,7 +580,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 .catalog-filters--drawer .wc-block-product-filters__open-overlay::before {
 	background-image: url("../svg/icons/light/filter.svg");
 }
-.catalog-filters--drawer .wc-block-product-filters__open-overlay:is(:hover, :focus-visible) {
+.catalog-filters--drawer .wc-block-product-filters__open-overlay:hover {
 	background: var(--md-sys-color-surface-container);
 }
 
@@ -610,4 +610,11 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	content: "";
 	z-index: -1;
 	pointer-events: none;
+}
+
+/* Filter drawer buttons keep their pressed feedback while keyboard focused. */
+.catalog-filters--drawer :is(.wc-block-product-filters__open-overlay, .wc-block-product-filters__close-overlay):is(:active, :focus) {
+  background: var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
