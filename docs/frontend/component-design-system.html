@@ -2968,7 +2968,10 @@
           </article>
           <article class="card">
             <h3>Form composition illustration</h3>
-            <p class="muted">Simulated logged-out account form</p>
+            <p class="muted">Simulated logged-out account form with Log in selected</p>
+            <div class="tabs-example" aria-label="Simulated account form tabs">
+              <span data-selected>Log in</span><span>Sign up</span>
+            </div>
             <div
               class="account-login-example"
               role="group"
@@ -3022,6 +3025,20 @@
               edge. Center its icon; inset its hover fill one pixel to preserve
               the field outline. Login text fields have no separate focus outline.
             </p>
+            <p class="muted">Simulated account form with Sign up selected</p>
+            <div class="tabs-example" aria-label="Simulated account form tabs">
+              <span>Log in</span><span data-selected>Sign up</span>
+            </div>
+            <div class="account-login-example" role="group" aria-label="Simulated signup form">
+              <div class="account-login-example__field">
+                <label for="account-signup-example-email">Email address <span class="required">*</span></label>
+                <input class="field" id="account-signup-example-email" type="email" readonly />
+              </div>
+              <p>A link to set a new password will be sent to your email address.</p>
+              <div class="account-login-example__actions">
+                <span class="button primary account-login-example__submit">Register</span>
+              </div>
+            </div>
           </article>
         </div>
       </section>

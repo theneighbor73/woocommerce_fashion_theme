@@ -119,3 +119,151 @@ body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) >
     transition: none;
   }
 }
+
+/* Keep both native forms available if the browser cannot support the switch. */
+.alice-account-switch {
+  display: none;
+}
+
+@supports selector(:has(*)) {
+  .site-main .woocommerce .alice-account-switch {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--md-sys-space-xs);
+    align-items: stretch;
+    min-width: 0;
+    margin: 0 0 var(--md-sys-space-md);
+    padding: 0;
+    border: 0;
+  }
+
+  .alice-account-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .alice-account-switch label {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--md-sys-layout-target-min);
+    padding: var(--md-sys-space-xs) var(--md-sys-space-sm);
+    border-bottom: var(--md-sys-border-width-thick) solid transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-size: var(--md-sys-typescale-label-large-size);
+    font-weight: bold;
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    cursor: pointer;
+  }
+
+  .alice-account-switch input:checked + label {
+    border-bottom-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-primary);
+  }
+
+  .alice-account-switch input:focus-visible + label {
+    outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+    outline-offset: -3px;
+  }
+
+  @media (hover: hover) {
+    .alice-account-switch label:hover {
+      color: var(--md-sys-color-primary);
+    }
+  }
+
+  .site-main .woocommerce:has(.alice-account-switch) #customer_login {
+    display: block;
+  }
+
+  .site-main .woocommerce:has(.alice-account-switch) #customer_login > :is(.u-column1, .u-column2) {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .site-main .woocommerce:has(#alice-account-login:checked) #customer_login > .u-column2,
+  .site-main .woocommerce:has(#alice-account-signup:checked) #customer_login > .u-column1 {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .alice-account-switch label {
+    padding-inline: var(--md-sys-space-xs);
+    font-size: var(--md-sys-typescale-label-medium-size);
+  }
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register.register {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register .form-row {
+  float: none;
+  clear: both;
+  width: auto;
+  margin: 0 0 var(--md-sys-space-sm);
+  padding: 0;
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register .form-row > label {
+  display: block;
+  margin: 0 0 var(--md-sys-space-xs);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register .required {
+  color: var(--md-sys-color-error);
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register input.input-text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--md-sys-control-height);
+  padding: var(--md-sys-space-xs) var(--md-sys-control-padding-input-inline);
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-secondary);
+  border-radius: var(--md-sys-shape-corner-none);
+  background: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit {
+  border-color: var(--md-sys-color-primary);
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+@media (hover: hover) {
+  .site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:hover {
+    border-color: var(--md-sys-color-outline);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:active {
+  border-color: var(--md-sys-color-alice-brand-accent);
+  background-color: var(--md-sys-color-alice-brand-accent);
+  color: var(--md-sys-color-primary);
+}
