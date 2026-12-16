@@ -1098,7 +1098,7 @@
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus) {
-  background: var(--md-sys-color-primary-container);
+  background: var(--md-sys-color-alice-button-pressed);
   outline: none;
   box-shadow: none;
 }
@@ -1174,13 +1174,15 @@
   table.wc-block-cart-items
   .wc-block-cart-items__row
   .wc-block-cart-item__quantity
-  .wc-block-cart-item__remove-link:active {
-  background: var(--md-sys-color-primary-container);
+  .wc-block-cart-item__remove-link:is(:active, :focus) {
+  background: var(--md-sys-color-alice-button-pressed);
+  outline: none;
+  box-shadow: none;
 }
 
 .wc-block-mini-cart__drawer
   button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus) {
-  background: var(--md-sys-color-primary-container) !important;
+  background: var(--md-sys-color-alice-button-pressed) !important;
   outline: none;
   box-shadow: none;
 }
@@ -1301,8 +1303,8 @@
   .wc-block-mini-cart__footer-actions
   > .wc-block-components-button:is(:active, :focus),
 .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus) {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background: var(--md-sys-color-alice-brand-accent);
+  border-color: var(--md-sys-color-tertiary);
+  background: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;

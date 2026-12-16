@@ -374,8 +374,8 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
 }
 
 .site-main--checkout .woocommerce #payment #place_order:is(:active, :focus):not(:disabled) {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background: var(--md-sys-color-alice-brand-accent);
+  border-color: var(--md-sys-color-tertiary);
+  background: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;

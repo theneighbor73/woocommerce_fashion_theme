@@ -15,3 +15,5 @@ Branch `codex/101-button-focus`, based on `b994e0d`. At 390px and 1024px, Playwr
 Owner review is pending.
 
 Follow-up: reproduced the WordPress outline after a pointer click. The pressed treatment now applies to all focus, including pointer focus.
+
+Owner refinement: light-surface action buttons use light gold with a thin tertiary border. Cart drawer actions and icons use light gold on focus and press. Dark-surface buttons retain brand gold.
