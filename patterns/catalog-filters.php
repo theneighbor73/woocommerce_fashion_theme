@@ -62,9 +62,9 @@
 			<div class="wp-block-woocommerce-product-filter-attribute catalog-filter-attribute--<?php echo esc_attr( $attribute_slug ); ?>">
 				<!-- wp:details {"showContent":true} -->
 				<details class="wp-block-details" open><summary><?php echo esc_html( $attribute_label ); ?></summary>
-					<!-- wp:woocommerce/product-filter-checkbox-list -->
-					<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
-					<!-- /wp:woocommerce/product-filter-checkbox-list -->
+					<!-- wp:woocommerce/product-filter-chips -->
+					<div class="wp-block-woocommerce-product-filter-chips wc-block-product-filter-chips"></div>
+					<!-- /wp:woocommerce/product-filter-chips -->
 				</details>
 				<!-- /wp:details -->
 			</div>

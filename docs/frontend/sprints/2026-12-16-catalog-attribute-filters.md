@@ -11,7 +11,10 @@ Replace the availability control with Size, Color and Material. Allow multiple s
 - [Shop preview](http://localhost:8083/shop/)
 - Playwright verified Green with Small and Medium, three removable selections, the combined URL and updated results.
 - At 390px, the drawer remained usable and Escape returned focus to its trigger.
-- The store has Color and Size global attributes. Material is omitted until the merchant creates the global attribute and assigns terms to products. Its populated state remains unverified.
+- Updated against the accepted product variation design on dev. Native filter chips show circular colors, square size images and rectangular material textures when configured. Text-only terms remain readable.
+- Selected values appear beside each attribute label. Multiple selections are listed in the caption.
+- Playwright verified Green with Small and Medium, Cotton selection, readable Blue without a configured swatch, and all three groups on product search. The 390px drawer and Escape focus return were checked.
+- Visual values come from the store’s configured terms. Missing attributes or terms remain hidden when no matching products exist.
 - Authenticated Site Editor behavior remains unverified.
 
 Owner review pending.

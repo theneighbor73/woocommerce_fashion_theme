@@ -589,3 +589,40 @@ function alice_theme_catalog_in_stock_query( $query ) {
 	) );
 }
 add_action( 'pre_get_posts', 'alice_theme_catalog_in_stock_query', 99 );
+
+/**
+ * Show selected terms beside each catalog attribute label.
+ *
+ * WooCommerce renders and updates the native filter controls and their
+ * selected states. Read those states for the caption on each page render.
+ *
+ * @param string $content Rendered attribute filter.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function alice_theme_catalog_filter_caption( $content, $block ) {
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( ! preg_match( '/(?:^|\s)catalog-filter-attribute--(size|color|material)(?:\s|$)/', $class_name ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $content;
+	}
+
+	$tags     = new WP_HTML_Tag_Processor( $content );
+	$selected = array();
+	while ( $tags->next_tag( array( 'tag_name' => 'BUTTON', 'class_name' => 'wc-block-product-filter-chips__item' ) ) ) {
+		if ( 'true' === $tags->get_attribute( 'aria-checked' ) ) {
+			$label = $tags->get_attribute( 'aria-label' ) ?: $tags->get_attribute( 'title' );
+			if ( is_string( $label ) && '' !== $label ) {
+				$selected[] = $label;
+			}
+		}
+	}
+
+	if ( empty( $selected ) ) {
+		return $content;
+	}
+
+	$caption = '<span class="alice-catalog-filter-caption">' . esc_html( implode( ', ', $selected ) ) . '</span>';
+	$summary_end = strpos( $content, '</summary>' );
+	return false === $summary_end ? $content : substr_replace( $content, $caption, $summary_end, 0 );
+}
+add_filter( 'render_block_woocommerce/product-filter-attribute', 'alice_theme_catalog_filter_caption', 10, 2 );
