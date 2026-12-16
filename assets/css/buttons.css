@@ -73,32 +73,29 @@
 }
 
 /* Pressed buttons use Alice gold on either surface. */
-.wp-block-button.is-style-alice-primary .wp-block-button__link:active,
-.wp-block-button.is-style-fill .wp-block-button__link:active,
+.wp-block-button.is-style-alice-primary .wp-block-button__link:is(:active, :focus-visible),
+.wp-block-button.is-style-fill .wp-block-button__link:is(:active, :focus-visible),
 .wp-block-button:not(.is-style-alice-primary):not(
     .is-style-alice-secondary
   ):not(.is-style-outline)
-  .wp-block-button__link:active {
+  .wp-block-button__link:is(:active, :focus-visible) {
   background-color: var(--md-sys-color-alice-brand-accent);
   border-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
+  outline: none;
+  box-shadow: none;
 }
 
-.wp-block-button.is-style-alice-secondary .wp-block-button__link:active,
-.wp-block-button.is-style-outline .wp-block-button__link:active,
-.wp-block-button .wp-block-button__link.is-style-outline:active {
+.wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus-visible),
+.wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus-visible),
+.wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus-visible) {
   background-color: var(--md-sys-color-alice-brand-accent);
   border-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-}
-
-/* Accessible keyboard focus and native disabled state. */
-.wp-block-button .wp-block-button__link:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 .wp-block-button .wp-block-button__link:is(:disabled, [aria-disabled="true"]) {
@@ -137,17 +134,15 @@
   }
 }
 
-.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:active,
-.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:active,
-.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:active,
-.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:active {
+.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline) .wp-block-button__link:is(:active, :focus-visible),
+.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus-visible),
+.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus-visible),
+.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus-visible) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
-}
-
-.alice-theme-inverse-surface .wp-block-button .wp-block-button__link:focus-visible {
-  outline-color: var(--md-sys-color-inverse-on-surface);
+  transform: translateY(1px);
+  outline: none;
   box-shadow: none;
 }
 
@@ -214,20 +209,14 @@
   }
 }
 
-.site-main .wc-block-components-button:not(.is-link, :disabled, [aria-disabled="true"]):active,
-.site-main .woocommerce .button:not(.is-link, :disabled, .disabled, [aria-disabled="true"]):active {
+.site-main .wc-block-components-button:not(.is-link, :disabled, [aria-disabled="true"]):is(:active, :focus-visible),
+.site-main .woocommerce .button:not(.is-link, :disabled, .disabled, [aria-disabled="true"]):is(:active, :focus-visible) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-}
-
-.site-main .wc-block-components-button:focus-visible,
-.site-main .woocommerce .button:focus-visible,
-.site-main .woocommerce .password-input .show-password-input:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 .site-main .wc-block-components-button:is(:disabled, [aria-disabled="true"]),
@@ -257,8 +246,10 @@
   }
 }
 
-.site-main .woocommerce .password-input .show-password-input:active {
+.site-main .woocommerce .password-input .show-password-input:is(:active, :focus-visible) {
   background-color: var(--md-sys-color-alice-brand-accent);
+  outline: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,5 +262,23 @@
 @media (prefers-reduced-motion: reduce) {
   .wp-block-button .wp-block-button__link {
     transition: none;
+  }
+}
+
+/* Registration uses a more specific native form style. */
+.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:is(:active, :focus-visible):not(:disabled) {
+  border-color: var(--md-sys-color-alice-brand-accent);
+  background-color: var(--md-sys-color-alice-brand-accent);
+  color: var(--md-sys-color-primary);
+  outline: none;
+  box-shadow: none;
+}
+
+/* System colors keep keyboard focus visible when fills are overridden. */
+@media (forced-colors: active) {
+  :is(button, input[type="submit"], .wp-block-button__link, .woocommerce .button,
+      .wc-block-components-button, .show-password-input):focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 2px;
   }
 }

@@ -238,17 +238,13 @@
   }
 }
 
-body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:not(.disabled, :disabled):active {
+body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:not(.disabled, :disabled):is(:active, :focus-visible) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-}
-
-body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-cart-form .single_add_to_cart_button:is(.disabled, :disabled) {
@@ -466,15 +462,17 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   }
 }
 
-.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):active {
+.alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus-visible) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
+  outline: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):active {
+  .alice-product-detail__information #review_form input[type="submit"].wp-block-button__link:not(:disabled):is(:active, :focus-visible) {
     transform: none;
   }
 }
@@ -616,10 +614,12 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   }
 }
 
-.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:active {
+.alice-product-detail .alice-product-detail__gallery .woocommerce-product-gallery.images .woocommerce-product-gallery__trigger:is(:active, :focus-visible) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background-color: var(--md-sys-color-alice-brand-accent);
   background-image: url('../svg/icons/light/plus-light.svg');
+  outline: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

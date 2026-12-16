@@ -373,17 +373,13 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
   }
 }
 
-.site-main--checkout .woocommerce #payment #place_order:active:not(:disabled) {
+.site-main--checkout .woocommerce #payment #place_order:is(:active, :focus-visible):not(:disabled) {
   border-color: var(--md-sys-color-alice-brand-accent);
   background: var(--md-sys-color-alice-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-}
-
-.site-main--checkout .woocommerce #payment #place_order:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
 }
 
 .site-main--checkout .woocommerce #payment #place_order:disabled,
