@@ -40,6 +40,7 @@
   flex: 0 0 var(--md-sys-layout-target-min);
   place-items: center;
   color: var(--md-sys-color-primary);
+  opacity: 0.6;
   cursor: pointer;
 }
 
@@ -103,6 +104,7 @@
   .wc-block-components-quantity-selector
   .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
   background: var(--md-sys-color-alice-button-pressed);
+  opacity: 1;
   outline: none;
   box-shadow: none;
 }
@@ -110,7 +112,7 @@
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
   .wc-block-components-quantity-selector__button:disabled {
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-primary);
   cursor: default;
 }
 
@@ -122,7 +124,8 @@
   flex: 0 0 2.75rem;
   appearance: textfield;
   text-align: center;
-  font-size: var(--md-sys-typescale-body-medium-size);
+  /* Match the compact number in the existing product stepper. */
+  font-size: 0.8125rem;
 }
 
 .wc-block-components-quantity-selector input::-webkit-inner-spin-button,

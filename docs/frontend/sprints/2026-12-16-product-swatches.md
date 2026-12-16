@@ -43,3 +43,9 @@ Selection outlines now sit 4px outside each swatch on every side. The Cart foote
 Selection outline offsets are now 2px. Quantity buttons previously used :focus for the gold pressed fill, which persisted after pointer clicks. Product and Mini-Cart steppers now use :focus-visible for keyboard focus and release the pressed fill after pointer release. The component guidance explicitly distinguishes pointer focus from keyboard focus.
 
 The fullscreen gallery dialog had a native 3px border. The preview removes the dialog border while retaining native gallery controls. Playwright verified pointer focus clears the gold fill in both steppers, keyboard focus retains it, and the open dialog has no border.
+
+## Stepper appearance and Mini-Cart thumbnails
+
+Compared the 8080 product stepper with the preview. Both measure 134 × 48px. The preview now matches the 13px number and lighter icons while preserving the native quantity limits and keyboard feedback.
+
+The Mini-Cart image cell now provides a 3:4 crop container. Playwright verified equal container and image sizes for Smart Pants and Shirt – Green at 1440px, and checked the narrower 390px and 320px layouts.
