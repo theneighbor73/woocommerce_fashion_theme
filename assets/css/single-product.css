@@ -197,12 +197,12 @@
 }
 
 .alice-product-detail__purchase .wc-block-components-product-rating__stars {
-  width: calc(5.3em + 5px);
+  width: calc(5.3em + 7.5px);
 }
 
 .alice-product-detail__purchase .wc-block-components-product-rating__stars::before,
 .alice-product-detail__purchase .wc-block-components-product-rating__stars span::before {
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
 }
 
 .alice-product-detail__purchase .wc-block-components-product-rating__stars span::before,
