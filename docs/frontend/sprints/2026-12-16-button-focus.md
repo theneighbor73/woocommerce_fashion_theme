@@ -16,4 +16,6 @@ Owner review is pending.
 
 Follow-up: reproduced the WordPress outline after a pointer click. The pressed treatment now applies to all focus, including pointer focus.
 
-Owner refinement: light-surface action buttons use light gold with a thin tertiary border. Cart drawer actions and icons use light gold on focus and press. Dark-surface buttons retain brand gold.
+Owner refinement: light-surface action buttons use light gold without a contrasting border. Cart drawer actions and icons use light gold on focus and press. Dark-surface buttons retain brand gold.
+
+Owner refinement: filled buttons have no contrasting border in any state. Transparent buttons retain their outline.

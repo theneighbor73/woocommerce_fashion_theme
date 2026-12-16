@@ -208,6 +208,7 @@
         text-decoration: none;
       }
       .button.primary {
+        border-color: transparent;
         color: #fff;
         background: var(--strong);
       }
@@ -215,7 +216,7 @@
         background: var(--ink);
       }
       .button.primary.is-pressed {
-        border-color: #766035;
+        border-color: transparent;
         background: #dcc69b;
         color: #111;
         transform: translateY(1px);
@@ -236,7 +237,7 @@
         font: 500 0.875rem/1.4 var(--sans);
       }
       .dark-button-board .button.primary {
-        border-color: #f9f8f6;
+        border-color: transparent;
         background: #f9f8f6;
         color: #111;
       }
@@ -251,12 +252,12 @@
         color: #f9f8f6;
       }
       .dark-button-board .button.secondary.is-hovered {
-        border-color: #f9f8f6;
+        border-color: transparent;
         background: #f9f8f6;
         color: #111;
       }
       .button.focus-demo {
-        border-color: #766035;
+        border-color: transparent;
         background: #dcc69b;
         color: #111;
         outline: none;
@@ -284,7 +285,7 @@
         font: 500 0.875rem/1.4 var(--sans);
       }
       .light-button-board .button.primary {
-        border-color: #111;
+        border-color: transparent;
         background: #111;
         color: #f9f8f6;
       }
@@ -299,19 +300,19 @@
         color: #222;
       }
       .light-button-board .button.secondary.is-hovered {
-        border-color: #111;
+        border-color: transparent;
         background: #111;
         color: #f9f8f6;
       }
       .light-button-board .button.is-pressed {
-        border-color: #766035;
+        border-color: transparent;
         background: #dcc69b;
         color: #111;
         transform: translateY(1px);
       }
 
       .light-button-board .button.focus-demo {
-        border-color: #766035;
+        border-color: transparent;
         background: #dcc69b;
         color: #111;
         outline: none;
@@ -320,7 +321,7 @@
       }
       .dark-button-board .button.is-pressed,
       .dark-button-board .button.focus-demo {
-        border-color: #c5a059;
+        border-color: transparent;
         background: #c5a059;
         color: #111;
         outline: none;
@@ -1013,7 +1014,7 @@
       }
       .icon-surface-dark .icon-control.is-pressed,
       .icon-surface-dark .icon-control.focus-demo {
-        border-color: #c5a059;
+        border-color: transparent;
         background: #c5a059;
       }
       .badge {
@@ -2498,6 +2499,7 @@
                 fill background color. Saved settings must display in the editor
                 and frontend.
               </li>
+              <li>Use a visible border only when the button background is transparent. Filled buttons have no contrasting border in any state, including hover, press and focus. Preserve system focus indicators in forced-colors mode.</li>
               <li>Retain other available native block customization.</li>
             </ul>
           </article>
@@ -2546,7 +2548,7 @@
               Keep one primary action per group and use the same hierarchy
               across light surface containers. On hover, each button takes the
               other variant's default appearance. Pressed and focused buttons
-              use light gold with a dark label and a thin tertiary border.
+              use light gold with a dark label and no contrasting border.
             </p>
             <div class="light-button-board" aria-label="Buttons on a light surface">
               <h4>Default</h4>

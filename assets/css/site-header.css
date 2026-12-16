@@ -1230,7 +1230,7 @@
   height: var(--md-sys-control-height);
   min-height: var(--md-sys-control-height);
   justify-content: center;
-  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-primary);
+  border: var(--md-sys-border-width-thin) solid transparent;
   border-radius: var(--md-sys-shape-corner-none);
   padding: var(--md-sys-space-xs) var(--md-sys-control-padding-button-inline);
   font-family: var(--md-sys-typescale-label-large-font);
@@ -1261,7 +1261,7 @@
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-checkout {
-  border-color: var(--md-sys-color-primary);
+  border-color: transparent;
   background: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
 }
@@ -1277,7 +1277,7 @@
   .wc-block-mini-cart__drawer
     .wc-block-mini-cart__footer-actions
     > .wc-block-components-button.wc-block-mini-cart__footer-cart:hover {
-    border-color: var(--md-sys-color-primary);
+    border-color: transparent;
     background: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
     box-shadow: none;
@@ -1303,7 +1303,7 @@
   .wc-block-mini-cart__footer-actions
   > .wc-block-components-button:is(:active, :focus),
 .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus) {
-  border-color: var(--md-sys-color-tertiary);
+  border-color: transparent;
   background: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
