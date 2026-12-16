@@ -248,26 +248,6 @@ body.woocommerce-account .site-main--single:has(.woocommerce-form-login.login) >
   line-height: var(--md-sys-typescale-body-large-line-height);
 }
 
-.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit {
-  border-color: var(--md-sys-color-primary);
-  background-color: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-@media (hover: hover) {
-  .site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:hover {
-    border-color: var(--md-sys-color-outline);
-    background-color: transparent;
-    color: var(--md-sys-color-on-surface);
-  }
-}
-
-.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:active {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background-color: var(--md-sys-color-alice-brand-accent);
-  color: var(--md-sys-color-primary);
-}
-
 /* Logged-in account pages use the full content area for navigation and endpoint content. */
 body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigation) .single-post__header,
 body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigation) .single-post__content {
@@ -347,6 +327,8 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
 .site-main .woocommerce .woocommerce-MyAccount-content {
   container-type: inline-size;
   overflow-wrap: anywhere;
+  /* Align the first line with the label inside the first navigation target. */
+  padding-block-start: calc((var(--md-sys-layout-target-min) - var(--md-sys-typescale-label-large-line-height)) / 2);
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content > :first-child {
@@ -401,6 +383,14 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
   text-align: start;
   vertical-align: middle;
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content > table.shop_table:first-child thead th {
+  padding-block-start: 0;
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .shop_table :is(th, td):first-child {
+  padding-inline-start: 0;
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .shop_table thead th {
@@ -619,6 +609,15 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   .site-main .woocommerce .woocommerce-MyAccount-navigation .is-active a {
     border-block-end-color: var(--md-sys-color-primary);
   }
+
+  .site-main .woocommerce .woocommerce-MyAccount-navigation-link--customer-logout {
+    margin-block-start: 0;
+    align-self: center;
+  }
+
+  .site-main .woocommerce .woocommerce-MyAccount-content {
+    padding-block-start: 0;
+  }
 }
 
 /* WooCommerce clearfix pseudo-elements must not become grid items. */
@@ -642,26 +641,6 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   align-items: center;
   justify-content: center;
   text-decoration: none;
-}
-
-.site-main .woocommerce .woocommerce-MyAccount-content form .woocommerce-Button {
-  border-color: var(--md-sys-color-primary);
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-@media (hover: hover) {
-  .site-main .woocommerce .woocommerce-MyAccount-content form .woocommerce-Button:not(:disabled):hover {
-    border-color: var(--md-sys-color-outline);
-    background: transparent;
-    color: var(--md-sys-color-on-surface);
-  }
-}
-
-.site-main .woocommerce .woocommerce-MyAccount-content form .woocommerce-Button:not(:disabled):active {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background: var(--md-sys-color-alice-brand-accent);
-  color: var(--md-sys-color-primary);
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-EditAccountForm {
@@ -782,47 +761,100 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   }
 }
 
-/* Address actions sit beside their headings and use the secondary button style. */
-.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit {
+/* Account actions follow the shared primary and secondary button states. */
+.site-main .woocommerce :is(
+  .woocommerce-MyAccount-content form .woocommerce-Button,
+  .woocommerce-MyAccount-content > a.button,
+  .woocommerce-form-register__submit
+) {
+  border: var(--md-sys-border-width-thin) solid transparent;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-navigation-link--customer-logout {
+  margin-block-start: var(--md-sys-space-md);
+  align-self: flex-start;
+}
+
+.site-main .woocommerce :is(
+  .woocommerce-MyAccount-content .woocommerce-Address-title .edit,
+  .woocommerce-MyAccount-navigation-link--customer-logout a
+) {
   box-sizing: border-box;
-  float: none;
   display: inline-flex;
+  float: none;
   min-height: var(--md-sys-control-height);
   align-items: center;
   justify-content: center;
   padding: var(--md-sys-space-xs) var(--md-sys-control-padding-button-inline);
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-none);
-  background: transparent;
+  background-color: transparent;
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-label-large-font);
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
   line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
   text-decoration: none;
   transition:
     background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
-    color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
+    border-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
+    transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
 }
 
 @media (hover: hover) {
-  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:hover {
-    border-color: var(--md-sys-color-primary);
-    background: var(--md-sys-color-primary);
+  .site-main .woocommerce :is(
+    .woocommerce-MyAccount-content form .woocommerce-Button,
+    .woocommerce-MyAccount-content > a.button,
+    .woocommerce-form-register__submit
+  ):not(:disabled):hover {
+    border-color: var(--md-sys-color-outline);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .site-main .woocommerce :is(
+    .woocommerce-MyAccount-content .woocommerce-Address-title .edit,
+    .woocommerce-MyAccount-navigation-link--customer-logout a
+  ):hover {
+    border-color: transparent;
+    background-color: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
     text-decoration: none;
   }
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:active {
-  border-color: var(--md-sys-color-alice-brand-accent);
-  background: var(--md-sys-color-alice-brand-accent);
+.site-main .woocommerce :is(
+  .woocommerce-MyAccount-content form .woocommerce-Button,
+  .woocommerce-MyAccount-content > a.button,
+  .woocommerce-form-register__submit,
+  .woocommerce-MyAccount-content .woocommerce-Address-title .edit,
+  .woocommerce-MyAccount-navigation-link--customer-logout a
+):not(:disabled):is(:active, :focus) {
+  border-color: transparent;
+  background-color: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
+  transform: translateY(1px);
+  outline: none;
+  box-shadow: none;
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 2px;
+@media (forced-colors: active) {
+  .site-main .woocommerce .woocommerce-MyAccount-navigation-link--customer-logout a:focus-visible,
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-main .woocommerce .woocommerce-MyAccount-navigation-link--customer-logout a,
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit {
+    transition: none;
+  }
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title {
@@ -835,10 +867,4 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   margin: 0;
   color: var(--md-sys-color-on-surface);
   line-height: var(--md-sys-typescale-body-large-line-height);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit {
-    transition: none;
-  }
 }

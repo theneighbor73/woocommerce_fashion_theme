@@ -33,3 +33,9 @@ Playwright checked representative native-class markup at 1280px and 390px. Addre
 ## Order action feedback
 
 The account order list now retains only WooCommerce's native View action for each order. Payment and cancellation endpoints remain under WooCommerce's control.
+
+## Button and alignment feedback
+
+Merged the latest `dev` button guidance. Log out uses the secondary button treatment, Add payment method uses primary, and account form submissions follow the primary button states. Edit remains secondary. Account content starts at a consistent desktop inset aligned with the navigation labels, and table text aligns to the content edge.
+
+Playwright checked representative payment, address, and account-detail markup at desktop and compact widths. The Log out focus state used the shared light-gold fill. Authenticated endpoint rendering remains unverified.
