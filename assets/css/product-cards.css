@@ -262,13 +262,13 @@
 }
 
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .alice-product-card__swatch {
-	width: 0.875rem;
-	height: 0.875rem;
+	width: 1rem;
+	height: 0.625rem;
 	display: block;
-	border: 1px solid var(--md-sys-color-outline-variant);
-	border-radius: 50%;
+	border: 0;
+	border-radius: 0;
 	background: var(--alice-product-card-swatch-color);
-	box-shadow: 0 0 0 1px var(--md-sys-color-surface);
+	box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
