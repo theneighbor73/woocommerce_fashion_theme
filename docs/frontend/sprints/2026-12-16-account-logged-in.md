@@ -29,3 +29,7 @@ Playwright reviewed representative address markup at 1024px and 390px. Both butt
 Apply the shared inline prose-link treatment to account content links, separate order action buttons, and align billing and shipping sections in equal columns. Address headings use the plain information type role. The address grid suppresses WooCommerce clearfix pseudo-elements so they do not occupy grid cells.
 
 Playwright checked representative native-class markup at 1280px and 390px. Address sections shared the same top edge and width, order actions had 16px spacing, and the compact order row remained within the viewport. Authenticated rendering remains unverified.
+
+## Order action feedback
+
+The account order list now retains only WooCommerce's native View action for each order. Payment and cancellation endpoints remain under WooCommerce's control.

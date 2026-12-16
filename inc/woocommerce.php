@@ -78,6 +78,22 @@ function alice_theme_account_address_labels_end( $template_name ) {
 add_action( 'woocommerce_before_template_part', 'alice_theme_account_address_labels_start' );
 add_action( 'woocommerce_after_template_part', 'alice_theme_account_address_labels_end' );
 
+
+/**
+ * Show only the native View action in the account order list.
+ *
+ * @param array $actions Order actions keyed by action slug.
+ * @return array
+ */
+function alice_theme_account_order_actions( $actions ) {
+	if ( ! is_array( $actions ) ) {
+		return array();
+	}
+
+	return array_intersect_key( $actions, array( 'view' => true ) );
+}
+add_filter( 'woocommerce_my_account_my_orders_actions', 'alice_theme_account_order_actions', 1000 );
+
 /**
  * Use the uncropped, responsive product image source in the native Cart block.
  *
