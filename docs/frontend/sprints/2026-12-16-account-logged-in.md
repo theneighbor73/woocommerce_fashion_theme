@@ -17,3 +17,9 @@ Dashboard, orders and actions, addresses and editing, payment methods, account d
 The live preview loaded the logged-out form and the account stylesheet from the assigned port. Playwright reviewed representative, locally inserted account markup at 390px, 1024px and 1280px. The review covered navigation, dashboard, orders, addresses, payment empty state and account fields. It caught and corrected grid placement from WooCommerce clearfix elements, narrow table alignment and account form row overlap. No document overflow was measured at 390px.
 
 Authenticated endpoint rendering, live form submissions, saved payment methods, order actions and Site Editor behavior remain unverified. Owner review of the logged-in preview is pending.
+
+## Address feedback
+
+The owner requested short Edit buttons beside the relevant address headings. Use the shared secondary button appearance and retain native address destinations. The native Add action is shortened similarly for an unset address. A template-scoped translation filter limits the label change to the account address template.
+
+Playwright reviewed representative address markup at 1024px and 390px. Both buttons measured 48px high and the compact layout had no document overflow. Authenticated rendering remains unverified.

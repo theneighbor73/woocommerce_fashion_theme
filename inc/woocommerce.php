@@ -34,6 +34,50 @@ function alice_theme_account_form_switch() {
 }
 add_action( 'woocommerce_before_customer_login_form', 'alice_theme_account_form_switch' );
 
+
+/**
+ * Shorten the address action labels while the native address template renders.
+ *
+ * @param string $translation Translated WooCommerce text.
+ * @param string $text        Original WooCommerce text.
+ * @return string
+ */
+function alice_theme_account_address_action_label( $translation, $text ) {
+	if ( 'Edit %s' === $text ) {
+		return __( 'Edit', 'woocommerce' );
+	}
+
+	if ( 'Add %s' === $text ) {
+		return __( 'Add', 'woocommerce' );
+	}
+
+	return $translation;
+}
+
+/**
+ * Limit the label adjustment to the native account address template.
+ *
+ * @param string $template_name WooCommerce template name.
+ */
+function alice_theme_account_address_labels_start( $template_name ) {
+	if ( 'myaccount/my-address.php' === $template_name && function_exists( 'is_account_page' ) && is_account_page() ) {
+		add_filter( 'gettext_woocommerce', 'alice_theme_account_address_action_label', 10, 2 );
+	}
+}
+
+/**
+ * Restore normal translations after the address template renders.
+ *
+ * @param string $template_name WooCommerce template name.
+ */
+function alice_theme_account_address_labels_end( $template_name ) {
+	if ( 'myaccount/my-address.php' === $template_name ) {
+		remove_filter( 'gettext_woocommerce', 'alice_theme_account_address_action_label', 10 );
+	}
+}
+add_action( 'woocommerce_before_template_part', 'alice_theme_account_address_labels_start' );
+add_action( 'woocommerce_after_template_part', 'alice_theme_account_address_labels_end' );
+
 /**
  * Use the uncropped, responsive product image source in the native Cart block.
  *

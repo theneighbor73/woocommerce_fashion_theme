@@ -753,3 +753,63 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
     outline-offset: -2px;
   }
 }
+
+/* Address actions sit beside their headings and use the secondary button style. */
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit {
+  box-sizing: border-box;
+  float: none;
+  display: inline-flex;
+  min-height: var(--md-sys-control-height);
+  align-items: center;
+  justify-content: center;
+  padding: var(--md-sys-space-xs) var(--md-sys-control-padding-button-inline);
+  border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-none);
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  text-decoration: none;
+  transition:
+    background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:hover {
+    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    text-decoration: none;
+  }
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:active {
+  border-color: var(--md-sys-color-alice-brand-accent);
+  background: var(--md-sys-color-alice-brand-accent);
+  color: var(--md-sys-color-primary);
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 2px;
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title {
+  align-items: baseline;
+  margin-block-end: var(--md-sys-space-md);
+}
+
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address address {
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title .edit {
+    transition: none;
+  }
+}
