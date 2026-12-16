@@ -197,12 +197,12 @@
 }
 
 .alice-product-detail__purchase .wc-block-components-product-rating__stars {
-  width: calc(5.3em + 15px);
+  width: calc(5.3em + 25px);
 }
 
 .alice-product-detail__purchase .wc-block-components-product-rating__stars::before,
 .alice-product-detail__purchase .wc-block-components-product-rating__stars span::before {
-  letter-spacing: 3px;
+  letter-spacing: 5px;
 }
 
 .alice-product-detail__purchase .wc-block-components-product-rating__stars span::before,
@@ -460,7 +460,11 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 .alice-product-detail__information #reviews .star-rating,
 .alice-product-detail__information #reviews .star-rating::before,
 .alice-product-detail__information #reviews .star-rating span::before {
-  letter-spacing: 0;
+  letter-spacing: 5px;
+}
+
+.alice-product-detail__information #reviews .star-rating {
+  width: calc(5.4em + 25px);
 }
 
 .alice-product-detail__information .woocommerce-noreviews,
