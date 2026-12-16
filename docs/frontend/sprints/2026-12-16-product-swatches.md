@@ -61,3 +61,7 @@ Replaced the image cell's preferred aspect ratio with a definite height and posi
 ## Compact Mini-Cart text
 
 The owner identified wrapping product metadata as the cause of inconsistent item heights. Product names now use 14px type and truncate to one line with an ellipsis. Supporting descriptions and variation metadata also occupy one line with ellipsis overflow. Full text remains in the markup. Checked the real variation summary at 1440px, 390px and 320px, plus a temporary long product name in the browser.
+
+## Checkout header cart count
+
+The checkout header uses a direct Cart link because WooCommerce suppresses its Mini-Cart there. Added the current WooCommerce cart quantity to that link with the same dark badge treatment and an accessible item-count label. Verified a quantity of two carries from the product header to checkout at desktop and mobile widths.

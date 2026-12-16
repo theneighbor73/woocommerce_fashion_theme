@@ -600,3 +600,22 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
     transition: none;
   }
 }
+
+/* Match the Mini-Cart count on the checkout header's direct Cart link. */
+.site-header__cart-link .site-header__cart-count {
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 3.5px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-size: 0.875rem;
+  line-height: 1;
+}

@@ -31,3 +31,40 @@ function alice_theme_mini_cart_image_sizes( $block_content ) {
 	return $processor->get_updated_html();
 }
 add_filter( 'render_block_woocommerce/filled-mini-cart-contents-block', 'alice_theme_mini_cart_image_sizes' );
+
+/**
+ * Add the native cart quantity to the checkout header's Cart link.
+ *
+ * @param string $content Rendered HTML block.
+ * @return string
+ */
+function alice_theme_checkout_cart_link_count( $content ) {
+	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return $content;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $content );
+	if ( ! $processor->next_tag( array( 'tag_name' => 'A', 'class_name' => 'site-header__cart-link' ) ) ) {
+		return $content;
+	}
+
+	$count = WC()->cart->get_cart_contents_count();
+	$processor->set_attribute( 'href', wc_get_cart_url() );
+	$processor->set_attribute(
+		'aria-label',
+		sprintf(
+			/* translators: %d: quantity of items in the cart. */
+			_n( 'Cart, %d item', 'Cart, %d items', $count, 'alice-theme' ),
+			$count
+		)
+	);
+	$content = $processor->get_updated_html();
+
+	if ( $count > 0 ) {
+		$badge   = '<span class="site-header__cart-count" aria-hidden="true">' . esc_html( $count ) . '</span>';
+		$content = str_replace( '</a>', $badge . '</a>', $content );
+	}
+
+	return $content;
+}
+add_filter( 'render_block_core/html', 'alice_theme_checkout_cart_link_count' );
