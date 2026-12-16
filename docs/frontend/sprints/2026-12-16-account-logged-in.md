@@ -1,0 +1,19 @@
+# Logged-in My Account
+
+Issue [#100](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/100)
+
+## Direction
+
+The owner supplied a clean, informative account reference and requested equally weighted navigation. Keep WooCommerce's native endpoints and use Alice typography, square controls, restrained dividers and clear selected navigation.
+
+## Scope
+
+Dashboard, orders and actions, addresses and editing, payment methods, account details and password fields. Preserve logged-out forms and native account behavior. Stack navigation above content on compact screens and wrap order information within the available content width.
+
+## Review
+
+[My Account preview](http://localhost:8083/my-account/) on branch `codex/100-account-logged-in`.
+
+The live preview loaded the logged-out form and the account stylesheet from the assigned port. Playwright reviewed representative, locally inserted account markup at 390px, 1024px and 1280px. The review covered navigation, dashboard, orders, addresses, payment empty state and account fields. It caught and corrected grid placement from WooCommerce clearfix elements, narrow table alignment and account form row overlap. No document overflow was measured at 390px.
+
+Authenticated endpoint rendering, live form submissions, saved payment methods, order actions and Site Editor behavior remain unverified. Owner review of the logged-in preview is pending.
