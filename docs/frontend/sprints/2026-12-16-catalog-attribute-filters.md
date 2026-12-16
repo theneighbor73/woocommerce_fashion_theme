@@ -17,4 +17,7 @@ Replace the availability control with Size, Color and Material. Allow multiple s
 - Visual values come from the store’s configured terms. Missing attributes or terms remain hidden when no matching products exist.
 - Authenticated Site Editor behavior remains unverified.
 
+- The drawer uses the existing plus icon for collapsed sections and minus icon for expanded sections. Native disclosures retain keyboard operation and their initial expanded state.
+- Playwright verified the icon change and keyboard focus on the 390px drawer.
+
 Owner review pending.

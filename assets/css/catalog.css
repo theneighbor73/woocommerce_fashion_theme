@@ -765,3 +765,42 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	clip-path: none;
 	white-space: normal;
 }
+
+/* Use the shared plus and minus icons for the drawer's native disclosures. */
+.catalog-filters--drawer .catalog-filters__choices summary {
+	display: flex;
+	align-items: center;
+	list-style: none;
+}
+
+.catalog-filters--drawer .catalog-filters__choices summary::-webkit-details-marker {
+	display: none;
+}
+
+.catalog-filters--drawer .catalog-filters__choices summary::after {
+	flex: 0 0 1.5rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin-inline-start: auto;
+	background-color: currentColor;
+	-webkit-mask: center / contain no-repeat url("../svg/icons/light/plus-light.svg");
+	mask: center / contain no-repeat url("../svg/icons/light/plus-light.svg");
+	content: "";
+}
+
+.catalog-filters--drawer .catalog-filters__choices details[open] > summary::after {
+	-webkit-mask-image: url("../svg/icons/light/minus-light.svg");
+	mask-image: url("../svg/icons/light/minus-light.svg");
+}
+
+.catalog-filters--drawer .catalog-filters__choices summary:focus-visible {
+	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.catalog-filters--drawer .catalog-filters__choices summary::after {
+		forced-color-adjust: none;
+		background-color: ButtonText;
+	}
+}
