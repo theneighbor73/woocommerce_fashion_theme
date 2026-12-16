@@ -636,3 +636,171 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
   outline: none;
   box-shadow: none;
 }
+
+/* Attribute filters share the product detail's native option presentation. */
+.catalog-filters--drawer .alice-catalog-filter-caption {
+	margin-inline-start: var(--md-sys-space-xs);
+	color: var(--md-sys-color-on-surface-variant);
+	font-size: var(--md-sys-typescale-body-small-size);
+	font-weight: normal;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips {
+	margin-block-start: var(--md-sys-space-xs);
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__fieldset {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--md-sys-space-xs);
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item {
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding: 0 var(--md-sys-space-sm);
+	font-family: var(--md-sys-typescale-label-large-font);
+	font-size: var(--md-sys-typescale-label-large-size);
+	font-weight: var(--md-sys-typescale-label-large-weight);
+	line-height: var(--md-sys-typescale-label-large-line-height);
+	border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+	border-radius: 0;
+	color: var(--md-sys-color-on-surface);
+	background: var(--md-sys-color-surface);
+	box-shadow: none;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item[aria-checked="true"] {
+	border-color: var(--md-sys-color-on-surface);
+	box-shadow: none;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item:focus-visible {
+	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
+	outline-offset: 3px;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)) {
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border-color: transparent;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item[aria-checked="true"] .wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color) {
+	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-on-surface);
+	outline-offset: 2px;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)):focus-visible {
+	outline-offset: 5px;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__swatch {
+	display: block;
+	width: 2.125rem;
+	height: 2.125rem;
+	margin: 0;
+	border: 0;
+	border-radius: 50%;
+	background-position: center;
+	background-size: cover;
+	box-shadow: none;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__swatch--no-color {
+	display: none;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__swatch[style*="background-image"] {
+	width: 3rem;
+	height: 2rem;
+	border-radius: 0;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
+	width: 3.625rem;
+}
+
+.catalog-filters--drawer .catalog-filter-attribute--size .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
+	width: 3.25rem;
+	height: 3.25rem;
+}
+
+.catalog-filters--drawer .catalog-filter-attribute--size .wc-block-product-filter-chips__swatch[style*="background-image"] {
+	width: 2.625rem;
+	height: 2.625rem;
+	background-size: contain;
+	background-repeat: no-repeat;
+}
+
+.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)) .wc-block-product-filter-chips__text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* A term without a configured visual value remains a readable text option. */
+.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch--no-color) .wc-block-product-filter-chips__text {
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	white-space: normal;
+}
+
+/* Use the shared plus and minus icons for the drawer's native disclosures. */
+.catalog-filters--drawer .catalog-filters__choices summary {
+	display: flex;
+	align-items: center;
+	list-style: none;
+}
+
+.catalog-filters--drawer .catalog-filters__choices summary::-webkit-details-marker {
+	display: none;
+}
+
+.catalog-filters--drawer .catalog-filters__choices summary::after {
+	flex: 0 0 1.5rem;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin-inline-start: auto;
+	background-color: currentColor;
+	-webkit-mask: center / contain no-repeat url("../svg/icons/light/plus-light.svg");
+	mask: center / contain no-repeat url("../svg/icons/light/plus-light.svg");
+	content: "";
+}
+
+.catalog-filters--drawer .catalog-filters__choices details[open] > summary::after {
+	-webkit-mask-image: url("../svg/icons/light/minus-light.svg");
+	mask-image: url("../svg/icons/light/minus-light.svg");
+}
+
+.catalog-filters--drawer .catalog-filters__choices summary:focus-visible {
+	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
+	outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+	.catalog-filters--drawer .catalog-filters__choices summary::after {
+		forced-color-adjust: none;
+		background-color: ButtonText;
+	}
+}

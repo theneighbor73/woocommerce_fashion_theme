@@ -510,3 +510,119 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_woocommerce/product-image', 'alice_theme_render_product_card_previews', 10, 2 );
+
+/**
+ * Resolve the drawer's global attributes by slug on each render.
+ *
+ * Attribute IDs belong to the store and can differ between installations.
+ * Missing attributes are omitted until the merchant creates them.
+ *
+ * @param mixed $pre_render Pre-rendered block output.
+ * @param array $block      Parsed block.
+ * @return mixed
+ */
+function alice_theme_catalog_attribute_filter_render( $pre_render, $block ) {
+	if ( null !== $pre_render || 'woocommerce/product-filter-attribute' !== ( $block['blockName'] ?? '' ) ) {
+		return $pre_render;
+	}
+
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( ! preg_match( '/(?:^|\\s)catalog-filter-attribute--(size|color|material)(?:\\s|$)/', $class_name, $matches ) ) {
+		return $pre_render;
+	}
+
+	if ( ! function_exists( 'wc_attribute_taxonomy_id_by_name' ) || ! wc_attribute_taxonomy_id_by_name( $matches[1] ) ) {
+		return '';
+	}
+
+	return $pre_render;
+}
+add_filter( 'pre_render_block', 'alice_theme_catalog_attribute_filter_render', 10, 2 );
+
+/**
+ * Supply the store's attribute ID to the native WooCommerce filter block.
+ *
+ * @param array $block Parsed block.
+ * @return array
+ */
+function alice_theme_catalog_attribute_filter_data( $block ) {
+	if ( 'woocommerce/product-filter-attribute' !== ( $block['blockName'] ?? '' ) || ! function_exists( 'wc_attribute_taxonomy_id_by_name' ) ) {
+		return $block;
+	}
+
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( preg_match( '/(?:^|\\s)catalog-filter-attribute--(size|color|material)(?:\\s|$)/', $class_name, $matches ) ) {
+		$block['attrs']['attributeId'] = (int) wc_attribute_taxonomy_id_by_name( $matches[1] );
+	}
+
+	return $block;
+}
+add_filter( 'render_block_data', 'alice_theme_catalog_attribute_filter_data' );
+
+/**
+ * Limit the native catalog and product-search query to in-stock products.
+ *
+ * @param WP_Query $query WordPress query.
+ */
+function alice_theme_catalog_in_stock_query( $query ) {
+	if ( is_admin() || ! $query->is_main_query() || ! function_exists( 'wc_get_product' ) ) {
+		return;
+	}
+
+	$is_catalog = $query->is_post_type_archive( 'product' ) || $query->is_tax( array( 'product_cat', 'product_tag' ) );
+	$is_product_search = $query->is_search() && 'product' === $query->get( 'post_type' );
+
+	if ( ! $is_catalog && ! $is_product_search ) {
+		return;
+	}
+
+	$stock_query = array(
+		'key'     => '_stock_status',
+		'value'   => 'instock',
+		'compare' => '=',
+	);
+	$meta_query = $query->get( 'meta_query' );
+	$query->set( 'meta_query', empty( $meta_query ) ? array( $stock_query ) : array(
+		'relation' => 'AND',
+		$meta_query,
+		$stock_query,
+	) );
+}
+add_action( 'pre_get_posts', 'alice_theme_catalog_in_stock_query', 99 );
+
+/**
+ * Show selected terms beside each catalog attribute label.
+ *
+ * WooCommerce renders and updates the native filter controls and their
+ * selected states. Read those states for the caption on each page render.
+ *
+ * @param string $content Rendered attribute filter.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function alice_theme_catalog_filter_caption( $content, $block ) {
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( ! preg_match( '/(?:^|\s)catalog-filter-attribute--(size|color|material)(?:\s|$)/', $class_name ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $content;
+	}
+
+	$tags     = new WP_HTML_Tag_Processor( $content );
+	$selected = array();
+	while ( $tags->next_tag( array( 'tag_name' => 'BUTTON', 'class_name' => 'wc-block-product-filter-chips__item' ) ) ) {
+		if ( 'true' === $tags->get_attribute( 'aria-checked' ) ) {
+			$label = $tags->get_attribute( 'aria-label' ) ?: $tags->get_attribute( 'title' );
+			if ( is_string( $label ) && '' !== $label ) {
+				$selected[] = $label;
+			}
+		}
+	}
+
+	if ( empty( $selected ) ) {
+		return $content;
+	}
+
+	$caption = '<span class="alice-catalog-filter-caption">' . esc_html( implode( ', ', $selected ) ) . '</span>';
+	$summary_end = strpos( $content, '</summary>' );
+	return false === $summary_end ? $content : substr_replace( $content, $caption, $summary_end, 0 );
+}
+add_filter( 'render_block_woocommerce/product-filter-attribute', 'alice_theme_catalog_filter_caption', 10, 2 );
