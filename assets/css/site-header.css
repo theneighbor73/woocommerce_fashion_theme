@@ -1261,20 +1261,6 @@
 
 .wc-block-mini-cart__drawer
   .wc-block-mini-cart__footer-actions
-  > .wc-block-components-button.wc-block-mini-cart__footer-cart {
-  border-color: var(--md-sys-color-secondary);
-  background: transparent;
-  color: var(--md-sys-color-on-surface);
-}
-
-.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-checkout {
-  border-color: transparent;
-  background: var(--md-sys-color-primary);
-  color: var(--md-sys-color-on-primary);
-}
-
-.wc-block-mini-cart__drawer
-  .wc-block-mini-cart__footer-actions
   > .wc-block-components-button.is-style-outline {
   /* WooCommerce adds an inset shadow to outline buttons outside keyboard focus. */
   box-shadow: none;
@@ -1282,34 +1268,14 @@
 
 @media (hover: hover) {
   .wc-block-mini-cart__drawer
-    .wc-block-mini-cart__footer-actions
-    > .wc-block-components-button.wc-block-mini-cart__footer-cart:hover:not(:active, :focus) {
-    border-color: transparent;
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-    box-shadow: none;
-  }
-
-  .wc-block-mini-cart__drawer
-    .wc-block-mini-cart__footer-actions
-    > .wc-block-components-button.wc-block-mini-cart__footer-checkout:hover:not(:active, :focus) {
-    border-color: var(--md-sys-color-secondary);
-    background: transparent;
-    color: var(--md-sys-color-on-surface);
-  }
-
-  .wc-block-mini-cart__drawer
-    .wc-block-components-button.wc-block-mini-cart__shopping-button:hover:not(:active, :focus) {
+    .wc-block-components-button.wc-block-mini-cart__shopping-button:hover:not(:active, :focus-visible) {
     border-color: var(--md-sys-color-secondary);
     background: transparent;
     color: var(--md-sys-color-on-surface);
   }
 }
 
-.wc-block-mini-cart__drawer
-  .wc-block-mini-cart__footer-actions
-  > .wc-block-components-button:is(:active, :focus),
-.wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus) {
+.wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus-visible) {
   border-color: transparent;
   background: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
@@ -1374,4 +1340,55 @@
   background-color: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;
+}
+
+/* WooCommerce's outline button keeps its pointer focus fill. Keep the
+   drawer's native links on the shared secondary and primary states. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
+  > .wc-block-components-button.wc-block-mini-cart__footer-cart:not(.is-link):not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--md-sys-color-outline);
+  background: transparent;
+  color: var(--md-sys-color-on-surface);
+  transform: none;
+}
+
+.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
+  > .wc-block-components-button.wc-block-mini-cart__footer-checkout:not(.is-link):not(:disabled):not([aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  transform: none;
+}
+
+@media (hover: hover) {
+  .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
+    > .wc-block-components-button.wc-block-mini-cart__footer-cart:not(.is-link):not(:disabled):not([aria-disabled="true"]):hover:not(:active, :focus-visible) {
+    border-color: transparent;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+
+  .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
+    > .wc-block-components-button.wc-block-mini-cart__footer-checkout:not(.is-link):not(:disabled):not([aria-disabled="true"]):hover:not(:active, :focus-visible) {
+    border-color: var(--md-sys-color-outline);
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
+  > .wc-block-components-button:is(.wc-block-mini-cart__footer-cart, .wc-block-mini-cart__footer-checkout):not(.is-link):not(:disabled):not([aria-disabled="true"]):is(:active, :focus-visible) {
+  border-color: transparent;
+  background: var(--md-sys-color-alice-button-pressed);
+  color: var(--md-sys-color-primary);
+  transform: translateY(1px);
+  outline: none;
+  box-shadow: none;
+}
+
+@media (forced-colors: active) {
+  .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions > .wc-block-components-button:focus-visible {
+    outline: 2px solid ButtonText;
+    outline-offset: 2px;
+  }
 }

@@ -23,3 +23,11 @@ The store has only a subset of color and size combinations for this product. Add
 ## Feedback verification
 
 The revised preview was checked at 1440 × 900 and 390 × 844. The next button changed the gallery image and the zoom button opened the native dialog. Gallery sale badges are absent. Size controls use the configured PNGs in 44 × 44 px squares and selecting Medium updates the caption. Mobile layout has no horizontal overflow. Keyboard focus remains visible.
+
+## Button state and spacing follow-up
+
+The owner requested more space between selected swatches and their outlines. The selection border remains 1px with approximately 4px of space around the visual.
+
+WooCommerce's Add to Cart + Options uses a different button class from the previous form. The purchase button now follows Alice's primary states. The Mini-Cart footer also overrides WooCommerce's persistent outline-button focus fill so pointer focus does not leave the cart button in the wrong state.
+
+Playwright verified the purchase button's hover and keyboard focus, the Cart button's hover and keyboard focus, and the Checkout hover state. The visible selection gaps were measured in the rendered page.
