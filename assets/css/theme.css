@@ -266,10 +266,11 @@ a {
 }
 
 :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
-  .wp-block-search__inside-wrapper .wp-block-search__button:focus {
+  .wp-block-search__inside-wrapper button.wp-block-search__button:focus {
   background-color: var(--md-sys-color-primary-container);
   outline: none;
   box-shadow: none;
+  transition: none;
 }
 
 @media (forced-colors: active) {
@@ -288,7 +289,7 @@ a {
   }
 
   :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
-    .wp-block-search__inside-wrapper .wp-block-search__button:focus {
+    .wp-block-search__inside-wrapper button.wp-block-search__button:focus {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
