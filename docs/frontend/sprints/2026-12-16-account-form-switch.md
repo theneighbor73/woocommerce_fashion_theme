@@ -6,7 +6,9 @@
 
 When registration is enabled, My Account currently displays login and registration together. Show one native WooCommerce form at a time using a Log in / Sign up switch on the same URL. Preserve the accepted login form styling from #94. WooCommerce continues to process submissions and password reset.
 
-The account guidance covers the login form but does not specify a form switch or registration presentation. The draft uses two equally sized choices with an underline for the selected choice, and gives the registration fields and action the existing Alice form styling. These choices await owner review.
+The account guidance covers the login form but does not specify registration presentation. The switch follows the existing [Tabs guidance](../component-design-system.html#tabs) and the product information tabs on the single product page. The draft gives registration fields and the action the existing Alice form styling.
+
+The owner requested the shared tab appearance after reviewing the first draft. The switch now uses text sized to its content, muted inactive text, and a dark underline on the selected choice.
 
 ## Rendered review
 
