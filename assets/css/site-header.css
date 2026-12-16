@@ -1392,3 +1392,9 @@
     outline-offset: 2px;
   }
 }
+
+/* Show the secondary action's pressed fill immediately on pointer down. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
+  > .wc-block-components-button.wc-block-mini-cart__footer-cart:not(.is-link):not(:disabled):not([aria-disabled="true"]):active {
+  transition: none;
+}

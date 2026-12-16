@@ -750,7 +750,16 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 }
 
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch)[aria-checked="true"] {
-  border-color: var(--md-sys-color-on-surface);
+  border-color: transparent;
+}
+
+.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item[aria-checked="true"] .wc-block-product-filter-chips__swatch {
+  outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-on-surface);
+  outline-offset: 4px;
+}
+
+.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch):focus-visible {
+  outline-offset: 7px;
 }
 
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__swatch {
@@ -772,13 +781,13 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 }
 
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
-  width: calc(3rem + 0.5rem);
+  width: 3.625rem;
   height: 2.75rem;
 }
 
 .alice-product-detail .wc-block-product-filter-chips__item[id^="attribute_pa_size-"]:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
-  width: 3.125rem;
-  height: 3.125rem;
+  width: 3.25rem;
+  height: 3.25rem;
 }
 
 .alice-product-detail .wc-block-product-filter-chips__item[id^="attribute_pa_size-"] .wc-block-product-filter-chips__swatch[style*="background-image"] {
@@ -797,10 +806,11 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   white-space: nowrap;
 }
 
-.alice-product-detail__gallery .wp-block-woocommerce-product-gallery {
+.alice-product-detail .alice-product-detail__gallery .wp-block-woocommerce-product-gallery {
   width: 100%;
   max-width: none;
   flex-direction: column;
+  gap: var(--md-sys-space-xs);
 }
 
 .alice-product-detail__gallery .wc-block-product-gallery-large-image img {

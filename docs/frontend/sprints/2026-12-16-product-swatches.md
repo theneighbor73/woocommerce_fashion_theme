@@ -31,3 +31,9 @@ The owner requested more space between selected swatches and their outlines. The
 WooCommerce's Add to Cart + Options uses a different button class from the previous form. The purchase button now follows Alice's primary states. The Mini-Cart footer also overrides WooCommerce's persistent outline-button focus fill so pointer focus does not leave the cart button in the wrong state.
 
 Playwright verified the purchase button's hover and keyboard focus, the Cart button's hover and keyboard focus, and the Checkout hover state. The visible selection gaps were measured in the rendered page.
+
+## Gallery spacing and selection outlines
+
+Compared the read-only 8080 gallery with the sprint preview. The original main-image-to-thumbnail gap measured 8px; the new block had a 24px gap. The preview now measures 8px.
+
+Selection outlines now sit 4px outside each swatch on every side. The Cart footer action applies its pressed fill immediately on pointer down. Playwright checked the gallery gap, swatch outline values and held Cart press.
