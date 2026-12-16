@@ -181,6 +181,51 @@
   color: var(--md-sys-color-error);
 }
 
+.alice-product-detail__purchase .wc-block-components-product-rating__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--md-sys-space-xs);
+  font-size: 0.8em;
+  line-height: 1.2;
+}
+
+.alice-product-detail__purchase .wc-block-components-product-rating__stars,
+.alice-product-detail__purchase .wc-block-components-product-rating__reviews_count,
+.alice-product-detail__purchase .woocommerce-review-link {
+  font-size: inherit;
+}
+
+.alice-product-detail__purchase .wc-block-components-product-rating__stars span::before,
+.alice-product-detail__information #reviews .star-rating span::before {
+  color: var(--md-sys-color-alice-brand-accent);
+}
+
+.alice-product-detail__purchase .woocommerce-review-link {
+  color: var(--md-sys-color-on-surface);
+  line-height: inherit;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .alice-product-detail__purchase .woocommerce-review-link:is(:hover, :active) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+@media (hover: none) {
+  .alice-product-detail__purchase .woocommerce-review-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+
+.alice-product-detail__purchase .woocommerce-review-link:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 3px;
+}
+
 .alice-product-detail__purchase :where(select, .quantity input, .single_add_to_cart_button) {
   max-width: 100%;
   min-height: var(--md-sys-layout-target-min);

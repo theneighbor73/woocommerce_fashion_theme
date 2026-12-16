@@ -1234,13 +1234,6 @@
   box-shadow: none;
 }
 
-.wc-block-mini-cart__drawer
-  button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus-visible) {
-  background: var(--md-sys-color-alice-button-pressed) !important;
-  outline: none;
-  box-shadow: none;
-}
-
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer {
   flex: 0 0 auto;
   padding: var(--md-sys-space-sm);

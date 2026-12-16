@@ -450,11 +450,12 @@
 }
 .catalog-filters--drawer .wc-block-product-filters__overlay-header {
 	display: flex;
-	padding: var(--md-sys-space-sm) var(--md-sys-space-md) 0;
+	padding: var(--md-sys-space-md) var(--md-sys-space-md) 0;
 }
 .catalog-filters--drawer .wc-block-product-filters__close-overlay {
 	min-height: var(--md-sys-layout-target-min);
 	min-width: var(--md-sys-layout-target-min);
+	justify-content: center;
 	cursor: pointer;
 }
 .catalog-filters--drawer .wc-block-product-filters__overlay-content {
@@ -493,7 +494,7 @@
 }
 .catalog-filters--drawer .wc-block-product-filters__overlay-footer {
 	display: block;
-	padding: var(--md-sys-space-sm) var(--md-sys-space-md) max(var(--md-sys-space-sm), env(safe-area-inset-bottom));
+	padding: var(--md-sys-space-md) var(--md-sys-space-md) max(var(--md-sys-space-md), env(safe-area-inset-bottom));
 	box-shadow: none;
 	border-top: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
@@ -524,9 +525,11 @@
 		color: var(--md-sys-color-on-surface);
 	}
 }
-.catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus-visible) {
+.catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus) {
 	background: var(--md-sys-color-alice-button-pressed);
 	color: var(--md-sys-color-primary);
+	outline: none;
+	box-shadow: none;
 }
 html:has(.catalog-filters--drawer) { scrollbar-gutter: stable; }
 body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; }
@@ -571,7 +574,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
 }
 .catalog-filters--drawer .catalog-sorting .woocommerce-ordering::after {
 	position: absolute;
-	inset-inline-end: var(--md-sys-space-xs);
+	inset-inline-end: calc(var(--md-sys-space-xs) + 3px);
 	top: 50%;
 	width: 0.45rem;
 	height: 0.45rem;
@@ -601,8 +604,11 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 }
 .catalog-toolbar {
 	border: 0;
-	border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+	border-block-end: var(--md-sys-border-width-thin) solid transparent;
 	box-shadow: none;
+}
+.catalog-toolbar.has-sticky-surface {
+	border-block-end-color: var(--md-sys-color-outline-variant);
 }
 .catalog-filters--drawer .wc-block-product-filters__open-overlay {
 	gap: var(--md-sys-space-xs);
