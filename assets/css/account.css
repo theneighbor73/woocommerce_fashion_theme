@@ -997,6 +997,13 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
   align-items: center;
   justify-content: center;
   margin: var(--md-sys-space-xs) var(--md-sys-space-xs) var(--md-sys-space-xs) 0;
+  box-sizing: border-box;
+  min-height: var(--md-sys-control-height);
+  padding-block: var(--md-sys-space-xs);
+  padding-inline: var(--md-sys-control-padding-button-inline);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  text-align: center;
+  vertical-align: middle;
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
   background-color: transparent;
   color: var(--md-sys-color-on-surface);
