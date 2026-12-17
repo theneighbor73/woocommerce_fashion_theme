@@ -344,6 +344,26 @@
   mask-image: url("/wp-content/themes/alice/assets/svg/icons/light/user.svg");
 }
 
+/* WooCommerce swaps the icon for an avatar after login. Keep Alice's icon in both states. */
+.site-header .site-header__account .wc-block-customer-account__visual:has(.wc-block-customer-account__avatar) {
+  display: grid;
+  place-items: center;
+}
+
+.site-header .site-header__account .wc-block-customer-account__avatar {
+  display: none;
+}
+
+.site-header .site-header__account .wc-block-customer-account__visual:has(.wc-block-customer-account__avatar)::before {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--md-sys-color-primary);
+  -webkit-mask: url("/wp-content/themes/alice/assets/svg/icons/light/user.svg") center / contain no-repeat;
+  mask: url("/wp-content/themes/alice/assets/svg/icons/light/user.svg") center / contain no-repeat;
+  content: "";
+}
+
 .site-header :is(.site-header__cart, .wp-block-woocommerce-mini-cart)
   .wc-block-mini-cart__icon {
   -webkit-mask-image: url("/wp-content/themes/alice/assets/svg/icons/light/shopping-cart.svg");
@@ -874,11 +894,17 @@
   padding: 0 !important;
   opacity: 1;
   color: var(--md-sys-color-on-surface);
+  background: transparent !important;
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-drawer__close svg {
   width: 1.5rem;
   height: 1.5rem;
+}
+
+.wc-block-mini-cart__drawer button.wc-block-components-button.wc-block-components-drawer__close:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus) !important;
+  outline-offset: 3px;
 }
 
 .wc-block-mini-cart__drawer :is(a, button):focus-visible {
@@ -1198,10 +1224,6 @@
     background: var(--md-sys-color-secondary-container);
   }
 
-  .wc-block-mini-cart__drawer
-    button.wc-block-components-button.wc-block-components-drawer__close:hover {
-    background: var(--md-sys-color-secondary-container) !important;
-  }
 }
 
 .wc-block-mini-cart__drawer
@@ -1210,13 +1232,6 @@
   .wc-block-cart-item__quantity
   .wc-block-cart-item__remove-link:is(:active, :focus) {
   background: var(--md-sys-color-alice-button-pressed);
-  outline: none;
-  box-shadow: none;
-}
-
-.wc-block-mini-cart__drawer
-  button.wc-block-components-button.wc-block-components-drawer__close:is(:active, :focus-visible) {
-  background: var(--md-sys-color-alice-button-pressed) !important;
   outline: none;
   box-shadow: none;
 }
@@ -1359,14 +1374,6 @@
     padding-inline-start: var(--md-sys-layout-safe-area-left);
     padding-inline-end: var(--md-sys-layout-safe-area-right);
   }
-}
-
-/* Menu controls use the same feedback as the other header icon buttons. */
-.site-header__categories-toggle:is(:active, :focus),
-.site-header__navigation :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close):is(:active, :focus) {
-  background-color: var(--md-sys-color-primary-container);
-  outline: none;
-  box-shadow: none;
 }
 
 /* WooCommerce's outline button keeps its pointer focus fill. Keep the

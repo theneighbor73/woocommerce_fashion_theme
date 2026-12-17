@@ -197,6 +197,28 @@
       .feedback-toast-example span {
         min-width: 0;
       }
+      .feedback-notice-example {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-block: 1rem;
+        border: 1px solid var(--line);
+        border-left: 2px solid #766035;
+        padding: 1rem 1.5rem;
+        background: var(--canvas);
+        font: 400 0.875rem/1.5 var(--sans);
+      }
+      .feedback-notice-example__icon {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        background: #766035;
+        -webkit-mask: url("../../assets/svg/icons/light/info-light.svg") center / contain no-repeat;
+        mask: url("../../assets/svg/icons/light/info-light.svg") center / contain no-repeat;
+      }
+      .feedback-notice-example__message { flex: 1 1 0; min-width: 0; }
+      .feedback-notice-example .button { min-height: 48px; margin-left: auto; }
       .button {
         min-height: 44px;
         display: inline-flex;
@@ -1822,6 +1844,21 @@
         column-gap: 0;
         margin-bottom: 1.5rem;
       }
+      .review-rating-example {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font: 400 0.8rem/1.2 var(--sans);
+      }
+      .review-rating-example__stars {
+        color: #d2b680;
+        letter-spacing: 5px;
+        white-space: nowrap;
+      }
+      .review-rating-example__stars em { color: var(--line); font-style: normal; }
+      .review-rating-example a { color: var(--strong); text-decoration: none; }
+      .review-rating-example a:hover { text-decoration: underline; }
       .tabs-example span {
         display: inline-flex;
         align-items: center;
@@ -2504,9 +2541,9 @@
       .variation-specimen { max-width: 24rem; }
       .variation-specimen p { display: flex; gap: 1rem; margin-top: 1.5rem; }
       .variation-specimen-options { display: flex; gap: 1rem; align-items: center; padding: 4px; }
-      .variation-specimen-color { width: 34px; height: 34px; border-radius: 50%; background: #a87b32; }
+      .variation-specimen-color { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: #a87b32; }
       .variation-specimen-color--gray { background: #aaa; }
-      .variation-specimen-size { display: grid; place-items: center; width: 42px; height: 42px; font: 600 24px/1 var(--sans); }
+      .variation-specimen-size { display: grid; place-items: center; width: 32px; height: 32px; font: 600 20px/1 var(--sans); }
       .variation-specimen-material { display: block; width: 48px; height: 32px; }
       .variation-specimen-material img { width: 100%; height: 100%; object-fit: cover; }
       .variation-specimen .is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
@@ -3017,6 +3054,16 @@
             without the fade. Cart state and add-to-cart behavior remain native.
           </p>
         </article>
+        <article class="card">
+          <h3>Persistent information notice</h3>
+          <p class="muted">Simulated My Account email-confirmation prompt · the action remains a native WooCommerce link.</p>
+          <div class="feedback-notice-example" role="img" aria-label="Information notice with Alice icon, email-confirmation message and secondary action">
+            <span class="feedback-notice-example__icon" aria-hidden="true"></span>
+            <span class="feedback-notice-example__message">Confirm your email address to check for past orders and link them to your account.</span>
+            <span class="button secondary">Confirm email address</span>
+          </div>
+          <p>For persistent, actionable account information, use an in-flow quiet surface, thin neutral outline, dark gold leading edge and 24px Alice information icon. Keep body-medium text readable and the action in the shared secondary button style. The icon, message and action share one row when space allows; the action wraps below on narrow screens. WooCommerce retains the status announcement, message, link and result behavior. The temporary add-to-cart toast above remains a separate feedback pattern.</p>
+        </article>
       </section>
       <section class="wrap" id="fields">
         <div class="section-head">
@@ -3398,12 +3445,12 @@
               </section>
             </div>
             <ul>
-              <li>Keep the icon-only filter trigger visually quiet at rest; use a neutral surface on hover and a visible keyboard focus state.</li>
+              <li>Keep the icon-only filter trigger visually quiet at rest; use a neutral surface on hover and a visible keyboard focus outline. Opening and closing the drawer need no pressed fill. The backdrop dismisses the open drawer and returns focus to its trigger.</li>
               <li>Join the utility to the revealed primary header without an internal divider. When the primary header is hidden, give the utility a subtle lower edge so it separates from the page.</li>
-              <li>Use a right-side overlay drawer, up to 480px wide on expanded screens and full-width on compact screens. Its heading and result action stay fixed while filter content scrolls.</li>
+              <li>Use a right-side overlay drawer, up to 480px wide on expanded screens and full-width on compact screens. Keep 24px edge insets, align the close icon to the content's right edge, and keep the heading and result action fixed while filter content scrolls.</li>
               <li>Align the compact native sort select to the left on a distinct light surface. Keep selected filter chips together and place a compact Clear filters action directly beneath them, aligned left.</li>
               <li>Use a plus icon at the end of a collapsed filter heading and a minus icon when expanded. Keep selected values in a quieter caption beside the label. Multiple values can appear in the caption.</li>
-              <li>Use the variation selector treatments for attribute options. Allow multiple selections and retain readable text for terms without configured visuals. Expanded controls begin 8px beneath their labels. Keep the footer result action reachable at every drawer height.</li>
+              <li>Use the variation selector treatments for attribute options. Allow multiple selections and retain readable text for terms without configured visuals. Expanded controls begin 8px beneath their labels. Keep the primary Show results action reachable at every drawer height and follow the Mini-Cart checkout button's states. Availability is not a filter option; out-of-stock products can still appear in archives.</li>
             </ul>
           </article>
         </div>
@@ -4044,7 +4091,7 @@
           <ul>
             <li>The hero uses a 4:5 crop. Full-screen viewing shows the original framing. Keep sale pricing with the purchase information.</li>
             <li>Use 3:4 thumbnails, an 8px gap, and a maximum thumbnail width of 128px. The selected image stays at full opacity. Dim unselected images to 55%.</li>
-            <li>Pair the compact quantity stepper with a square primary action of the same height. Let the action size to its label and wrap the controls when needed.</li>
+            <li>Pair the compact quantity stepper with a square primary action of the same 48px height. Let the action size to its label and wrap the controls when needed.</li>
           </ul>
         </article>
       </section>
@@ -4052,7 +4099,7 @@
       <section class="wrap" id="variation-selectors">
         <div class="section-head"><div><h2>Variation selectors</h2></div><p class="muted">Simulated selected states using merchant-configured values.</p></div>
         <article class="card">
-          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular colors, rectangular material textures and square size images. Text-only attributes retain native text options. Selected swatches have a 1px outline with a uniform 2px offset. Keep native disabled semantics and distinguish keyboard focus from selection.</p>
+          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular colors, rectangular material textures and square size images. Color, size and material swatches share a 32px visible height and retain 44px option targets. Text-only attributes retain native text options. Selected swatches have a 1px outline with a uniform 2px offset. Keep native disabled semantics and distinguish keyboard focus from selection.</p>
           <div class="variation-specimen">
             <p><strong>Color</strong> <span class="muted">Beige</span></p>
             <div class="variation-specimen-options"><span class="variation-specimen-color is-selected" aria-label="Beige, selected"></span><span class="variation-specimen-color variation-specimen-color--gray" aria-label="Gray"></span></div>
@@ -4208,7 +4255,7 @@
             <li>Below 600px, the drawer fills the viewport; at wider sizes, cap it at 480px. Keep the heading and footer available while item content scrolls.</li>
             <li>Use a 16px regular (400-weight) empty message and a single primary Start shopping action. Product names use the standalone link treatment defined above.</li>
             <li>On checkout, the header Cart link shows the current item count in the same dark badge as other header cart controls. Empty carts omit the badge.</li>
-            <li>Keep both footer actions equal in size; the checkout action is the only primary. On pointer hover, each action takes the other variant's default visual appearance.</li>
+            <li>Keep both footer actions equal in size; the checkout action is the only primary. On pointer hover, each action takes the other variant's default visual appearance. The drawer close control keeps no state fill and retains a visible keyboard focus outline.</li>
           </ul>
         </article>
         <div class="grid cart-presentation-panels">
@@ -4296,6 +4343,13 @@
           <p>Use text without a surrounding box. Mark selection with stronger text and an underline. Keep the focus outline distinct and allow tabs to wrap. Leave 24px between the tab row and the active panel. Keep extended prose within the readable measure.</p>
         </article>
         <article class="card">
+          <h3>Product ratings and review link</h3>
+          <p class="muted">Simulated review summary and four-star posted review</p>
+          <p class="review-rating-example"><span class="review-rating-example__stars" aria-label="Rated 5 out of 5">★★★★★</span><a href="#tabs">(4 customer reviews)</a></p>
+          <p class="review-rating-example"><span class="review-rating-example__stars" aria-label="Rated 4 out of 5">★★★★<em>☆</em></span><span>Four-star review</span></p>
+          <p>Use a lighter gold accent for filled stars and 5px glyph spacing in the summary and posted reviews. Set the compact summary to 12.8px text, with 8px between the stars and the review-count link. The link uses the standalone text-link treatment; product attribute archive links use it too. Keep WooCommerce's accessible rating labels and stored values.</p>
+        </article>
+        <article class="card">
           <h3>Review form example</h3>
           <div class="review-form-example">
             <p class="review-invitation">Be the first to review this product</p>
@@ -4372,7 +4426,8 @@
               </li>
               <li>
                 Compact feedback: hamburger before logo; search remains on the
-                same row.
+                same row. The hamburger and its close state have no pressed or
+                focused fill; keyboard focus keeps a visible outline.
               </li>
               <li>
                 Header categories use the native WooCommerce Product Categories
@@ -4386,7 +4441,9 @@
               </li>
               <li>
                 Use fallback identity assets only when merchant identity is
-                absent. Preserve approved scroll hide/reveal behavior.
+                absent. Keep Alice's account icon when a customer signs in,
+                rather than replacing it with the WooCommerce avatar. Preserve
+                approved scroll hide/reveal behavior.
               </li>
             </ul>
           </article>
