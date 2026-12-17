@@ -991,19 +991,24 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
 }
 
 /* Stock notification actions use the shared secondary button treatment. */
-.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-action-link {
-  display: inline-flex;
+.woocommerce .woocommerce-customer-stock-notifications-table__cell-actions a.button.woocommerce-customer-stock-notifications-action-link {
+  display: inline-grid;
   float: none;
-  align-items: center;
-  justify-content: center;
+  place-items: center;
   margin: var(--md-sys-space-xs) var(--md-sys-space-xs) var(--md-sys-space-xs) 0;
   box-sizing: border-box;
   min-height: var(--md-sys-control-height);
-  padding-block: var(--md-sys-space-xs);
+  padding-block: 0;
   padding-inline: var(--md-sys-control-padding-button-inline);
+  font-family: var(--md-sys-typescale-label-large-font);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
   line-height: var(--md-sys-typescale-label-large-line-height);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
   text-align: center;
+  text-transform: none;
   vertical-align: middle;
+  border-radius: var(--md-sys-shape-corner-none);
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
   background-color: transparent;
   color: var(--md-sys-color-on-surface);
@@ -1011,14 +1016,14 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
 }
 
 @media (hover: hover) {
-  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-action-link:hover {
+  .woocommerce .woocommerce-customer-stock-notifications-table__cell-actions a.button.woocommerce-customer-stock-notifications-action-link:hover {
     border-color: transparent;
     background-color: var(--md-sys-color-primary);
     color: var(--md-sys-color-on-primary);
   }
 }
 
-.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-action-link:is(:active, :focus) {
+.woocommerce .woocommerce-customer-stock-notifications-table__cell-actions a.button.woocommerce-customer-stock-notifications-action-link:is(:active, :focus) {
   border-color: transparent;
   background-color: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
@@ -1028,11 +1033,11 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-action-link {
+  .woocommerce .woocommerce-customer-stock-notifications-table__cell-actions a.button.woocommerce-customer-stock-notifications-action-link {
     transition: none;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-action-link:is(:active, :focus) {
+  .woocommerce .woocommerce-customer-stock-notifications-table__cell-actions a.button.woocommerce-customer-stock-notifications-action-link:is(:active, :focus) {
     transform: none;
   }
 }
