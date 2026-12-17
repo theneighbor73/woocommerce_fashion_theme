@@ -22,4 +22,4 @@ Owner-provided Source Serif 4 and Bricolage Grotesque font files and their OFL f
 
 ## Review status
 
-Owner review is pending. Keep the preview running and issue reservations active. After acceptance, file the role relationship and testing guidance in permanent design documentation. Merge requires separate authorization.
+Owner review is pending. The merchant instructions are drafted in `docs/merchant/customization-guide.md`, and the technical mapping is recorded in the UI Implementation Guide. Keep this temporary report, preview, and issue reservations active until owner acceptance. After acceptance, confirm the permanent documents retain the lasting decisions and remove this report. Merge requires separate authorization.
