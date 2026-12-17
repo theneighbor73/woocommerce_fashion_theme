@@ -26,7 +26,7 @@ Use this placement guide when filing lasting decisions across project documents;
 - **Design Foundations:** universal visual principles, shared design rules, and accepted page- or section-level exceptions beside the applicable rule.
 - **Component Design System:** component appearance, anatomy, behavior, states, component-scoped shared principles, and accepted component variations beside the applicable rule.
 - **UI Tokens:** approved design values and token relationships.
-- **UI Implementation Guide:** verified WordPress/WooCommerce mappings and implementation workarounds. Record existing merchant controls accurately; new customization work is deferred.
+- **UI Implementation Guide:** verified WordPress/WooCommerce mappings, merchant editing controls, and implementation workarounds. Record only tested customization behavior as verified.
 
 Treat older UI Registry visual or UX notes as potentially outdated. Retain its implementation mappings only after verifying that they are still accurate in the current theme and supported platform behavior. Do not move duplicate visual or UX/UI notes into the UI Implementation Guide.
 

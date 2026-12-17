@@ -40,7 +40,7 @@ Before handoff, confirm the preview still serves this worktree and that page lin
 
 If owner review surfaces a routine defect that self-review missed, note the missing check or test condition in the existing sprint record. Use those examples after the catalog pilot to decide whether a recurring gap warrants more guidance or tooling.
 
-The agent's Linux browser does not reliably share the owner's authenticated Chrome session. Defer Site Editor verification and label it unverified. Do not treat valid markup or a frontend pass as proof of editor behavior.
+When a frontend change affects merchant editing, follow the [merchant editing sprint](../alice-merchant-editing-sprint/SKILL.md) checks on an isolated preview. Valid markup and frontend rendering alone do not prove Site Editor behavior.
 
 ## Closeout
 
