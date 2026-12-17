@@ -1322,21 +1322,28 @@
   background: var(--md-sys-color-alice-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
-  outline: none;
   box-shadow: none;
 }
 
-.wc-block-mini-cart__drawer .wc-block-mini-cart__empty-cart-wrapper > p {
+/* WooCommerce may render the empty message as a heading or a paragraph. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__empty-cart-wrapper > :is(h2, p) {
+  margin: 0 0 var(--md-sys-space-sm);
   color: var(--md-sys-color-on-surface);
-  font-family: var(--md-sys-typescale-title-medium-font);
-  font-size: var(--md-sys-typescale-title-medium-size);
-  line-height: var(--md-sys-typescale-title-medium-line-height);
-  font-weight: var(--md-sys-typescale-body-medium-weight);
-  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__empty-cart-wrapper > p > strong {
   font-weight: var(--md-sys-typescale-body-medium-weight);
+}
+
+/* Shared block button focus styles suppress the outline. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus) !important;
+  outline-offset: 3px;
 }
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button {
