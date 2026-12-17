@@ -9,7 +9,7 @@ Use the [Project Tracker](../../../docs/07.project-tracker.md) for priorities an
 
 ## Authority and approval
 
-For the owner-directed merchant workflow trial, follow [Alice stacked testing sprint](../alice-stacked-testing-sprint/SKILL.md) for parent branch selection, draft PR bases and integration order. The normal Git workflow applies outside that trial.
+For the owner-directed merchant workflow trial, follow [Alice trial integration sprint](../alice-trial-integration-sprint/SKILL.md) for the trial base, draft PR targets and consolidation. The normal Git workflow applies outside that trial.
 
 Within agreed scope, agents may create milestones and issues, commit and push their task branches, and open or update draft PRs without asking for each operation. A milestone tracks a major UI slice; an issue tracks a sprint. Operational approvals in the toolkit, including Windows-to-WSL access and WP-CLI, still apply.
 

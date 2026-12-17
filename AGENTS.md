@@ -60,7 +60,7 @@ Installed WordPress skills under `.agents/skills/` provide technical guidance. P
 
 ## Agent Git workflow
 
-During the owner-directed merchant workflow trial, use [Alice stacked testing sprint](.agents/skills/alice-stacked-testing-sprint/SKILL.md) to coordinate draft PRs on unmerged parent branches. The owner decides when to integrate the stack.
+During the owner-directed merchant workflow trial, use [Alice trial integration sprint](.agents/skills/alice-trial-integration-sprint/SKILL.md) to coordinate draft PRs into the temporary trial branch. The owner authorizes each consolidation and the final merge into dev.
 
 Read [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) before opening or coordinating a sprint, committing or pushing its work, preparing a PR, or integrating a checkpoint.
 

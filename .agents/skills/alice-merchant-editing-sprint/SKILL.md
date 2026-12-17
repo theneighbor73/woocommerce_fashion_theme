@@ -7,7 +7,7 @@ description: Build and verify Alice merchant editing through native WordPress co
 
 Use the Project Tracker and Technical Constraints to frame the merchant task. Follow the Alice Git workflow for issue, file reservation, worktree, draft PR, acceptance, and merge steps. Use the frontend sprint and UX/UI audit skills when changes affect shopper presentation.
 
-During the owner-directed workflow trial, also use [Alice stacked testing sprint](../alice-stacked-testing-sprint/SKILL.md) to select the parent branch and draft PR target.
+During the owner-directed workflow trial, also use [Alice trial integration sprint](../alice-trial-integration-sprint/SKILL.md) to select the trial branch and draft PR target.
 
 ## Frame the task
 
