@@ -8,6 +8,8 @@ The component guide describes standalone links without a default underline. The 
 
 ## Review
 
+[Draft PR #131](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/131)
+
 [Homepage preview](http://localhost:8085/) and [article preview](http://localhost:8085/sit-aliquam-nesciunt-aut-et-tempore/)
 
 Branch `codex/130-action-text-link`, based on `e5335e0`. The preview serves the dedicated worktree.
