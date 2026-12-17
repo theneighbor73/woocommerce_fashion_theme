@@ -1356,6 +1356,18 @@
         inline-size: 100%;
       }
 
+      .product-stock-badge {
+        position: absolute;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 3px;
+        background: #e5e5e5;
+        color: #666666;
+        font: 500 0.6875rem/1rem var(--sans);
+        letter-spacing: 0.03125rem;
+      }
+
       .product-sale-badge {
         position: absolute;
         inset-block-start: 0.5rem;
@@ -3656,6 +3668,19 @@
             <h3>Product card</h3>
             <div class="product-examples">
               <div>
+                <p class="eyebrow">Out of stock · also on sale</p>
+                <article class="product-card">
+                  <div class="product-image">
+                    <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" />
+                    <span class="product-stock-badge">Out of stock</span>
+                  </div>
+                  <div class="product-info">
+                    <a class="product-name" href="#content-cards">Considered everyday jacket</a>
+                    <p class="product-price">$180 <span class="old-price">$220</span></p>
+                  </div>
+                </article>
+              </div>
+              <div>
                 <p class="eyebrow">Default · long title</p>
                 <article class="product-card">
                   <div class="product-image">
@@ -3851,8 +3876,10 @@
               </li>
               <li>
                 Sale shows the current price first and the former price with a
-                strike-through. Out-of-stock status stays explicit in text and
-                follows native WooCommerce availability behavior.
+                strike-through. Out-of-stock status uses a small grey text badge
+                at the same top-left inset as Sale. When both apply, Out of stock
+                replaces Sale so availability takes priority. Keep native
+                WooCommerce availability behavior.
               </li>
               <li>
                 For variable products, retain the native product destination and
