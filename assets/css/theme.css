@@ -301,3 +301,29 @@ a {
     scroll-behavior: auto;
   }
 }
+
+
+/* Standalone action links retain their underline on touch and at rest. */
+.alice-action-text-link a {
+  display: inline-block;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  max-width: 100%;
+  align-content: center;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) {
+  .alice-action-text-link a:is(:hover, :active) {
+    text-decoration: none;
+  }
+}
+
+.alice-action-text-link a:focus-visible {
+  text-decoration: underline;
+  outline: var(--md-sys-border-width-thick) solid currentColor;
+  outline-offset: 3px;
+}
