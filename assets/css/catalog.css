@@ -557,6 +557,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
 /* Native 60px input caps truncate common VND prices. Share the available row. */
 .catalog-filters--drawer .wc-block-product-filter-price-slider__content {
 	grid-template-columns: minmax(0, 1fr) 0 minmax(0, 1fr);
+	row-gap: var(--md-sys-space-xs);
 }
 .catalog-filters--drawer .wc-block-product-filter-price-slider .text input[type="text"] {
 	box-sizing: border-box;
