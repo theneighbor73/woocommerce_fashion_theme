@@ -110,6 +110,20 @@
     .breakout-diagram { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(100%, 85rem)) minmax(0, 1fr); min-height: 7rem; background: #DCD7CF; }
     .breakout-inner { display: grid; align-content: center; gap: .3rem; padding: 1rem; background: #E7E4E0; }
     .breakout-inner strong { font: 400 1.3rem/1.1 var(--serif); }
+    .purchase-checkout-example { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .purchase-panel { min-width: 0; padding: 1rem; border: 1px solid var(--line); background: white; }
+    .purchase-panel h4 { margin: 0 0 .75rem; font: 400 1.25rem/1.4 var(--serif); }
+    .purchase-field { display: grid; gap: .35rem; margin-top: .65rem; }
+    .purchase-field label { font: 500 .875rem/1.25rem var(--sans); }
+    .purchase-field span { min-height: 3rem; padding: .75rem; border: 1px solid #666; background: white; }
+    .purchase-order-row { display: flex; justify-content: space-between; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--line); font-size: .875rem; }
+    .purchase-order-row:last-child { border-bottom: 0; font-weight: 600; }
+    .purchase-confirmation-example { display: grid; gap: .75rem; margin-top: 1rem; }
+    .purchase-status { padding: .85rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--success); background: white; font: 400 1rem/1.5 var(--sans); }
+    .purchase-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .5rem; }
+    .purchase-meta span, .purchase-addresses span { min-width: 0; padding: .75rem; border: 1px solid var(--line); background: white; overflow-wrap: anywhere; }
+    .purchase-table { display: grid; border: 1px solid var(--line); background: white; }
+    .purchase-addresses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
     .reflow-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
     .reflow-item { min-width: 0; padding: .85rem; background: #fff; font-size: .78rem; }
     .immersive-chapter-example { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(14rem, .6fr); gap: 1rem; margin: 1rem 0 1.5rem; }
@@ -119,7 +133,7 @@
     .chapter-stage-label { position: absolute; inset: auto auto .5rem .5rem; padding: .3rem .5rem; background: rgb(249 248 246 / 94%); color: var(--strong); font-size: .72rem; }
     .chapter-mechanics { display: grid; align-content: center; gap: .65rem; padding: 1rem; background: #fff; }
     .chapter-mechanics p { margin: 0; font-size: .78rem; }
-    .chapter-runway { height: .5rem; background: linear-gradient(90deg, var(--accent) 0 45%, #E7E4E0 45%); }
+    .chapter-runway { height: .5rem; background: linear-gradient(90deg, var(--accent) 0 20%, #E7E4E0 20%); }
     .chapter-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .8fr); gap: .75rem; align-items: center; padding: 1rem; background: #F0EEEB; }
     .chapter-portrait img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
     .chapter-portrait p { margin: 0; font-size: .78rem; }
@@ -137,6 +151,17 @@
     .role-example .control-rule { min-height: 2.75rem; display: grid; place-items: center; padding: .4rem .8rem; border: 1px solid var(--muted); }
     .role-example .accent-rule { width: 3rem; height: .4rem; background: var(--accent); }
     .reflow-visuals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1rem; }
+    .standard-page-specimen { padding: clamp(1rem, 4vw, 3rem); background: #fff; }
+    .standard-page-frame { width: min(100%, 85rem); margin-inline: auto; }
+    .standard-page-title { width: min(100%, 68ch); margin: 0 auto 2rem; padding: 0; border: 0; }
+    .standard-page-title h4 { margin: 0; font: 400 2rem/2.5rem var(--serif); }
+    .standard-page-image { width: min(100%, 70rem); margin: 0 auto 2rem; }
+    .standard-page-image img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .standard-page-copy { width: min(100%, 68ch); margin-inline: auto; font-size: 1rem; line-height: 1.6; }
+    .standard-page-copy > :first-child { margin-top: 0; }
+    .standard-page-copy h4 { margin: 1.5rem 0 .75rem; font: 400 1.5rem/1.2 var(--serif); }
+    .standard-page-anatomy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
+    .standard-page-anatomy span { padding: .75rem; border-top: 2px solid var(--accent); background: #F9F8F6; font-size: .75rem; }
     .reflow-board { min-width: 0; padding: 1rem; background: #fff; }
     .reflow-board strong { display: block; margin-bottom: .65rem; font-size: .8rem; }
     .mini-grid { display: grid; gap: .5rem; }
@@ -267,6 +292,7 @@
     footer a { color: var(--canvas); }
     @media (min-width: 600px) { :root { --layout-margin: 24px; } }
     @media (min-width: 840px) { :root { --layout-margin: 32px; } }
+    @media (max-width: 839px) { .purchase-checkout-example { grid-template-columns: 1fr; } }
     @media (max-width: 599px) {
       header .wrap, footer .wrap { align-items: flex-start; flex-direction: column; }
       .section-head, .grid { grid-template-columns: 1fr; }
@@ -276,6 +302,7 @@
       .space-bar-row { grid-template-columns: 5rem minmax(0, 1fr); }
       .space-bar-row code { grid-column: 2; }
       .grid-boards, .boundary-choices, .reflow-list { grid-template-columns: 1fr; }
+      .standard-page-anatomy { grid-template-columns: 1fr; }
       .ruler-compare { grid-template-columns: 1fr; }
       .ruler-bands { grid-template-columns: 1fr; }
       .container-diagram { grid-template-columns: 1rem minmax(0, 1fr) 1rem; padding: .5rem; }
@@ -295,6 +322,7 @@
       .editorial-frame { min-height: 18rem; }
       .state-row { grid-template-columns: 5.5rem minmax(0, 1fr); }
     }
+    @media (max-width: 782px) { .purchase-addresses { grid-template-columns: 1fr; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
   </style>
 </head>
@@ -321,7 +349,7 @@
           <div class="chapter-viewport" aria-label="Illustration of an image stage centered within a landscape viewport margin">
             <div class="chapter-stage"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><span class="chapter-stage-label">Image stage · viewport height minus top and bottom margins</span></div>
           </div>
-          <div class="chapter-mechanics"><p><strong>Settle:</strong> ease the section into the shared outer-margin position.</p><p><strong>Hold:</strong> keep the stage in view for 45svh of scroll.</p><div class="chapter-runway" aria-label="45svh hold followed by natural scrolling"></div><p><strong>Release:</strong> return to ordinary scrolling. Respect reduced-motion preferences.</p></div>
+          <div class="chapter-mechanics"><p><strong>Settle:</strong> ease the section into the shared outer-margin position.</p><p><strong>Hold:</strong> keep the stage in view for 20svh of scroll.</p><div class="chapter-runway" aria-label="20svh hold followed by natural scrolling"></div><p><strong>Release:</strong> return to ordinary scrolling. Respect reduced-motion preferences.</p></div>
         </div>
         <div class="chapter-portrait"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><p><strong>Portrait:</strong> preserve responsive margins and content-led height; avoid stretching a section to fill the viewport when the image does not.</p></div>
         <p class="muted">These are reusable layout and motion principles, not a prescribed page sequence. Use the same calculation for any editorial chapter that benefits from a focused viewport moment.</p>
@@ -354,10 +382,11 @@
         <div class="neutral-role" style="background:#F9F8F6;color:#111111">Inverse on surface<br>#F9F8F6</div>
       </div>
       <div class="grid" style="margin-top:1rem">
-        <article class="card"><h3>Brand accent</h3><div style="height:2.5rem;margin-bottom:.75rem;background:#C5A059"></div><p><code>reference accent · #C5A059</code><br>The original gold remains part of Alice’s palette. It is decorative emphasis on the light canvas; the darker tertiary role is used when text or icons need stronger contrast.</p></article>
+        <article class="card"><h3>Brand accent</h3><div style="height:2.5rem;margin-bottom:.75rem;background:#C5A059"></div><div style="height:2.5rem;margin-bottom:.75rem;background:#DCC69B"></div><p><code>reference accent · #C5A059</code><br>The original gold remains part of Alice’s palette. It is decorative emphasis on the light canvas; the darker tertiary role is used when text or icons need stronger contrast.<br>Light gold (#DCC69B) is used for pressed and focused buttons on light surfaces.</p></article>
         <article class="card"><h3>Role boundaries</h3><div class="role-example" aria-label="Gold accent, quiet divider, and stronger control boundary examples"><span class="accent-rule" title="Decorative accent"></span><span class="quiet-rule" title="Quiet divider"></span><span class="control-rule">Control boundary</span></div><p>Accent gold is expressive emphasis, not a default text color on canvas. Outline-variant is a quiet divider; essential control boundaries need a stronger role or treatment. Status meaning must include a clear text or shape cue.</p></article>
       </div>
       <p class="note">The colors documented in <a href="08.ui-tokens.md">UI Tokens</a> are the approved palette for the current light scheme. Verify foreground/background contrast for actual pairings against WCAG 2.2 AA. Surface containers are optional neutral hierarchy levels; use only the levels a real layout needs.</p>
+      <p class="note">Light-surface buttons use the existing light gold (#DCC69B) for pressed and focused fills, with a dark label (#111111) and no contrasting border. Label contrast is 11.32:1. Visible button borders are reserved for transparent backgrounds. Dark-surface buttons retain brand gold for pressed and focused fills.</p>
       <p class="note">The approved palette supports the current light scheme. Adding or changing a color requires project-owner approval and documentation in both UI Tokens and Design Foundations, including its semantic role and verified contrast pairings. Keep the system-token structure extensible for a future dark-mode switch; additional reference colors may be approved if that mode needs them. No dark-mode values or behavior are defined now.</p>
     </section>
     <section class="wrap" id="type">
@@ -461,6 +490,36 @@
         <h3>Grid containment and full-bleed breakout</h3>
         <div class="breakout-diagram" role="img" aria-label="A full-bleed merchandising background extends beyond the grid while its inner copy and action remain aligned to the grid margins"><div></div><div class="breakout-inner"><strong>Full-bleed editorial moment</strong><span>Image or video spans the viewport</span><span>Inner copy and CTA align to the expanded margin ruler</span></div><div></div></div>
         <p class="small">Standard templates and reusable components stay inside the universal rulers. Only high-impact merchandising may reach <code>100vw</code>; only bespoke editorial sections may define local spatial properties.</p>
+      </div>
+
+      <div class="space-block">
+        <h3>Purchase flow composition</h3>
+        <p>Checkout keeps customer details and order review in equal columns inside the expanded content ruler. At medium and compact widths, stack those sections so both retain a readable measure. Keep WooCommerce’s order table, payment choices, and actions in the order-review section.</p>
+        <div class="purchase-checkout-example" aria-label="Checkout example with customer details and order review side by side at expanded width">
+          <section class="purchase-panel"><h4>Billing details</h4><div class="purchase-field"><label>First name *</label><span></span></div><div class="purchase-field"><label>Country / Region *</label><span>Vietnam</span></div></section>
+          <section class="purchase-panel"><h4>Your order</h4><div class="purchase-table"><div class="purchase-order-row"><span>Product × 1</span><span>10 $</span></div><div class="purchase-order-row"><span>Shipping</span><span>Free shipping</span></div><div class="purchase-order-row"><span>Total</span><span>10 $</span></div></div></section>
+        </div>
+        <p class="small">Checkout fields use label-large labels, body-large text, a 48px minimum control height, square corners, clear required markers, and visible keyboard focus. The header keeps an accessible direct Cart link on Checkout and order confirmation, including when the native Mini-Cart is unavailable.</p>
+        <div class="purchase-confirmation-example" aria-label="Order confirmation example with a success status, order summary cards, order details table, and address cards">
+          <div class="purchase-status">Order received · Thank you for your order.</div>
+          <div class="purchase-meta"><span>Order number</span><span>Date</span><span>Total</span><span>Email</span><span>Payment</span></div>
+          <div class="purchase-table"><div class="purchase-order-row"><span>Product</span><span>Total</span></div><div class="purchase-order-row"><span>Shipping</span><span>Free shipping</span></div><div class="purchase-order-row"><span>Order total</span><span>10 $</span></div></div>
+          <div class="purchase-addresses"><span>Shipping address</span><span>Billing address</span></div>
+        </div>
+        <p class="note">Order confirmation keeps the native order data and details table. A restrained success edge distinguishes the receipt state; metadata and address cards use tokenized surfaces and outlines.</p>
+      </div>
+
+      <div class="space-block">
+        <h3>Standard content page</h3>
+        <p class="small">Ordinary WordPress pages use the same editorial title, optional featured image, and readable prose composition as a single post. Page titles have no publication date or author beneath them, and standard pages end with their content without a “More stories” section.</p>
+        <article class="standard-page-specimen" aria-label="Illustrated standard content page layout">
+          <div class="standard-page-frame">
+            <header class="standard-page-title"><h4>About</h4></header>
+            <figure class="standard-page-image"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt="Fashion editorial scene with room around the subject"></figure>
+            <div class="standard-page-copy"><p>Thoughtful design starts with everyday materials and a clear point of view. Our collections bring those choices together in pieces made to be worn often.</p><h4>Our approach</h4><p>We focus on considered details, useful shapes, and a quieter way to build a wardrobe. Each page keeps its story easy to read and connected to the imagery.</p></div>
+          </div>
+        </article>
+        <div class="standard-page-anatomy" aria-label="Standard page content order"><span>1 · Page title</span><span>2 · Optional featured image</span><span>3 · Editable page content</span></div>
       </div>
 
       <div class="space-block">

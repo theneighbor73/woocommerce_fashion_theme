@@ -143,3 +143,119 @@ function alice_theme_set_variation_gallery_image_sizes( $variation_data, $produc
 	return $variation_data;
 }
 add_filter( 'woocommerce_available_variation', 'alice_theme_set_variation_gallery_image_sizes', 10, 2 );
+
+/**
+ * Get the configured posts page URL when rendering the posts index.
+ *
+ * @return string Posts page URL, or an empty string outside that context.
+ */
+function alice_theme_blog_posts_page_url() {
+	if ( is_admin() || ! is_home() ) {
+		return '';
+	}
+
+	$posts_page_id = absint( get_option( 'page_for_posts' ) );
+	if ( ! $posts_page_id ) {
+		return '';
+	}
+
+	$posts_page_url = get_permalink( $posts_page_id );
+	return $posts_page_url ? $posts_page_url : '';
+}
+
+/**
+ * Use query-string pagination URLs for the configured posts index.
+ *
+ * @param string $link        Generated pagination URL.
+ * @param int    $page_number Requested page number.
+ * @return string
+ */
+function alice_theme_blog_pagination_link( $link, $page_number ) {
+	$posts_page_url = alice_theme_blog_posts_page_url();
+	if ( '' === $posts_page_url ) {
+		return $link;
+	}
+
+	$page_number = absint( $page_number );
+	return 1 >= $page_number ? $posts_page_url : add_query_arg( 'paged', $page_number, $posts_page_url );
+}
+add_filter( 'get_pagenum_link', 'alice_theme_blog_pagination_link', 10, 2 );
+
+/**
+ * Rewrite numbered inherited-query pagination links for the posts index.
+ *
+ * Core builds numbered links by appending its pretty-permalink format to the
+ * page-one URL, so those links need a block-scoped correction as well.
+ *
+ * @param string   $block_content Rendered pagination links.
+ * @param array    $block         Parsed block data.
+ * @param WP_Block $instance      Rendered block instance.
+ * @return string
+ */
+function alice_theme_blog_pagination_number_links( $block_content, $block, $instance ) {
+	if ( empty( $instance->context['query']['inherit'] ) ) {
+		return $block_content;
+	}
+
+	$posts_page_url = alice_theme_blog_posts_page_url();
+	if ( '' === $posts_page_url || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content;
+	}
+
+	global $wp_rewrite;
+	if ( ! isset( $wp_rewrite->pagination_base ) ) {
+		return $block_content;
+	}
+
+	$pagination_base = preg_quote( $wp_rewrite->pagination_base, '#' );
+	$processor       = new WP_HTML_Tag_Processor( $block_content );
+	while ( $processor->next_tag( array( 'tag_name' => 'A' ) ) ) {
+		$href = $processor->get_attribute( 'href' );
+		$path = is_string( $href ) ? wp_parse_url( $href, PHP_URL_PATH ) : false;
+		if ( ! is_string( $path ) || ! preg_match( '#/' . $pagination_base . '/([0-9]+)/?$#', $path, $matches ) ) {
+			continue;
+		}
+
+		$processor->set_attribute( 'href', esc_url( add_query_arg( 'paged', absint( $matches[1] ), $posts_page_url ) ) );
+	}
+
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_blog_pagination_number_links', 10, 3 );
+
+/**
+ * Limit native pagination numbers to a three-page window around the current page.
+ *
+ * @param string   $block_content Rendered pagination links.
+ * @param array    $block         Parsed block data.
+ * @param WP_Block $instance      Rendered block instance.
+ * @return string
+ */
+function alice_theme_limit_pagination_number_links( $block_content, $block, $instance ) {
+	if ( ! preg_match_all( '/<(?:a|span)\b[^>]*aria-label="Page ([0-9]+)"[^>]*>.*?<\/(?:a|span)>/s', $block_content, $matches, PREG_SET_ORDER ) ) {
+		return $block_content;
+	}
+
+	$current_page = 1;
+	$page_numbers = array();
+	foreach ( $matches as $match ) {
+		$page_numbers[] = absint( $match[1] );
+		if ( false !== strpos( $match[0], 'aria-current="page"' ) ) {
+			$current_page = absint( $match[1] );
+		}
+	}
+
+	$total_pages = max( $page_numbers );
+	$start_page  = max( 1, min( $current_page - 1, $total_pages - 2 ) );
+	$end_page    = min( $total_pages, $start_page + 2 );
+
+	return preg_replace_callback(
+		'/(<(?:a|span)\b[^>]*aria-label="Page ([0-9]+)"[^>]*>.*?<\/(?:a|span)>)/s',
+		static function ( $match ) use ( $start_page, $end_page ) {
+			$page_number = absint( $match[2] );
+			return $page_number < $start_page || $page_number > $end_page ? '' : $match[1];
+		},
+		$block_content
+	);
+}
+add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pagination_number_links', 20, 3 );

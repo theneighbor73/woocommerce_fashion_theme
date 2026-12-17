@@ -78,6 +78,20 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/content.css' )
 	);
 
+	$is_blog_breadcrumb_route = is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' );
+	$is_product_breadcrumb_route = is_search()
+		|| ( function_exists( 'is_product' ) && is_product() )
+		|| ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) );
+
+	if ( $is_blog_breadcrumb_route || $is_product_breadcrumb_route ) {
+		wp_enqueue_style(
+			'alice-theme-breadcrumbs',
+			get_theme_file_uri( '/assets/css/breadcrumbs.css' ),
+			array( 'alice-theme-content' ),
+			alice_theme_get_asset_version( 'assets/css/breadcrumbs.css' )
+		);
+	}
+
 	wp_enqueue_style(
 		'alice-theme-site-footer',
 		get_theme_file_uri( '/assets/css/site-footer.css' ),
@@ -92,11 +106,75 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/product-cards.css' )
 	);
 
+	wp_enqueue_style(
+		'alice-theme-pagination',
+		get_theme_file_uri( '/assets/css/pagination.css' ),
+		array( 'alice-theme-product-cards' ),
+		alice_theme_get_asset_version( 'assets/css/pagination.css' )
+	);
+
+	$is_cart     = function_exists( 'is_cart' ) && is_cart();
+	$is_checkout = function_exists( 'is_checkout' ) && is_checkout();
+
+	if ( $is_cart || $is_checkout ) {
+		wp_enqueue_style(
+			'alice-theme-purchase-journey',
+			get_theme_file_uri( '/assets/css/purchase-journey.css' ),
+			array( 'alice-theme-product-cards' ),
+			alice_theme_get_asset_version( 'assets/css/purchase-journey.css' )
+		);
+	}
+
+	if ( $is_checkout ) {
+		wp_enqueue_style(
+			'alice-theme-checkout',
+			get_theme_file_uri( '/assets/css/checkout.css' ),
+			array( 'alice-theme-purchase-journey' ),
+			alice_theme_get_asset_version( 'assets/css/checkout.css' )
+		);
+	}
+
+	$is_account = function_exists( 'is_account_page' ) && is_account_page();
+
+	if ( $is_account ) {
+		wp_enqueue_style(
+			'alice-theme-account',
+			get_theme_file_uri( '/assets/css/account.css' ),
+			array( 'alice-theme-buttons' ),
+			alice_theme_get_asset_version( 'assets/css/account.css' )
+		);
+	}
+
+	if ( ( function_exists( 'is_product' ) && is_product() ) || $is_cart ) {
+		wp_enqueue_style(
+			'alice-theme-quantity-stepper',
+			get_theme_file_uri( '/assets/css/quantity-stepper.css' ),
+			array( 'alice-theme-product-cards' ),
+			alice_theme_get_asset_version( 'assets/css/quantity-stepper.css' )
+		);
+	}
+
+	if ( $is_cart ) {
+		wp_enqueue_style(
+			'alice-theme-cart',
+			get_theme_file_uri( '/assets/css/cart.css' ),
+			array( 'alice-theme-product-cards', 'alice-theme-quantity-stepper', 'alice-theme-purchase-journey' ),
+			alice_theme_get_asset_version( 'assets/css/cart.css' )
+		);
+
+		wp_enqueue_script_module(
+			'alice-theme-cart-recommendation-images',
+			get_theme_file_uri( '/assets/js/cart-recommendation-images.js' ),
+			array(),
+			alice_theme_get_asset_version( 'assets/js/cart-recommendation-images.js' )
+		);
+	}
+
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		wp_enqueue_style(
 			'alice-theme-single-product',
 			get_theme_file_uri( '/assets/css/single-product.css' ),
-			array( 'alice-theme-product-cards' ),
+			array( 'alice-theme-product-cards', 'alice-theme-quantity-stepper' ),
 			alice_theme_get_asset_version( 'assets/css/single-product.css' )
 		);
 	}
@@ -111,7 +189,7 @@ function alice_theme_enqueue_assets() {
 		wp_enqueue_style(
 			'alice-theme-catalog',
 			get_theme_file_uri( '/assets/css/catalog.css' ),
-			array( 'alice-theme-product-cards' ),
+			array( 'alice-theme-pagination' ),
 			alice_theme_get_asset_version( 'assets/css/catalog.css' )
 		);
 	}
@@ -122,6 +200,15 @@ function alice_theme_enqueue_assets() {
 			get_theme_file_uri( '/assets/css/front-page.css' ),
 			array( 'alice-theme-product-cards' ),
 			alice_theme_get_asset_version( 'assets/css/front-page.css' )
+		);
+	}
+
+	if ( is_search() || is_404() ) {
+		wp_enqueue_style(
+			'alice-theme-search-404',
+			get_theme_file_uri( '/assets/css/search-404.css' ),
+			array( 'alice-theme-content' ),
+			alice_theme_get_asset_version( 'assets/css/search-404.css' )
 		);
 	}
 

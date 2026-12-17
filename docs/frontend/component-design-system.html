@@ -161,6 +161,64 @@
         gap: 0.75rem;
         margin: 1rem 0;
       }
+      .feedback-toast-stage {
+        display: grid;
+        min-height: 9rem;
+        place-items: center;
+        margin-block: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+      }
+      .feedback-toast-example {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: min(100%, 38rem);
+        min-width: 0;
+        margin: 0;
+        border: 1px solid #4ab866;
+        border-radius: 4px;
+        padding: 1rem;
+        background: #f4fff7;
+        color: #2f2f2f;
+        font-size: 1rem;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      .feedback-toast-example svg {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: #4ab866;
+        fill: #fff;
+      }
+      .feedback-toast-example span {
+        min-width: 0;
+      }
+      .feedback-notice-example {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        margin-block: 1rem;
+        border: 1px solid var(--line);
+        border-left: 2px solid #766035;
+        padding: 1rem 1.5rem;
+        background: var(--canvas);
+        font: 400 0.875rem/1.5 var(--sans);
+      }
+      .feedback-notice-example__icon {
+        flex: 0 0 24px;
+        width: 24px;
+        height: 24px;
+        background: #766035;
+        -webkit-mask: url("../../assets/svg/icons/light/info-light.svg") center / contain no-repeat;
+        mask: url("../../assets/svg/icons/light/info-light.svg") center / contain no-repeat;
+      }
+      .feedback-notice-example__message { flex: 1 1 0; min-width: 0; }
+      .feedback-notice-example .button { min-height: 48px; margin-left: auto; }
       .button {
         min-height: 44px;
         display: inline-flex;
@@ -172,6 +230,7 @@
         text-decoration: none;
       }
       .button.primary {
+        border-color: transparent;
         color: #fff;
         background: var(--strong);
       }
@@ -179,18 +238,159 @@
         background: var(--ink);
       }
       .button.primary.is-pressed {
-        background: var(--ink);
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
         transform: translateY(1px);
       }
       .button.secondary {
         color: var(--strong);
         background: transparent;
       }
+      .dark-button-board {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .dark-button-board h4 {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .dark-button-board .button.primary {
+        border-color: transparent;
+        background: #f9f8f6;
+        color: #111;
+      }
+      .dark-button-board .button.secondary {
+        border-color: #f9f8f6;
+        background: transparent;
+        color: #f9f8f6;
+      }
+      .dark-button-board .button.primary.is-hovered {
+        border-color: #f9f8f6;
+        background: transparent;
+        color: #f9f8f6;
+      }
+      .dark-button-board .button.secondary.is-hovered {
+        border-color: transparent;
+        background: #f9f8f6;
+        color: #111;
+      }
+      .button.focus-demo {
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transform: translateY(1px);
+      }
+      .dark-button-board .button.disabled {
+        border-color: #999;
+        background: #444;
+        color: #ccc;
+      }
+      .dark-button-board .state {
+        color: #f9f8f6;
+      }
+      .light-button-board {
+        margin-top: 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--line);
+        background: var(--canvas);
+        color: var(--ink);
+      }
+      .light-button-board h4 {
+        margin: 0 0 0.5rem;
+        color: inherit;
+        font: 500 0.875rem/1.4 var(--sans);
+      }
+      .light-button-board .button.primary {
+        border-color: transparent;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.secondary {
+        border-color: #666;
+        background: transparent;
+        color: #222;
+      }
+      .light-button-board .button.primary.is-hovered {
+        border-color: #666;
+        background: transparent;
+        color: #222;
+      }
+      .light-button-board .button.secondary.is-hovered {
+        border-color: transparent;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.is-pressed {
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        transform: translateY(1px);
+      }
+
+      .light-button-board .button.focus-demo {
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transform: translateY(1px);
+      }
+      .dark-button-board .button.is-pressed,
+      .dark-button-board .button.focus-demo {
+        border-color: transparent;
+        background: #c5a059;
+        color: #111;
+        outline: none;
+        box-shadow: none;
+        transform: translateY(1px);
+      }
+      .light-button-board .button.disabled {
+        border-color: #999;
+        background: #e5e5e5;
+        color: #666;
+      }
       .text-link {
         color: var(--strong);
         text-decoration: underline;
         text-decoration-thickness: 1px;
         text-underline-offset: 0.2em;
+      }
+      .text-link-surface.dark {
+        background: #222;
+        color: #f9f8f6;
+      }
+      .text-link-surface.light {
+        background: #f9f8f6;
+        color: #222;
+      }
+      .text-link-surface.light a {
+        color: #222;
+      }
+      .text-link-surface.dark a,
+      .text-link-surface.dark .text-link-sample {
+        color: #f9f8f6;
+      }
+      .text-link-surface.dark .state {
+        border-color: #666;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .text-link-surface.dark .text-link-variant h4 {
+        color: inherit;
+      }
+      .text-link-surface.dark .text-link-sample.is-hovered,
+      .text-link-surface.dark .text-link-sample.is-pressed,
+      .text-link-surface.dark .text-link-sample.is-touch-pressed {
+        color: #dcc69b;
+      }
+      .text-link-surface.dark .text-link-sample.is-focused {
+        outline-color: #f9f8f6;
       }
       @media (hover: hover) {
         .text-link:hover {
@@ -224,6 +424,55 @@
       .text-link-sample.inline-link.is-pressed {
         text-decoration: none;
       }
+      .breadcrumb-demo ol {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .breadcrumb-demo {
+        font-size: 13px;
+        line-height: 24px;
+      }
+      .breadcrumb-demo + h5 {
+        margin: 0.5rem 0 0;
+      }
+      .breadcrumb-demo li {
+        display: inline-flex;
+        min-width: 0;
+        align-items: center;
+      }
+      .breadcrumb-demo a {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--strong);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .breadcrumb-demo .separator {
+        margin-inline: 0.2em;
+        color: var(--muted);
+      }
+      .breadcrumb-demo .current {
+        overflow-wrap: anywhere;
+      }
+      .breadcrumb-link-states {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .breadcrumb-link-states p {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        margin: 0;
+      }
+      @media (max-width: 599px) {
+        .breadcrumb-link-states {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       .text-link-sample.card-title-link {
         display: inline-flex;
         min-height: 44px;
@@ -237,6 +486,57 @@
       .text-link-sample.card-title-link.is-touch-pressed {
         text-decoration: underline;
         text-underline-offset: 0.2em;
+      }
+      .pagination-specimen {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+      }
+      .pagination-specimen .pagination-link,
+      .pagination-specimen .pagination-current {
+        display: inline-flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem;
+        color: var(--strong);
+        font: 400 1rem/1.5 var(--sans);
+        text-decoration: none;
+        text-underline-offset: 0.2em;
+      }
+      .pagination-specimen .pagination-current {
+        text-decoration: underline;
+      }
+      .pagination-specimen .pagination-arrow {
+        display: inline;
+      }
+      .pagination-specimen .pagination-link.is-hovered,
+      .pagination-specimen .pagination-link.is-pressed {
+        text-decoration: underline;
+      }
+      .pagination-specimen .pagination-link.is-focused {
+        outline: 2px solid var(--strong);
+        outline-offset: 3px;
+      }
+      .card .pagination-states {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .pagination-states .state p {
+        display: flex;
+        min-height: 56px;
+        align-items: center;
+        margin: 0;
+      }
+      @media (min-width: 1000px) {
+        .card .pagination-states {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
       }
       .text-link-sample.is-focused {
         outline: 2px solid var(--strong);
@@ -261,6 +561,40 @@
         color: var(--ink);
         font: 400 1rem/1.4 var(--sans);
       }
+      .field:focus,
+      .field.focus-demo {
+        border-color: var(--strong);
+        outline: none;
+        box-shadow: none;
+      }
+      .search-demo {
+        border: 1px solid #666;
+      }
+      .search-demo:has(:focus) {
+        border-color: var(--strong);
+      }
+      @media (forced-colors: active) {
+        .search-demo:has(:focus) {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
+      .search-demo .field,
+      .search-demo .field:focus {
+        border: 0;
+        outline: none;
+        box-shadow: none;
+      }
+      .field.invalid:focus {
+        border-color: #b3261e;
+      }
+      @media (forced-colors: active) {
+        .field:focus,
+        .field.focus-demo {
+          outline: 2px solid Highlight;
+          outline-offset: -2px;
+        }
+      }
       .field::placeholder {
         color: #666;
         opacity: 1;
@@ -270,6 +604,55 @@
         margin-bottom: 0.35rem;
         font-size: 0.875rem;
         font-weight: 500;
+      }
+      .account-login-example {
+        display: grid;
+        width: min(100%, 24rem);
+        gap: 1rem;
+        margin-block: 1rem;
+      }
+      .account-login-example__field {
+        display: grid;
+        gap: 0.5rem;
+      }
+      .account-login-example__field label {
+        color: var(--ink);
+        font: 500 0.875rem/1.25rem var(--sans);
+      }
+      .account-login-example__field .required {
+        color: #b3261e;
+      }
+      .account-login-example__field .field {
+        width: 100%;
+        margin: 0;
+      }
+      .account-login-example__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+      }
+      .account-login-example__submit {
+        min-height: 48px;
+      }
+      .account-login-example__remember {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .account-login-example__remember input {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        margin: 0;
+      }
+      .account-login-example__reset {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        color: var(--strong);
+        text-underline-offset: 0.2em;
       }
       .search-demo {
         display: flex;
@@ -282,7 +665,7 @@
       .search-demo button {
         min-width: 48px;
         min-height: 48px;
-        border: 1px solid var(--strong);
+        border: 0;
         background: var(--paper);
         color: var(--strong);
       }
@@ -294,9 +677,11 @@
         outline: none;
         box-shadow: none;
       }
-      .search-demo button.is-pressed:focus-visible {
-        outline: 3px solid var(--strong);
-        outline-offset: 3px;
+      .search-demo button:focus,
+      .search-demo button.is-pressed {
+        background: var(--accent-soft);
+        outline: none;
+        box-shadow: none;
       }
       .search-states {
         display: grid;
@@ -536,13 +921,53 @@
         margin-top: 0.5rem;
       }
       .catalog-filter-section summary {
+        display: flex;
         min-height: 2.75rem;
+        align-items: center;
         padding-block: 0.5rem;
+        list-style: none;
         font-weight: 500;
+        cursor: pointer;
+      }
+      .catalog-filter-section summary::-webkit-details-marker { display: none; }
+      .catalog-filter-section summary::after {
+        width: 1.5rem;
+        height: 1.5rem;
+        margin-inline-start: auto;
+        background: currentColor;
+        mask: center / contain no-repeat url("../../assets/svg/icons/light/plus-light.svg");
+        content: "";
+      }
+      .catalog-filter-section[open] > summary::after {
+        mask-image: url("../../assets/svg/icons/light/minus-light.svg");
+      }
+      .catalog-filter-section summary:focus-visible {
+        outline: 1px solid var(--strong);
+        outline-offset: 2px;
+      }
+      .catalog-filter-section summary .muted {
+        margin-inline-start: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 400;
+      }
+      .catalog-filter-options {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        padding: 0.5rem 0.25rem;
+      }
+      .catalog-filter-options img {
+        width: 2.625rem;
+        height: 2.625rem;
+        object-fit: contain;
+      }
+      .catalog-filter-options .is-selected {
+        outline: 1px solid var(--strong);
+        outline-offset: 2px;
       }
       .catalog-range-example {
         height: 0.25rem;
-        margin-block: 0.5rem;
+        margin-block: 0.5rem 1.4375rem;
         background: var(--strong);
       }
       .catalog-price-inputs-example {
@@ -558,23 +983,6 @@
         padding-inline: 0.5rem;
         border: 1px solid var(--strong);
         font-size: 0.75rem;
-      }
-      .catalog-stock-example {
-        display: flex;
-        min-height: 2.75rem;
-        align-items: center;
-        gap: 0.5rem;
-        color: var(--muted);
-        font-size: 0.75rem;
-      }
-      .catalog-stock-example::before {
-        width: 0.875rem;
-        height: 0.875rem;
-        border: 1px solid var(--line);
-        background: var(--line);
-        content: "✓";
-        line-height: 0.875rem;
-        text-align: center;
       }
       .catalog-filter-panel-foot {
         padding: 0.75rem 1.5rem max(0.75rem, env(safe-area-inset-bottom));
@@ -607,8 +1015,11 @@
       .icon-control.is-hovered {
         background: var(--line);
       }
-      .icon-control.is-pressed {
+      .icon-control.is-pressed,
+      .icon-control.focus-demo {
         background: var(--accent-soft);
+        outline: none;
+        box-shadow: none;
       }
       .icon-control.search-shape {
         border-radius: 0;
@@ -629,6 +1040,27 @@
       .icon-control.inverse {
         border-color: #222;
         background: #222;
+      }
+      .icon-surface-dark {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: #222;
+        color: #f9f8f6;
+      }
+      .icon-surface-dark .icon-plate .eyebrow {
+        color: inherit;
+      }
+      .icon-surface-dark .icon-control {
+        border-color: transparent;
+        background: transparent;
+      }
+      .icon-surface-dark .icon-control.is-hovered {
+        background: #444;
+      }
+      .icon-surface-dark .icon-control.is-pressed,
+      .icon-surface-dark .icon-control.focus-demo {
+        border-color: transparent;
+        background: #c5a059;
       }
       .badge {
         position: relative;
@@ -692,11 +1124,19 @@
         font: 500 1rem/1.5 var(--sans);
         text-decoration: none;
       }
+      .product-info .product-name {
+        min-height: 3rem;
+        margin-block: 0.5rem;
+      }
+      .product-info > .product-name,
+      .product-info .product-name a {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
       .product-name a {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: flex-start;
-        padding-block: 0.5rem;
+        min-height: 3rem;
         color: inherit;
         text-decoration: none;
       }
@@ -835,8 +1275,13 @@
         font: 400 0.75rem/1rem var(--sans);
       }
       .catalog-editorial-grid > .feature {
+        display: flex;
+        flex-direction: column;
         grid-column: span 2;
         grid-row: span 2;
+      }
+      .catalog-editorial-grid > .feature img {
+        flex: 1 0 auto;
       }
       .catalog-editorial-grid.is-right > .feature {
         grid-column: 3 / span 2;
@@ -911,6 +1356,18 @@
         inline-size: 100%;
       }
 
+      .product-stock-badge {
+        position: absolute;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        border-radius: 3px;
+        background: #e5e5e5;
+        color: #666666;
+        font: 500 0.6875rem/1rem var(--sans);
+        letter-spacing: 0.03125rem;
+      }
+
       .product-sale-badge {
         position: absolute;
         inset-block-start: 0.5rem;
@@ -946,16 +1403,15 @@
 
       .product-swatch {
         display: block;
-        inline-size: 0.875rem;
-        block-size: 0.875rem;
-        border: 1px solid var(--line);
-        border-radius: 50%;
-        box-shadow: 0 0 0 1px var(--paper);
+        inline-size: 1rem;
+        block-size: 0.625rem;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
       }
 
       .product-swatch.is-hovered {
-        outline: 2px solid var(--strong);
-        outline-offset: 2px;
+        outline: none;
       }
 
       .product-image img {
@@ -1035,6 +1491,11 @@
       }
       .post-card .post-meta time {
         font: inherit;
+      }
+      .post-card .post-excerpt {
+        margin: 1rem 0 0;
+        color: var(--muted);
+        font: 400 0.875rem/1.5 var(--sans);
       }
 
       .post-image img {
@@ -1366,7 +1827,7 @@
         place-items: center;
         width: 44px;
         height: 44px;
-        background: var(--strong);
+        background: transparent;
       }
       .gallery-thumbs-example,
       .buy-controls-example,
@@ -1403,6 +1864,21 @@
         column-gap: 0;
         margin-bottom: 1.5rem;
       }
+      .review-rating-example {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font: 400 0.8rem/1.2 var(--sans);
+      }
+      .review-rating-example__stars {
+        color: #d2b680;
+        letter-spacing: 5px;
+        white-space: nowrap;
+      }
+      .review-rating-example__stars em { color: var(--line); font-style: normal; }
+      .review-rating-example a { color: var(--strong); text-decoration: none; }
+      .review-rating-example a:hover { text-decoration: underline; }
       .tabs-example span {
         display: inline-flex;
         align-items: center;
@@ -1458,6 +1934,659 @@
           gap: 2rem;
         }
       }
+      .cart-row-labels {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--line);
+        color: var(--strong);
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .cart-item-row-example {
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr) 7rem 14rem 6rem;
+        align-items: center;
+        gap: 1rem;
+        padding-block: 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-item-row-example > img {
+        display: block;
+        width: 80px;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+      .cart-row-copy {
+        display: grid;
+        min-width: 0;
+        gap: 0.25rem;
+      }
+      .cart-row-copy a {
+        min-width: 0;
+        color: var(--ink);
+        font-size: 1rem;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+        text-underline-offset: 0.2em;
+      }
+      .cart-row-copy span,
+      .cart-row-unit {
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .cart-row-unit,
+      .cart-row-total {
+        margin: 0;
+      }
+      .mini-cart-showcase {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 30rem));
+        align-items: start;
+        gap: 1rem;
+        margin-block-start: 1rem;
+      }
+      .mini-cart-drawer-example {
+        display: grid;
+        width: 100%;
+        max-width: 30rem;
+        height: 31rem;
+        min-width: 0;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        border-inline-start: 1px solid var(--line);
+        background: var(--canvas);
+      }
+      .mini-cart-drawer-head {
+        display: flex;
+        min-height: 4.5rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 1rem;
+      }
+      .mini-cart-drawer-head h4 {
+        margin: 0;
+        font: 400 1.5rem/1.15 var(--serif);
+      }
+      .mini-cart-drawer-head span {
+        min-width: 3rem;
+        text-align: end;
+      }
+      .mini-cart-scroll-region {
+        min-height: 0;
+        padding-inline: 1rem;
+        overflow: auto;
+      }
+      .mini-cart-item-example {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        align-items: center;
+        gap: 0;
+        padding-block: 0.5rem 1rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .mini-cart-item-example > img {
+        display: block;
+        width: 104px;
+        height: calc(104px * 4 / 3);
+        object-fit: cover;
+      }
+      .mini-cart-item-copy {
+        display: grid;
+        min-width: 0;
+        align-content: start;
+        gap: 0.25rem;
+      }
+      .mini-cart-item-copy > a {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        min-height: 44px;
+        align-items: center;
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .mini-cart-item-copy > a:hover {
+        text-decoration: underline;
+      }
+      .mini-cart-item-price {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+      }
+      .mini-cart-item-description {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.75rem;
+        line-height: 1rem;
+      }
+      .mini-cart-item-price del,
+      .mini-cart-item-description {
+        color: var(--muted);
+      }
+      .mini-cart-row-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        margin-block-start: 0.25rem;
+      }
+      .mini-cart-stepper-example {
+        display: inline-flex;
+        width: 8.375rem;
+        min-height: 48px;
+        flex: 0 0 8.375rem;
+        align-items: center;
+        justify-content: space-around;
+        border: 1px solid var(--muted);
+        white-space: nowrap;
+      }
+      .mini-cart-remove-example {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        place-items: center;
+      }
+      .mini-cart-remove-example img {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+      .mini-cart-drawer-footer {
+        padding: 1rem;
+        border-top: 1px solid #bdbdbd;
+        background: var(--paper);
+      }
+      .mini-cart-subtotal {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0;
+        font-size: 1.125rem;
+        font-weight: 500;
+      }
+      .mini-cart-footer-note {
+        margin-block: 0.25rem 1rem;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .mini-cart-action-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .mini-cart-action {
+        display: flex;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid;
+        padding: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .mini-cart-action.secondary {
+        border-color: var(--muted);
+        background: transparent;
+        color: var(--ink);
+      }
+      .mini-cart-action.primary {
+        border-color: var(--strong);
+        background: var(--strong);
+        color: var(--canvas);
+      }
+      .mini-cart-action.primary.is-hovered {
+        border-color: var(--muted);
+        background: transparent;
+        color: var(--ink);
+      }
+      .mini-cart-state-column {
+        display: grid;
+        width: min(100%, 30rem);
+        gap: 1rem;
+      }
+      .mini-cart-empty-example {
+        display: grid;
+        min-height: 12rem;
+        align-content: center;
+        justify-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        text-align: center;
+      }
+      .mini-cart-empty-example p {
+        margin: 0;
+        font-size: 1rem;
+        font-weight: 400;
+      }
+      .mini-cart-hover-example {
+        display: grid;
+        gap: 0.5rem;
+        padding: 1rem;
+        border: 1px solid var(--line);
+      }
+      .mini-cart-hover-example .eyebrow {
+        margin: 0;
+      }
+      .mini-cart-state-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.8125rem;
+      }
+      .cart-row-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .cart-row-actions .quantity-example {
+        display: inline-flex;
+        width: 8.375rem;
+        min-height: 48px;
+        flex: 0 0 8.375rem;
+        align-items: center;
+        justify-content: space-around;
+        border: 1px solid var(--muted);
+        white-space: nowrap;
+      }
+      .cart-remove-example {
+        display: grid;
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        place-items: center;
+        border: 1px solid transparent;
+        background: var(--paper);
+      }
+      .cart-remove-example img {
+        display: block;
+        width: 24px;
+        height: 24px;
+      }
+      .cart-row-total {
+        text-align: end;
+      }
+      .cart-summary-example {
+        display: grid;
+        gap: 0.75rem;
+        width: min(100%, 32rem);
+        margin-inline-start: auto;
+        padding: 1rem;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .cart-summary-example h4 {
+        margin: 0;
+        color: var(--strong);
+        font-size: 1rem;
+        font-weight: 600;
+      }
+      .cart-summary-coupon,
+      .cart-summary-shipping,
+      .cart-summary-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 48px;
+        border-top: 1px solid var(--line);
+      }
+      .cart-summary-coupon {
+        text-align: start;
+        font-weight: 600;
+      }
+      .cart-coupon-expanded-example {
+        display: grid;
+        gap: 0.5rem;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        background: var(--paper);
+      }
+      .cart-coupon-expanded-example label {
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .cart-coupon-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.5rem;
+      }
+      .cart-coupon-fields input {
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        min-height: 48px;
+        border: 1px solid var(--muted);
+        padding-inline: 0.5rem;
+        font: inherit;
+      }
+      .cart-coupon-apply-example {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        padding-inline: 0.75rem;
+        background: var(--strong);
+        color: white;
+        font-size: 0.8125rem;
+        font-weight: 600;
+      }
+      .cart-summary-chevron {
+        width: 8px;
+        height: 8px;
+        border-right: 1.5px solid currentColor;
+        border-bottom: 1.5px solid currentColor;
+        transform: rotate(45deg) translateY(-2px);
+      }
+      .cart-summary-shipping img {
+        width: 20px;
+        height: 20px;
+        margin-inline-end: 0.5rem;
+        vertical-align: middle;
+      }
+      .cart-summary-total {
+        font-size: 1.25rem;
+        border-bottom: 1px solid var(--line);
+      }
+      .cart-summary-button {
+        display: flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        background: var(--strong);
+        color: white;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+      .empty-cart-example {
+        display: grid;
+        gap: 1.5rem;
+      }
+      .cart-empty-note {
+        margin-block-start: 0.75rem;
+      }
+      .cart-presentation-panels {
+        align-items: start;
+      }
+      .empty-cart-message-example {
+        display: grid;
+        justify-items: center;
+        gap: 0.75rem;
+        text-align: center;
+      }
+      .empty-cart-icon-example {
+        display: block;
+        width: 48px;
+        height: 48px;
+        background: var(--strong);
+        -webkit-mask: center / contain no-repeat url("../../assets/svg/icons/light/shopping-cart.svg");
+        mask: center / contain no-repeat url("../../assets/svg/icons/light/shopping-cart.svg");
+      }
+      .empty-cart-message-example p,
+      .empty-cart-example h4 {
+        margin: 0;
+      }
+      .empty-cart-example h4 {
+        color: var(--strong);
+        font: 400 1.25rem/1.3 var(--serif);
+      }
+      .empty-cart-product-example {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      .empty-cart-product-example img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+      }
+      @media (max-width: 1359px) and (min-width: 900px) {
+        .cart-item-row-example {
+          grid-template-columns: 64px minmax(0, 1fr) 7rem 6rem;
+          grid-template-rows: auto auto;
+        }
+        .cart-item-row-example > img {
+          grid-column: 1;
+          grid-row: 1 / span 2;
+          width: 64px;
+        }
+        .cart-row-copy {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .cart-row-unit {
+          grid-column: 3;
+          grid-row: 1 / span 2;
+        }
+        .cart-row-actions {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .cart-row-total {
+          grid-column: 4;
+          grid-row: 1 / span 2;
+        }
+      }
+      @media (max-width: 899px) {
+        .cart-item-row-example {
+          grid-template-columns: 64px minmax(0, 1fr) 6rem;
+          grid-template-rows: auto auto auto auto;
+          gap: 0.75rem;
+        }
+        .cart-item-row-example > img {
+          grid-column: 1;
+          grid-row: 1 / span 4;
+          width: 64px;
+        }
+        .cart-row-copy {
+          grid-column: 2;
+          grid-row: 1;
+        }
+        .cart-row-unit {
+          grid-column: 2;
+          grid-row: 2;
+        }
+        .cart-row-actions {
+          grid-column: 2;
+          grid-row: 3;
+        }
+        .cart-row-total {
+          grid-column: 3;
+          grid-row: 1 / span 3;
+        }
+      }
+      @media (max-width: 599px) {
+        .cart-row-labels,
+        .cart-item-row-example {
+          width: calc(100% + 2rem);
+          margin-inline: -1rem;
+        }
+        .cart-item-row-example {
+          grid-template-columns: 64px minmax(0, 1fr) 4rem;
+          gap: 0.5rem;
+        }
+        .cart-item-row-example > img {
+          width: 64px;
+        }
+        .cart-row-total {
+          grid-column: 3;
+        }
+        .cart-summary-example {
+          padding: 0.75rem;
+        }
+      }
+      @media (max-width: 899px) {
+        .mini-cart-showcase {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 339px) {
+        .mini-cart-action-pair {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .mini-cart-item-example {
+          grid-template-columns: 96px minmax(0, 1fr);
+        }
+        .mini-cart-item-example > img {
+          width: 80px;
+        }
+      }
+      @media (max-width: 374px) {
+        .cart-item-row-example {
+          grid-template-columns: minmax(0, 1fr) 5rem;
+          grid-template-rows: auto auto auto auto;
+          gap: 0.5rem;
+        }
+        .cart-item-row-example > img {
+          display: none;
+        }
+        .cart-row-copy,
+        .cart-row-unit,
+        .cart-row-actions {
+          grid-column: 1;
+        }
+        .cart-row-copy {
+          grid-row: 1;
+        }
+        .cart-row-unit {
+          grid-row: 2;
+        }
+        .cart-row-actions {
+          grid-row: 3;
+        }
+        .cart-row-total {
+          grid-column: 2;
+          grid-row: 1 / span 3;
+          overflow-wrap: anywhere;
+        }
+      }
+      .account-navigation-example-card {
+        grid-column: 1 / -1;
+      }
+      .account-navigation-example {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr);
+        gap: 2rem;
+        margin-block: 1rem;
+      }
+      .account-navigation-example__destinations {
+        display: grid;
+        gap: 0.5rem;
+        align-content: start;
+      }
+      .account-navigation-example__destination {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        border-inline-start: 2px solid transparent;
+        color: var(--muted);
+      }
+      .account-navigation-example__destination.is-current {
+        border-inline-start-color: var(--strong);
+        color: var(--strong);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      .account-navigation-example__action {
+        justify-self: start;
+        margin-block-start: 1rem;
+      }
+      .account-navigation-example__content {
+        padding-block-start: 0.75rem;
+      }
+      .account-navigation-example__addresses {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        margin-block-start: 2rem;
+      }
+      .account-navigation-example__address {
+        padding-block-start: 1.5rem;
+        border-block-start: 1px solid var(--line);
+      }
+      .account-navigation-example__title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-block-end: 1.5rem;
+      }
+      .account-navigation-example__title strong {
+        font: 500 1.25rem/1.4 var(--sans);
+      }
+      .account-navigation-example__address p {
+        margin: 0;
+      }
+      @media (max-width: 700px) {
+        .account-navigation-example,
+        .account-navigation-example__addresses {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .account-navigation-example {
+          gap: 1.5rem;
+        }
+        .account-navigation-example__destinations {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+        .account-navigation-example__action {
+          margin-block-start: 0;
+        }
+        .account-navigation-example__content {
+          padding-block-start: 0;
+        }
+      }
+      .gallery-nav-example { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; transform: translateY(-50%); }
+      .gallery-nav-example--previous { left: 0; }
+      .gallery-nav-example--next { right: 0; }
+      .variation-specimen { max-width: 24rem; }
+      .variation-specimen p { display: flex; gap: 1rem; margin-top: 1.5rem; }
+      .variation-specimen-options { display: flex; gap: 1rem; align-items: center; padding: 4px; }
+      .variation-specimen-color { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: #a87b32; }
+      .variation-specimen-color--gray { background: #aaa; }
+      .variation-specimen-size { display: grid; place-items: center; width: 32px; height: 32px; font: 600 20px/1 var(--sans); }
+      .variation-specimen-material { display: block; width: 48px; height: 32px; }
+      .variation-specimen-material img { width: 100%; height: 100%; object-fit: cover; }
+      .variation-specimen .is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
+      .stock-signup-example {
+        display: grid;
+        gap: 8px;
+        max-width: 38rem;
+      }
+      .stock-signup-example__row {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .stock-signup-example__email {
+        display: flex;
+        align-items: center;
+        flex: 0 1 80%;
+        min-width: 0;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        padding-inline: 8px;
+        overflow-wrap: anywhere;
+      }
     </style>
   </head>
   <body>
@@ -1465,11 +2594,14 @@
       <div class="wrap">
         <a class="brand" href="../../index.html">Alice</a>
         <nav aria-label="Component sections">
-          <a href="#actions">Actions</a><a href="#fields">Fields</a
+          <a href="#pagination">Pagination</a><a href="#actions">Actions</a
+          ><a href="#fields">Fields</a
           ><a href="#navigation">Navigation</a
+          ><a href="#feedback">Feedback</a
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
-          ><a href="#galleries">Galleries</a><a href="#tabs">Tabs</a>
+          ><a href="#galleries">Galleries</a><a href="#quantity-stepper">Quantity</a
+          ><a href="#cart-presentation">Cart rows</a><a href="#tabs">Tabs</a>
           ><a href="#shell">Site shell</a>
         </nav>
       </div>
@@ -1491,6 +2623,53 @@
           <a href="09.ui-implementation-guide.md">UI Implementation Guide</a>
         </p>
       </div>
+      <section class="wrap" id="pagination">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Compact navigation</p>
+            <h2>Pagination</h2>
+          </div>
+          <p class="muted">
+            Keep long result lists easy to scan with a small, predictable set
+            of destinations and clear previous/next navigation.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Appearance and behavior</h3>
+            <ul>
+              <li>Show up to three consecutive page numbers centered on the current page; clamp the window at the first or last page.</li>
+              <li>Render the current page as regular-weight text with one underline and <code>aria-current="page"</code>; it is not a link.</li>
+              <li>Other page numbers and the Previous Page / Next Page links use the standalone text-link treatment: regular weight, no underline at rest, and underline on hover or press. Touch keeps the default; keyboard focus adds the visible outline.</li>
+              <li>Place a left arrow before Previous Page and a right arrow after Next Page. Keep arrows decorative and within each link’s underlined text on interaction.</li>
+              <li>Keep each clickable target at least 44px by 44px. Preserve visible keyboard focus and native pagination destinations.</li>
+            </ul>
+            <nav class="pagination-specimen" aria-label="Pagination example">
+              <a class="pagination-link pagination-previous" href="#">
+                <span class="pagination-arrow" aria-hidden="true">←</span>&nbsp;Previous Page
+              </a>
+              <a class="pagination-link" href="#">1</a>
+              <span class="pagination-current" aria-current="page">2</span>
+              <a class="pagination-link" href="#">3</a>
+              <a class="pagination-link pagination-next" href="#">
+                Next Page&nbsp;<span class="pagination-arrow" aria-hidden="true">→</span>
+              </a>
+            </nav>
+            <p class="note">
+              This example shows page 2 of a longer list. Near either end,
+              shift the three-number window inward while keeping the current
+              page in view. For lists with fewer than three pages, show the
+              available page numbers.
+            </p>
+            <div class="pagination-states" role="group" aria-label="Pagination link states; examples are simulated">
+              <div class="state"><strong>Default link</strong><p><span class="pagination-specimen"><span class="pagination-link">3</span></span></p></div>
+              <div class="state"><strong>Hover / press</strong><p><span class="pagination-specimen"><span class="pagination-link is-hovered">Next Page →</span></span></p></div>
+              <div class="state"><strong>Keyboard focus</strong><p><span class="pagination-specimen"><span class="pagination-link is-focused">Previous Page</span></span></p></div>
+              <div class="state"><strong>Current page</strong><p><span class="pagination-specimen"><span class="pagination-current" aria-current="page">2</span></span></p></div>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="wrap" id="actions">
         <div class="section-head">
           <div>
@@ -1508,13 +2687,12 @@
             <p>
               Label first; optional leading/trailing icon only when the native
               control supports it. Primary is filled for the main action.
-              Secondary is outlined for a supporting action. Text links serve
-              navigation and low-emphasis actions.
+              Secondary is outlined for a supporting action. Text-link
+              appearances are specified in their own section below.
             </p>
             <div class="demo-row">
               <a class="button primary" href="#">Shop the collection</a
-              ><a class="button secondary" href="#">Discover our approach</a
-              ><a class="text-link" href="#">Read the story</a>
+              ><a class="button secondary" href="#">Discover our approach</a>
             </div>
             <ul>
               <li>Minimum interactive target: 44 × 44 CSS pixels.</li>
@@ -1527,6 +2705,9 @@
                 fill background color. Saved settings must display in the editor
                 and frontend.
               </li>
+              <li>Use a visible border only when the button background is transparent. Filled buttons have no contrasting border in any state, including hover, press and focus. Preserve system focus indicators in forced-colors mode.</li>
+              <li>Pressed and focused appearances take precedence over hover while those states are active.</li>
+              <li>Drawer triggers and close buttons show the focused appearance for visible keyboard focus. After pointer release, use the default or hover appearance even when the browser retains focus. Keep native focus movement and return focus to the trigger when the drawer closes.</li>
               <li>Retain other available native block customization.</li>
             </ul>
           </article>
@@ -1567,6 +2748,103 @@
               add custom submission, loading, validation, or commerce behavior.
             </p>
           </article>
+          <article class="card">
+            <h3>Button hierarchy on light surfaces</h3>
+            <p>
+              Primary is filled with the strongest approved action color and
+              its paired foreground. Secondary is outlined and transparent.
+              Keep one primary action per group and use the same hierarchy
+              across light surface containers. On hover, each button takes the
+              other variant's default appearance. Pressed and focused buttons
+              use light gold with a dark label and no contrasting border.
+            </p>
+            <div class="light-button-board" aria-label="Buttons on a light surface">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button primary">Shop the collection</span>
+                <span class="button secondary">Discover our approach</span>
+              </div>
+              <h4>Hover and press</h4>
+              <div class="demo-row">
+                <span class="button primary is-hovered">Primary hover</span>
+                <span class="button secondary is-hovered">Secondary hover</span>
+                <span class="button primary is-pressed">Pressed</span>
+              </div>
+              <h4>Keyboard focus and disabled</h4>
+              <div class="demo-row">
+                <span class="button secondary focus-demo">Focus</span>
+                <span class="button disabled" aria-disabled="true">Unavailable</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Primary: <code>primary</code> fill with <code>on-primary</code>
+                label. Hover takes the outlined secondary default appearance;
+                pressed and focused use light gold.
+              </li>
+              <li>
+                Secondary: transparent fill, <code>outline</code> border, and
+                <code>on-surface</code> label. Hover takes the filled primary
+                default appearance; pressed and focused use light gold.
+              </li>
+              <li>
+                Focus uses the pressed appearance for both variants and
+                remains until focus moves. Verify visibility against the actual light surface.
+              </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Button hierarchy on dark surfaces</h3>
+            <p>
+              Use this hierarchy on a deliberately dark, reasonably uniform
+              surface. Primary is a quiet light fill with dark text; secondary
+              is transparent with a light border and label. Keep one primary
+              action per group. Do not place the light primary on a light or
+              variable image without first establishing a stable dark backdrop.
+            </p>
+            <div class="dark-button-board" aria-label="Buttons on a dark surface">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button primary">Shop the collection</span>
+                <span class="button secondary">Discover our approach</span>
+              </div>
+              <h4>Hover and press</h4>
+              <div class="demo-row">
+                <span class="button primary is-hovered">Primary hover</span>
+                <span class="button secondary is-hovered">Secondary hover</span>
+                <span class="button primary is-pressed">Pressed</span>
+              </div>
+              <h4>Keyboard focus and disabled</h4>
+              <div class="demo-row">
+                <span class="button secondary focus-demo">Focus</span>
+                <span class="button disabled" aria-disabled="true">Unavailable</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Primary: <code>inverse-on-surface</code> fill with
+                <code>inverse-surface</code> label; on hover use the outlined
+                secondary default appearance.
+              </li>
+              <li>
+                Secondary: transparent fill, <code>inverse-on-surface</code>
+                border and label; on hover use the filled primary default
+                appearance.
+              </li>
+              <li>Pressed primary or secondary uses Alice gold with a dark label.</li>
+              <li>
+                Focus uses the pressed appearance for both variants.
+                Verify visibility against the actual surface. These roles are for
+                dark surfaces; do not infer that a
+                component sits on a dark surface from an inverse class alone.
+                In theme markup, add
+                <code>alice-theme-inverse-surface</code> to a container only
+                when its background is intentionally dark; the class selects
+                inverse component roles but does not set the background or
+                determine darkness from photography.
+              </li>
+            </ul>
+          </article>
           <article class="card text-link-state-card">
             <h3>Text link states and variants</h3>
             <p>
@@ -1574,11 +2852,46 @@
               pointers, the underline is removed; keyboard focus retains the
               underline and adds the visible focus outline. A pointer press
               retains the hover cue; touch retains the default underline.
-              Product and editorial card-title links use a quieter default and
-              add an underline during hover, pressed, and touch states; focus
-              adds an outline without changing the default underline treatment.
+              Standalone text links use a quieter default and add an underline
+              during hover, pressed, and touch states; focus adds an outline
+              without changing the default treatment. This variant applies to
+              linked titles and other text links presented outside prose.
               Featured-image links use the separate image-link treatment below.
+              On light surfaces, links use <code>on-surface</code>;
+              on dark surfaces, use <code>inverse-on-surface</code>. Keep
+              existing underline and focus behavior on both surfaces; these
+              colors do not assign link priority.
             </p>
+            <div class="text-link-variant-grid" aria-label="Text links on light and dark surfaces">
+              <div class="text-link-surface light">
+                Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
+              </div>
+              <div class="text-link-surface dark">
+                Find <a class="text-link-sample inline-link" href="#">the new edit</a> in the shop.
+              </div>
+            </div>
+            <div class="text-link-surface dark">
+              <h4 style="color: inherit">Dark-surface variants</h4>
+              <div class="text-link-variant-grid">
+                <section class="text-link-variant" aria-label="Inline prose link on dark surface">
+                  <h4 style="color: inherit">Inline prose link</h4>
+                  <div class="states">
+                    <div class="state"><strong>Default</strong><p><span class="text-link-sample inline-link">Find the new edit</span></p></div>
+                    <div class="state"><strong>Hover</strong><p><span class="text-link-sample inline-link is-hovered">Find the new edit</span></p></div>
+                    <div class="state"><strong>Pressed</strong><p><span class="text-link-sample inline-link is-pressed">Find the new edit</span></p></div>
+                  </div>
+                </section>
+                <section class="text-link-variant" aria-label="Standalone text link on dark surface">
+                  <h4 style="color: inherit">Standalone text link</h4>
+                  <div class="states">
+                    <div class="state"><strong>Default</strong><p><span class="text-link-sample card-title-link">Considered everyday jacket</span></p></div>
+                    <div class="state"><strong>Hover</strong><p><span class="text-link-sample card-title-link is-hovered">Considered everyday jacket</span></p></div>
+                    <div class="state"><strong>Pressed</strong><p><span class="text-link-sample card-title-link is-pressed">Considered everyday jacket</span></p></div>
+                  </div>
+                </section>
+              </div>
+              <p>Both existing link variants use the light inverse accent on hover and press; the variants keep their established underline behavior.</p>
+            </div>
             <div class="text-link-variant-grid">
               <section
                 class="text-link-variant"
@@ -1634,10 +2947,10 @@
               </section>
               <section
                 class="text-link-variant"
-                aria-labelledby="card-title-link-variant"
+                aria-labelledby="standalone-link-variant"
               >
-                <h4 id="card-title-link-variant">
-                  Product and editorial card title
+                <h4 id="standalone-link-variant">
+                  Standalone text link
                 </h4>
                 <div
                   class="states"
@@ -1687,6 +3000,37 @@
                 </div>
               </section>
             </div>
+            <section class="text-link-variant" aria-labelledby="breadcrumb-link-pattern">
+              <h4 id="breadcrumb-link-pattern">Breadcrumb navigation</h4>
+              <p>
+                Breadcrumb links use the inline prose-link treatment. Keep the
+                underline at rest; remove it on fine-pointer hover and press;
+                retain it on keyboard focus and touch. Show the current
+                location as text, not a link. Match the product breadcrumb
+                type metrics: 13px text on a 24px line height. Align its start
+                edge with the page heading within the same content column.
+                Keep a 44px square target generally. Product-detail and blog
+                trails use natural link widths to stay close to their slash
+                separators, while retaining a 44px minimum height. This
+                narrow exception keeps those inline trails compact.
+              </p>
+              <nav class="breadcrumb-demo" aria-label="Breadcrumb example">
+                <ol>
+                  <li><a href="#">Home</a></li>
+                  <li><span class="separator" aria-hidden="true">/</span><a href="#">Journal</a></li>
+                  <li><span class="separator" aria-hidden="true">/</span><a href="#">Summer coats</a></li>
+                  <li><span class="separator" aria-hidden="true">/</span><span class="current" aria-current="page">A considered guide to the season</span></li>
+                </ol>
+              </nav>
+              <h5>Journal</h5>
+              <div class="states breadcrumb-link-states" role="group" aria-label="Breadcrumb link visual states">
+                <div class="state"><strong>Default</strong><p><span class="text-link-sample inline-link">Journal</span></p></div>
+                <div class="state"><strong>Pointer hover</strong><p><span class="text-link-sample inline-link is-hovered">Journal</span></p></div>
+                <div class="state"><strong>Pointer pressed</strong><p><span class="text-link-sample inline-link is-pressed">Journal</span></p></div>
+                <div class="state"><strong>Keyboard focus</strong><p><span class="text-link-sample inline-link is-focused">Journal</span></p></div>
+                <div class="state"><strong>Touch (default retained)</strong><p><span class="text-link-sample inline-link">Journal</span></p></div>
+              </div>
+            </section>
             <p class="note">
               These static specimens illustrate visual states. Production
               anchors keep native link semantics, keyboard operation, and
@@ -1694,6 +3038,72 @@
             </p>
           </article>
         </div>
+      </section>
+      <section class="wrap" id="feedback">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Brief state confirmation</p>
+            <h2>Feedback</h2>
+          </div>
+          <p class="muted">
+            Keep status feedback clear, short, and outside the page flow when it
+            appears temporarily over the storefront.
+          </p>
+        </div>
+        <article class="card">
+          <h3>WooCommerce add-to-cart success toast</h3>
+          <div class="feedback-toast-stage">
+            <div
+              class="feedback-toast-example"
+              role="img"
+              aria-label="Static illustration of a native product-added success toast"
+            >
+              <svg
+                aria-hidden="true"
+                focusable="false"
+                height="24"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path d="M16.7 7.1l-6.3 8.5-3.3-2.5-.9 1.2 4.5 3.4L17.9 8z"></path>
+              </svg>
+              <span>“Oxford Shirt” has been added to your cart.</span>
+            </div>
+          </div>
+          <p class="muted">
+            Static specimen of WooCommerce's native success banner; its green
+            surface and check icon remain plugin-owned.
+          </p>
+          <p>
+            <strong>Anatomy and placement:</strong> pair the decorative 24px
+            success icon with the message text. For single-product add-to-cart
+            confirmation, omit the View cart action. Center the toast below the
+            sticky header, keep it within the safe area, cap it at 38rem, and
+            place it on the toast layer (z-index 400). Position it outside
+            document flow so it does not move product content or cover header
+            controls.
+          </p>
+          <p>
+            <strong>State and behavior:</strong> WooCommerce retains its native
+            <code>role="alert"</code> announcement and programmatic focus. The
+            non-interactive message keeps its default appearance without a
+            control focus ring; links elsewhere retain visible
+            keyboard focus. Show the success message for five seconds, then
+            fade it away. With reduced motion, hide it after the same interval
+            without the fade. Cart state and add-to-cart behavior remain native.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Persistent information notice</h3>
+          <p class="muted">Simulated My Account email-confirmation prompt · the action remains a native WooCommerce link.</p>
+          <div class="feedback-notice-example" role="img" aria-label="Information notice with Alice icon, email-confirmation message and secondary action">
+            <span class="feedback-notice-example__icon" aria-hidden="true"></span>
+            <span class="feedback-notice-example__message">Confirm your email address to check for past orders and link them to your account.</span>
+            <span class="button secondary">Confirm email address</span>
+          </div>
+          <p>For persistent, actionable account information, use an in-flow quiet surface, thin neutral outline, dark gold leading edge and 24px Alice information icon. Keep body-medium text readable and the action in the shared secondary button style. The icon, message and action share one row when space allows; the action wraps below on narrow screens. WooCommerce retains the status announcement, message, link and result behavior. The temporary add-to-cart toast above remains a separate feedback pattern.</p>
+        </article>
       </section>
       <section class="wrap" id="fields">
         <div class="section-head">
@@ -1724,8 +3134,14 @@
             <ul>
               <li>Placeholder is an example or hint, never the only label.</li>
               <li>
-                Focus has a clear, unobscured ring; error pairs a visible cue
-                with explanatory text.
+                Text fields, search, text areas and select fields emphasize their
+                existing boundary on focus. Keep the caret and native behavior.
+                Change the existing border to the focus color without changing
+                its width or adding a shadow or outer outline. Search and
+                quantity inputs use their container border. The search button
+                uses its pressed appearance on focus. Keep error borders and
+                explanatory text visible. In forced colors, use an inset system
+                highlight outline.
               </li>
               <li>Disabled and invalid states use native semantics.</li>
             </ul>
@@ -1832,6 +3248,80 @@
               </div>
             </div>
           </article>
+          <article class="card">
+            <h3>Form composition illustration</h3>
+            <p class="muted">Simulated logged-out account form with Log in selected</p>
+            <div class="tabs-example" aria-label="Simulated account form tabs">
+              <span data-selected>Log in</span><span>Sign up</span>
+            </div>
+            <div
+              class="account-login-example"
+              role="group"
+              aria-label="Simulated account login form"
+            >
+              <div class="account-login-example__field">
+                <label for="account-login-example-username">
+                  Username or email address <span class="required">*</span>
+                </label>
+                <input
+                  class="field"
+                  id="account-login-example-username"
+                  type="text"
+                  readonly
+                />
+              </div>
+              <div class="account-login-example__field">
+                <label for="account-login-example-password">
+                  Password <span class="required">*</span>
+                </label>
+                <input
+                  class="field"
+                  id="account-login-example-password"
+                  type="password"
+                  readonly
+                />
+              </div>
+              <div class="account-login-example__actions">
+                <span class="button primary account-login-example__submit">Log in</span>
+                <label
+                  class="account-login-example__remember"
+                  for="account-login-example-remember"
+                >
+                  <input
+                    id="account-login-example-remember"
+                    type="checkbox"
+                  />
+                  Remember me
+                </label>
+              </div>
+              <a class="account-login-example__reset" href="#fields">Lost your password?</a>
+            </div>
+            <p>
+              For this account-form example, center the 24rem content column in
+              the viewport and keep its form and headings left-aligned. Use an
+              8px label-to-field gap and 16px between
+              rows. Keep 48px fields, a 48px primary action, and 44px targets for
+              Remember me and the reset link. Align the 18px checkbox with the
+              center of the 48px action, with 24px between them. The 44px-wide
+              password visibility action fills the field height at its trailing
+              edge. Center its icon; inset its hover fill one pixel to preserve
+              the field outline. Text fields use the shared focused boundary without an outer outline.
+            </p>
+            <p class="muted">Simulated account form with Sign up selected</p>
+            <div class="tabs-example" aria-label="Simulated account form tabs">
+              <span>Log in</span><span data-selected>Sign up</span>
+            </div>
+            <div class="account-login-example" role="group" aria-label="Simulated signup form">
+              <div class="account-login-example__field">
+                <label for="account-signup-example-email">Email address <span class="required">*</span></label>
+                <input class="field" id="account-signup-example-email" type="email" readonly />
+              </div>
+              <p>A link to set a new password will be sent to your email address.</p>
+              <div class="account-login-example__actions">
+                <span class="button primary account-login-example__submit">Register</span>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
       <section class="wrap" id="navigation">
@@ -1881,6 +3371,41 @@
                 abruptly close an open submenu.
               </li>
             </ul>
+          </article>
+          <article class="card account-navigation-example-card">
+            <h3>Destinations and actions</h3>
+            <p class="muted">Simulated account navigation and content</p>
+            <div class="account-navigation-example">
+              <div class="account-navigation-example__destinations">
+                <span class="account-navigation-example__destination">Dashboard</span>
+                <span class="account-navigation-example__destination">Orders</span>
+                <span class="account-navigation-example__destination is-current">Addresses</span>
+                <span class="account-navigation-example__destination">Payment methods</span>
+                <span class="account-navigation-example__destination">Account details</span>
+                <span class="button secondary account-navigation-example__action">Log out</span>
+              </div>
+              <div class="account-navigation-example__content">
+                <p>The following addresses will be used on the checkout page by default.</p>
+                <div class="account-navigation-example__addresses">
+                  <div class="account-navigation-example__address">
+                    <div class="account-navigation-example__title"><strong>Billing address</strong><span class="button secondary">Edit</span></div>
+                    <p>Alex Morgan<br />36 Example Street<br />Ho Chi Minh 70000</p>
+                  </div>
+                  <div class="account-navigation-example__address">
+                    <div class="account-navigation-example__title"><strong>Shipping address</strong><span class="button secondary">Edit</span></div>
+                    <p>Alex Morgan<br />36 Example Street<br />Ho Chi Minh 70000</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p>
+              Keep destination labels aligned and expose the current page.
+              Separate commands such as Log out with a secondary button.
+              Align the first content line with the navigation labels on wide
+              layouts. Equal information columns share a top edge and use
+              plain type for headings. Place each Edit action beside its
+              heading and stack the columns when space is limited.
+            </p>
           </article>
           <article class="card">
             <h3>Compact drawer content</h3>
@@ -1940,20 +3465,33 @@
                     <div class="catalog-range-example"></div>
                     <div class="catalog-price-inputs-example"><span>366,534 ₫</span><span>5,115,538 ₫</span></div>
                   </details>
+                  <p class="muted">The price filter leaves an additional 8px between the range slider and the price fields.</p>
                   <details class="catalog-filter-section" open>
-                    <summary>Availability</summary>
-                    <div class="catalog-stock-example">In stock</div>
+                    <summary>Size <span class="muted">Medium, Small</span></summary>
+                    <div class="catalog-filter-options" aria-label="Simulated selected size images">
+                      <img class="is-selected" src="/wp-content/uploads/2026/12/alice-size-m.png" alt="Medium, selected" />
+                      <img class="is-selected" src="/wp-content/uploads/2026/12/alice-size-s.png" alt="Small, selected" />
+                    </div>
+                  </details>
+                  <details class="catalog-filter-section">
+                    <summary>Color <span class="muted">Green</span></summary>
+                    <div class="catalog-filter-options"><span class="variation-specimen-color" style="background: #10670f" aria-label="Green, selected"></span></div>
+                  </details>
+                  <details class="catalog-filter-section">
+                    <summary>Material</summary>
+                    <div class="catalog-filter-options"><span class="variation-specimen-material"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span></div>
                   </details>
                 </div>
                 <footer class="catalog-filter-panel-foot"><span>Show results</span></footer>
               </section>
             </div>
             <ul>
-              <li>Keep the icon-only filter trigger visually quiet at rest; use a neutral surface on hover and a visible keyboard focus state.</li>
+              <li>Keep the icon-only filter trigger visually quiet at rest; use a neutral surface on hover and a visible keyboard focus outline. Opening and closing the drawer need no pressed fill. The backdrop dismisses the open drawer and returns focus to its trigger.</li>
               <li>Join the utility to the revealed primary header without an internal divider. When the primary header is hidden, give the utility a subtle lower edge so it separates from the page.</li>
-              <li>Use a right-side overlay drawer, up to 480px wide on expanded screens and full-width on compact screens. Its heading and result action stay fixed while filter content scrolls.</li>
+              <li>Use a right-side overlay drawer, up to 480px wide on expanded screens and full-width on compact screens. Keep 24px edge insets, align the close icon to the content's right edge, and keep the heading and result action fixed while filter content scrolls.</li>
               <li>Align the compact native sort select to the left on a distinct light surface. Keep selected filter chips together and place a compact Clear filters action directly beneath them, aligned left.</li>
-              <li>Expanded price and availability controls begin 8px beneath their labels. Keep the footer result action reachable at every drawer height.</li>
+              <li>Use a plus icon at the end of a collapsed filter heading and a minus icon when expanded. Keep selected values in a quieter caption beside the label. Multiple values can appear in the caption.</li>
+              <li>Use the variation selector treatments for attribute options. Allow multiple selections and retain readable text for terms without configured visuals. Expanded controls begin 8px beneath their labels. Keep the primary Show results action reachable at every drawer height and follow the Mini-Cart checkout button's states. Availability is not a filter option; out-of-stock products can still appear in archives.</li>
             </ul>
           </article>
         </div>
@@ -2036,6 +3574,36 @@
               foregrounds for dark surfaces. The field-shaped icon button
               variant is illustrated in Text fields and search.
             </p>
+            <h3>Dark-surface treatment</h3>
+            <p>
+              On a dark surface, use the light-foreground SVG from
+              <code>dark/</code>. Keep the circular target transparent at rest;
+              use a visibly lighter neutral fill on hover. Pressed uses Alice
+              gold with the dark-foreground icon. Focus uses the pressed
+              appearance and dark-foreground icon until focus moves. Keep the
+              48 × 48 CSS-pixel target and check cart badges against the same
+              backdrop.
+            </p>
+            <div class="icon-surface-dark" aria-label="Icon button states on a dark surface">
+              <div class="demo-row icon-controls">
+                <div class="icon-plate">
+                  <p class="eyebrow">Default</p>
+                  <span class="icon-control" role="img" aria-label="Default dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Hover</p>
+                  <span class="icon-control is-hovered" role="img" aria-label="Hovered dark-surface icon button"><img src="../../assets/svg/icons/dark/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Pressed</p>
+                  <span class="icon-control is-pressed" role="img" aria-label="Pressed dark-surface icon button"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span>
+                </div>
+                <div class="icon-plate">
+                  <p class="eyebrow">Focus</p>
+                  <span class="icon-control focus-demo" role="img" aria-label="Focused dark-surface icon button"><img src="../../assets/svg/icons/light/user.svg" alt="" /></span>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </section>
@@ -2056,10 +3624,12 @@
             Text beneath card images shares one typography rule across product
             and editorial cards: title uses 16px/500 title-medium; descriptive
             data such as price or post date uses 12px/400 body-small. Keep both
-            left-aligned, flush with the image edge. Use 12px between image and
-            title, and no separate gap between the title's link area and the
-            descriptive line. Keep the title link at least 44px high. Use the
-            card-title link state variant defined under Buttons and links.
+            left-aligned, flush with the image edge. Product cards use 12px
+            between image and title, with no separate gap between the title's
+            link area and descriptive line. The accepted blog post card uses
+            24px between image and title and between the title link and grouped
+            author/date metadata. Keep title links at least 44px high and use
+            the standalone text-link variant defined under Buttons and links.
           </p>
           <div
             class="shared-card-type-examples"
@@ -2098,7 +3668,20 @@
             <h3>Product card</h3>
             <div class="product-examples">
               <div>
-                <p class="eyebrow">Default</p>
+                <p class="eyebrow">Out of stock · also on sale</p>
+                <article class="product-card">
+                  <div class="product-image">
+                    <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" />
+                    <span class="product-stock-badge">Out of stock</span>
+                  </div>
+                  <div class="product-info">
+                    <a class="product-name" href="#content-cards">Considered everyday jacket</a>
+                    <p class="product-price">$180 <span class="old-price">$220</span></p>
+                  </div>
+                </article>
+              </div>
+              <div>
+                <p class="eyebrow">Default · long title</p>
                 <article class="product-card">
                   <div class="product-image">
                     <img
@@ -2128,7 +3711,7 @@
                   </div>
                   <div class="product-info">
                     <a class="product-name" href="#"
-                      >Considered everyday jacket</a
+                      >Stretch Easy Ankle Pants And Some Long Name And Some Long Name</a
                     >
                     <p class="product-price">$180</p>
                   </div>
@@ -2260,7 +3843,7 @@
               change and are not a matching product-photo pair.
             </p>
             <p class="muted">
-              The color dots illustrate merchant-configured WooCommerce color
+              The color rectangles illustrate merchant-configured WooCommerce color
               terms; their hues are examples, not values inferred from the
               names. On the current Alice minimum version, WooCommerce 10.8.1,
               color swatches are unavailable. The native Color / image term
@@ -2276,7 +3859,10 @@
               <li>
                 Follow Shared visual principles for card typography: use
                 title-medium for the product name and body-small for the price,
-                both flush with the image edge. Sale uses the native badge; show
+                both flush with the image edge. Limit names to two lines with an
+                ellipsis and reserve two lines of title space so prices align.
+                Keep the full name available to assistive technology.
+                Sale uses the native badge; show
                 current price before the struck-through former price.
               </li>
               <li>
@@ -2290,8 +3876,10 @@
               </li>
               <li>
                 Sale shows the current price first and the former price with a
-                strike-through. Out-of-stock status stays explicit in text and
-                follows native WooCommerce availability behavior.
+                strike-through. Out-of-stock status uses a small grey text badge
+                at the same top-left inset as Sale. When both apply, Out of stock
+                replaces Sale so availability takes priority. Keep native
+                WooCommerce availability behavior.
               </li>
               <li>
                 For variable products, retain the native product destination and
@@ -2299,12 +3887,12 @@
                 before the merchant’s product data supports it.
               </li>
               <li>
-                Show small, noninteractive color dots only for a variable
+                Show small, noninteractive borderless 16 × 10px color rectangles only for a variable
                 product whose global color attribute has a merchant-configured
                 WooCommerce Color / image visual value of type color. Never
                 infer a hue from a term name. WooCommerce 10.9+ requires the
                 experimental Color swatches for attributes feature; older
-                supported versions omit the dots. A configured variation image
+                supported versions omit the rectangles. A configured variation image
                 may preview on pointer hover without selecting that variation.
               </li>
               <li>
@@ -2371,7 +3959,9 @@
               Catalog archives may feature every ninth result as a large,
               two-column by two-row portrait. At expanded widths, alternate the
               feature from left to right; the four neighboring regular cards
-              fill the remaining two columns and two rows. Below 840px, the
+              fill the remaining two columns and two rows. The feature image
+              extends to the same bottom edge as the lower regular images.
+              Below 840px, the
               feature spans the grid width and regular cards continue below
               it following the archive's responsive, count-aware column rule.
               The featured sale badge scales modestly with the larger image.
@@ -2441,26 +4031,34 @@
                     <time datetime="2026-12-11">Dec 11, 2026</time>
                   </span>
                 </div>
+                <p class="post-excerpt">
+                  Some mornings call for less deciding. A few familiar pieces,
+                  worn in combinations that feel like you, can make getting
+                  dressed easier…
+                </p>
               </div>
             </div>
             <p style="margin-top: 1rem">
-              This blog archive example uses the editorial card's linked 3:2
-              image and linked title, with author and publication date beneath.
-              Pair each light icon with readable text; icons are decorative.
-              Keep the title at 16px/500 and metadata at 12px/400, aligned
-              with the image edge. Unlike the general no-gap title/date rule,
-              keep 24px between this blog variant's title link and grouped
-              author/date row to separate attribution from the title. Content
-              comes from each post; labels here are examples, not fixed copy.
+              This shared editorial post card uses a linked 3:2 image and
+              linked title, followed by grouped author/date metadata
+              and a concise excerpt of up to 22 words. Pair each light icon
+              with readable text; icons are decorative. Keep the title at
+              16px/500 and metadata at 12px/400, aligned with the image edge.
+              Keep 24px between the title link and metadata, then 16px between
+              metadata and excerpt. Use 14px/400 body-medium for the excerpt.
+              Its content comes from each post; labels here are examples, not
+              fixed copy.
             </p>
             <p style="margin-top: 1rem">
-              In blog archives, use one column below 600px and two columns from
-              600px up. Keep the heading aligned with the cards in Alice's
+              Use this same card anatomy and excerpt in Blog archives,
+              homepage recent posts, and single-post discovery. Each route
+              keeps its native query and grid. In Blog archives, use one
+              column below 600px and two columns from 600px up. Keep the
+              heading aligned with the cards in Alice's
               <code>--md-sys-layout-media-section-max</code> measure. At
               expanded widths, use a 24px column gap and a
               <code>--md-sys-space-lg</code> row gap (48px at 1440px). These
-              rules belong to the blog archive example; they do not define
-              every editorial card layout.
+              column and gap rules are archive-specific.
             </p>
           </article>
           <article class="card">
@@ -2523,12 +4121,15 @@
         <article class="card">
           <h3>Product gallery and purchase panel</h3>
           <p>The product introduction pairs a 7:5 gallery and purchase panel from 1024px. Below that width the gallery comes first in a single column. Extended product information sits in its own row beneath both.</p>
+          <p>Use a 4:5 main image with no sale badge and an 8px gap before the portrait thumbnail strip. Previous, next and zoom controls use 24px light icons on transparent 44px targets. Their surface stays transparent on hover and press, with a visible keyboard focus indicator. The full-screen image feed has no surrounding border.</p>
           <div class="gallery-layout-example">
             <figure>
               <div class="gallery-stage-example">
                 <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="First garment view in the gallery specimen" />
+                <span class="gallery-nav-example gallery-nav-example--previous" aria-hidden="true"><img src="../../assets/svg/icons/light/previous.svg" alt="" width="24" height="24" /></span>
+                <span class="gallery-nav-example gallery-nav-example--next" aria-hidden="true"><img src="../../assets/svg/icons/light/next.svg" alt="" width="24" height="24" /></span>
                 <span class="gallery-expand-example" aria-hidden="true">
-                  <img src="../../assets/svg/icons/dark/plus-dark.svg" alt="" width="24" height="24" />
+                  <img src="../../assets/svg/icons/light/plus-light.svg" alt="" width="24" height="24" />
                 </span>
               </div>
               <div class="gallery-thumbs-example">
@@ -2549,9 +4150,241 @@
           <ul>
             <li>The hero uses a 4:5 crop. Full-screen viewing shows the original framing. Keep sale pricing with the purchase information.</li>
             <li>Use 3:4 thumbnails, an 8px gap, and a maximum thumbnail width of 128px. The selected image stays at full opacity. Dim unselected images to 55%.</li>
-            <li>Pair the compact quantity stepper with a square primary action of the same height. Let the action size to its label and wrap the controls when needed.</li>
+            <li>Pair the compact quantity stepper with a square primary action of the same 48px height. Let the action size to its label and wrap the controls when needed.</li>
           </ul>
         </article>
+      </section>
+
+      <section class="wrap" id="variation-selectors">
+        <div class="section-head"><div><h2>Variation selectors</h2></div><p class="muted">Simulated selected states using merchant-configured values.</p></div>
+        <article class="card">
+          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular colors, rectangular material textures and square size images. Color, size and material swatches share a 32px visible height and retain 44px option targets. Text-only attributes retain native text options. Selected swatches have a 1px outline with a uniform 2px offset. Keep native disabled semantics and distinguish keyboard focus from selection.</p>
+          <div class="variation-specimen">
+            <p><strong>Color</strong> <span class="muted">Beige</span></p>
+            <div class="variation-specimen-options"><span class="variation-specimen-color is-selected" aria-label="Beige, selected"></span><span class="variation-specimen-color variation-specimen-color--gray" aria-label="Gray"></span></div>
+            <p><strong>Size</strong> <span class="muted">Medium</span></p>
+            <div class="variation-specimen-options"><span class="variation-specimen-size is-selected">M</span><span class="variation-specimen-size">S</span></div>
+            <p><strong>Material</strong> <span class="muted">Cotton</span></p>
+            <div class="variation-specimen-options"><span class="variation-specimen-material is-selected"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span><span class="variation-specimen-material"><img src="/wp-content/uploads/2026/12/wool-150x150.jpg" alt="Wool texture" /></span></div>
+          </div>
+          <p class="muted">The material images illustrate the reference store's configured terms. See the <a href="product-variation-integration.md">product variation integration notes</a> for native block mappings and compatibility.</p>
+        </article>
+      </section>
+
+      <section class="wrap" id="quantity-stepper">
+        <div class="section-head">
+          <div><h2>Quantity stepper</h2></div>
+          <p class="muted">A compact, labeled control for choosing how many units to purchase. WooCommerce owns quantity limits and updates.</p>
+        </div>
+        <article class="card">
+          <h3>Shared product and Cart control</h3>
+          <p><strong>Anatomy:</strong> one outlined horizontal group contains a decrease button, centered quantity field, and increase button. Each icon button has a product-specific accessible name; the number field retains its visible or programmatic product label and native minimum, maximum, and step values.</p>
+          <p><strong>Hierarchy and appearance:</strong> use the 48px control height, 44px minimum hit area, 134px compact width, square corners, a 1px outline, surface fill, and centered 13px text. Keep only one border around the control; enclosing blocks must not add another border. The +/- symbols are visual action cues, not the only accessible names. On product detail, align the group with the Add to cart button and allow wrapping. In Cart, keep it beside its line item without hiding the product identity or price.</p>
+          <p><strong>States:</strong> default uses the surface and outline roles. Pointer hover uses the neutral secondary-container surface, matching the Product Search search icon; pressed and focused use light gold. Pointer clicks do not leave a focus halo or gold fill after release; the quantity change confirms the action. Visible keyboard focus uses the same gold surface as pressed and remains until focus moves. Pointer focus alone never keeps the pressed fill. Disabled buttons keep native disabled semantics and use muted foreground; read-only fields retain their native state and the control remains hidden when WooCommerce marks it hidden. Hover and pressed feedback end on pointer exit/release, while keyboard focus remains until focus moves. Limit and busy states follow WooCommerce updates without added animation. Native validation feedback remains visible and textual.</p>
+          <p><strong>Behavior:</strong> retain WooCommerce's native number input, keyboard editing, min/max/step constraints, accessible names, and update flow. The product Add to Cart block's boundary buttons may remain enabled and do nothing at a limit; the Cart block disables the corresponding boundary button. WooCommerce may omit the control when quantity is not applicable. Do not add custom quantity state or commerce JavaScript.</p>
+          <p><strong>Classic Cart fallback:</strong> shortcode Cart markup supplies a number field without +/- buttons. Give that field the same height, width, border, and typography; do not add decorative fake buttons. When the Cart page uses the native Cart block, its real +/- controls receive the complete shared stepper treatment.</p>
+        </article>
+      </section>
+
+      <section class="wrap" id="cart-presentation">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Clear item relationships</p>
+            <h2>Cart components</h2>
+          </div>
+          <p class="muted">
+            Cart information stays connected to its product while prices,
+            quantity controls, removal, and totals remain easy to scan.
+          </p>
+        </div>
+        <article class="card">
+          <h3>Cart item row</h3>
+          <p>
+            <strong>Anatomy:</strong> the Product column begins with the
+            thumbnail, product name, and any selected options. Keep the product
+            name as a standalone text link and let long names wrap. Show unit
+            price as its own value, then group the quantity stepper with the
+            remove icon button. Align the line total at the opposite edge and
+            vertically center it against the full row. Use one quiet divider
+            between items.
+          </p>
+          <p>
+            <strong>Responsive layout:</strong> at expanded widths, keep product
+            identity, unit price, quantity/removal, and line total in distinct
+            columns. Between 900px and 1359px, move quantity/removal below the
+            product name while keeping unit price and total vertically centered.
+            Below 900px, stack product details, unit price, and quantity/removal
+            together, with line total at the row edge. At widths below 375px,
+            hide the thumbnail to protect the product name and total. Keep the
+            Product and Total headings aligned with their respective columns.
+          </p>
+          <div class="cart-row-labels">
+            <span>Product</span><span>Total</span>
+          </div>
+          <div class="cart-item-row-example" role="group" aria-label="Illustrated Cart item row">
+            <img
+              src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+              alt="Two models wearing neutral knitwear"
+            />
+            <div class="cart-row-copy">
+              <a href="#content-cards">Neutral knitwear</a>
+              <span>Size M · Sand</span>
+            </div>
+            <p class="cart-row-unit">14 $ each</p>
+            <div class="cart-row-actions" role="group" aria-label="Illustrated quantity and remove controls">
+              <span class="quantity-example" aria-hidden="true">− &nbsp; 3 &nbsp; +</span>
+              <span class="cart-remove-example" aria-hidden="true">
+                <img src="../../assets/svg/icons/light/remove-light.svg" alt="" />
+              </span>
+            </div>
+            <p class="cart-row-total">42 $</p>
+          </div>
+          <p class="muted">
+            The quantity control follows the shared Quantity stepper rules above.
+            The remove action follows Icon button states and uses a 48px target
+            around the supplied 24px icon. Keep native names, focus, disabled
+            states, and Cart updates intact.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Mini-Cart drawer</h3>
+          <p>
+            <strong>Composition:</strong> follow the shared drawer width and
+            fixed-header/fixed-footer pattern in Filter and sort drawer. Keep
+            product content scrollable above the footer. Use a portrait 3:4
+            thumbnail in a fixed crop container (104px wide, or 80px below 340px) beside the linked product
+            name, price, quantity control, and remove action. Product names use 14px text and retain the standalone link states. Both the name and supporting metadata occupy one line with ellipsis overflow. Preserve their full accessible text. In a paired footer action
+            group, make View my cart secondary and Go to checkout primary; both
+            use the same 48px height and equal width. The secondary uses a clear
+            1px #666 outline, matching the primary hover border.
+          </p>
+          <div class="mini-cart-showcase">
+            <div class="mini-cart-drawer-example" role="group" aria-label="Illustrated filled Mini-Cart drawer">
+              <div class="mini-cart-drawer-head">
+                <h4>Your cart <span>(items: 1)</span></h4>
+                <span aria-hidden="true">×</span>
+              </div>
+              <div class="mini-cart-scroll-region">
+                <div class="mini-cart-item-example">
+                  <img
+                    src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg"
+                    alt="Two models wearing neutral knitwear"
+                  />
+                  <div class="mini-cart-item-copy">
+                    <a href="#content-cards">Neutral knitwear</a>
+                    <div class="mini-cart-item-price"><del>20 $</del><span>10 $</span></div>
+                    <span class="mini-cart-item-description">Color: Beige / Material: Cotton / Size: Medium</span>
+                    <div class="mini-cart-row-actions" aria-label="Illustrated quantity and remove controls">
+                      <span class="mini-cart-stepper-example" aria-hidden="true">− &nbsp; 1 &nbsp; +</span>
+                      <span class="mini-cart-remove-example" aria-hidden="true">
+                        <img src="../../assets/svg/icons/light/remove-light.svg" alt="" />
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-cart-drawer-footer">
+                <p class="mini-cart-subtotal"><span>Subtotal</span><span>10 $</span></p>
+                <p class="mini-cart-footer-note">Shipping and discounts calculated at checkout.</p>
+                <div class="mini-cart-action-pair" aria-label="Illustrated footer actions">
+                  <span class="mini-cart-action secondary">View my cart</span>
+                  <span class="mini-cart-action primary">Go to checkout</span>
+                </div>
+              </div>
+            </div>
+            <div class="mini-cart-state-column">
+              <div class="mini-cart-empty-example" role="group" aria-label="Illustrated empty Mini-Cart state">
+                <p>Your cart is currently empty!</p>
+                <span class="mini-cart-action primary">Start shopping</span>
+              </div>
+              <div class="mini-cart-hover-example" role="group" aria-label="Simulated primary hover state">
+                <p class="eyebrow">Primary hover · simulated</p>
+                <div class="mini-cart-action-pair">
+                  <span class="mini-cart-action secondary">View my cart</span>
+                  <span class="mini-cart-action primary is-hovered">Go to checkout</span>
+                </div>
+                <p class="mini-cart-state-note">
+                  The outline, label, and transparent fill match the secondary
+                  default state; the border is 1px in both states.
+                </p>
+              </div>
+            </div>
+          </div>
+          <ul>
+            <li>Below 600px, the drawer fills the viewport; at wider sizes, cap it at 480px. Keep the heading and footer available while item content scrolls.</li>
+            <li>Use a 16px regular (400-weight) empty message and a single primary Start shopping action. Product names use the standalone link treatment defined above.</li>
+            <li>On checkout, the header Cart link shows the current item count in the same dark badge as other header cart controls. Empty carts omit the badge.</li>
+            <li>Keep both footer actions equal in size; the checkout action is the only primary. On pointer hover, each action takes the other variant's default visual appearance. The drawer close control keeps no state fill and retains a visible keyboard focus outline.</li>
+          </ul>
+        </article>
+        <div class="grid cart-presentation-panels">
+          <article class="card">
+            <h3>Cart summary</h3>
+            <p>
+              <strong>Hierarchy:</strong> emphasize “Cart Totals” like the Product
+              and Total column headings. Keep the coupon disclosure full-width
+              with a trailing chevron and a minimum 48px target; it remains
+              collapsed by default and opens through WooCommerce's native
+              disclosure. Pair shipping information with its truck icon while
+              keeping the shipping label and status in text. Give the estimated
+              total the strongest type emphasis and make the checkout action
+              full-width. On wide layouts, let the summary fit its own content
+              instead of stretching to match a long item list.
+            </p>
+            <aside class="cart-summary-example" aria-label="Illustrated Cart Totals summary">
+              <h4>Cart Totals</h4>
+              <div class="cart-summary-coupon">
+                <span>Add coupons</span><span class="cart-summary-chevron" aria-hidden="true"></span>
+              </div>
+              <div class="cart-summary-shipping">
+                <span><img src="../../assets/svg/icons/light/truck.svg" alt="" />Free shipping</span>
+                <strong>FREE</strong>
+              </div>
+              <div class="cart-summary-total"><span>Estimated total</span><span>42 $</span></div>
+              <span class="cart-summary-button">Proceed to checkout</span>
+            </aside>
+            <p class="muted">Illustrated collapsed coupon state; the native panel opens on activation.</p>
+            <div class="cart-coupon-expanded-example" aria-label="Expanded coupon panel example, simulated">
+              <p class="eyebrow">Expanded coupon panel · simulated</p>
+              <label for="cart-coupon-example">Coupon code</label>
+              <div class="cart-coupon-fields">
+                <input id="cart-coupon-example" type="text" value="SAVE10" readonly />
+                <span class="cart-coupon-apply-example">Apply</span>
+              </div>
+            </div>
+          </article>
+          <article class="card">
+            <h3>Empty Cart state</h3>
+            <p>
+              Use the supplied shopping-cart icon as a visual cue above the
+              explicit empty-cart message. Keep that message centered, then
+              align the recommendations heading and shared Product card grid
+              with the content margin. Recommendations retain the same card
+              anatomy, image treatment, typography, and states as other product
+              collections.
+            </p>
+            <div class="empty-cart-example" aria-label="Illustrated empty Cart state">
+              <div class="empty-cart-message-example">
+                <span class="empty-cart-icon-example" aria-hidden="true"></span>
+                <p>Your cart is currently empty!</p>
+              </div>
+              <h4>New in store</h4>
+              <div class="empty-cart-product-example" aria-label="Two shared Product cards">
+                <div>
+                  <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" />
+                  <p class="product-name"><a href="#content-cards">Neutral knitwear</a></p>
+                  <p class="product-price">14 $</p>
+                </div>
+                <div>
+                  <img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit" />
+                  <p class="product-name"><a href="#content-cards">Dark knit layer</a></p>
+                  <p class="product-price">18 $</p>
+                </div>
+              </div>
+            </div>
+            <p class="muted cart-empty-note">The icon supplements the message; it does not replace it. Product cards remain the shared component defined above.</p>
+          </article>
+        </div>
       </section>
 
       <section class="wrap" id="tabs">
@@ -2569,6 +4402,13 @@
           <p>Use text without a surrounding box. Mark selection with stronger text and an underline. Keep the focus outline distinct and allow tabs to wrap. Leave 24px between the tab row and the active panel. Keep extended prose within the readable measure.</p>
         </article>
         <article class="card">
+          <h3>Product ratings and review link</h3>
+          <p class="muted">Simulated review summary and four-star posted review</p>
+          <p class="review-rating-example"><span class="review-rating-example__stars" aria-label="Rated 5 out of 5">★★★★★</span><a href="#tabs">(4 customer reviews)</a></p>
+          <p class="review-rating-example"><span class="review-rating-example__stars" aria-label="Rated 4 out of 5">★★★★<em>☆</em></span><span>Four-star review</span></p>
+          <p>Use a lighter gold accent for filled stars and 5px glyph spacing in the summary and posted reviews. Set the compact summary to 12.8px text, with 8px between the stars and the review-count link. The link uses the standalone text-link treatment; product attribute archive links use it too. Keep WooCommerce's accessible rating labels and stored values.</p>
+        </article>
+        <article class="card">
           <h3>Review form example</h3>
           <div class="review-form-example">
             <p class="review-invitation">Be the first to review this product</p>
@@ -2582,6 +4422,17 @@
             <span class="button primary is-hovered">Submit</span>
           </div>
           <p>Use the small brand headline for the review invitation and plain labels for the fields. Square inputs sit on a light form surface. Name and email share a row when space allows. Follow the filled primary example for Submit, including a dark surface on hover and press.</p>
+        </article>
+        <article class="card">
+          <h3>Back in stock signup</h3>
+          <div class="stock-signup-example" aria-label="Illustration of the stock signup form">
+            <em>Want to be notified when this product is back in stock?</em>
+            <div class="stock-signup-example__row">
+              <span class="stock-signup-example__email">Enter your e-mail</span>
+              <span class="button primary">Notify me</span>
+            </div>
+          </div>
+          <p>The stock signup prompt uses italic text to distinguish this optional invitation. Pair the square email field with a primary button of equal height and an 8px gap. Keep Notify me disabled until the field contains @. WooCommerce validates the address on submission and displays errors in the product notice toast.</p>
         </article>
       </section>
 
@@ -2645,7 +4496,8 @@
               </li>
               <li>
                 Compact feedback: hamburger before logo; search remains on the
-                same row.
+                same row. The hamburger and its close state have no pressed or
+                focused fill; keyboard focus keeps a visible outline.
               </li>
               <li>
                 Header categories use the native WooCommerce Product Categories
@@ -2659,7 +4511,9 @@
               </li>
               <li>
                 Use fallback identity assets only when merchant identity is
-                absent. Preserve approved scroll hide/reveal behavior.
+                absent. Keep Alice's account icon when a customer signs in,
+                rather than replacing it with the WooCommerce avatar. Preserve
+                approved scroll hide/reveal behavior.
               </li>
             </ul>
           </article>

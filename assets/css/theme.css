@@ -25,6 +25,8 @@
   --md-sys-color-surface-container: var(--md-ref-palette-alice-neutral-canvas);
   --md-sys-color-outline: var(--md-ref-palette-alice-neutral-muted);
   --md-sys-color-outline-variant: var(--md-ref-palette-alice-neutral-outline);
+  --md-sys-color-alice-brand-accent: var(--md-ref-palette-alice-brand-gold);
+  --md-sys-color-alice-button-pressed: var(--md-ref-palette-alice-brand-gold-light);
   --md-sys-color-inverse-surface: var(--md-ref-palette-alice-neutral-ink);
   --md-sys-color-inverse-on-surface: var(--md-ref-palette-alice-neutral-canvas);
   --md-sys-color-inverse-primary: var(--md-ref-palette-alice-brand-gold-light);
@@ -213,9 +215,85 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.site-header__cart-link {
+  display: none;
+}
+
 :focus-visible {
   outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
   outline-offset: 3px;
+}
+
+/* Focus changes the existing field border without adding a ring or shadow. */
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
+  :is(
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"],
+    textarea,
+    select:not(.select2-hidden-accessible)
+  ):focus {
+  border-color: var(--md-sys-color-focus);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Quantity and search inputs use their container border. */
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
+  .wc-block-components-quantity-selector:has(.wc-block-components-quantity-selector__input:focus) {
+  border-color: var(--md-sys-color-focus);
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus, .wp-block-search__button:focus) {
+  border-color: var(--md-sys-color-focus);
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper input.wp-block-search__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper button.wp-block-search__button:focus {
+  background-color: var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
+    :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+      input[type="password"], input[type="tel"], input[type="url"], input[type="number"],
+      input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"],
+      textarea, select:not(.select2-hidden-accessible)):focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+    .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus, .wp-block-search__button:focus) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+    .wp-block-search__inside-wrapper button.wp-block-search__button:focus {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

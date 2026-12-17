@@ -8,7 +8,7 @@
  * Text Domain: alice-theme
  */
 ?>
-<!-- wp:query {"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
+<!-- wp:query {"query":{"perPage":8,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
 <div class="wp-block-query blog-post-archive">
 	<!-- wp:post-template {"layout":{"type":"grid","columnCount":2},"className":"alice-scroll-card-list"} -->
 		<!-- wp:group {"tagName":"article","className":"blog-post-card alice-scroll-card","layout":{"type":"constrained"}} -->
@@ -21,6 +21,7 @@
 				<!-- wp:post-date {"format":"M j, Y","className":"blog-post-card__date"} /-->
 			</div>
 			<!-- /wp:group -->
+			<!-- wp:post-excerpt {"excerptLength":22,"moreText":"","showMoreOnNewLine":false,"className":"blog-post-card__excerpt"} /-->
 		</article>
 		<!-- /wp:group -->
 	<!-- /wp:post-template -->
@@ -29,7 +30,7 @@
 		<p><?php esc_html_e( 'No posts are available in this archive yet.', 'alice-theme' ); ?></p>
 		<!-- /wp:paragraph -->
 	<!-- /wp:query-no-results -->
-	<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
+	<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->
 		<!-- wp:query-pagination-previous /-->
 		<!-- wp:query-pagination-numbers /-->
 		<!-- wp:query-pagination-next /-->

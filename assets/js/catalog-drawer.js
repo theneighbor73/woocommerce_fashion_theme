@@ -35,6 +35,7 @@ const { actions } = store('alice-theme/catalog-drawer', {
 	actions: {
 		open() { native.actions.openOverlay(); actions.sync(); },
 		close() { native.actions.closeOverlay(); actions.sync(); },
+		closeOnBackdrop(event) { if (event.target === event.currentTarget) actions.close(); },
 		escape(event) { if (event.key === 'Escape') actions.close(); },
 		sync() {
 
