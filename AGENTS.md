@@ -60,6 +60,8 @@ Installed WordPress skills under `.agents/skills/` provide technical guidance. P
 
 ## Agent Git workflow
 
+During the owner-directed merchant workflow trial, use [Alice stacked testing sprint](.agents/skills/alice-stacked-testing-sprint/SKILL.md) to coordinate draft PRs on unmerged parent branches. The owner decides when to integrate the stack.
+
 Read [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) before opening or coordinating a sprint, committing or pushing its work, preparing a PR, or integrating a checkpoint.
 
 Within agreed scope, agents may create issues and milestones, use isolated worktrees, commit and push task branches, and maintain draft PRs without repeated permission. Parallel slices are owner-directed and use whole-file reservations; shared progress edits take turns. The owner reviews the rendered result, then separately authorizes the final PR after documentation closeout and checks. Preserve working commits with merge commits. Never force-push or push directly to `dev` or `main`; each merge needs explicit owner authorization. A `main` checkpoint needs approval of its entire batch.

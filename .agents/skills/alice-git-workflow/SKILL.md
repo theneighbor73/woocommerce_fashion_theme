@@ -9,6 +9,8 @@ Use the [Project Tracker](../../../docs/07.project-tracker.md) for priorities an
 
 ## Authority and approval
 
+For the owner-directed merchant workflow trial, follow [Alice stacked testing sprint](../alice-stacked-testing-sprint/SKILL.md) for parent branch selection, draft PR bases and integration order. The normal Git workflow applies outside that trial.
+
 Within agreed scope, agents may create milestones and issues, commit and push their task branches, and open or update draft PRs without asking for each operation. A milestone tracks a major UI slice; an issue tracks a sprint. Operational approvals in the toolkit, including Windows-to-WSL access and WP-CLI, still apply.
 
 The owner approves research-heavy direction before implementation, accepts the rendered result, and separately authorizes the final PR after closeout and checks. Acceptance of a brief or rendered result does not authorize merging. For non-visual work, present the diff and check evidence. Explicit approval in chat is sufficient; record its scope in the PR. If the agent uses the owner's GitHub identity, do not require the owner to formally approve their own PR.

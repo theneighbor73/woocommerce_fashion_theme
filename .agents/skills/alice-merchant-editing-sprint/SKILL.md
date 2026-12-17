@@ -7,6 +7,8 @@ description: Build and verify Alice merchant editing through native WordPress co
 
 Use the Project Tracker and Technical Constraints to frame the merchant task. Follow the Alice Git workflow for issue, file reservation, worktree, draft PR, acceptance, and merge steps. Use the frontend sprint and UX/UI audit skills when changes affect shopper presentation.
 
+During the owner-directed workflow trial, also use [Alice stacked testing sprint](../alice-stacked-testing-sprint/SKILL.md) to select the parent branch and draft PR target.
+
 ## Frame the task
 
 Agree with the owner on the merchant action before implementation: the native WordPress control path, representative value to save, expected editor and storefront effects, affected routes and states, and native reset behavior. Check current `theme.json`, theme CSS, block styles, patterns, and the UI Implementation Guide to confirm the control is available. Preserve saved Global Styles and per-block overrides. Treat native controls outside the task as available unless WordPress or an approved project decision restricts them. Clarify consequential ambiguity before implementing.
