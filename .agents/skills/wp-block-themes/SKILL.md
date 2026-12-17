@@ -92,7 +92,7 @@ Read:
 ## Verification
 
 - Verify affected routes on Alice's localhost storefront using [Alice UX/UI audit](../alice-uxui-audit/SKILL.md) and the approved browser setup in the [Agent Toolkit](../../../toolkit.md).
-- Check template and style mappings in source. For merchant editing work, use Alice's isolated Site Editor preview and record what was saved and reset. Label checks unverified when a required editor action cannot be performed.
+- Check template and style mappings in source. For merchant editing work, use Alice's isolated preview: record the owner's saved choices and reported reset result separately from the agent's frontend checks. Keep the saved choices active for review. Label a required editor action unverified when the owner has not confirmed it.
 - If styles aren’t changing, confirm whether user customizations override theme defaults.
 - Run the repo’s build/lint scripts if assets are involved (fonts, custom JS/CSS build).
 
