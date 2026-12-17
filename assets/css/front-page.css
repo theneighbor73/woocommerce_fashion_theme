@@ -123,7 +123,7 @@ body.home .homepage-collection-features .homepage-section__inner > :is(.homepage
 
 .homepage-collection-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--md-sys-space-xs);
   margin-block: 0;
 }
 
