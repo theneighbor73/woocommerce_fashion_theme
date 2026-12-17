@@ -38,7 +38,18 @@ function alice_theme_append_stock_signup( $content ) {
 
 			ob_start();
 			$handler();
-			return $content . ob_get_clean();
+			$form = ob_get_clean();
+
+			// Temporary visual review mode. Prevent submissions for the parent
+			// product while displaying a simulated out of stock state.
+			if ( isset( $_GET['alice-stock-preview'] ) && is_string( $_GET['alice-stock-preview'] ) &&
+				'1' === sanitize_text_field( wp_unslash( $_GET['alice-stock-preview'] ) ) && '' !== $form ) {
+				$form = str_replace( ' hidden', '', $form );
+				$form = str_replace( 'type="submit"', 'type="button" disabled', $form );
+				$form = '<p class="alice-stock-preview-note">Visual preview — signup disabled</p>' . $form;
+			}
+
+			return $content . $form;
 		}
 	}
 
