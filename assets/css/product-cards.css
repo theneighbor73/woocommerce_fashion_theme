@@ -113,9 +113,10 @@
 
 :is(.wc-block-product-template, .alice-product-card-grid) > .outofstock > .wc-block-components-product-stock-indicator {
 	order: 4;
-	align-self: flex-start;
+	align-self: flex-end;
 	width: fit-content;
 	max-width: 100%;
+	margin: 0 var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact) 0;
 	padding: 0.25rem var(--md-sys-space-xs);
 	border-radius: var(--md-sys-shape-corner-alice-small);
 	background: var(--md-sys-color-secondary-container);
