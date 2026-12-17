@@ -5,6 +5,9 @@ const normalizeAttribute = ( name ) => name.replace( /^attribute_(pa_)?/, '' ).r
 
 store( 'alice-theme/stock-signup', {
 	state: {
+		get disableNotify() {
+			return ! getContext( 'alice-theme/stock-signup' ).emailHasAt;
+		},
 		get variationId() {
 			return getContext( 'woocommerce/products' )?.variationId || '';
 		},
@@ -17,6 +20,11 @@ store( 'alice-theme/stock-signup', {
 			return context.selectedAttributes.find(
 				( item ) => normalizeAttribute( item.attribute ) === normalizeAttribute( context.attributeName )
 			)?.value || '';
+		},
+	},
+	actions: {
+		updateEmail( event ) {
+			getContext( 'alice-theme/stock-signup' ).emailHasAt = event.target.value.includes( '@' );
 		},
 	},
 	callbacks: {

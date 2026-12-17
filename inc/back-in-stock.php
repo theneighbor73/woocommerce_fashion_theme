@@ -37,7 +37,14 @@ function alice_theme_append_stock_signup( $content ) {
 			ob_start();
 			$handler();
 			$form = ob_get_clean();
-			if ( '' === $form || ! $product->is_type( 'variable' ) ) {
+			$form = alice_theme_stock_signup_controls( $form );
+			if ( '' === $form ) {
+				return $content;
+			}
+			if ( ! $product->is_type( 'variable' ) ) {
+				if ( str_contains( $form, 'wc_bis_email' ) ) {
+					$form = '<div data-wp-interactive="alice-theme/stock-signup" data-wp-context="{&quot;emailHasAt&quot;:false}">' . $form . '</div>';
+				}
 				return $content . $form;
 			}
 
@@ -65,7 +72,7 @@ function alice_theme_append_stock_signup( $content ) {
 				} while ( $tags->next_tag( 'INPUT' ) );
 			}
 
-			$context = wp_json_encode( array( 'eligibleIds' => $eligible, 'selectedAttributes' => array() ) );
+			$context = wp_json_encode( array( 'eligibleIds' => $eligible, 'selectedAttributes' => array(), 'emailHasAt' => false ) );
 			$products = wp_json_encode( array( 'productId' => $product->get_id(), 'variationId' => null ) );
 			$attributes = '';
 			foreach ( $product->get_variation_attributes() as $name => $values ) {
@@ -100,6 +107,30 @@ function alice_theme_append_stock_signup( $content ) {
 	return $content;
 }
 add_filter( 'render_block_woocommerce/add-to-cart-with-options', 'alice_theme_append_stock_signup' );
+
+/**
+ * Bind the signup button to the email field while leaving validation to WooCommerce.
+ *
+ * @param string $form Native signup markup.
+ * @return string
+ */
+function alice_theme_stock_signup_controls( $form ) {
+	$tags = new WP_HTML_Tag_Processor( $form );
+	$has_email = false;
+	while ( $tags->next_tag( 'INPUT' ) ) {
+		if ( 'wc_bis_email' === $tags->get_attribute( 'name' ) ) {
+			$has_email = true;
+			$tags->set_attribute( 'data-wp-on--input', 'actions.updateEmail' );
+			$tags->set_attribute( 'data-wp-on--change', 'actions.updateEmail' );
+			break;
+		}
+	}
+	if ( $has_email && $tags->next_tag( 'BUTTON' ) ) {
+		$tags->set_attribute( 'disabled', true );
+		$tags->set_attribute( 'data-wp-bind--disabled', 'state.disableNotify' );
+	}
+	return $tags->get_updated_html();
+}
 
 /**
  * Load the presentation binding on product pages.
