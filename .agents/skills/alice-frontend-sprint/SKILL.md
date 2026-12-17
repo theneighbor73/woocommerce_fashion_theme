@@ -1,6 +1,6 @@
 ---
 name: alice-frontend-sprint
-description: Run Alice storefront UI slice sprints from a focused brief through localhost implementation, self-review, owner feedback, and accepted-documentation closeout.
+description: Run shopper-facing Alice design, layout, and interaction sprints through rendered review and design documentation closeout.
 ---
 
 # Alice frontend sprint
@@ -40,7 +40,7 @@ Before handoff, confirm the preview still serves this worktree and that page lin
 
 If owner review surfaces a routine defect that self-review missed, note the missing check or test condition in the existing sprint record. Use those examples after the catalog pilot to decide whether a recurring gap warrants more guidance or tooling.
 
-When a frontend change affects merchant editing, follow the [merchant editing sprint](../alice-merchant-editing-sprint/SKILL.md) handoff on an isolated preview. The owner saves the agreed choices; the agent verifies their frontend effect and leaves them active for review. Valid markup and frontend rendering alone do not prove Site Editor behavior.
+If frontend work reveals a merchant customization outcome, notify the owner and open a separate dependent issue and PR. Complete the storefront task first, then use the [merchant editing sprint](../alice-merchant-editing-sprint/SKILL.md) for the customization task. Keep their reports, reviews, and closeouts separate.
 
 ## Closeout
 
