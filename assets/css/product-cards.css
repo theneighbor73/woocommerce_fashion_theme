@@ -111,6 +111,22 @@
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
 }
 
+:is(.wc-block-product-template, .alice-product-card-grid) > .outofstock > .wc-block-components-product-stock-indicator {
+	order: 4;
+	align-self: flex-start;
+	width: fit-content;
+	max-width: 100%;
+	padding: 0.25rem var(--md-sys-space-xs);
+	border-radius: var(--md-sys-shape-corner-alice-small);
+	background: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	font-size: var(--md-sys-typescale-label-small-size);
+	font-weight: var(--md-sys-typescale-label-small-weight);
+	line-height: var(--md-sys-typescale-label-small-line-height);
+	letter-spacing: var(--md-sys-typescale-label-small-tracking);
+	text-align: start;
+}
+
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wp-block-post-title, .wc-block-components-product-title, .wc-block-grid__product-title) {
 	margin: var(--md-sys-space-alice-compact) 0 0;
 	font-family: var(--md-sys-typescale-title-medium-font);
