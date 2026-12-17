@@ -111,12 +111,22 @@
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
 }
 
+:is(.wc-block-product-template, .alice-product-card-grid) > .outofstock {
+	position: relative;
+}
+
+:is(.wc-block-product-template, .alice-product-card-grid) > .outofstock :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale) {
+	display: none;
+}
+
 :is(.wc-block-product-template, .alice-product-card-grid) > .outofstock > .wc-block-components-product-stock-indicator {
-	order: 4;
-	align-self: flex-end;
+	position: absolute;
+	top: var(--md-sys-space-alice-compact);
+	left: var(--md-sys-space-alice-compact);
+	z-index: 2;
 	width: fit-content;
-	max-width: 100%;
-	margin: 0 var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact) 0;
+	max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
+	margin: 0;
 	padding: 0.25rem var(--md-sys-space-xs);
 	border-radius: var(--md-sys-shape-corner-alice-small);
 	background: var(--md-sys-color-secondary-container);
@@ -126,6 +136,11 @@
 	line-height: var(--md-sys-typescale-label-small-line-height);
 	letter-spacing: var(--md-sys-typescale-label-small-tracking);
 	text-align: start;
+}
+
+.catalog-products .wc-block-product-template > :nth-child(9n).outofstock > .wc-block-components-product-stock-indicator {
+	top: var(--md-sys-space-sm);
+	left: var(--md-sys-space-sm);
 }
 
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wp-block-post-title, .wc-block-components-product-title, .wc-block-grid__product-title) {
