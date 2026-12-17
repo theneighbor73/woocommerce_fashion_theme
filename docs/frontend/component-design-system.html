@@ -967,7 +967,7 @@
       }
       .catalog-range-example {
         height: 0.25rem;
-        margin-block: 0.5rem;
+        margin-block: 0.5rem 1.4375rem;
         background: var(--strong);
       }
       .catalog-price-inputs-example {
@@ -1124,11 +1124,19 @@
         font: 500 1rem/1.5 var(--sans);
         text-decoration: none;
       }
+      .product-info .product-name {
+        min-height: 3rem;
+        margin-block: 0.5rem;
+      }
+      .product-info > .product-name,
+      .product-info .product-name a {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
       .product-name a {
-        display: inline-flex;
-        min-height: 44px;
-        align-items: flex-start;
-        padding-block: 0.5rem;
+        min-height: 3rem;
         color: inherit;
         text-decoration: none;
       }
@@ -3445,6 +3453,7 @@
                     <div class="catalog-range-example"></div>
                     <div class="catalog-price-inputs-example"><span>366,534 ₫</span><span>5,115,538 ₫</span></div>
                   </details>
+                  <p class="muted">The price filter leaves an additional 8px between the range slider and the price fields.</p>
                   <details class="catalog-filter-section" open>
                     <summary>Size <span class="muted">Medium, Small</span></summary>
                     <div class="catalog-filter-options" aria-label="Simulated selected size images">
@@ -3647,7 +3656,7 @@
             <h3>Product card</h3>
             <div class="product-examples">
               <div>
-                <p class="eyebrow">Default</p>
+                <p class="eyebrow">Default · long title</p>
                 <article class="product-card">
                   <div class="product-image">
                     <img
@@ -3677,7 +3686,7 @@
                   </div>
                   <div class="product-info">
                     <a class="product-name" href="#"
-                      >Considered everyday jacket</a
+                      >Stretch Easy Ankle Pants And Some Long Name And Some Long Name</a
                     >
                     <p class="product-price">$180</p>
                   </div>
@@ -3825,7 +3834,10 @@
               <li>
                 Follow Shared visual principles for card typography: use
                 title-medium for the product name and body-small for the price,
-                both flush with the image edge. Sale uses the native badge; show
+                both flush with the image edge. Limit names to two lines with an
+                ellipsis and reserve two lines of title space so prices align.
+                Keep the full name available to assistive technology.
+                Sale uses the native badge; show
                 current price before the struck-through former price.
               </li>
               <li>
