@@ -19,3 +19,18 @@ Select a block in the editor and use its **Typography → Font** control when th
 ### Return to a default font
 
 Open the same **Text** or **All headings** Styles section, use its native **Font** reset, then save. Reset each section separately if you changed both. Refresh the storefront to confirm the default typeface has returned. Resetting a sitewide choice does not remove a font you uploaded to the Font Library.
+
+## Change the color palette
+
+1. Open **Appearance → Editor → Styles → Colors → Edit palette**.
+2. Under **Theme**, open **⋮ → Edit colors**. Select an existing color and enter your preferred value. Canvas controls the palette surface used by cards and other sections.
+3. Choose **Done**, then **Save** and refresh the storefront. Check the shop, a product page and the footer. Review text, focus and button states against their backgrounds.
+4. To restore the theme palette, return to the Theme palette menu and choose **Reset colors**. Save and refresh. Reapply any colors you want to keep.
+
+Keep text and its background sufficiently distinct. In particular, check the label on dark-surface buttons when choosing a brand accent. Individual block color choices can override the sitewide palette appearance.
+
+## Change the site background
+
+1. Open **Styles → Background** and choose a color. You can use a palette color.
+2. Save and refresh the storefront. The page background changes while sections and cards with their own colors retain those colors.
+3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.
