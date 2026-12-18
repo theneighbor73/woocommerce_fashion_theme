@@ -79,6 +79,7 @@
 
 .editorial-hero-image-gallery__overlay {
   position: absolute;
+  isolation: isolate;
   inset-block-start: auto;
   inset-inline-end: auto;
   inset-block-end: max(var(--md-sys-layout-safe-area-bottom), clamp(1rem, 5vw, 5rem));
@@ -87,9 +88,24 @@
   width: min(38rem, calc(100% - 2rem));
   margin: 0;
   padding: 0;
-  color: var(--md-sys-color-on-primary);
-  text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
+  color: var(--md-sys-color-surface-container-lowest);
   transform: none;
+}
+
+/* A local backing keeps text readable over bright and detailed image crops. */
+.editorial-hero-image-gallery__overlay::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--md-sys-space-lg));
+  z-index: -1;
+  background: color-mix(in srgb, var(--md-sys-color-scrim) 80%, transparent);
+  mask-image:
+    linear-gradient(to right, transparent, var(--md-sys-color-scrim) var(--md-sys-space-md),
+      var(--md-sys-color-scrim) calc(100% - var(--md-sys-space-md)), transparent),
+    linear-gradient(to bottom, transparent, var(--md-sys-color-scrim) var(--md-sys-space-md),
+      var(--md-sys-color-scrim) calc(100% - var(--md-sys-space-md)), transparent);
+  mask-composite: intersect;
+  pointer-events: none;
 }
 
 .editorial-hero-image-gallery__overlay
