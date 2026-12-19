@@ -1,6 +1,6 @@
 # Agent Resources
 
-Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify active sprints and priorities, then use the [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) workflow. Read only the guidance relevant to the change. Flag missing or conflicting guidance before implementation.
+Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify active sprints and priorities. Use the [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) for shopper-facing design, layout, and interaction outcomes. Use the [Alice merchant editing sprint](.agents/skills/alice-merchant-editing-sprint/SKILL.md) when the outcome is a merchant's saved WordPress setting appearing on the storefront. If a sprint reveals a different outcome, notify the owner and open a separate sequential issue and PR. Resolve storefront work before dependent merchant editing work. Read only relevant guidance and flag conflicts before implementation.
 
 ## Project-wide resources
 
@@ -15,7 +15,7 @@ Use these resources as the project sources of truth. Start with the [Project Tra
 
 ## UI planning and progress
 
-- [UI Implementation Guide](docs/frontend/09.ui-implementation-guide.md) — verified WordPress/WooCommerce mappings and integration workarounds; existing merchant controls are recorded there but new customization work is deferred.
+- [UI Implementation Guide](docs/frontend/09.ui-implementation-guide.md) — verified WordPress/WooCommerce mappings, merchant editing controls, and integration workarounds.
 - [Project Tracker](docs/07.project-tracker.md) — current slice and brief progress.
 
 Use the table below as the source of truth for UI slice priority and status. Owner-selected independent slices may run in parallel after checking dependencies and file reservations. Update the table as work progresses.
@@ -37,13 +37,15 @@ Use the table below as the source of truth for UI slice priority and status. Own
 |    13 | Standard content page              | Reviewed |
 |    14 | General search and 404             | Reviewed |
 
+The merchant editing phase follows the reviewed frontend build. Initial work covers merchant-assigned display and body fonts, colors, and site background color. Future merchant editing tasks use the same workflow as they arise. Other Styles controls retain their native WordPress behavior.
+
 ## Frontend work and review
 
 Before creating sprint deliverables, clarify owner intent when missing context or an ambiguous request could materially change the result. Ask in small adaptive batches using plain language, examples, or meaningful choices; accept paragraph answers. Ask about ambiguous intent before reference inspection or research, then resolve technical facts through inspection. Clear requests need no mandatory questionnaire. Reopen clarification when consequential uncertainty appears later in a sprint.
 
 Use [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) for slice work, [Alice art direction](.agents/skills/alice-art-direction/SKILL.md) to develop visual directions in research-heavy sprints and critique their first rendered prototype or on explicit owner request, [UI Visual Composition](.agents/skills/ui-visual-composition/SKILL.md) for composition decisions, and [Alice UX/UI audit](.agents/skills/alice-uxui-audit/SKILL.md) for proportionate rendered verification. The localhost frontend is the working design draft. Research-heavy directions need an owner-approved brief before implementation; focused fixes within existing guidance do not.
 
-Use [Alice design-system documentation](.agents/skills/alice-design-system-documentation/SKILL.md) to transfer owner-accepted decisions from temporary sprint records into permanent guidance. Site Editor checks are deferred because the agent's Linux browser cannot reliably access the owner's authenticated session. Keep native block structure valid; report editor behavior as unverified.
+Use [Alice merchant editing sprint](.agents/skills/alice-merchant-editing-sprint/SKILL.md) for native Site Editor customization work. Agree on the merchant control and expected effect first. The owner saves representative styles in an authenticated worktree preview with its own database and uploads; agents wire the theme and verify the saved storefront result. Agents operate Site Editor controls only on the owner's explicit request. Each accepted merchant sprint adds verified steps to the Merchant Customization Guide and implementation mappings to the UI Implementation Guide, then removes its temporary report. Use [Alice design-system documentation](.agents/skills/alice-design-system-documentation/SKILL.md) when approved visual rules or values change. Keep native block structure valid and report any editor behavior that could not be verified.
 
 ## Project skills
 
@@ -57,6 +59,8 @@ Read the applicable authored skill when coding in its area:
 Installed WordPress skills under `.agents/skills/` provide technical guidance. Project documentation is authoritative if a skill conflicts with an agreed project decision.
 
 ## Agent Git workflow
+
+During the owner-directed merchant workflow trial, use [Alice trial integration sprint](.agents/skills/alice-trial-integration-sprint/SKILL.md) to coordinate draft PRs into the temporary trial branch. The owner authorizes each consolidation and the final merge into dev.
 
 Read [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) before opening or coordinating a sprint, committing or pushing its work, preparing a PR, or integrating a checkpoint.
 

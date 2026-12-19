@@ -100,7 +100,7 @@ Check applicable source conventions for block nesting, registration metadata, pr
 
 ## Verification
 
-Use Playwright on Alice's localhost storefront to verify the pattern where it renders. Follow the audit skill for relevant widths, content, and interaction checks. When a pattern has no rendered route, report the limitation and the source checks completed. Authenticated Site Editor checks such as inserter visibility, block recovery, editability, and locking are deferred and remain unverified.
+Use Playwright on Alice's localhost storefront to verify the pattern where it renders. Follow the audit skill for relevant widths, content, and interaction checks. When a pattern has no rendered route, report the limitation and the source checks completed. For merchant editing sprints, test inserter visibility, block recovery, editability, and locking in the worktree's isolated Site Editor preview; report actions that could not be checked.
 
 Run the repo's existing lint, build, or test commands if the pattern change touches assets, generated files, or registration code.
 
