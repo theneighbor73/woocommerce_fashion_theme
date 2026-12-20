@@ -2228,6 +2228,46 @@
         border: 1px solid var(--line);
         background: var(--paper);
       }
+      .order-summary-example {
+        container-type: inline-size;
+        width: min(100%, 38rem);
+      }
+      .order-summary-example table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--line);
+      }
+      .order-summary-example :is(th, td) {
+        padding: 0.75rem;
+        border-block-end: 1px solid var(--line);
+        text-align: start;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      .order-summary-example .variation {
+        display: grid;
+        grid-template-columns: fit-content(45%) minmax(0, 1fr);
+        gap: 0.25rem 0.75rem;
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 400;
+      }
+      .order-summary-example .variation dd {
+        margin: 0;
+      }
+      @container (max-width: 18rem) {
+        .order-summary-example .variation {
+          display: block;
+        }
+        .order-summary-example .variation :is(dt, dd) {
+          display: inline;
+        }
+        .order-summary-example .variation dd::after {
+          content: "";
+          display: block;
+        }
+      }
       .cart-summary-example h4 {
         margin: 0;
         color: var(--strong);
@@ -2601,7 +2641,7 @@
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
           ><a href="#galleries">Galleries</a><a href="#quantity-stepper">Quantity</a
-          ><a href="#cart-presentation">Cart rows</a><a href="#tabs">Tabs</a>
+          ><a href="#cart-presentation">Cart rows</a><a href="#order-summary">Order summary</a><a href="#tabs">Tabs</a>
           ><a href="#shell">Site shell</a>
         </nav>
       </div>
@@ -4385,6 +4425,42 @@
             <p class="muted cart-empty-note">The icon supplements the message; it does not replace it. Product cards remain the shared component defined above.</p>
           </article>
         </div>
+      </section>
+
+      <section class="wrap" id="order-summary">
+        <div class="section-head">
+          <div><h2>Order summary</h2></div>
+          <p class="muted">Keep selected options and prices easy to associate with each product at checkout.</p>
+        </div>
+        <article class="card">
+          <h3>Product details in the summary</h3>
+          <p>Align each price with the product name and quantity. Place selected options beneath the name in smaller, muted text. Align labels and values in columns where space allows, and let each pair flow together on very narrow screens.</p>
+          <div class="order-summary-example">
+            <table aria-label="Illustrated checkout order summary">
+              <thead>
+                <tr><th scope="col">Product</th><th scope="col">Subtotal</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Smart Pants <strong>× 1</strong>
+                    <dl class="variation">
+                      <dt>Color:</dt> <dd>Beige</dd>
+                      <dt>Material:</dt> <dd>Cotton</dd>
+                      <dt>Size:</dt> <dd>Medium</dd>
+                    </dl>
+                  </td>
+                  <td>15 $</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Subtotal</th><td><strong>15 $</strong></td></tr>
+                <tr><th scope="row">Shipment</th><td><strong>Free shipping</strong></td></tr>
+                <tr><th scope="row">Total</th><td><strong>15 $</strong></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
       </section>
 
       <section class="wrap" id="tabs">
