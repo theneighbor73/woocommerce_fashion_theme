@@ -7,7 +7,7 @@
 3. Insert it, edit the linked label and arrow, and use the link control to set the destination.
 4. Save the page or template and refresh the storefront.
 
-The inserted paragraph also supports the native text and typography controls where available. Reset individual block choices with their native reset controls. The Action Text Link pattern remains available in the Patterns inserter.
+The inserted paragraph also supports the native text and typography controls where available. Reset individual block choices with their native reset controls.
 
 ## Implementation
 
