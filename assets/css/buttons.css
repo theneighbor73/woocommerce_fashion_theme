@@ -51,11 +51,11 @@
   border-radius: var(--md-sys-shape-corner-none);
 }
 
-/* Sub-secondary uses a quieter gold fill at rest. */
+/* Sub-secondary uses the merchant-editable brand accent at rest. */
 .wp-block-button.is-style-alice-theme-sub-secondary .wp-block-button__link {
-  background-color: var(--md-sys-color-alice-button-pressed);
+  background-color: var(--md-sys-color-alice-brand-accent);
   border-color: transparent;
-  color: color-mix(in srgb, var(--md-sys-color-on-primary-container) 75%, var(--md-sys-color-on-surface-variant));
+  color: var(--md-sys-color-on-primary-container);
 }
 
 @media (hover: hover) {

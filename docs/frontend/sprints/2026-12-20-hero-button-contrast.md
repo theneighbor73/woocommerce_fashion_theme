@@ -14,12 +14,10 @@ The owner rejected the shadow experiments and proposed Sub-primary, which should
 
 [Homepage preview](http://localhost:8081/) on `codex/154-hero-button-contrast`.
 
-The rejected shadows have been removed. The hero CTA previews Sub-primary. At 1280px, verified its default fill, warm hover fill (#F2E8D4), On primary container text (#222222), and focus appearance. Verified Sub-secondary’s warm default, filled Secondary hover and gold focus at 1280px. At 375px the buttons wrap naturally. The About link returns HTTP 200. Existing Primary and Secondary styles remain unchanged. Native style selection and saved settings remain for #155.
+The rejected shadows have been removed. The hero CTAs preview Sub-primary and Sub-secondary. At 1280px, verified its default fill, warm hover fill (#F2E8D4), On primary container text (#222222), and focus appearance. Verified Sub-secondary’s Brand accent default, filled Secondary hover and gold focus at 1280px. At 375px the buttons wrap naturally. The About link returns HTTP 200. Existing Primary and Secondary styles remain unchanged. Native style selection and saved settings remain for #155.
 
 ## Outcome
 
 Owner acceptance and integration remain pending.
 
-The owner approved trying muted gold (#DCC69B) for Sub-secondary’s default to reduce competition with the primary action. Its keyboard focus now has an outline because the focused fill matches the default.
-
-The owner requested a slightly lighter Sub-secondary label. The draft mixes On primary container with the supporting foreground for the default state.
+The owner preferred a quieter fill, then requested a lighter label and clarified that colors must remain editable through the Site Editor palette. The owner selected an existing palette color over adding a new preset. Sub-secondary now uses Brand accent for its default fill and Body text for its label. Both follow saved WordPress palette values. The shared focus outline remains visible.
