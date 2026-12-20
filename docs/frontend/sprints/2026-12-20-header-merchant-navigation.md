@@ -16,4 +16,8 @@ The header contains a native category block and a native Navigation block. The p
 
 [Isolated Site Editor](http://localhost:8082/wp-admin/site-editor.php) · [Storefront](http://localhost:8082/)
 
-Branch `codex/157-header-merchant-navigation`. The preview has an isolated database and uploads. The cloned site initially rendered the older saved header structure. Owner save and reset observations are pending. Verify the selected menu, responsive layout, keyboard and touch interaction after the owner saves.
+[Draft PR #158](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/158) · [Milestone](https://github.com/theneighbor73/woocommerce_fashion_theme/milestone/12). Branch `codex/157-header-merchant-navigation`. The preview has an isolated database and uploads. The cloned site initially rendered the older saved header structure. Owner save and reset observations are pending. Verify the selected menu, responsive layout, keyboard and touch interaction after the owner saves.
+
+The preview's original header renders the older category block despite the updated theme template. In the isolated editor, clear customizations for the Header template part to expose the theme's new Navigation block, then select the saved menu and save the header. This affects the isolated preview only. Preserve any desired preview-specific header edits before clearing them.
+
+PHP and JavaScript syntax and whitespace checks passed. The normal Playwright browser profile was in use, so the isolated browser bridge verified the storefront baseline. The selected-menu behavior still requires the owner save.
