@@ -57,3 +57,15 @@ Select the individual Button block inside Buttons and open **Styles**. Choose a 
 | Secondary — Dark | A supporting action on a dark surface. Its background is transparent at rest. |
 
 Style selection changes the button appearance. Set the surrounding section’s background separately. Edit the label and link on the Button block. The theme palette and body typeface supply the shared colors and typography. Use the native block reset to remove local overrides when needed.
+
+
+## Add links to the header navigation
+
+1. Open **Appearance → Editor → Navigation**.
+2. Create a menu named exactly **Header Navigation Menu**, or open the existing menu with that name.
+3. Add and reorder links. Nest a link under a parent to show it in the dropdown.
+4. Save the menu and refresh the storefront. Alice adds these links after the automatic WooCommerce product categories.
+
+The default header finds the published menu by its exact name. You do not need to edit or save the Header template. Renaming the menu, removing it, or leaving it empty returns the header to categories only. Restore the exact name and save a menu with links to bring them back. Avoid duplicate menus with this name because Alice uses the oldest published match.
+
+Product categories remain managed in WooCommerce. To change their names or hierarchy, edit **Products → Categories**.
