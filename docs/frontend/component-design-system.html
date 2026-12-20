@@ -2600,13 +2600,15 @@
       .gallery-nav-example--next { right: 0; }
       .variation-specimen { max-width: 24rem; }
       .variation-specimen p { display: flex; gap: 1rem; margin-top: 1.5rem; }
-      .variation-specimen-options { display: flex; gap: 1rem; align-items: center; padding: 4px; }
+      .variation-specimen-options { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 4px; }
       .variation-specimen-color { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: #a87b32; }
       .variation-specimen-color--gray { background: #aaa; }
-      .variation-specimen-size { display: grid; place-items: center; width: 32px; height: 32px; font: 600 20px/1 var(--sans); }
-      .variation-specimen-material { display: block; width: 48px; height: 32px; }
-      .variation-specimen-material img { width: 100%; height: 100%; object-fit: cover; }
-      .variation-specimen .is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
+      .variation-specimen-image { display: block; width: 32px; height: 32px; }
+      .variation-specimen-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .variation-specimen-text { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid #e5e5e5; white-space: nowrap; }
+      .variation-specimen-text.is-selected { border-color: var(--strong); }
+      .variation-specimen-text.is-focused { border-color: var(--strong); background: #f2e8d4; text-decoration: underline; text-underline-offset: 0.2em; }
+      .variation-specimen :is(.variation-specimen-color, .variation-specimen-image).is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
       .stock-signup-example {
         display: grid;
         gap: 8px;
@@ -3519,7 +3521,7 @@
                   </details>
                   <details class="catalog-filter-section">
                     <summary>Material</summary>
-                    <div class="catalog-filter-options"><span class="variation-specimen-material"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span></div>
+                    <div class="catalog-filter-options"><span class="variation-specimen-image"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span></div>
                   </details>
                 </div>
                 <footer class="catalog-filter-panel-foot"><span>Show results</span></footer>
@@ -4198,16 +4200,16 @@
       <section class="wrap" id="variation-selectors">
         <div class="section-head"><div><h2>Variation selectors</h2></div><p class="muted">Simulated selected states using merchant-configured values.</p></div>
         <article class="card">
-          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular colors, rectangular material textures and square size images. Color, size and material swatches share a 32px visible height and retain 44px option targets. Text-only attributes retain native text options. Selected swatches have a 1px outline with a uniform 2px offset. Keep native disabled semantics and distinguish keyboard focus from selection.</p>
+          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular color swatches and square uploaded-image swatches for any attribute. Both have a 32px visible size and 44px option targets. Text options have a minimum 44px target and grow to fit longer labels. Selected swatches and keyboard-focused swatches share a single 1px outline with a 2px offset. Text options retain one border, with a tint and underline for keyboard focus. Keep native disabled semantics.</p>
           <div class="variation-specimen">
             <p><strong>Color</strong> <span class="muted">Beige</span></p>
             <div class="variation-specimen-options"><span class="variation-specimen-color is-selected" aria-label="Beige, selected"></span><span class="variation-specimen-color variation-specimen-color--gray" aria-label="Gray"></span></div>
-            <p><strong>Size</strong> <span class="muted">Medium</span></p>
-            <div class="variation-specimen-options"><span class="variation-specimen-size is-selected">M</span><span class="variation-specimen-size">S</span></div>
             <p><strong>Material</strong> <span class="muted">Cotton</span></p>
-            <div class="variation-specimen-options"><span class="variation-specimen-material is-selected"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span><span class="variation-specimen-material"><img src="/wp-content/uploads/2026/12/wool-150x150.jpg" alt="Wool texture" /></span></div>
+            <div class="variation-specimen-options"><span class="variation-specimen-image is-selected"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span><span class="variation-specimen-image"><img src="/wp-content/uploads/2026/12/wool-150x150.jpg" alt="Wool texture" /></span></div>
+            <p><strong>Text options</strong> <span class="muted">No</span></p>
+            <div class="variation-specimen-options"><span class="variation-specimen-text is-selected">No</span><span class="variation-specimen-text">Yes</span><span class="variation-specimen-text is-focused">Extra large</span></div>
           </div>
-          <p class="muted">The material images illustrate the reference store's configured terms. See the <a href="product-variation-integration.md">product variation integration notes</a> for native block mappings and compatibility.</p>
+          <p class="muted">The material images illustrate the reference store's configured terms. The underlined text option illustrates keyboard focus. See the <a href="product-variation-integration.md">product variation integration notes</a> for native block mappings and compatibility.</p>
         </article>
       </section>
 

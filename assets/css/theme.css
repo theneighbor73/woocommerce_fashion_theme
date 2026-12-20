@@ -219,11 +219,6 @@ a {
   display: none;
 }
 
-:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
-}
-
 /* Focus changes the existing field border without adding a ring or shadow. */
 :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
   :is(
