@@ -56,7 +56,7 @@
   .wp-block-button.is-style-fill .wp-block-button__link:hover,
   .wp-block-button:not(.is-style-alice-primary):not(
       :is(.is-style-alice-secondary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark)
-    ):not(.is-style-outline):not(.is-style-alice-theme-primary-dark)
+    ):not(.is-style-outline):not(.is-style-alice-theme-primary-dark):not(.is-style-alice-theme-sub-primary)
     .wp-block-button__link:hover {
     background-color: transparent;
     border-color: var(--md-sys-color-outline);
@@ -69,6 +69,15 @@
     background-color: var(--md-sys-color-primary);
     border-color: transparent;
     color: var(--md-sys-color-on-primary);
+  }
+}
+
+/* Sub-primary follows Primary, with a warm container on hover. */
+@media (hover: hover) {
+  .wp-block-button.is-style-alice-theme-sub-primary .wp-block-button__link:hover:not(:focus, :active) {
+    background-color: var(--md-sys-color-primary-container);
+    border-color: transparent;
+    color: var(--md-sys-color-on-primary-container);
   }
 }
 
@@ -104,7 +113,7 @@
 }
 
 /* Button hierarchy for explicitly marked inverse (dark) surfaces. */
-.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link {
+.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-sub-primary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link {
   border-color: transparent;
   background-color: var(--md-sys-color-inverse-on-surface);
   color: var(--md-sys-color-inverse-surface);
@@ -119,7 +128,7 @@
 }
 
 @media (hover: hover) {
-  .alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link:hover {
+  .alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-sub-primary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link:hover {
     border-color: var(--md-sys-color-inverse-on-surface);
     background-color: transparent;
     color: var(--md-sys-color-inverse-on-surface);
@@ -134,7 +143,7 @@
   }
 }
 
-.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link:is(:active, :focus),
+.alice-theme-inverse-surface .wp-block-button:not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-sub-primary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link:is(:active, :focus),
 .alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary .wp-block-button__link:is(:active, :focus),
 .alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus),
 .alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus) {
