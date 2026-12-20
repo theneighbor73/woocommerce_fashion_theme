@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "title": "Action Text Link",
+  "slug": "alice-action-text-link",
+  "blockTypes": [ "core/paragraph" ],
+  "styles": {
+    "elements": {
+      "link": {
+        "typography": {
+          "textDecoration": "underline"
+        }
+      }
+    }
+  }
+}

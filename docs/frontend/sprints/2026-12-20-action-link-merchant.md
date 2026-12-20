@@ -8,6 +8,12 @@ The proposed test is to insert the pattern into a page or template in the isolat
 
 Theme patterns are registered in files. Inserting an unsynced pattern copies its blocks into the page or template; editing that instance does not update the theme file or other instances.
 
+## Native Paragraph style
+
+The owner accepted the visual component and requested a native block style. **Paragraph → Styles → Action Text Link** now selects the treatment. Add a link and arrow to the paragraph content. The pattern remains available for inserting both together. Legacy class styling remains supported for previously saved blocks.
+
+The style is registered through a theme block-style JSON file. The existing button sprint owns the PHP block-style registration file.
+
 ## Environment and status
 
 [Site Editor](http://localhost:8081/wp-admin/site-editor.php) · [Storefront](http://localhost:8081/)
@@ -16,4 +22,4 @@ The preview uses a private database and uploads volume cloned from development. 
 
 ## Review
 
-Owner saves, chosen values, and reset results are pending. Verify the saved instance on the frontend at desktop and mobile widths, including color contrast, link focus and navigation. Record any block overrides and WooCommerce effects if relevant. Site Editor behavior remains unverified until the owner reports it.
+PHP and JSON validation passed. Playwright verified the three homepage links at desktop and 375px, their 44px targets, destinations, and hover behavior. The isolated preview remains ready. Owner style selection, saves, chosen values, and reset results are pending. Verify the saved instance on the frontend at desktop and mobile widths, including color contrast, link focus and navigation. Record any block overrides and WooCommerce effects if relevant. Site Editor behavior remains unverified until the owner reports it.

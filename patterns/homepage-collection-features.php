@@ -28,8 +28,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:paragraph {"className":"homepage-section__action alice-action-text-link"} -->
-			<p class="homepage-section__action alice-action-text-link"><a href="/shop/"><?php esc_html_e( 'Shop all collections', 'alice-theme' ); ?> →</a></p>
+			<!-- wp:paragraph {"className":"homepage-section__action is-style-alice-action-text-link"} -->
+			<p class="homepage-section__action is-style-alice-action-text-link"><a href="/shop/"><?php esc_html_e( 'Shop all collections', 'alice-theme' ); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

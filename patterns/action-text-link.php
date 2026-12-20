@@ -10,6 +10,6 @@
  * @package Alice
  */
 ?>
-<!-- wp:paragraph {"className":"alice-action-text-link"} -->
-<p class="alice-action-text-link"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Explore more', 'alice-theme' ); ?> →</a></p>
+<!-- wp:paragraph {"className":"is-style-alice-action-text-link"} -->
+<p class="is-style-alice-action-text-link"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Explore more', 'alice-theme' ); ?> →</a></p>
 <!-- /wp:paragraph -->
