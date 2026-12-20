@@ -14,6 +14,10 @@ The owner accepted the visual component and requested a native block style. **Bu
 
 The style is registered through a theme block-style JSON file. The existing button sprint owns the PHP block-style registration file.
 
+## Direct insertion
+
+The owner requested insertion from Blocks. A native Buttons variation named **Action Text Link** inserts one Button using the existing style and editable label. The merchant can set its destination in the native link control. The pattern and style choices remain available.
+
 ## Environment and status
 
 [Site Editor](http://localhost:8081/wp-admin/site-editor.php) · [Storefront](http://localhost:8081/)
@@ -22,4 +26,4 @@ The preview uses a private database and uploads volume cloned from development. 
 
 ## Review
 
-The Button treatment was also checked with temporary native Button markup on light and inverse surfaces. PHP and JSON validation passed. Playwright verified the three homepage links at desktop and 375px, their 44px targets, destinations, and hover behavior. The isolated preview remains ready. Owner Button style selection, saves, chosen values, and reset results are pending. Verify the saved instance on the frontend at desktop and mobile widths, including color contrast, link focus and navigation. Record any block overrides and WooCommerce effects if relevant. Site Editor behavior remains unverified until the owner reports it.
+The Button treatment was also checked with temporary native Button markup on light and inverse surfaces. The PHP variation registration passed syntax and structure checks. Authenticated inserter discovery and saving remain unverified. PHP and JSON validation passed. Playwright verified the three homepage links at desktop and 375px, their 44px targets, destinations, and hover behavior. The isolated preview remains ready. Owner Button style selection, saves, chosen values, and reset results are pending. Verify the saved instance on the frontend at desktop and mobile widths, including color contrast, link focus and navigation. Record any block overrides and WooCommerce effects if relevant. Site Editor behavior remains unverified until the owner reports it.
