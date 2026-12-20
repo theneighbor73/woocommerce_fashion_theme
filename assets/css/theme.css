@@ -329,7 +329,7 @@ a {
 }
 
 
-/* Keep the Button style quiet in the editor, including before a URL is set. */
+/* Preserve the appearance of Buttons saved with the former Action Text Link style. */
 :root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
   display: inline-flex;
   min-width: var(--md-sys-layout-target-min);

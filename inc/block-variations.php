@@ -25,10 +25,12 @@ function alice_theme_action_text_link_variation( $variations, $block_type ) {
 		'name'        => 'alice-action-text-link',
 		'title'       => __( 'Action Text Link', 'alice-theme' ),
 		'description' => __( 'Insert a quiet text link with an editable label and destination.', 'alice-theme' ),
+		'category'    => 'design',
+		'icon'        => 'button',
 		'keywords'    => array( __( 'action', 'alice-theme' ), __( 'link', 'alice-theme' ) ),
 		'scope'       => array( 'inserter' ),
 		'attributes'  => array(
-			'className' => 'is-style-alice-action-text-link',
+			'className' => 'alice-action-text-link',
 			'content'   => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Explore more →', 'alice-theme' ) . '</a>',
 		),
 	);
