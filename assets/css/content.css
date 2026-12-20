@@ -457,36 +457,19 @@
   text-underline-offset: 0.2em;
 }
 
-.single-post-discovery__all a {
-  color: var(--md-sys-color-on-surface);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 @media (hover: hover) {
   .single-post__content :where(a:not(.wp-element-button):not(.wp-block-file__button):not(:has(img))):hover {
-    text-decoration: none;
-  }
-
-  .single-post-discovery__all a:is(:hover, :active) {
     text-decoration: none;
   }
 }
 
 /* Linked text retains Alice's target size, including in author-written prose. */
-.single-post__content :where(p, li) a,
-.single-post-discovery__all a {
+.single-post__content :where(p, li) a {
   display: inline-block;
   min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-layout-target-min);
   max-width: 100%;
   align-content: center;
-}
-
-.single-post-discovery__all a:focus-visible {
-  text-decoration: underline;
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
 }
 
 .article-further-reading {
