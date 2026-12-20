@@ -22,4 +22,4 @@ Preview square uploaded-image swatches for every attribute, including Material. 
 
 ## Integration
 
-Issue #152. Branch `codex/152-product-variation-swatch-shapes`. Preview [Smart Pants](http://localhost:8081/smart-pants/) and [Oxford Shirt](http://localhost:8081/oxford-shirt/). Final merge requires separate authorization.
+Issue #152. Branch `codex/152-product-variation-swatch-shapes`. Preview [Smart Pants](http://localhost:8081/smart-pants/) and [Oxford Shirt](http://localhost:8081/oxford-shirt/). [Draft PR #153](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/153) targets `dev`. Final merge requires separate authorization.
