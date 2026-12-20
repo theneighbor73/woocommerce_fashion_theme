@@ -55,6 +55,10 @@ Select the individual Button block inside Buttons and open **Styles**. Choose a 
 | Secondary — Light | A supporting action on a light surface. Its background is transparent at rest. |
 | Primary — Dark | The main action on a dark surface. Use a stable dark background. |
 | Secondary — Dark | A supporting action on a dark surface. Its background is transparent at rest. |
+| Sub-primary | An optional filled supporting style with a Primary fill at rest and Muted text fill on hover. |
+| Sub-secondary | An optional filled supporting style with a Muted text fill at rest and Primary fill on hover. |
+
+Both Sub styles use Canvas labels and light gold on focus and press. Sub-secondary has a visible keyboard-focus outline. Keep the editorial hero’s Primary — Light choice when it already serves the main action.
 
 Style selection changes the button appearance. Set the surrounding section’s background separately. Edit the label and link on the Button block. The theme palette and body typeface supply the shared colors and typography. Use the native block reset to remove local overrides when needed.
 
