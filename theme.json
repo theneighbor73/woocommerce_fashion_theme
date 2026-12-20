@@ -160,7 +160,7 @@
 				"color": { "background": "var:preset|color|primary", "text": "var:preset|color|canvas" },
 				"border": { "radius": "0" },
 				"spacing": { "padding": { "top": "0.875rem", "right": "1.75rem", "bottom": "0.875rem", "left": "1.75rem" } },
-				"typography": { "fontFamily": "var:preset|font-family|sans", "fontSize": "var:preset|font-size|sm", "fontWeight": "500", "textTransform": "uppercase", "letterSpacing": "0.08em" },
+				"typography": { "fontFamily": "var:preset|font-family|sans", "fontSize": "var:preset|font-size|sm", "fontWeight": "500", "textTransform": "none", "letterSpacing": "0.08em" },
 				":hover": { "color": { "background": "var:preset|color|body", "text": "var:preset|color|canvas" } },
 				":focus": { "outline": { "color": "var:preset|color|primary", "offset": "3px", "style": "solid", "width": "2px" } }
 			},

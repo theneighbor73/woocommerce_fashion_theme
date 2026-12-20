@@ -43,8 +43,10 @@ add_action( 'init', 'alice_theme_register_editorial_hero_image_gallery_overlay_s
  */
 function alice_theme_register_button_styles() {
 	$styles = array(
-		'alice-primary'   => __( 'Primary', 'alice-theme' ),
-		'alice-secondary' => __( 'Secondary', 'alice-theme' ),
+		'alice-theme-primary-light'   => __( 'Primary — Light', 'alice-theme' ),
+		'alice-theme-secondary-light' => __( 'Secondary — Light', 'alice-theme' ),
+		'alice-theme-primary-dark'    => __( 'Primary — Dark', 'alice-theme' ),
+		'alice-theme-secondary-dark'  => __( 'Secondary — Dark', 'alice-theme' ),
 	);
 
 	foreach ( $styles as $name => $label ) {
