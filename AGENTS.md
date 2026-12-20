@@ -2,6 +2,12 @@
 
 Use these resources as the project sources of truth. Start with the [Project Tracker](docs/07.project-tracker.md) to identify active sprints and priorities. Use the [Alice frontend sprint](.agents/skills/alice-frontend-sprint/SKILL.md) for shopper-facing design, layout, and interaction outcomes. Use the [Alice merchant editing sprint](.agents/skills/alice-merchant-editing-sprint/SKILL.md) when the outcome is a merchant's saved WordPress setting appearing on the storefront. If a sprint reveals a different outcome, notify the owner and open a separate sequential issue and PR. Resolve storefront work before dependent merchant editing work. Read only relevant guidance and flag conflicts before implementation.
 
+## Independent judgment
+
+If the owner's current request conflicts with documented project constraints or requirements, flag the conflict before implementation. Identify the relevant guidance, explain the practical impact, and ask the owner to resolve any consequential conflict. Do not agree to a change without evaluating it against the project guidance.
+
+When a better approach could achieve the owner's goal, propose it and explain why it would work better, including relevant tradeoffs. Challenge assumptions when evidence warrants it. Respect the owner's decision once the tradeoffs are clear, within applicable constraints.
+
 ## Project-wide resources
 
 - [Technical Constraints](docs/constraints/05.technical-constraints.md) — project scope, implementation boundaries, required WordPress/WooCommerce mechanisms, compatibility, and technical quality.
@@ -60,8 +66,6 @@ Installed WordPress skills under `.agents/skills/` provide technical guidance. P
 
 ## Agent Git workflow
 
-During the owner-directed merchant workflow trial, use [Alice trial integration sprint](.agents/skills/alice-trial-integration-sprint/SKILL.md) to coordinate draft PRs into the temporary trial branch. The owner authorizes each consolidation and the final merge into dev.
-
 Read [Alice Git workflow](.agents/skills/alice-git-workflow/SKILL.md) before opening or coordinating a sprint, committing or pushing its work, preparing a PR, or integrating a checkpoint.
 
-Within agreed scope, agents may create issues and milestones, use isolated worktrees, commit and push task branches, and maintain draft PRs without repeated permission. Parallel slices are owner-directed and use whole-file reservations; shared progress edits take turns. The owner reviews the rendered result, then separately authorizes the final PR after documentation closeout and checks. Preserve working commits with merge commits. Never force-push or push directly to `dev` or `main`; each merge needs explicit owner authorization. A `main` checkpoint needs approval of its entire batch.
+Within agreed scope, agents may create issues, use isolated worktrees, commit and push task branches, and maintain draft PRs without repeated permission. Before opening a PR, ask the owner which milestone it belongs to and link both the PR and its issue. Agents may suggest a new milestone, but must obtain owner approval of its name and deadline before creating it. Parallel slices are owner-directed and use whole-file reservations; shared progress edits take turns. The owner reviews the rendered result, then separately authorizes the final PR after documentation closeout and checks. Preserve working commits with merge commits. Never force-push or push directly to `dev` or `main`; each merge needs explicit owner authorization. A `main` checkpoint needs approval of its entire batch.

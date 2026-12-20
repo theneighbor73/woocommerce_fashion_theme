@@ -7,8 +7,6 @@ description: Wire merchant-saved WordPress settings to Alice's storefront and do
 
 Use the Project Tracker and Technical Constraints to frame the merchant task. Follow the Alice Git workflow for issue, file reservation, worktree, draft PR, acceptance, and merge steps. Use the UX/UI audit skill for affected storefront states. If the task reveals a shopper-facing design, layout, or interaction outcome, notify the owner and open a separate issue and PR. Resolve that frontend task first under the frontend sprint skill, then resume merchant wiring.
 
-During the owner-directed workflow trial, also use [Alice trial integration sprint](../alice-trial-integration-sprint/SKILL.md) to select the trial branch and draft PR target.
-
 ## Frame the task
 
 Agree with the owner on the merchant action before implementation: the native WordPress control path, representative value to save, expected editor and storefront effects, affected routes and states, and native reset behavior. Check current `theme.json`, theme CSS, block styles, patterns, and the UI Implementation Guide to confirm the control is available. Preserve saved Global Styles and per-block overrides. Treat native controls outside the task as available unless WordPress or an approved project decision restricts them. Clarify consequential ambiguity before implementing.
@@ -25,4 +23,4 @@ Ask the owner to choose a substantially different font for typography tests, or 
 
 Create a temporary report under `docs/frontend/sprints/` with scope, agreed control steps, owner-confirmed editor observations, agent-verified frontend results, gaps, and decisions. Report the preview URL, worktree commit and dirty state, saved choices, frontend effects, reset result, and gaps. Confirm the saved choices still appear before handoff. Keep the preview available for owner review.
 
-After acceptance, add merchant steps to `docs/merchant/customization-guide.md` and verified technical mappings to the UI Implementation Guide. Update design-system guidance only if an approved visual rule or value changed. Confirm the permanent documents preserve every lasting decision, then remove the temporary report and its dedicated evidence. Commit the closeout to the same sprint PR. The Git workflow owns merge authorization and preview cleanup.
+After acceptance, add merchant steps to `docs/merchant/customization-guide.md` and verified technical mappings to the UI Implementation Guide. Preserve the accepted frontend design and its design-system guidance during routine merchant wiring. If a visual rule or value needs to change, flag it and propose a separate frontend sprint for owner approval. Confirm the permanent documents preserve every lasting decision, then remove the temporary report and its dedicated evidence. Commit the closeout to the same sprint PR. The Git workflow owns merge authorization and preview cleanup.
