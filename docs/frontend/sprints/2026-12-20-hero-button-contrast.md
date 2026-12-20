@@ -8,7 +8,7 @@ Improve the visibility of the transparent primary hover and secondary default st
 
 ## Direction
 
-The owner rejected the shadow experiments and proposed Sub-primary, which should behave like Primary with a different hover text color. The supplied reference identifies On primary container. Alice currently maps that role and the light Primary hover text to the same body color. The owner selected a warm primary-container fill with On primary container text for hover. Sub-primary retains Primary’s default, focus and pressed treatments. The hero CTAs preview Sub-primary and Sub-secondary. The owner requested Sub-secondary with Sub-primary’s hover fill at rest and Secondary behavior for hover, focus and press. Native style registration remains with #155.
+The owner rejected the shadow experiments and proposed Sub-primary, which should behave like Primary with a different hover text color. The supplied reference identifies On primary container. Alice currently maps that role and the light Primary hover text to the same body color. The owner selected a warm primary-container fill with On primary container text for hover. Sub-primary retains Primary’s default, focus and pressed treatments. The hero CTAs preview Sub-primary and Sub-secondary. The owner requested Sub-secondary with a quieter fill at rest and Secondary behavior for hover, focus and press. Native style registration remains with #155.
 
 ## Rendered review
 
@@ -19,3 +19,5 @@ The rejected shadows have been removed. The hero CTA previews Sub-primary. At 12
 ## Outcome
 
 Owner acceptance and integration remain pending.
+
+The owner approved trying muted gold (#DCC69B) for Sub-secondary’s default to reduce competition with the primary action. Its keyboard focus now has an outline because the focused fill matches the default.

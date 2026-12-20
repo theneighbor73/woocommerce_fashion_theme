@@ -51,9 +51,9 @@
   border-radius: var(--md-sys-shape-corner-none);
 }
 
-/* Sub-secondary uses the Sub-primary hover fill at rest. */
+/* Sub-secondary uses a quieter gold fill at rest. */
 .wp-block-button.is-style-alice-theme-sub-secondary .wp-block-button__link {
-  background-color: var(--md-sys-color-primary-container);
+  background-color: var(--md-sys-color-alice-button-pressed);
   border-color: transparent;
   color: var(--md-sys-color-on-primary-container);
 }
@@ -112,6 +112,12 @@
   transform: translateY(1px);
   outline: none;
   box-shadow: none;
+}
+
+/* Keep keyboard focus visible when the default and focused fills match. */
+.wp-block-button.is-style-alice-theme-sub-secondary .wp-block-button__link:focus-visible {
+  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+  outline-offset: 3px;
 }
 
 .wp-block-button .wp-block-button__link:is(:disabled, [aria-disabled="true"]) {
