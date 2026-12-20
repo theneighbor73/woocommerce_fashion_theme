@@ -52,6 +52,11 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
           <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'alice-theme' ); ?></a>
         </div>
         <!-- /wp:button -->
+        <!-- wp:button {"className":"is-style-alice-theme-sub-secondary"} -->
+        <div class="wp-block-button is-style-alice-theme-sub-secondary">
+          <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'Discover our approach', 'alice-theme' ); ?></a>
+        </div>
+        <!-- /wp:button -->
       </div>
       <!-- /wp:buttons -->
     </div>
