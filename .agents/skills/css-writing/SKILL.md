@@ -44,4 +44,4 @@ When the same non-token visual role appears at least three times across componen
 
 ## Before finishing
 
-Review token reuse, responsive and interaction states, keyboard focus, reduced motion, existing merchant overrides, and effects on native WooCommerce controls. Update UI Tokens and Design Foundations only when an approved token is added or changed. Report applicable frontend checks and label authenticated Site Editor behavior unverified until access is available.
+Review token reuse, responsive and interaction states, keyboard focus, reduced motion, existing merchant overrides, and effects on native WooCommerce controls. Update UI Tokens and Design Foundations only when an approved token is added or changed. For merchant editing work, verify applicable Site Editor save and reset behavior in the isolated preview.

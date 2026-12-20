@@ -1,0 +1,36 @@
+# Customize Alice in the Site Editor
+
+Alice uses WordPress's native Styles controls. Save a change in the Site Editor, then refresh the storefront to see it. A font choice made for one block takes precedence over the sitewide choice for that block.
+
+## Change the display and body typefaces
+
+1. Open **Appearance → Editor → Styles** in your WordPress dashboard.
+2. To use a font of your own, open **Typography → Manage fonts** and upload its font file through the WordPress Font Library. Add each available style, such as regular and italic, that you want WordPress to use. The font then appears in the Font picker.
+3. For Alice's display typeface, open **Blocks & Elements → All headings → Typography → Font**. Choose the font for prominent headings.
+4. For Alice's body typeface, return to **Styles → Typography → Text → Font**. Choose the font for reading text, labels, product titles, and smaller headings.
+5. Choose **Review changes**, then **Save**. Refresh the storefront. Check the homepage heading and introductory text, plus a product page or the shop, to see both choices together.
+
+Alice includes Cormorant Garamond and Plus Jakarta Sans as its default fonts. Your uploaded fonts belong to the WordPress site and are not added to the Alice theme files.
+
+### Change one block
+
+Select a block in the editor and use its **Typography → Font** control when that block supports font selection. Save the page or template. That block's font choice takes precedence over the sitewide role. Use the block's native reset control to return it to the sitewide choice.
+
+### Return to a default font
+
+Open the same **Text** or **All headings** Styles section, use its native **Font** reset, then save. Reset each section separately if you changed both. Refresh the storefront to confirm the default typeface has returned. Resetting a sitewide choice does not remove a font you uploaded to the Font Library.
+
+## Change the color palette
+
+1. Open **Appearance → Editor → Styles → Colors → Edit palette**.
+2. Under **Theme**, open **⋮ → Edit colors**. Select an existing color and enter your preferred value. Canvas controls the palette surface used by cards and other sections.
+3. Choose **Done**, then **Save** and refresh the storefront. Check the shop, a product page and the footer. Review text, focus and button states against their backgrounds.
+4. To restore the theme palette, return to the Theme palette menu and choose **Reset colors**. Save and refresh. Reapply any colors you want to keep.
+
+Keep text and its background sufficiently distinct. In particular, check the label on dark-surface buttons when choosing a brand accent. Individual block color choices can override the sitewide palette appearance.
+
+## Change the site background
+
+1. Open **Styles → Background** and choose a color. You can use a palette color.
+2. Save and refresh the storefront. The page background changes while sections and cards with their own colors retain those colors.
+3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.

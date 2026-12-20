@@ -108,10 +108,64 @@ def describe(record):
     if container:
         owned(container, record)
     result['ready'] = result['running'] and healthy(record)
+    result['isolated_db'] = bool(record.get('isolated_db'))
     tree = Path(record['worktree'])
     if tree.exists():
         result.update(branch=git(tree, 'branch', '--show-current'), commit=git(tree, 'rev-parse', 'HEAD'), dirty=bool(git(tree, 'status', '--porcelain')))
     return result
+
+
+def start_database(record, source_web):
+    """Clone the development database into a container owned by this preview."""
+    database_name = record['database_container']
+    database = inspect(database_name)
+    if database:
+        labels = database['Config'].get('Labels') or {}
+        if labels.get(OWNER) != record['id'] or labels.get(OWNER + '.worktree') != record['worktree']:
+            raise RuntimeError('Preview database ownership mismatch')
+        if not database['State']['Running']:
+            command(['docker', 'start', database_name])
+        if record.get('database_ready'):
+            return
+    source = inspect('wp_woocommerce-db-1')
+    if not source or not source['State']['Running']:
+        raise RuntimeError('Development database container is unavailable')
+    networks = list(source_web['NetworkSettings']['Networks'])
+    if len(networks) != 1 or networks[0] not in source['NetworkSettings']['Networks']:
+        raise RuntimeError('Development containers do not share one expected network')
+    if not database:
+        inherited = dict(item.split('=', 1) for item in source['Config']['Env'])
+        environment = os.environ.copy()
+        environment.update(inherited)
+        volume = record['database_volume']
+        args = ['docker', 'create', '--name', database_name, '--label', f'{OWNER}={record["id"]}',
+                '--label', f'{OWNER}.worktree={record["worktree"]}', '--network', networks[0],
+                '--restart', 'unless-stopped', '--mount', f'type=volume,src={volume},dst=/var/lib/mysql']
+        for key in inherited:
+            args += ['--env', key]
+        args.append(source['Image'])
+        command(args, env=environment)
+        command(['docker', 'start', database_name])
+    for _ in range(45):
+        result = command(['docker', 'exec', database_name, 'sh', '-c',
+                          'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -uroot "$MARIADB_DATABASE" -e "SELECT 1"'], missing=True)
+        if result.returncode == 0:
+            break
+        time.sleep(1)
+    else:
+        raise RuntimeError('Preview database did not become ready')
+    dump = ['docker', 'exec', source['Name'].lstrip('/'), 'sh', '-c',
+            'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb-dump -uroot --single-transaction --quick "$MARIADB_DATABASE"']
+    load = ['docker', 'exec', '-i', database_name, 'sh', '-c',
+            'MYSQL_PWD="$MARIADB_ROOT_PASSWORD" mariadb -uroot "$MARIADB_DATABASE"']
+    exporter = subprocess.Popen(dump, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    importer = subprocess.Popen(load, stdin=exporter.stdout, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    exporter.stdout.close()
+    imported = importer.wait()
+    exported = exporter.wait()
+    if exported or imported:
+        raise RuntimeError('Preview database clone failed; preserve its volume for inspection')
+    record['database_ready'] = True
 
 
 def start(record, source_name):
@@ -128,6 +182,15 @@ def start(record, source_name):
         roots = [m for m in source['Mounts'] if m['Destination'] == '/var/www/html' and m['Type'] == 'bind']
         if len(networks) != 1 or len(roots) != 1:
             raise RuntimeError('Expected one shared WordPress bind root and network; refusing an ambiguous runtime')
+        if record.get('isolated_db'):
+            start_database(record, source)
+            uploads = Path(roots[0]['Source']) / 'wp-content' / 'uploads'
+            if not uploads.is_dir():
+                raise RuntimeError('Development uploads directory is unavailable')
+            command(['docker', 'run', '--rm', '--entrypoint', 'sh',
+                     '--mount', f'type=bind,src={uploads},dst=/source,readonly',
+                     '--mount', f'type=volume,src=alice-preview-{record["id"]}-uploads,dst=/target',
+                     inspect('wp_woocommerce-db-1')['Image'], '-c', 'cp -a /source/. /target/'])
         runtime = STATE_ROOT / record['id']
         runtime.mkdir(mode=0o700, exist_ok=True)
         shutil.copyfile(BOOTSTRAP, runtime / 'bootstrap.php')
@@ -137,6 +200,8 @@ def start(record, source_name):
         environment = os.environ.copy()
         inherited = dict(item.split('=', 1) for item in source['Config']['Env'])
         inherited.update(ALICE_PREVIEW_URL=record['url'], ALICE_PREVIEW_ID=record['id'], ALICE_PREVIEW_SOURCE_URL='http://localhost:8080')
+        if record.get('isolated_db'):
+            inherited.update(WORDPRESS_DB_HOST=record['database_container'], ALICE_PREVIEW_ISOLATED='1')
         environment.update(inherited)
         args = ['docker', 'create', '--name', record['container'], '--label', f'{OWNER}={record["id"]}', '--label', f'{OWNER}.worktree={record["worktree"]}', '--network', networks[0], '--publish', f'127.0.0.1:{record["port"]}:80', '--restart', 'unless-stopped', '--entrypoint', 'apache2-foreground']
         branch = git(Path(record['worktree']), 'branch', '--show-current')
@@ -149,6 +214,8 @@ def start(record, source_name):
             if ',' in source_path:
                 raise RuntimeError('Docker bind source paths containing commas are unsupported')
             args += ['--mount', f'type=bind,src={source_path},dst={destination},readonly']
+        if record.get('isolated_db'):
+            args += ['--mount', f'type=volume,src=alice-preview-{record["id"]}-uploads,dst=/var/www/html/wp-content/uploads']
         # Reuse the exact installed image; skip the image entrypoint's copying/chowning.
         args.append(source['Image'])
         command(args, env=environment)
@@ -164,6 +231,7 @@ def main():
     parser.add_argument('worktree', nargs='?', help='Absolute or relative Alice worktree root; status without a path lists all')
     parser.add_argument('--source-container', default='wp_woocommerce-wordpress-1', help='Existing WordPress runtime (start only)')
     parser.add_argument('--forget', action='store_true', help='Release registration and runtime files after stop (completed sprint only)')
+    parser.add_argument('--isolated-db', action='store_true', help='Create a private database and writable font storage for Site Editor testing')
     args = parser.parse_args()
     if not args.worktree and args.action != 'status':
         parser.error('start and stop require a worktree path')
@@ -182,13 +250,18 @@ def main():
         record = records.get(key)
         if args.action == 'start':
             validate_tree(tree)
+            if record and bool(record.get('isolated_db')) != args.isolated_db:
+                raise RuntimeError('Existing preview isolation mode differs; preserve its registration')
             if not record:
                 identifier = hashlib.sha256(key.encode()).hexdigest()[:16]
                 port = available_port(records)
                 record = dict(id=identifier, worktree=key, port=port, url=f'http://localhost:{port}', container=f'alice-preview-{identifier}')
+                if args.isolated_db:
+                    record.update(isolated_db=True, database_container=f'alice-preview-db-{identifier}', database_volume=f'alice-preview-db-{identifier}-data')
                 records[key] = record
                 save(records)  # Retain ownership/port even when creation/readiness fails.
             start(record, args.source_container)
+            save(records)
         elif args.action == 'stop' and record:
             container = inspect(record['container'])
             if container:
@@ -197,6 +270,18 @@ def main():
                     command(['docker', 'stop', '--time', '10', record['container']])
                 command(['docker', 'rm', record['container']])
             if args.forget:
+                if record.get('isolated_db'):
+                    database = inspect(record['database_container'])
+                    if database:
+                        labels = database['Config'].get('Labels') or {}
+                        if labels.get(OWNER) != record['id'] or labels.get(OWNER + '.worktree') != record['worktree']:
+                            raise RuntimeError('Preview database ownership mismatch; preserving it')
+                        if database['State']['Running']:
+                            command(['docker', 'stop', '--time', '10', record['database_container']])
+                        command(['docker', 'rm', record['database_container']])
+                    for volume in [record['database_volume'], f'alice-preview-{record["id"]}-uploads']:
+                        if command(['docker', 'volume', 'inspect', volume], missing=True).returncode == 0:
+                            command(['docker', 'volume', 'rm', volume])
                 runtime = STATE_ROOT / record['id']
                 if runtime.exists():
                     shutil.rmtree(runtime)
