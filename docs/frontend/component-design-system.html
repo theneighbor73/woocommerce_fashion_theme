@@ -341,6 +341,29 @@
         box-shadow: none;
         transform: translateY(1px);
       }
+      .light-button-board .button.sub-primary,
+      .light-button-board .button.sub-secondary.is-hovered {
+        border-color: transparent;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.sub-primary.is-hovered,
+      .light-button-board .button.sub-secondary {
+        border-color: transparent;
+        background: #666;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.sub-primary:is(.is-pressed, .focus-demo),
+      .light-button-board .button.sub-secondary:is(.is-pressed, .focus-demo) {
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        transform: translateY(1px);
+      }
+      .light-button-board .button.sub-secondary.focus-demo {
+        outline: 2px solid #111;
+        outline-offset: 3px;
+      }
       .dark-button-board .button.is-pressed,
       .dark-button-board .button.focus-demo {
         border-color: transparent;
@@ -2833,6 +2856,44 @@
                 Focus uses the pressed appearance for both variants and
                 remains until focus moves. Verify visibility against the actual light surface.
               </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Sub-primary and Sub-secondary</h3>
+            <p>
+              On light surfaces, Sub-primary follows Primary and Sub-secondary
+              follows Secondary. Sub-primary’s hover matches Sub-secondary’s
+              default fill and label. Use these optional variants when a
+              filled supporting action is useful. Keep one leading action per
+              group.
+            </p>
+            <div class="light-button-board" aria-label="Sub-primary and Sub-secondary states">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button sub-primary">Sub-primary</span>
+                <span class="button sub-secondary">Sub-secondary</span>
+              </div>
+              <h4>Hover</h4>
+              <div class="demo-row">
+                <span class="button sub-primary is-hovered">Sub-primary</span>
+                <span class="button sub-secondary is-hovered">Sub-secondary</span>
+              </div>
+              <h4>Keyboard focus</h4>
+              <div class="demo-row">
+                <span class="button sub-primary focus-demo">Sub-primary</span>
+                <span class="button sub-secondary focus-demo">Sub-secondary</span>
+              </div>
+              <h4>Pressed</h4>
+              <div class="demo-row">
+                <span class="button sub-primary is-pressed">Sub-primary</span>
+                <span class="button sub-secondary is-pressed">Sub-secondary</span>
+              </div>
+            </div>
+            <ul>
+              <li>Sub-primary uses the Primary fill and label at rest. On hover it uses the Muted text palette color as its fill and Canvas as its label.</li>
+              <li>Sub-secondary uses Muted text and Canvas at rest. On hover it uses the Primary fill and label.</li>
+              <li>Both use the light-gold pressed and focused appearance. Sub-secondary also shows a visible keyboard-focus outline. Pressed and focused states take precedence over hover.</li>
+              <li>These are optional styles for native buttons. The editorial hero retains its original Primary — Light button.</li>
             </ul>
           </article>
           <article class="card">
