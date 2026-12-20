@@ -18,3 +18,15 @@ PHP lint and block markup checks passed. Owner insertion, save and reset observa
 ## Closeout
 
 After acceptance, add verified merchant steps to the Merchant Customization Guide and technical mappings to the UI Implementation Guide. Remove this report after transferring lasting decisions. Merge to dev requires separate owner approval.
+
+## Button style selector revision
+
+The owner requested four selectable styles in place of the previous Primary and Secondary registrations. The labels identify the surface. Use-case descriptions are in the merchant guide and pattern metadata. The native style picker has no documented description field.
+
+The four styles use the existing palette, typography and interaction treatments. Legacy CSS remains for saved buttons. The previous 8083 walkthrough stays available. The revised [storefront](http://localhost:8084/) and [Site Editor](http://localhost:8084/wp-admin/site-editor.php) use a separate isolated database and uploads.
+
+Owner review will cover selecting each style on a matching surface, saving, checking the storefront and resetting local overrides. Saved editor behavior remains unverified.
+
+Playwright verified the hero link at 375px and computed the four styles’ default and focused colors using temporary frontend test elements. Native editor selection, save and reset remain unverified until the owner’s walkthrough.
+
+Hover and focus were checked on all four styles in the frontend. The optional Node PostCSS parser was unavailable, so CSS behavior was checked in Chromium.

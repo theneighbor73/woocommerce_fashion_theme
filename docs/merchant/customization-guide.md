@@ -34,3 +34,16 @@ Keep text and its background sufficiently distinct. In particular, check the lab
 1. Open **Styles → Background** and choose a color. You can use a palette color.
 2. Save and refresh the storefront. The page background changes while sections and cards with their own colors retain those colors.
 3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.
+
+## Choose a button style
+
+Select the individual Button block and open **Styles**. Choose a style that matches the action and its background.
+
+| Style | Use |
+| --- | --- |
+| Primary — Light | The main action on a light surface, such as Shop the collection. |
+| Secondary — Light | A supporting action on a light surface. Its background is transparent at rest. |
+| Primary — Dark | The main action on a dark surface. Use a stable dark background. |
+| Secondary — Dark | A supporting action on a dark surface. Its background is transparent at rest. |
+
+Style selection changes the button appearance. Set the surrounding section’s background separately. Edit the label and link on the Button block. The theme palette and body typeface supply the shared colors and typography. Use the native block reset to remove local overrides when needed.
