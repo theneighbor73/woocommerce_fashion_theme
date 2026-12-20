@@ -14,10 +14,10 @@ The owner rejected the shadow experiments and proposed Sub-primary, which should
 
 [Homepage preview](http://localhost:8081/) on `codex/154-hero-button-contrast`.
 
-The rejected shadows have been removed. The hero CTAs preview Sub-primary and Sub-secondary. At 1280px, verified its default fill, warm hover fill (#F2E8D4), On primary container text (#222222), and focus appearance. Verified Sub-secondary’s Brand accent default, filled Secondary hover and gold focus at 1280px. At 375px the buttons wrap naturally. The About link returns HTTP 200. Existing Primary and Secondary styles remain unchanged. Native style selection and saved settings remain for #155.
+The rejected shadows have been removed. The hero CTAs preview Sub-primary and Sub-secondary. At 1280px, verified its default fill, warm hover fill (#F2E8D4), On primary container text (#222222), and focus appearance. Verified Sub-secondary’s default, filled Secondary hover and gold focus at 1280px. At 375px the buttons wrap naturally. The About link returns HTTP 200. Existing Primary and Secondary styles remain unchanged. Native style selection and saved settings remain for #155.
 
 ## Outcome
 
 Owner acceptance and integration remain pending.
 
-The owner preferred a quieter fill, then requested a lighter label and clarified that colors must remain editable through the Site Editor palette. The owner selected an existing palette color over adding a new preset. Sub-secondary now uses Brand accent for its default fill and Body text for its label. Both follow saved WordPress palette values. The shared focus outline remains visible.
+The owner preferred a quieter fill, then requested a lighter label and clarified that colors must remain editable through the Site Editor palette. The owner selected an existing palette color over adding a new preset. The owner selected Muted text as the Sub-secondary fill and Canvas as its label. This pairing gives 5.41:1 contrast with the default palette. Both colors follow saved WordPress palette values. The shared focus outline remains visible.
