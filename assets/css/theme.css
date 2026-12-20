@@ -327,3 +327,44 @@ a {
   outline: var(--md-sys-border-width-thick) solid currentColor;
   outline-offset: 3px;
 }
+
+
+/* The native Button style uses the same quiet link treatment. */
+:root .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:is(:link, :visited, :hover, :active, :focus) {
+  display: inline-flex;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transform: none;
+  box-shadow: none;
+  transition: none;
+}
+
+:root .alice-theme-inverse-surface .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:is(:link, :visited, :hover, :active, :focus) {
+  border: 0;
+  background: transparent;
+  color: var(--md-sys-color-inverse-on-surface);
+  transform: none;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  :root .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:hover {
+    text-decoration: none;
+  }
+}
+
+:root .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:focus-visible {
+  text-decoration: underline;
+  outline: var(--md-sys-border-width-thick) solid currentColor;
+  outline-offset: 3px;
+}

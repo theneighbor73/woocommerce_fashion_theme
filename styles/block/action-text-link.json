@@ -3,7 +3,7 @@
   "version": 3,
   "title": "Action Text Link",
   "slug": "alice-action-text-link",
-  "blockTypes": [ "core/paragraph" ],
+  "blockTypes": [ "core/paragraph", "core/button" ],
   "styles": {
     "elements": {
       "link": {
