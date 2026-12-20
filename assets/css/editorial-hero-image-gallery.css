@@ -155,8 +155,8 @@
   background-color: transparent;
   border-color: var(--md-sys-color-inverse-on-surface);
   color: var(--md-sys-color-inverse-on-surface);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
-  text-shadow: 0 1px 3px var(--md-sys-color-shadow), 0 0 2px var(--md-sys-color-shadow);
+  box-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 60%, transparent);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
 }
 
 @media (hover: hover) {
@@ -166,8 +166,8 @@
     background-color: transparent;
     border-color: var(--md-sys-color-inverse-on-surface);
     color: var(--md-sys-color-inverse-on-surface);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
-    text-shadow: 0 1px 3px var(--md-sys-color-shadow), 0 0 2px var(--md-sys-color-shadow);
+    box-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 60%, transparent);
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
   }
 }
 
