@@ -23,3 +23,9 @@ Preview square uploaded-image swatches for every attribute, including Material. 
 ## Integration
 
 Issue #152. Branch `codex/152-product-variation-swatch-shapes`. Preview [Smart Pants](http://localhost:8081/smart-pants/) and [Oxford Shirt](http://localhost:8081/oxford-shirt/). [Draft PR #153](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/153) targets `dev`. Final merge requires separate authorization.
+
+## Owner feedback on focus
+
+The owner reported a duplicate outline on text options and requested a trial removal of the global focus-visible outline. Remove the global rule and retain component-specific focus styles. Text options use a border, tinted surface and underline for keyboard focus. Swatches retain their separate focus ring. Check the original Oxford Shirt text option and representative navigation and form controls.
+
+Keyboard verification on Oxford Shirt confirmed a focused text option has no outer outline and retains a visible border, tint and underline. A homepage Tab walk checked the skip link, header links, search field and search button after removing the global rule. Other routes and physical devices have not been comprehensively checked.

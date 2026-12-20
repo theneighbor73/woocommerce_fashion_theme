@@ -932,9 +932,25 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   box-shadow: none;
 }
 
-.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:focus-visible {
+.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:not(:has(.wc-block-product-filter-chips__swatch)):focus-visible {
+  border-color: var(--md-sys-color-focus);
+  outline: none;
+  background: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch):focus-visible {
   outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
+  outline-offset: 5px;
+}
+
+@media (forced-colors: active) {
+  .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:not(:has(.wc-block-product-filter-chips__swatch)):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
 }
 
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:disabled {
@@ -960,10 +976,6 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item[aria-checked="true"] .wc-block-product-filter-chips__swatch {
   outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-on-surface);
   outline-offset: 2px;
-}
-
-.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch):focus-visible {
-  outline-offset: 5px;
 }
 
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__swatch {
