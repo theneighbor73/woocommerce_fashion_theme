@@ -148,26 +148,20 @@
   text-shadow: none;
 }
 
-/* Keep outlined actions visible across dark and detailed image crops. */
+/* A soft light shadow supports the original outlined colors over dark images. */
 .editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__actions
   .wp-block-button:is(.is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark, .is-style-alice-secondary, .is-style-outline)
   .wp-block-button__link:not(:focus, :active, :hover) {
-  background-color: transparent;
-  border-color: var(--md-sys-color-inverse-on-surface);
-  color: var(--md-sys-color-inverse-on-surface);
-  box-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 60%, transparent);
-  text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
+  box-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-surface) 80%, transparent);
+  text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-surface) 80%, transparent);
 }
 
 @media (hover: hover) {
   .editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__actions
     .wp-block-button:is(.is-style-alice-theme-primary-light, .is-style-alice-theme-primary-dark, .is-style-alice-primary)
     .wp-block-button__link:hover:not(:focus, :active) {
-    background-color: transparent;
-    border-color: var(--md-sys-color-inverse-on-surface);
-    color: var(--md-sys-color-inverse-on-surface);
-    box-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 60%, transparent);
-    text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-shadow) 80%, transparent);
+    box-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-surface) 80%, transparent);
+    text-shadow: 0 1px 12px color-mix(in srgb, var(--md-sys-color-surface) 80%, transparent);
   }
 }
 
