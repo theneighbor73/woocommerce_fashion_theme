@@ -21,3 +21,5 @@ The rejected shadows have been removed. The hero CTA previews Sub-primary. At 12
 Owner acceptance and integration remain pending.
 
 The owner approved trying muted gold (#DCC69B) for Sub-secondary’s default to reduce competition with the primary action. Its keyboard focus now has an outline because the focused fill matches the default.
+
+The owner requested a slightly lighter Sub-secondary label. The draft mixes On primary container with the supporting foreground for the default state.
