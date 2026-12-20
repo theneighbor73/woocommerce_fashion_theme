@@ -58,5 +58,32 @@ function alice_theme_register_button_styles() {
 			)
 		);
 	}
+
+	$filled_styles = array(
+		'alice-theme-sub-primary'   => array(
+			'label'      => __( 'Sub-primary', 'alice-theme' ),
+			'background' => 'primary',
+		),
+		'alice-theme-sub-secondary' => array(
+			'label'      => __( 'Sub-secondary', 'alice-theme' ),
+			'background' => 'muted',
+		),
+	);
+
+	foreach ( $filled_styles as $name => $style ) {
+		register_block_style(
+			'core/button',
+			array(
+				'name'       => $name,
+				'label'      => $style['label'],
+				'style_data' => array(
+					'color' => array(
+						'background' => 'var:preset|color|' . $style['background'],
+						'text'       => 'var:preset|color|canvas',
+					),
+				),
+			)
+		);
+	}
 }
 add_action( 'init', 'alice_theme_register_button_styles' );
