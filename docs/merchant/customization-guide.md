@@ -35,6 +35,16 @@ Keep text and its background sufficiently distinct. In particular, check the lab
 2. Save and refresh the storefront. The page background changes while sections and cards with their own colors retain those colors.
 3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.
 
+
+## Insert an Action Text Link
+
+1. Open the page or template in the Site Editor.
+2. Open the block inserter and browse **Design → Action Text Link**. Look for the Button icon.
+3. Insert the block, edit its linked label and arrow, and use the link control to set the destination.
+4. Save the page or template and refresh the storefront.
+
+The inserted paragraph supports native text and typography controls where available. Reset individual choices using the block's reset controls.
+
 ## Choose a button style
 
 Select the individual Button block and open **Styles**. Choose a style that matches the action and its background.

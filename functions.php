@@ -15,6 +15,7 @@ require_once get_theme_file_path( '/inc/assets.php' );
 require_once get_theme_file_path( '/inc/block-rendering.php' );
 require_once get_theme_file_path( '/inc/blog-breadcrumbs.php' );
 require_once get_theme_file_path( '/inc/block-styles.php' );
+require_once get_theme_file_path( '/inc/block-variations.php' );
 require_once get_theme_file_path( '/inc/interactivity.php' );
 require_once get_theme_file_path( '/inc/woocommerce.php' );
 require_once get_theme_file_path( '/inc/back-in-stock.php' );
