@@ -10,10 +10,12 @@ Owner confirmed the following control plan: select an individual Button inside B
 
 ## Verification
 
-#154 merged at 431f956 and post-merge CI passed. Shared WordPress services are stopped, with the original mount intact. No shared container changes are authorized. The isolated preview helper returned “The existing shared WordPress container must be running.” No shared container was changed. Owner save/reset checks and rendered verification remain pending.
+#154 merged at 431f956 and post-merge CI passed. Shared WordPress services are stopped, with the original mount intact. No shared container changes are authorized. The preview initially failed because the shared WordPress container was stopped. With owner authorization, the existing services were started without remounting. Port 8080 returned HTTP 200. The isolated preview is available at [localhost:8081](http://localhost:8081/) with its [Site Editor](http://localhost:8081/wp-admin/site-editor.php). Owner save/reset checks and rendered verification of the new styles remain pending.
 
 ## Implementation and checks
 
 Registered Sub-primary and Sub-secondary on core/button with editable palette defaults. Interaction CSS supplies hover, focus and press treatments. Existing registrations and the hero markup remain unchanged.
 
 PHP syntax and diff checks passed. The original site on port 8080 is unavailable. Start the isolated preview after the owner restores the shared services. Then verify selection, save, reset and rendered states before acceptance.
+
+The isolated browser confirmed the homepage and the original Primary — Light hero button. The normal browser reported a profile already in use. New style states await saved review choices. [Alice CI](https://github.com/theneighbor73/woocommerce_fashion_theme/actions/runs/50656574644) passed for the implementation commit.
