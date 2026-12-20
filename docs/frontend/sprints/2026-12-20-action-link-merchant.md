@@ -12,7 +12,7 @@ Theme patterns are registered in files. Inserting an unsynced pattern copies its
 
 [Site Editor](http://localhost:8081/wp-admin/site-editor.php) · [Storefront](http://localhost:8081/)
 
-The preview uses a private database and uploads volume cloned from development. The previous shared-data preview on port 8085 was replaced. Branch `codex/130-action-text-link` is being updated with current `dev` (`8f19fad`).
+The preview uses a private database and uploads volume cloned from development. The previous shared-data preview on port 8085 was replaced. Branch `codex/130-action-text-link` includes current `dev` (`8f19fad`). The clean preview was checked at merge commit `73ec51d`. The homepage serves all three action links with their destinations on port 8081. The editor redirects unauthenticated requests to the preview login.
 
 ## Review
 
