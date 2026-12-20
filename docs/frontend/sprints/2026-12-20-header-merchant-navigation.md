@@ -19,3 +19,9 @@ Branch `codex/157-header-merchant-navigation`. Owner published Header Navigation
 The isolated browser checked 1280px, 768px and 390px. Keyboard focus reveals Contact at desktop and tablet widths and Tab then Enter reaches the Contact page. At 390px the disclosure opens and the nested links are visible. About, Contact and Blog returned HTTP 200. A tablet focus/hover breakpoint was corrected during review. Physical touch and native editor reset remain unverified.
 
 PHP and JavaScript syntax and whitespace checks passed. Owner rendered acceptance is pending. After acceptance, file the merchant steps and naming caveats in the merchant guide and the implementation mapping in the UI Implementation Guide.
+
+## Owner visual feedback
+
+The owner identified different alignment and missing submenu indicators on merchant links. The adapter now removes native Navigation presentation classes that overrode the shared header styles. Category and merchant links use the same alignment, typography, target height and submenu indicators.
+
+Browser measurements at 1280px confirmed all four links share a 44px target and vertical position. Men, Women and About have matching submenu indicators. At 390px all links have matching 44px targets and the compact presentation. Keyboard focus still reveals Contact. Owner review of the correction is pending.

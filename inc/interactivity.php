@@ -297,6 +297,10 @@ function alice_theme_adapt_header_navigation( $content, $block ) {
 
 		if ( 'DIV' === $processor->get_tag() && $processor->has_class( 'site-header__merchant-navigation' ) ) {
 			$processor->remove_attribute( 'aria-label' );
+			// Native Navigation styles can override the shared header link styles.
+			foreach ( array( 'wp-block-navigation', 'is-layout-flex', 'wp-block-navigation-is-layout-flex' ) as $class ) {
+				$processor->remove_class( $class );
+			}
 		}
 
 		if ( 'UL' === $processor->get_tag() ) {
@@ -312,10 +316,15 @@ function alice_theme_adapt_header_navigation( $content, $block ) {
 				$processor->remove_class( $class );
 			}
 			$processor->add_class( 'site-header__navigation-item' );
-		} elseif ( 'A' === $processor->get_tag() && null === $processor->get_attribute( 'href' ) ) {
-			// A submenu may have a label without a destination.
-			$processor->set_attribute( 'href', '#' );
-			$processor->set_attribute( 'data-header-submenu-only', 'true' );
+		} elseif ( 'A' === $processor->get_tag() ) {
+			$processor->remove_class( 'wp-block-navigation-item__content' );
+			if ( null === $processor->get_attribute( 'href' ) ) {
+				// A submenu may have a label without a destination.
+				$processor->set_attribute( 'href', '#' );
+				$processor->set_attribute( 'data-header-submenu-only', 'true' );
+			}
+		} elseif ( 'SPAN' === $processor->get_tag() ) {
+			$processor->remove_class( 'wp-block-navigation-item__label' );
 		}
 	}
 
