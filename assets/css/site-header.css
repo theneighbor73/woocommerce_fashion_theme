@@ -178,7 +178,7 @@
   font-weight: var(--md-sys-typescale-title-small-weight);
 }
 
-@media (min-width: 840px) {
+@media (min-width: 600px) {
   .site-header__category-navigation
     :is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0)
     > :is(.wc-block-product-categories-list-item, .site-header__navigation-item):not(.is-collapsed):focus-within
@@ -189,7 +189,7 @@
   }
 }
 
-@media (min-width: 840px) and (any-hover: hover) {
+@media (min-width: 600px) and (any-hover: hover) {
   /* Bridge the short gap from the category target to the full-width panel. */
   .site-header__category-navigation
     :is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0)
@@ -1474,9 +1474,8 @@
   gap: clamp(0.75rem, 1.7vw, 1.75rem);
 }
 
-.site-header__category-navigation .site-header__navigation-sources,
-.site-header__category-navigation .site-header__automatic-categories,
-.site-header__category-navigation .site-header__merchant-navigation {
+.site-header__category-navigation .site-header__categories-block,
+.site-header__category-navigation div.site-header__merchant-navigation {
   display: contents;
 }
 

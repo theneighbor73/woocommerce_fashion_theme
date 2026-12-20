@@ -1,27 +1,21 @@
 # Header merchant navigation
 
-## Goal
+## Goal and agreed controls
 
-Keep automatic WooCommerce categories first and append an optional, explicitly selected WordPress Navigation menu using the existing header presentation.
-
-## Agreed controls and effects
-
-In the isolated Site Editor, create a menu named Header Navigation Menu and select it in the header Navigation block. Save About us, Journal and one nested link. The storefront should show categories followed by the saved links in order. Renaming the menu should retain the selection. Removing the selection should leave categories alone. Check native reset and reapply the review choices afterward.
+Keep automatic WooCommerce categories first and append the published WordPress Navigation menu named exactly **Header Navigation Menu**. Merchants create and edit it in Site Editor → Navigation. The default header finds it automatically without saving a Header template part.
 
 ## Implementation
 
-The header contains a native category block and a native Navigation block. The presentation adapter scopes its changes to the header Navigation block and maps its rendered list to the existing dropdown styles and interaction. An unassigned menu does not display WordPress's fallback page list. Existing saved header template parts may need their customizations reset or their structure updated to expose the new block.
+The header-scoped Product Categories block in `inc/interactivity.php` looks up the published navigation post by title once per request. It renders the native Navigation block and adapts its list to Alice's existing dropdown styles and interaction. Other Navigation and Product Categories blocks remain unaffected.
+
+A missing, unpublished, renamed or empty menu leaves the automatic categories alone. Restore the exact name to reconnect a renamed menu. Duplicate names are ambiguous to merchants; the oldest matching published menu is used. Avoid duplicates.
 
 ## Review
 
-[Isolated Site Editor](http://localhost:8082/wp-admin/site-editor.php) · [Storefront](http://localhost:8082/)
+[Isolated Site Editor](http://localhost:8082/wp-admin/site-editor.php) · [Storefront](http://localhost:8082/) · [Draft PR #158](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/158) · [Milestone](https://github.com/theneighbor73/woocommerce_fashion_theme/milestone/12)
 
-[Draft PR #158](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/158) · [Milestone](https://github.com/theneighbor73/woocommerce_fashion_theme/milestone/12). Branch `codex/157-header-merchant-navigation`. The preview has an isolated database and uploads. The cloned site initially rendered the older saved header structure. Owner save and reset observations are pending. Verify the selected menu, responsive layout, keyboard and touch interaction after the owner saves.
+Branch `codex/157-header-merchant-navigation`. Owner published Header Navigation Menu with About, nested Contact, and Blog. The storefront now shows Men, Women, About, Blog without a saved header menu reference.
 
-The preview's original header renders the older category block despite the updated theme template. In the isolated editor, clear customizations for the Header template part to expose the theme's new Navigation block, then select the saved menu and save the header. This affects the isolated preview only. Preserve any desired preview-specific header edits before clearing them.
+The isolated browser checked 1280px, 768px and 390px. Keyboard focus reveals Contact at desktop and tablet widths and Tab then Enter reaches the Contact page. At 390px the disclosure opens and the nested links are visible. About, Contact and Blog returned HTTP 200. A tablet focus/hover breakpoint was corrected during review. Physical touch and native editor reset remain unverified.
 
-PHP and JavaScript syntax and whitespace checks passed. The normal Playwright browser profile was in use, so the isolated browser bridge verified the storefront baseline. The selected-menu behavior still requires the owner save.
-
-## First save check
-
-The isolated WordPress menu is published with About, Contact nested under About, and Blog. The saved header Navigation block has no menu reference yet, so the storefront still shows categories only. The owner needs to select the existing Header Navigation Menu in the header block and save the Header template part. Menu rendering and interaction checks remain pending.
+PHP and JavaScript syntax and whitespace checks passed. Owner rendered acceptance is pending. After acceptance, file the merchant steps and naming caveats in the merchant guide and the implementation mapping in the UI Implementation Guide.

@@ -138,10 +138,76 @@ function alice_theme_add_header_interactivity( $block_content, $block ) {
 add_filter( 'render_block_core/template-part', 'alice_theme_add_header_interactivity', 10, 2 );
 
 /**
- * Wrap the header navigation sources in the existing menu controls.
+ * Find the published menu reserved for the default header.
  *
- * The class check keeps the header presentation enhancement from affecting
- * Product Categories blocks used elsewhere on the site.
+ * Navigation menus are WordPress posts. Use the oldest exact title match
+ * when duplicate names exist, and keep the lookup scoped to this request.
+ *
+ * @return int Navigation post ID, or zero when no menu is available.
+ */
+function alice_theme_get_header_navigation_menu_id() {
+	static $menu_id = null;
+
+	if ( null !== $menu_id ) {
+		return $menu_id;
+	}
+
+	$menu_id = 0;
+	$menus   = get_posts(
+		array(
+			'post_type'        => 'wp_navigation',
+			'post_status'      => 'publish',
+			'title'            => 'Header Navigation Menu',
+			'numberposts'      => -1,
+			'orderby'          => 'ID',
+			'order'            => 'ASC',
+			'suppress_filters' => false,
+		)
+	);
+
+	foreach ( $menus as $menu ) {
+		if ( 'Header Navigation Menu' === $menu->post_title ) {
+			// An empty Navigation block would fall back to other pages in core.
+			$menu_id = has_blocks( $menu->post_content ) ? (int) $menu->ID : 0;
+			break;
+		}
+	}
+
+	return $menu_id;
+}
+
+/**
+ * Render the optional native menu through the header's presentation adapter.
+ *
+ * @return string
+ */
+function alice_theme_render_header_navigation_menu() {
+	$menu_id = alice_theme_get_header_navigation_menu_id();
+	if ( ! $menu_id ) {
+		return '';
+	}
+
+	return render_block(
+		array(
+			'blockName'    => 'core/navigation',
+			'attrs'        => array(
+				'ref'               => $menu_id,
+				'className'         => 'site-header__merchant-navigation',
+				'overlayMenu'       => 'never',
+				'showSubmenuIcon'   => false,
+				'submenuVisibility' => 'hover',
+			),
+			'innerBlocks'  => array(),
+			'innerHTML'    => '',
+			'innerContent' => array(),
+		)
+	);
+}
+
+/**
+ * Wrap the header's automatic categories and optional merchant menu.
+ *
+ * The class check leaves Product Categories blocks elsewhere untouched.
  *
  * @param string $block_content Rendered block markup.
  * @param array  $block         Parsed block.
@@ -151,15 +217,19 @@ function alice_theme_wrap_header_product_categories( $block_content, $block ) {
 	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 
 	if (
-		!(
-			( 'core/group' === $block['blockName'] && in_array( 'site-header__navigation-sources', $class_names, true ) ) ||
-			( 'woocommerce/product-categories' === $block['blockName'] && in_array( 'site-header__categories-block', $class_names, true ) )
-		)
+		'woocommerce/product-categories' !== $block['blockName'] ||
+		! in_array( 'site-header__categories-block', $class_names, true )
 	) {
 		return $block_content;
 	}
+
 	if ( ! preg_match( '/<li[\s>]/i', $block_content ) ) {
-		return $block_content;
+		$block_content = '';
+	}
+
+	$block_content .= alice_theme_render_header_navigation_menu();
+	if ( ! preg_match( '/<li[\s>]/i', $block_content ) ) {
+		return '';
 	}
 
 	$panel_id = wp_unique_id( 'site-header-category-panel-' );
@@ -193,7 +263,7 @@ add_filter( 'render_block', 'alice_theme_wrap_header_product_categories', 10, 2 
 
 
 /**
- * Adapt the selected native Navigation block to the header's list presentation.
+ * Adapt the default header Navigation block to the header's list presentation.
  * Leave other Navigation blocks and WordPress's saved menu data untouched.
  *
  * @param string $content Rendered block markup.
@@ -225,11 +295,22 @@ function alice_theme_adapt_header_navigation( $content, $block ) {
 			$processor->remove_attribute( $attribute );
 		}
 
+		if ( 'DIV' === $processor->get_tag() && $processor->has_class( 'site-header__merchant-navigation' ) ) {
+			$processor->remove_attribute( 'aria-label' );
+		}
+
 		if ( 'UL' === $processor->get_tag() ) {
+			// The header owns the layout and disclosure styles for this list.
+			foreach ( array( 'wp-block-navigation__container', 'wp-block-navigation__submenu-container', 'wp-block-navigation-submenu', 'wp-block-navigation', 'site-header__merchant-navigation' ) as $class ) {
+				$processor->remove_class( $class );
+			}
 			$depth = count( array_keys( $processor->get_breadcrumbs(), 'UL', true ) ) - 1;
 			$processor->add_class( 'site-header__navigation-list' );
 			$processor->add_class( 'site-header__navigation-list--depth-' . min( 2, max( 0, $depth ) ) );
 		} elseif ( 'LI' === $processor->get_tag() ) {
+			foreach ( array( 'wp-block-navigation-item', 'wp-block-navigation-submenu', 'wp-block-navigation-link', 'has-child' ) as $class ) {
+				$processor->remove_class( $class );
+			}
 			$processor->add_class( 'site-header__navigation-item' );
 		} elseif ( 'A' === $processor->get_tag() && null === $processor->get_attribute( 'href' ) ) {
 			// A submenu may have a label without a destination.
