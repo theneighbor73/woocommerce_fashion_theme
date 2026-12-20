@@ -21,3 +21,7 @@ The header contains a native category block and a native Navigation block. The p
 The preview's original header renders the older category block despite the updated theme template. In the isolated editor, clear customizations for the Header template part to expose the theme's new Navigation block, then select the saved menu and save the header. This affects the isolated preview only. Preserve any desired preview-specific header edits before clearing them.
 
 PHP and JavaScript syntax and whitespace checks passed. The normal Playwright browser profile was in use, so the isolated browser bridge verified the storefront baseline. The selected-menu behavior still requires the owner save.
+
+## First save check
+
+The isolated WordPress menu is published with About, Contact nested under About, and Blog. The saved header Navigation block has no menu reference yet, so the storefront still shows categories only. The owner needs to select the existing Header Navigation Menu in the header block and save the Header template part. Menu rendering and interaction checks remain pending.
