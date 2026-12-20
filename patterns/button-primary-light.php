@@ -5,6 +5,7 @@
  * Categories: buttons
  * Description: The main action on a light background.
  * Keywords: button, primary, light
+ * Inserter: no
  * Text Domain: alice-theme
  *
  * @package Alice

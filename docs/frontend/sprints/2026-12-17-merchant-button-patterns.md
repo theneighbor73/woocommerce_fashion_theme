@@ -30,3 +30,9 @@ Owner review will cover selecting each style on a matching surface, saving, chec
 Playwright verified the hero link at 375px and computed the four styles’ default and focused colors using temporary frontend test elements. Native editor selection, save and reset remain unverified until the owner’s walkthrough.
 
 Hover and focus were checked on all four styles in the frontend. The optional Node PostCSS parser was unavailable, so CSS behavior was checked in Chromium.
+
+## Owner feedback on insertion and capitalization
+
+The owner agreed to hide the standalone button patterns from the inserter and requested that typed capitalization be preserved. Native Button blocks require a Buttons parent. Merchants select one of the four styles on an existing Button. The patterns remain registered for internal references, including the hero CTA.
+
+The theme’s Button typography now uses no text transformation. Verify the typed label in the editor and storefront, and verify style selection and the hero CTA after hiding the patterns. Owner editor observations remain pending.

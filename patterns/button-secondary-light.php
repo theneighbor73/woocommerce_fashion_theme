@@ -5,6 +5,7 @@
  * Categories: buttons
  * Description: A supporting action on a light background.
  * Keywords: button, secondary, light
+ * Inserter: no
  * Text Domain: alice-theme
  *
  * @package Alice
