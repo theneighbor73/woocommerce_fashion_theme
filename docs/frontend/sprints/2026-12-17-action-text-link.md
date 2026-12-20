@@ -1,5 +1,7 @@
 # Merchant action text link
 
+The frontend draft has moved to [merchant editing review](2026-12-20-action-link-merchant.md). Use the [isolated preview](http://localhost:8081/) for current review. Port 8085 is no longer assigned to this sprint.
+
 ## Scope
 
 [Issue #130](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/130) covers an editable native paragraph link pattern and the existing homepage and article discovery actions. The owner requested the quiet underlined links with arrows already used in the storefront. Navigation retains native link semantics.
