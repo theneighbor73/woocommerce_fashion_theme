@@ -29,3 +29,9 @@ Issue #152. Branch `codex/152-product-variation-swatch-shapes`. Preview [Smart P
 The owner reported a duplicate outline on text options and requested a trial removal of the global focus-visible outline. Remove the global rule and retain component-specific focus styles. Text options use a border, tinted surface and underline for keyboard focus. Swatches retain their separate focus ring. Check the original Oxford Shirt text option and representative navigation and form controls.
 
 Keyboard verification on Oxford Shirt confirmed a focused text option has no outer outline and retains a visible border, tint and underline. A homepage Tab walk checked the skip link, header links, search field and search button after removing the global rule. Other routes and physical devices have not been comprehensively checked.
+
+## Follow-up on double outlines
+
+The owner reported two outlines in the preview. The option button now suppresses its outer focus outline, and swatches share their selection boundary for keyboard focus. Text options retain a single border with a tint and underline for keyboard focus.
+
+Browser checks confirmed the selected, keyboard-focused No option has one border and no outer outline or shadow. A selected Size image has one inner outline and no outer outline.

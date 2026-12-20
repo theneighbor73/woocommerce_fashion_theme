@@ -941,9 +941,20 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   text-underline-offset: 0.2em;
 }
 
+/* Keep focus on the same visual boundary as selection. */
+.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:focus {
+  outline: none;
+  box-shadow: none;
+}
+
 .alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch):focus-visible {
+  outline: none;
+  background: var(--md-sys-color-primary-container);
+}
+
+.alice-product-detail .wp-block-woocommerce-add-to-cart-with-options-variation-selector-attribute .wc-block-product-filter-chips__item:focus-visible .wc-block-product-filter-chips__swatch {
   outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
-  outline-offset: 5px;
+  outline-offset: 2px;
 }
 
 @media (forced-colors: active) {
