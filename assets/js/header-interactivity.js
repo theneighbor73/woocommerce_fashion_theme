@@ -77,13 +77,16 @@ store('alice/header-categories', {
 			const menu = getCategoryMenu();
 			const context = getContext();
 			const link = event.target.closest(
-				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item > a'
+				':is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0) > :is(.wc-block-product-categories-list-item, .site-header__navigation-item) > a'
 			);
 
 			// Trust the preceding pointerdown: some mobile browsers expose a
 			// synthesized click as a mouse click even when the user tapped.
 			const pointerType = context.lastPointerType || event.pointerType;
 			context.lastPointerType = '';
+			if (event.target.closest('[data-header-submenu-only]')) {
+				event.preventDefault();
+			}
 
 			if (
 				!link ||
@@ -128,7 +131,7 @@ store('alice/header-categories', {
 
 			event.preventDefault();
 			menu.querySelectorAll(
-				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item'
+				':is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0) > :is(.wc-block-product-categories-list-item, .site-header__navigation-item)'
 			).forEach((expandedItem) => {
 				expandedItem.classList.remove('is-expanded');
 				expandedItem.classList.remove('is-collapsed');
@@ -157,7 +160,7 @@ store('alice/header-categories', {
 		},
 		handleFocusOut(event) {
 			const collapsedItem = event.target.closest(
-				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item.is-collapsed'
+				':is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0) > :is(.wc-block-product-categories-list-item, .site-header__navigation-item).is-collapsed'
 			);
 
 			if (collapsedItem && !collapsedItem.contains(event.relatedTarget)) {
@@ -170,7 +173,7 @@ store('alice/header-categories', {
 			}
 
 			getCategoryMenu()
-				.querySelectorAll('.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item.is-collapsed')
+				.querySelectorAll(':is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0) > :is(.wc-block-product-categories-list-item, .site-header__navigation-item).is-collapsed')
 				.forEach((collapsedItem) => collapsedItem.classList.remove('is-collapsed'));
 		},
 		handleDocumentKeydown(event) {
@@ -189,7 +192,7 @@ store('alice/header-categories', {
 			}
 
 			const focusedItem = document.activeElement?.closest(
-				'.wc-block-product-categories-list--depth-0 > .wc-block-product-categories-list-item'
+				':is(.wc-block-product-categories-list--depth-0, .site-header__navigation-list--depth-0) > :is(.wc-block-product-categories-list-item, .site-header__navigation-item)'
 			);
 			menu.querySelectorAll('.is-expanded').forEach((expandedItem) => {
 				expandedItem.classList.remove('is-expanded');
