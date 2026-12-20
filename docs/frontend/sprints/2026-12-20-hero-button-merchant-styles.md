@@ -19,3 +19,9 @@ Registered Sub-primary and Sub-secondary on core/button with editable palette de
 PHP syntax and diff checks passed. The original site on port 8080 is unavailable. Start the isolated preview after the owner restores the shared services. Then verify selection, save, reset and rendered states before acceptance.
 
 The isolated browser confirmed the homepage and the original Primary — Light hero button. The normal browser reported a profile already in use. New style states await saved review choices. [Alice CI](https://github.com/theneighbor73/woocommerce_fashion_theme/actions/runs/50656574644) passed for the implementation commit.
+
+## Saved preview review
+
+The owner confirmed selection, save and native reset worked, then reapplied both choices. The initial saved buttons retained the older `alice-secondary` class, which overrode the new defaults. CSS now excludes the new styles from those older rules.
+
+The saved homepage at 1280px showed Primary and Muted text fills respectively, Canvas labels, the expected swapped hover fills, and light-gold focus. Tab reached Sub-secondary with a visible outline. At 390px both buttons retained 48px height. The original hero still used Primary — Light. Press uses the same CSS treatment as focus and has not been separately observed. Owner visual acceptance remains pending.
