@@ -21,3 +21,5 @@ The rejected shadows have been removed. The hero CTAs preview Sub-primary and Su
 Owner acceptance and integration remain pending.
 
 The owner preferred a quieter fill, then requested a lighter label and clarified that colors must remain editable through the Site Editor palette. The owner selected an existing palette color over adding a new preset. The owner selected Muted text as the Sub-secondary fill and Canvas as its label. This pairing gives 5.41:1 contrast with the default palette. Both colors follow saved WordPress palette values. The shared focus outline remains visible.
+
+The owner requested matching Sub-primary hover to Sub-secondary at rest. Both now use the Muted text and Canvas palette presets.

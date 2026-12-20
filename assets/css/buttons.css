@@ -79,12 +79,12 @@
   }
 }
 
-/* Sub-primary follows Primary, with a warm container on hover. */
+/* Sub-primary hover matches the Sub-secondary default. */
 @media (hover: hover) {
   .wp-block-button.is-style-alice-theme-sub-primary .wp-block-button__link:hover:not(:focus, :active) {
-    background-color: var(--md-sys-color-primary-container);
+    background-color: var(--md-sys-color-secondary);
     border-color: transparent;
-    color: var(--md-sys-color-on-primary-container);
+    color: var(--md-sys-color-on-secondary);
   }
 }
 
