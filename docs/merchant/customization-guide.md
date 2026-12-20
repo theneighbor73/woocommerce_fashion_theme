@@ -47,7 +47,7 @@ The inserted paragraph supports native text and typography controls where availa
 
 ## Choose a button style
 
-Select the individual Button block and open **Styles**. Choose a style that matches the action and its background.
+Select the individual Button block inside Buttons and open **Styles**. Choose a style that matches the action and its background. Save your changes and check the storefront on the matching surface.
 
 | Style | Use |
 | --- | --- |
