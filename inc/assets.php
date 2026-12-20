@@ -238,6 +238,40 @@ function alice_theme_enqueue_assets() {
 add_action( 'wp_enqueue_scripts', 'alice_theme_enqueue_assets' );
 
 /**
+ * Share the effective Global Styles font choices with Alice's component tokens.
+ * WordPress merges theme defaults and merchant edits before returning these values.
+ */
+function alice_theme_enqueue_merchant_typefaces() {
+	$roles = array(
+		'display' => array( 'elements', 'heading', 'typography', 'fontFamily' ),
+		'body'    => array( 'typography', 'fontFamily' ),
+	);
+	$declarations = array();
+
+	foreach ( $roles as $role => $path ) {
+		$font = wp_get_global_styles( $path, array( 'transforms' => array( 'resolve-variables' ) ) );
+		if ( ! is_string( $font ) || '' === trim( $font ) ) {
+			continue;
+		}
+
+		$filtered = safecss_filter_attr( 'font-family: ' . $font . ';' );
+		if ( ! preg_match( '/^font-family\s*:\s*([^;{}]+)\s*;?$/i', $filtered, $matches ) ) {
+			continue;
+		}
+		$declarations[] = '--alice-merchant-' . $role . '-font: ' . rtrim( $matches[1], '; ' ) . ';';
+	}
+
+	if ( ! $declarations ) {
+		return;
+	}
+
+	wp_register_style( 'alice-theme-merchant-typefaces', false, array(), alice_theme_get_asset_version( 'assets/css/theme.css' ) );
+	wp_enqueue_style( 'alice-theme-merchant-typefaces' );
+	wp_add_inline_style( 'alice-theme-merchant-typefaces', ':root { ' . implode( ' ', $declarations ) . ' }' );
+}
+add_action( 'enqueue_block_assets', 'alice_theme_enqueue_merchant_typefaces' );
+
+/**
  * Make the scoped product styles available to the block editor.
  */
 function alice_theme_add_single_product_editor_style() {
