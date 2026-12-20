@@ -329,8 +329,8 @@ a {
 }
 
 
-/* The native Button style uses the same quiet link treatment. */
-:root .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:is(:link, :visited, :hover, :active, :focus) {
+/* Keep the Button style quiet in the editor, including before a URL is set. */
+:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
   display: inline-flex;
   min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-layout-target-min);
@@ -349,21 +349,25 @@ a {
   transition: none;
 }
 
-:root .alice-theme-inverse-surface .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:is(:link, :visited, :hover, :active, :focus) {
+:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):is(:hover, :focus, :active) {
   border: 0;
   background: transparent;
-  color: var(--md-sys-color-inverse-on-surface);
+  color: inherit;
   transform: none;
   box-shadow: none;
 }
 
+:root .alice-theme-inverse-surface .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
 @media (hover: hover) {
-  :root .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:hover {
+  :root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):hover {
     text-decoration: none;
   }
 }
 
-:root .wp-block-button.is-style-alice-action-text-link .wp-block-button__link.wp-element-button:focus-visible {
+:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):focus-visible {
   text-decoration: underline;
   outline: var(--md-sys-border-width-thick) solid currentColor;
   outline-offset: 3px;

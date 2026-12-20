@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array
  */
 function alice_theme_action_text_link_variation( $variations, $block_type ) {
-	if ( 'core/buttons' !== $block_type->name ) {
+	if ( 'core/paragraph' !== $block_type->name ) {
 		return $variations;
 	}
 
@@ -27,14 +27,9 @@ function alice_theme_action_text_link_variation( $variations, $block_type ) {
 		'description' => __( 'Insert a quiet text link with an editable label and destination.', 'alice-theme' ),
 		'keywords'    => array( __( 'action', 'alice-theme' ), __( 'link', 'alice-theme' ) ),
 		'scope'       => array( 'inserter' ),
-		'innerBlocks' => array(
-			array(
-				'core/button',
-				array(
-					'className' => 'is-style-alice-action-text-link',
-					'text'      => __( 'Explore more →', 'alice-theme' ),
-				),
-			),
+		'attributes'  => array(
+			'className' => 'is-style-alice-action-text-link',
+			'content'   => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Explore more →', 'alice-theme' ) . '</a>',
 		),
 	);
 

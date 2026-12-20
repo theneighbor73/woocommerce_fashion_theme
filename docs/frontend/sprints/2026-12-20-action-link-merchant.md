@@ -10,13 +10,13 @@ Theme patterns are registered in files. Inserting an unsynced pattern copies its
 
 ## Native block styles
 
-The owner accepted the visual component and requested a native block style. **Button → Styles → Action Text Link** selects the treatment for a native linked button. The Paragraph style remains available for existing links. The pattern now inserts a Button with editable text, URL and arrow. Legacy class styling remains supported for previously saved blocks.
+The owner accepted the visual component and requested a native block style. **Button → Styles → Action Text Link** selects the treatment for a native linked button. The Paragraph style remains available for existing links. Legacy class styling remains supported for previously saved blocks.
 
 The style is registered through a theme block-style JSON file. The existing button sprint owns the PHP block-style registration file.
 
 ## Direct insertion
 
-The owner requested insertion from Blocks. A native Buttons variation named **Action Text Link** inserts one Button using the existing style and editable label. The merchant can set its destination in the native link control. The pattern and style choices remain available.
+The owner requested insertion from Blocks. A native Paragraph variation named **Action Text Link** inserts the original underlined link and arrow from Blocks. The pattern uses the same paragraph. The optional Button style also supports the editor before a URL is set.
 
 ## Environment and status
 
@@ -27,3 +27,5 @@ The preview uses a private database and uploads volume cloned from development. 
 ## Review
 
 The Button treatment was also checked with temporary native Button markup on light and inverse surfaces. The PHP variation registration passed syntax and structure checks. Authenticated inserter discovery and saving remain unverified. PHP and JSON validation passed. Playwright verified the three homepage links at desktop and 375px, their 44px targets, destinations, and hover behavior. The isolated preview remains ready. Owner Button style selection, saves, chosen values, and reset results are pending. Verify the saved instance on the frontend at desktop and mobile widths, including color contrast, link focus and navigation. Record any block overrides and WooCommerce effects if relevant. Site Editor behavior remains unverified until the owner reports it.
+
+The owner reported a black Button in the editor. The direct inserter now uses a Paragraph to preserve the original design. Authenticated editor verification of the revised variation is pending.
