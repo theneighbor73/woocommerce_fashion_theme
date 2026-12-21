@@ -51,14 +51,14 @@ function alice_theme_setup() {
 add_action( 'after_setup_theme', 'alice_theme_setup' );
 
 /**
- * Keep the native layout groups of unsynced patterns available in the Site Editor.
+ * Keep native layout and formatting controls available in unsynced patterns.
  *
  * @param array                   $settings Block editor settings.
  * @param WP_Block_Editor_Context $context  Current editor context.
  * @return array
  */
 function alice_theme_show_pattern_layout_groups( $settings, $context ) {
-	if ( 'core/edit-site' !== $context->name ) {
+	if ( ! in_array( $context->name, array( 'core/edit-site', 'core/edit-post' ), true ) ) {
 		return $settings;
 	}
 
