@@ -22,8 +22,8 @@ Native parent selection, style switching, block validation, reset and saved stor
 
 ## Combined preview follow-up
 
-The owner reported a misplaced right-aligned heading and an invalid Portrait Group on Contact. Browser inspection confirmed the saved Group's closing delimiter was misplaced in the registered pattern. The pattern now closes its wrapper before the delimiter. Both registered patterns validate in the authenticated editor. The existing saved Contact block still needs repair or reinsertion.
+The owner reported a misplaced right-aligned heading and an invalid Portrait Group on Contact. Browser inspection confirmed the saved Group's closing delimiter was misplaced in the registered pattern. The pattern now closes its wrapper before the delimiter. Both registered patterns validate in the authenticated editor. The owner authorized a delimiter-only repair of saved Contact Page 1995. The repaired content was saved and reloaded with no invalid blocks.
 
-The Wide Opening heading now sits at the right edge of its grid column on desktop. At 1440px the heading and column right edges matched. At 390px the content stacked without horizontal overflow.
+The Wide Opening heading now sits at the right edge of its grid column on desktop. At 1440px and 390px the heading and column right edges matched. At 390px the content stacked without horizontal overflow.
 
-The native Align text control is present for the selected Heading in the authenticated editor. Saved block choices were left untouched during inspection.
+The native Align text control is present for the selected Heading in the authenticated editor after repair. Saved content and style choices were preserved.
