@@ -40,11 +40,6 @@ function settleNearbyChapter() {
 	const approachRange = Math.min( 140, window.innerHeight * 0.18 );
 	const overshootRange = Math.min( 48, window.innerHeight * 0.06 );
 	const chapter = immersiveChapters.find( ( candidate ) => {
-		// Two portrait cards and multi-row collections scroll naturally.
-		const grid = candidate.querySelector( '.homepage-collection-grid' );
-		if ( grid && ( 2 === grid.children.length || grid.lastElementChild?.getBoundingClientRect().top > grid.firstElementChild?.getBoundingClientRect().top + 1 ) ) {
-			return false;
-		}
 		const distance = candidate.getBoundingClientRect().top - edge;
 		return ! settledChapters.has( candidate ) && distance >= -overshootRange && distance <= approachRange;
 	} );
@@ -113,7 +108,7 @@ function initializeImmersiveChapters() {
 	}
 
 	immersiveChapters = Array.from( document.querySelectorAll(
-		'body.home .site-main--home > :is(.homepage-collection-features, .homepage-brand-editorial)'
+		'body.home .site-main--home .homepage-brand-editorial'
 	) );
 	if ( ! immersiveChapters.length ) {
 		return;

@@ -659,3 +659,58 @@ body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collectio
     padding-inline: 0;
   }
 }
+
+/* Portrait collection cards keep their natural height in every composition. */
+body.home .site-main--home .homepage-collection-features {
+  height: auto;
+  min-height: 0;
+  display: block;
+}
+
+body.home .site-main--home .homepage-collection-features > .homepage-section__inner {
+  position: static;
+  height: auto;
+  min-height: 0;
+}
+
+body.home .site-main--home .homepage-collection-features .homepage-collection-grid {
+  grid-template-rows: none;
+  flex: none;
+}
+
+body.home .site-main--home .homepage-collection-features :is(.homepage-collection-card, .wp-block-column, .homepage-collection-image) {
+  height: auto;
+}
+
+body.home .site-main--home .homepage-collection-features .homepage-collection-image {
+  aspect-ratio: 3 / 4;
+}
+
+/* The editorial stage can snap whether it is alone or paired with a collection. */
+@media (min-width: 740px) and (max-width: 1439px) and (min-height: 360px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference) {
+  body.home.is-immersive-enhanced .site-main--home .homepage-brand-editorial,
+  body.home.is-immersive-enhanced .site-main--home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial {
+    height: calc(120svh - 2 * var(--md-sys-layout-margin));
+    min-height: 0;
+    display: block;
+    padding-block: 0;
+  }
+
+  body.home.is-immersive-enhanced .site-main--home .homepage-brand-editorial > .homepage-brand-editorial__inner,
+  body.home.is-immersive-enhanced .site-main--home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
+    position: sticky;
+    inset-block-start: var(--md-sys-layout-margin);
+    box-sizing: border-box;
+    height: calc(100svh - 2 * var(--md-sys-layout-margin));
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: center;
+  }
+
+  body.home.is-immersive-enhanced .site-main--home .homepage-brand-editorial .homepage-brand-editorial__image,
+  body.home.is-immersive-enhanced .site-main--home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
