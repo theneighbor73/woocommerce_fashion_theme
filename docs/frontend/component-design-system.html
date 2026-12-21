@@ -1697,13 +1697,25 @@
       }
       .shell-footer-social {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.5rem;
       }
       .shell-footer-social a {
         width: 44px;
+        min-width: 44px;
         justify-content: flex-start;
         font-size: 0.75rem;
         text-decoration: none;
+      }
+      .shell-footer-legal {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border-top: 1px solid currentColor;
+        padding-top: 0.75rem;
+        font-size: 0.75rem;
       }
       .states {
         display: grid;
@@ -1756,6 +1768,9 @@
       @media (min-width: 840px) {
         :root {
           --margin: 32px;
+        }
+        .shell-footer {
+          padding-inline: 14.2857%;
         }
       }
       @media (max-width: 839px) {
@@ -4752,6 +4767,9 @@
                   <a href="#" aria-label="LinkedIn">in</a>
                 </div>
               </div>
+              <div class="shell-footer-legal">
+                <span>© Alice</span><span>Privacy policy · Terms</span>
+              </div>
             </div>
             <ul>
               <li>
@@ -4759,6 +4777,12 @@
                 Care, and Follow us. Keep the title and tagline on one start
                 edge. Align the Follow us heading with the visible social icon
                 marks.
+              </li>
+              <li>
+                At 840px and above, center the footer columns with one seventh
+                of the viewport on each side. Align the divider and legal row
+                to the same edges. This footer exception keeps the spacing
+                proportional across desktop widths.
               </li>
               <li>
                 At 839px and below, use two columns. At 599px and below, stack
