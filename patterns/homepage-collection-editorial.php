@@ -11,10 +11,7 @@
 ?>
 <!-- wp:group {"align":"full","className":"homepage-composition","metadata":{"name":"Collection and brand editorial"},"layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull homepage-composition">
-	<?php
-	// Include the blocks so both section groups can be moved in List View.
-	require get_theme_file_path( '/patterns/homepage-collection-features.php' );
-	require get_theme_file_path( '/patterns/homepage-brand-editorial-feature.php' );
-	?>
+	<!-- wp:pattern {"slug":"alice-theme/homepage-collection-features"} /-->
+	<!-- wp:pattern {"slug":"alice-theme/homepage-brand-editorial-feature"} /-->
 </div>
 <!-- /wp:group -->

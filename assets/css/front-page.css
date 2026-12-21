@@ -559,7 +559,8 @@ body.home .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-
   }
 }
 
-/* The paired sections share a container and the collection's column edges. */
+
+/* Sections inserted together share the same column ruler in either order. */
 body.home .site-main--home > .homepage-composition {
   margin-inline: var(--md-sys-layout-margin);
   display: flex;
@@ -567,41 +568,45 @@ body.home .site-main--home > .homepage-composition {
   gap: var(--md-sys-space-lg);
 }
 
-body.home .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
-  margin-block-start: var(--md-sys-space-lg);
-}
-
-/* Apply the same alignment to saved templates with the two sections adjacent. */
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
   --homepage-composition-gap: var(--md-sys-layout-product-grid-column-gap);
   --homepage-composition-columns: 3;
   --homepage-composition-image-span: 2;
 }
 
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)):has(.homepage-collection-grid > :nth-child(2):last-child) {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(2):last-child) {
   --homepage-composition-columns: 2;
   --homepage-composition-image-span: 1;
 }
 
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)):has(.homepage-collection-grid > :nth-child(4):last-child) {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(4):last-child) {
   --homepage-composition-columns: 4;
 }
 
-body.home .site-main--home > :is(.homepage-collection-features, .homepage-brand-editorial):is(:has(+ .homepage-brand-editorial), :has(+ .homepage-collection-features), .homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features, .homepage-brand-editorial) {
   height: auto;
   min-height: 0;
   display: block;
   padding-block: 0;
 }
 
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
+  margin-block-start: var(--md-sys-space-lg);
+}
+
 body.home .homepage-composition > :is(.homepage-collection-features, .homepage-brand-editorial) {
   width: 100%;
   max-width: none;
-  margin: 0;
-  padding: 0;
+  margin-inline: 0;
 }
 
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-collection-features > .homepage-section__inner {
+  position: static;
+  height: auto;
+  padding-block: 0;
+}
+
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
   position: static;
   height: auto;
   padding-block: 0;
@@ -614,14 +619,14 @@ body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection
   align-items: center;
 }
 
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) > .homepage-brand-editorial .homepage-brand-editorial__image {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
   grid-column: span var(--homepage-composition-image-span);
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
 }
 
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) > .homepage-brand-editorial .homepage-brand-editorial__copy {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
   box-sizing: border-box;
   width: 100%;
   max-width: var(--md-sys-layout-measure-prose);
@@ -629,34 +634,28 @@ body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection
   margin: 0;
 }
 
-body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) .homepage-collection-grid {
+body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-collection-features .homepage-collection-grid {
   gap: var(--homepage-composition-gap);
 }
 
 @media (min-width: 600px) and (max-width: 1099px) {
-  body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)):has(.homepage-collection-grid > :nth-child(4):last-child) {
+  body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(4):last-child) {
     --homepage-composition-columns: 2;
     --homepage-composition-image-span: 1;
   }
 }
 
 @media (max-width: 599px) {
-  body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) > .homepage-brand-editorial .homepage-brand-editorial__image {
+  body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
     grid-column: 1 / -1;
     aspect-ratio: 4 / 5;
   }
 
-  body.home :is(.homepage-composition, .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features)) > .homepage-brand-editorial .homepage-brand-editorial__copy {
+  body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
     padding-inline: 0;
   }
-}
-
-body.home .site-main--home:has(> .homepage-collection-features + .homepage-brand-editorial, > .homepage-brand-editorial + .homepage-collection-features) > .homepage-collection-features > .homepage-section__inner {
-  position: static;
-  height: auto;
-  padding-block: 0;
 }
