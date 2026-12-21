@@ -565,7 +565,7 @@ body.home .site-main--home > .homepage-composition {
   margin-inline: var(--md-sys-layout-margin);
   display: flex;
   flex-direction: column;
-  gap: var(--md-sys-space-lg);
+  gap: var(--md-sys-layout-margin);
 }
 
 body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
@@ -591,7 +591,11 @@ body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collectio
 }
 
 body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
-  margin-block-start: var(--md-sys-space-lg);
+  margin-block-start: var(--md-sys-layout-margin);
+}
+
+body.home .homepage-composition:has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
+  margin-block-start: 0;
 }
 
 body.home .homepage-composition > :is(.homepage-collection-features, .homepage-brand-editorial) {
