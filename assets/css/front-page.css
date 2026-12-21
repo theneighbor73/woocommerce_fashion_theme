@@ -632,6 +632,7 @@ body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collectio
 
 body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
   box-sizing: border-box;
+  grid-column: span calc(var(--homepage-composition-columns) - var(--homepage-composition-image-span));
   width: 100%;
   max-width: var(--md-sys-layout-measure-prose);
   padding-inline: var(--md-sys-space-md);
@@ -660,6 +661,7 @@ body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collectio
   }
 
   body.home :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
+    grid-column: 1 / -1;
     padding-inline: 0;
   }
 }

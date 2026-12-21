@@ -21,3 +21,7 @@ The preview uses current shared store data. Narrow screens and reduced motion re
 ## Spacing refinement
 
 The reference at port 8081 uses a 32px gap at 1920 × 1080. The paired layout added both a flex gap and a section margin. Use the responsive layout margin once between the sections. The preview now measures 32px at the same viewport and retains the sticky editorial stage and the second card alignment.
+
+## Copy width refinement
+
+At four columns the editorial copy occupied one column while the image occupied two. The copy now spans the remaining columns, with the existing prose width limit. At 1920 × 1080 its rendered width increased from 452px to 796px.
