@@ -73,3 +73,19 @@ Style selection changes the button appearance. Set the surrounding section’s b
 The default header finds the published menu by its exact name. You do not need to edit or save the Header template. Renaming the menu, removing it, or leaving it empty returns the header to categories only. Restore the exact name and save a menu with links to bring them back. Avoid duplicate menus with this name because Alice uses the oldest published match.
 
 Product categories remain managed in WooCommerce. To change their names or hierarchy, edit **Products → Categories**.
+
+
+## Edit editorial chapter placement
+
+1. Open the Page in the block editor. Insert **Editorial Story — Portrait Chapter** or **Editorial Story — Wide Opening** if needed.
+2. In **List View**, select the chapter's outer **Group**. Open **Styles**.
+3. Choose **Image left** or **Image right** for Portrait, or **Heading left** or **Heading right** for Wide Opening. Save the Page.
+4. Use the native **Default** style to remove the local style selection. Check the storefront after saving.
+
+The placement style controls the desktop arrangement. The image and heading keep their reading order when the layout stacks.
+
+## Align text in a block
+
+Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left, center or right and save the Page or template. For right-aligned Portrait text, the label, heading and paragraphs share the copy column's right edge. Select the block's native reset control to clear its alignment where available.
+
+Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
