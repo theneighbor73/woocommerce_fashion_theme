@@ -763,9 +763,6 @@
       .nav-state-row .is-hovered {
         background: var(--line);
       }
-      .menu-parent {
-        border-bottom: 1px solid var(--ink);
-      }
       .drawer-demo {
         max-width: 24rem;
         padding: 1rem;
@@ -3505,11 +3502,10 @@
         </div>
         <div class="grid">
           <article class="card">
-            <h3>Expanded navigation</h3>
-            <nav class="nav-demo" aria-label="Example primary navigation">
-              <a href="#" aria-current="page">Home</a
-              ><a class="menu-parent" href="#">Categories　⌄</a
-              ><a href="#">Journal</a><a href="#">About</a>
+            <h3>Expanded header navigation</h3>
+            <nav class="nav-demo" aria-label="Example header navigation">
+              <a href="#" aria-current="page">Men</a
+              ><a href="#">Women</a><a href="#">About</a><a href="#">Blog</a>
             </nav>
             <div class="nav-state-row" aria-label="Navigation state examples">
               <div>
@@ -3530,8 +3526,11 @@
                 Inline primary destinations where they fit without crowding.
               </li>
               <li>
-                Distinguish expandable parents from direct destinations and
-                expose current-page state.
+                In the shared storefront header, omit chevrons beside
+                top-level labels to keep long category rows quiet. Parent
+                links reveal their submenu on hover or keyboard focus, and
+                the compact menu keeps nested links visible. Expose
+                current-page state where applicable.
               </li>
               <li>
                 Keep focus visible; pointer presence or keyboard focus must not
