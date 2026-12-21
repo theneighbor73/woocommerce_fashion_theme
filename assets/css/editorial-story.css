@@ -198,6 +198,11 @@
   letter-spacing: var(--md-sys-typescale-headline-large-tracking);
 }
 
+/* Keep right-aligned blocks on the copy column's right edge. */
+.editorial-story__perspective-copy > .has-text-align-right {
+  margin-inline-start: auto;
+}
+
 .editorial-story__perspective-copy .editorial-story__body + .editorial-story__body {
   margin-block-start: var(--md-sys-space-md);
 }

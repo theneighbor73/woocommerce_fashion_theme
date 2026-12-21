@@ -27,3 +27,7 @@ The owner reported a misplaced right-aligned heading and an invalid Portrait Gro
 The Wide Opening heading now sits at the right edge of its grid column on desktop. At 1440px and 390px the heading and column right edges matched. At 390px the content stacked without horizontal overflow.
 
 The native Align text control is present for the selected Heading in the authenticated editor after repair. Saved content and style choices were preserved.
+
+## Portrait right alignment
+
+Right-aligned blocks now share the copy column's right edge while retaining their width limits. Browser measurements confirmed matching edges for the label, heading and paragraphs at 1440, 768 and 390 pixels on the saved Contact preview, without horizontal overflow.
