@@ -74,6 +74,8 @@ The default header finds the published menu by its exact name. You do not need t
 
 Product categories remain managed in WooCommerce. To change their names or hierarchy, edit **Products → Categories**.
 
+The **Custom HTML** block in the Header provides the cart link on checkout. The Mini-Cart is hidden there. Keep the HTML block in the header so the checkout cart link remains available.
+
 
 ## Create an editorial page
 
