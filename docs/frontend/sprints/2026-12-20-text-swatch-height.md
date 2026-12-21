@@ -13,3 +13,5 @@ Oxford Shirt previously rendered 44px-high text borders beside 32px swatches. Ch
 Issue #160. Owner review pending.
 
 Desktop 1280px and mobile 390px checks confirmed 32px text and visual swatches with 44px targets. Selecting Yes updates the native caption. Keyboard focus retains a single border, tint and underline. Mobile has no horizontal overflow.
+
+[Draft PR #161](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/161) targets `dev`.
