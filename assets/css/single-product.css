@@ -1123,7 +1123,9 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   border-radius: 50%;
 }
 
-.alice-product-detail__gallery .wc-block-product-gallery-thumbnails__scrollable {
+/* Keep the default thumbnail strip horizontal after WooCommerce applies gallery styles. */
+.alice-product-detail__gallery .wc-block-product-gallery:not(.is-vertical):not(:has(.is-vertical)) .wc-block-product-gallery-thumbnails__scrollable {
+  flex-direction: row;
   gap: var(--md-sys-space-xs);
 }
 
