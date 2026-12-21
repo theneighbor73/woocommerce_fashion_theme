@@ -12,6 +12,6 @@ Remove the decorative chevron from top-level links. Check the desktop row with p
 
 ## Rendered review
 
-[Storefront preview](http://localhost:8081/) on `codex/190-header-navigation-chevrons`. The worktree has uncommitted changes.
+[Storefront preview](http://localhost:8081/) on `codex/190-header-navigation-chevrons`. Draft [PR #191](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/191) is ready for visual review.
 
 At 1440px, Men, Women and About show no chevrons and Blog remains a plain link. Hover opens the Men panel. Keyboard focus on Women exposes its submenu and Tab reaches Dresses. At 390px, the navigation disclosure opens and the nested links remain visible without chevrons. The header stylesheet loads from the preview port. Physical devices were not tested.
