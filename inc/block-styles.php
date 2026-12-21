@@ -10,33 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Add fixed overlay-position choices to the native Group block.
- *
- * @return void
- */
-function alice_theme_register_editorial_hero_image_gallery_overlay_styles() {
-	$positions = array(
-		'top-left'     => __( 'Top left', 'alice-theme' ),
-		'top-right'    => __( 'Top right', 'alice-theme' ),
-		'center-left'  => __( 'Center left', 'alice-theme' ),
-		'center-right' => __( 'Center right', 'alice-theme' ),
-		'bottom-left'  => __( 'Bottom left', 'alice-theme' ),
-		'bottom-right' => __( 'Bottom right', 'alice-theme' ),
-	);
-
-	foreach ( $positions as $position => $label ) {
-		register_block_style(
-			'core/group',
-			array(
-				'name'  => 'hero-overlay-' . $position,
-				'label' => $label,
-			)
-		);
-	}
-}
-add_action( 'init', 'alice_theme_register_editorial_hero_image_gallery_overlay_styles' );
-
-/**
  * Register reusable presentation styles for the native Button block.
  *
  * @return void
