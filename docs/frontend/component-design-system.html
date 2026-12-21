@@ -1667,15 +1667,37 @@
       }
       .shell-footer {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1rem;
         padding: 1rem;
         background: var(--strong);
         color: var(--canvas);
       }
-      .shell-footer a {
+      .shell-footer > div {
+        min-width: 0;
+      }
+      .shell-footer-card {
+        grid-column: 1 / -1;
+      }
+      .shell-footer strong {
         display: block;
-        min-height: 36px;
+        margin-bottom: 0.5rem;
+      }
+      .shell-footer a {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        color: inherit;
+      }
+      .shell-footer-social {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .shell-footer-social a {
+        width: 44px;
+        justify-content: flex-start;
+        font-size: 0.75rem;
+        text-decoration: none;
       }
       .states {
         display: grid;
@@ -1748,6 +1770,9 @@
         }
         .catalog-header-edge-examples {
           grid-template-columns: 1fr;
+        }
+        .shell-footer {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .states,
         .search-states,
@@ -4683,21 +4708,50 @@
               </li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card shell-footer-card">
             <h3>Footer anatomy</h3>
             <div class="shell-footer">
-              <div><strong>Alice</strong><a href="#">About</a></div>
-              <div><strong>Help</strong><a href="#">Shipping</a></div>
-              <div><strong>Follow</strong><a href="#">Instagram</a></div>
+              <div>
+                <strong>Alice</strong><span>Make your statement</span>
+              </div>
+              <div>
+                <strong>Explore</strong>
+                <a href="#">Home</a>
+                <a href="#">Shop</a>
+                <a href="#">Our story</a>
+                <a href="#">Journal</a>
+              </div>
+              <div>
+                <strong>Customer care</strong>
+                <a href="#">Shipping &amp; Returns</a>
+                <a href="#">Contact</a>
+                <a href="#">Account</a>
+              </div>
+              <div>
+                <strong>Follow us</strong>
+                <div class="shell-footer-social">
+                  <a href="#" aria-label="Instagram">IG</a>
+                  <a href="#" aria-label="TikTok">♪</a>
+                  <a href="#" aria-label="LinkedIn">in</a>
+                </div>
+              </div>
             </div>
             <ul>
               <li>
-                Group editable brand/contact information, useful navigation,
-                social and legal links.
+                Use four equal columns for brand identity, Explore, Customer
+                Care, and Follow us. Keep the title and tagline on one start
+                edge. Align the Follow us heading with the visible social icon
+                marks.
               </li>
               <li>
-                Keep hierarchy readable and stack groups sensibly on narrow
-                screens.
+                At 839px and below, use two columns. At 599px and below, stack
+                the groups in one column.
+              </li>
+              <li>
+                Use the native Social Links block with Logos Only, small icons,
+                the footer text color, and 44px square link targets. Keep social
+                links accessible by name. The specimen uses short text marks to
+                show the icon targets.
               </li>
               <li>
                 A newsletter form requires an existing approved signup
