@@ -189,7 +189,7 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
   max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
   margin: 0;
   padding: var(--md-sys-space-xs) var(--md-sys-space-alice-compact);
-  background: var(--md-sys-color-surface);
+  background: transparent;
   color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
