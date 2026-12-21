@@ -85,7 +85,7 @@
 			"textShadow": false,
 			"textTransform": false,
 			"writingMode": false,
-			"textAlign": false,
+			"textAlign": true,
 			"fontFamilies": [
 				{
 					"fontFamily": "\"Cormorant Garamond\", Georgia, serif",
