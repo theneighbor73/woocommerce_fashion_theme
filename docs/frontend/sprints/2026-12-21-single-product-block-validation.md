@@ -17,3 +17,8 @@ The editor marked Product Gallery, Large Image and its Previous/Next block inval
 
 ## Owner review
 In the isolated Site Editor, select the Product Gallery thumbnail block and change its thumbnail size from 12% to 15% if the native control is available. Save the template and confirm the storefront reflects the choice. Check the native template reset, then reapply the review choice. Reset affects the template's saved customizations; use only this isolated preview.
+
+## Storefront regression follow-up
+The required gallery class activated WooCommerce's default vertical thumbnail rule. Thumbnails stretched to the gallery width. The theme now keeps the default strip horizontal while allowing an explicit vertical gallery setting.
+
+Verified on Smart Pants at 1440px and 390px. The strip is horizontal without page overflow. Selecting the third thumbnail and using Previous changed the active image to images 3 and 2. Next also changed the active image. The editor markup is unchanged. Owner save and reset remain unverified.
