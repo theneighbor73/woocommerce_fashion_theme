@@ -25,23 +25,31 @@
 }
 
 /* Keep image first in the reading order when the columns stack. */
+.editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__perspective-inner,
 .editorial-story__perspective-inner.is-style-alice-theme-image-right {
   grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
 }
 
+.editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__portrait,
 .editorial-story__perspective-inner.is-style-alice-theme-image-right .editorial-story__portrait {
   grid-column: 2;
   grid-row: 1;
   justify-self: end;
 }
 
+.editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__perspective-copy,
 .editorial-story__perspective-inner.is-style-alice-theme-image-right .editorial-story__perspective-copy {
   grid-column: 1;
   grid-row: 1;
 }
 
 .editorial-story--opening {
+  display: block;
   padding-block: var(--md-sys-space-xl) var(--md-sys-space-2xl);
+}
+
+.editorial-story--opening > .wp-block-column {
+  width: 100%;
 }
 
 .editorial-story__intro {
@@ -115,6 +123,20 @@
   padding-block-start: var(--md-sys-space-lg);
 }
 
+.editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__opening-copy {
+  grid-template-columns: minmax(0, .65fr) minmax(0, 1.1fr);
+}
+
+.editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__statement {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__body {
+  grid-column: 1;
+  grid-row: 1;
+}
+
 .site-main .editorial-story__statement {
   max-width: 20ch;
   margin: 0;
@@ -180,11 +202,19 @@
 }
 
 @media (max-width: 839px) {
-  .editorial-story__opening-copy {
+  .editorial-story__opening-copy,
+  .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__opening-copy {
     grid-template-columns: 1fr;
   }
 
+  .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__statement,
+  .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__body {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .editorial-story__perspective-inner,
+  .editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__perspective-inner,
   .editorial-story__perspective-inner.is-style-alice-theme-image-right {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--md-sys-space-lg);
@@ -205,12 +235,15 @@
   }
 
   .editorial-story__perspective-inner,
+  .editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__perspective-inner,
   .editorial-story__perspective-inner.is-style-alice-theme-image-right {
     grid-template-columns: 1fr;
   }
 
   .editorial-story__perspective-inner.is-style-alice-theme-image-right .editorial-story__portrait,
-  .editorial-story__perspective-inner.is-style-alice-theme-image-right .editorial-story__perspective-copy {
+  .editorial-story__perspective-inner.is-style-alice-theme-image-right .editorial-story__perspective-copy,
+  .editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__portrait,
+  .editorial-story--perspective.is-style-alice-theme-image-right .editorial-story__perspective-copy {
     grid-column: auto;
     grid-row: auto;
   }

@@ -33,10 +33,12 @@ After the owner-requested split, the About template references two separate `ali
 
 Pending owner review.
 
-### Portrait placement and page editing
+### Chapter placement and page editing
 
-The owner requested Image left and Image right choices for the portrait chapter. Register these as native Group styles and apply them to the Group containing the image and text. The columns swap at wider widths and stack with the image first on phones. WordPress also lists these styles for other Group blocks. Their layout rules apply only to the portrait chapter.
+The portrait chapter exposes Image left and Image right on its outer Group. The wide opening exposes Heading left and Heading right on its outer Columns block. WordPress registers styles by block type. Using separate parent block types keeps the two sets of choices apart. The old hero position registrations were removed as requested. Existing hero CSS remains for saved classes, and the hero no longer offers those position choices in the editor.
 
-The Editorial Content template renders each selected page's own content. Authors can insert either chapter and edit its copy, image and Group style in the Page editor. About still uses the slug-specific template until Editorial Content is selected for that page. Its current chapters remain in the template, and its saved page body contains the original sample content. Move the chapters into the About page content before switching its template.
+The opening uses one column to retain its wide photograph and text composition. Both chapters keep their reading order on small screens. The previous inner Group image styles remain supported in CSS for saved content. New insertions use the parent controls.
 
-Browser checks confirmed the right style swaps the columns at 1440px and stacks the image first at 390px by applying the style class in the browser. Saving the style in the authenticated editor remains unverified.
+The Editorial Content template renders each selected page's own content. About still uses its slug-specific template. Move its chapters into the About page content before selecting Editorial Content for independent page editing.
+
+Browser checks at 1440 and 390px applied the right style classes to the rendered chapters and confirmed the desktop swap and mobile stacking without overflow. The current preview still renders older chapter markup, including a hero style class on the portrait's inner Group. A saved template or cached pattern may be involved. The editor picker and saved results remain unverified. Insert the updated patterns or inspect the saved template before replacing existing content.

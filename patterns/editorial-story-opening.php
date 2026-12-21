@@ -10,8 +10,10 @@
  */
 $editorial_opening_image = esc_url( get_theme_file_uri( '/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png' ) );
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"editorial-story editorial-story--opening","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull editorial-story editorial-story--opening">
+<!-- wp:columns {"align":"full","className":"editorial-story editorial-story--opening is-style-alice-theme-heading-left"} -->
+<div class="wp-block-columns alignfull editorial-story editorial-story--opening is-style-alice-theme-heading-left">
+	<!-- wp:column -->
+	<div class="wp-block-column">
 	<!-- wp:group {"className":"editorial-story__chapter-label","layout":{"type":"default"}} -->
 	<div class="wp-block-group editorial-story__chapter-label">
 		<!-- wp:paragraph {"className":"editorial-story__eyebrow"} -->
@@ -32,5 +34,7 @@ $editorial_opening_image = esc_url( get_theme_file_uri( '/assets/images/editoria
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-</section>
-<!-- /wp:group -->
+	</div>
+	<!-- /wp:column -->
+</div>
+<!-- /wp:columns -->

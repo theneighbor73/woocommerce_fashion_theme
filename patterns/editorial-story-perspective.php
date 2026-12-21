@@ -10,10 +10,10 @@
  */
 $editorial_portrait_image = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-2.jpg' ) );
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"editorial-story editorial-story--perspective","layout":{"type":"default"}} -->
-<section class="wp-block-group alignfull editorial-story editorial-story--perspective">
-	<!-- wp:group {"className":"editorial-story__perspective-inner is-style-alice-theme-image-left","layout":{"type":"default"}} -->
-	<div class="wp-block-group editorial-story__perspective-inner is-style-alice-theme-image-left">
+<!-- wp:group {"tagName":"section","align":"full","className":"editorial-story editorial-story--perspective is-style-alice-theme-image-left","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull editorial-story editorial-story--perspective is-style-alice-theme-image-left">
+	<!-- wp:group {"className":"editorial-story__perspective-inner","layout":{"type":"default"}} -->
+	<div class="wp-block-group editorial-story__perspective-inner">
 		<!-- wp:image {"url":"<?php echo $editorial_portrait_image; ?>","alt":"<?php echo esc_attr__( 'Model in a dark look seated against a warm neutral backdrop', 'alice-theme' ); ?>","sizeSlug":"full","className":"editorial-story__portrait"} -->
 		<figure class="wp-block-image size-full editorial-story__portrait"><img src="<?php echo $editorial_portrait_image; ?>" alt="<?php esc_attr_e( 'Model in a dark look seated against a warm neutral backdrop', 'alice-theme' ); ?>" /></figure>
 		<!-- /wp:image -->
