@@ -20,8 +20,8 @@ At 1440 × 900, the four-card grid uses four 332px columns. At 1099 × 800 it us
 
 The owner requested four treatments on the current images. The [interactive canvas](http://localhost:8081/wp-content/themes/alice/docs/frontend/sprints/2026-12-21-homepage-collection-label-canvas.html) starts with a dark gradient, an elevated card with its caption below the image, a text shadow, and a light gradient. Each image has a treatment selector. The global selector applies the same treatment to all images for comparison. Width controls support tablet and phone previews.
 
-Rendered at 1440px and checked image loading, treatment switching, the elevated caption position, and the 390px layout. Text shadow alone can lose clarity over bright or detailed crops. The dark gradient is the recommended shared treatment for captions over photographs, subject to contrast checks with the final content. The elevated card keeps captions off the image and adds a visible shadow. The canvas is temporary and the storefront treatment awaits owner selection.
+Rendered at 1440px and checked image loading, treatment switching, the elevated caption position, and the 390px layout. Text shadow alone can lose clarity over bright or detailed crops. The dark gradient is the recommended shared treatment for captions over photographs, subject to contrast checks with the final content. The elevated card keeps captions off the image and adds a visible shadow. The owner selected the dark gradient and asked for a smaller fade. The storefront now uses a fade limited to the bottom 19% of each image, with a minimum height of 5.5rem for smaller cards. White titles retain the existing typography and have a light shadow for legibility. The image zoom and keyboard focus ring remain visible above the fade. The canvas is temporary.
 
 ## Outcome
 
-Awaiting owner review of the rendered draft.
+The selected treatment was applied to all four cards. Reviewed the rendered result at 1440, 390 and 320px, including the bright fourth image and keyboard focus. The owner can review the updated [homepage preview](http://localhost:8081/).

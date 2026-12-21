@@ -121,10 +121,23 @@ body.home .homepage-collection-grid:has(> .wp-block-column:only-child) {
 }
 
 .homepage-collection-image {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   overflow: hidden;
   background: var(--md-sys-color-surface-container-lowest);
   aspect-ratio: 3 / 4;
+}
+
+/* Keep the fade fixed while the photograph zooms beneath it. */
+.homepage-collection-image::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: min(100%, max(19%, 5.5rem));
+  z-index: 1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.78), rgb(0 0 0 / 0.60) 48%, transparent);
+  content: "";
+  pointer-events: none;
 }
 
 .homepage-collection-image a,
@@ -152,6 +165,10 @@ body.home .wc-block-product-template > * > .wc-block-components-product-image > 
   box-shadow: 0 0 0 var(--md-sys-border-width-thick) var(--md-sys-color-focus);
   content: "";
   pointer-events: none;
+}
+
+.homepage-collection-image a:focus-visible::after {
+  z-index: 2;
 }
 
 .homepage-collection-image img {
@@ -185,18 +202,22 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
 .homepage-collection-title {
   position: absolute;
   z-index: 1;
-  inset: auto auto var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact);
-  max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
+  inset: auto auto var(--md-sys-space-sm) var(--md-sys-space-sm);
+  max-width: calc(100% - 2 * var(--md-sys-space-sm));
   margin: 0;
-  padding: var(--md-sys-space-xs) var(--md-sys-space-alice-compact);
-  background: var(--md-sys-color-surface);
-  color: var(--md-sys-color-on-surface);
+  padding: 0;
+  background: transparent;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
   line-height: var(--md-sys-typescale-title-medium-line-height);
   font-weight: var(--md-sys-typescale-title-medium-emphasized-weight);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   pointer-events: none;
+}
+
+.homepage-collection-grid .homepage-collection-title {
+  color: var(--md-ref-palette-alice-neutral-white);
 }
 
 .homepage-featured-products {
