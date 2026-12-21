@@ -51,6 +51,24 @@ function alice_theme_setup() {
 add_action( 'after_setup_theme', 'alice_theme_setup' );
 
 /**
+ * Keep the native layout groups of unsynced patterns available in the Site Editor.
+ *
+ * @param array                   $settings Block editor settings.
+ * @param WP_Block_Editor_Context $context  Current editor context.
+ * @return array
+ */
+function alice_theme_show_pattern_layout_groups( $settings, $context ) {
+	if ( 'core/edit-site' !== $context->name ) {
+		return $settings;
+	}
+
+	$settings['disableContentOnlyForUnsyncedPatterns'] = true;
+
+	return $settings;
+}
+add_filter( 'block_editor_settings_all', 'alice_theme_show_pattern_layout_groups', 10, 2 );
+
+/**
  * Set the configured Blog posts page to show eight posts per page.
  *
  * @param WP_Query $query The main WordPress query.

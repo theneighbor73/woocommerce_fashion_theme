@@ -81,7 +81,7 @@ body.home .homepage-collection-features .homepage-section__inner > :is(.homepage
     grid-template-rows: minmax(0, 1fr);
   }
 
-  body.home .homepage-collection-grid > .wp-block-column,
+  body.home .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card),
   body.home .homepage-collection-image {
     min-height: 0;
     height: 100%;
@@ -99,22 +99,22 @@ body.home .homepage-collection-grid {
 }
 
 /* Choose a complete row for each supported number of collection cards. */
-body.home .homepage-collection-grid:has(> .wp-block-column:nth-child(2):last-child),
-body.home .homepage-collection-grid:has(> .wp-block-column:nth-child(4):last-child) {
+body.home .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child),
+body.home .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-body.home .homepage-collection-grid:has(> .wp-block-column:only-child) {
+body.home .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 1100px) {
-  body.home .homepage-collection-grid:has(> .wp-block-column:nth-child(4):last-child) {
+  body.home .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-.homepage-collection-grid > .wp-block-column {
+.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card) {
   position: relative;
   min-width: 0;
   margin: 0;
@@ -190,13 +190,20 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
   margin: 0;
   padding: var(--md-sys-space-xs) var(--md-sys-space-alice-compact);
   background: transparent;
-  color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
   line-height: var(--md-sys-typescale-title-medium-line-height);
   font-weight: var(--md-sys-typescale-title-medium-emphasized-weight);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   pointer-events: none;
+}
+
+.homepage-collection-title:not(.has-text-color) {
+  color: var(--md-sys-color-on-surface);
+}
+
+.homepage-collection-card--light-text .homepage-collection-title:not(.has-text-color) {
+  color: var(--md-sys-color-on-primary);
 }
 
 .homepage-featured-products {
@@ -366,7 +373,7 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
     padding-block-start: var(--md-sys-space-lg);
   }
 
-  body.home .homepage-collection-grid:has(> .wp-block-column:nth-child(3):last-child) {
+  body.home .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(3):last-child) {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -427,7 +434,7 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
     min-height: 0;
   }
 
-  body.home .homepage-collection-grid > .wp-block-column,
+  body.home .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card),
   body.home .homepage-collection-image {
     min-height: 0;
     height: 100%;
@@ -488,28 +495,28 @@ body.home .homepage-recent-posts .wp-block-post-template.is-flex-container > .wp
 /* Four cards need two natural-height rows below the expanded breakpoint.
    A fixed-height or sticky stage would collapse the first row. */
 @media (width < 1100px) {
-  body.home .site-main--home > .homepage-collection-features:has(.homepage-collection-grid > .wp-block-column:nth-child(4):last-child) {
+  body.home .site-main--home > .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
     display: block;
     height: auto;
     min-height: 0;
     padding-block: var(--md-sys-space-md);
   }
 
-  body.home .homepage-collection-features:has(.homepage-collection-grid > .wp-block-column:nth-child(4):last-child) > .homepage-section__inner {
+  body.home .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) > .homepage-section__inner {
     position: static;
     height: auto;
   }
 
-  body.home .homepage-collection-features:has(.homepage-collection-grid > .wp-block-column:nth-child(4):last-child) .homepage-collection-grid {
+  body.home .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) .homepage-collection-grid {
     grid-template-rows: none;
     flex: none;
   }
 
-  body.home .homepage-collection-features:has(.homepage-collection-grid > .wp-block-column:nth-child(4):last-child) :is(.wp-block-column, .homepage-collection-image) {
+  body.home .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) :is(.wp-block-column, .homepage-collection-card, .homepage-collection-image) {
     height: auto;
   }
 
-  body.home .homepage-collection-features:has(.homepage-collection-grid > .wp-block-column:nth-child(4):last-child) .homepage-collection-image {
+  body.home .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) .homepage-collection-image {
     aspect-ratio: 3 / 4;
   }
 }

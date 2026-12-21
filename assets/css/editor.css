@@ -6,6 +6,69 @@
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
+/* The editor canvas has no body.home class, so supply the collection card frame here. */
+.editor-styles-wrapper .homepage-collection-features .homepage-section__inner {
+  width: calc(100% - 2 * var(--md-sys-layout-margin));
+  max-width: none;
+}
+
+.editor-styles-wrapper .homepage-collection-features .homepage-section__inner > :is(.homepage-section__heading-row, .homepage-collection-grid) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.editor-styles-wrapper .homepage-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--md-sys-layout-product-grid-column-gap);
+}
+
+.editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.editor-styles-wrapper .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card) {
+  position: relative;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.editor-styles-wrapper .homepage-collection-grid .homepage-collection-image {
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 1440px) {
+  .editor-styles-wrapper .homepage-collection-grid .homepage-collection-image {
+    height: calc(100vh - 2 * var(--md-sys-layout-margin));
+    aspect-ratio: auto;
+  }
+}
+
+.editor-styles-wrapper .homepage-collection-grid .homepage-collection-title {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact);
+  max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
+  margin: 0;
+  pointer-events: auto;
+}
+
 .editor-styles-wrapper
   .editorial-hero-image-gallery__overlay
   .editorial-hero-image-gallery__title {
