@@ -29,6 +29,12 @@ Open the same **Text** or **All headings** Styles section, use its native **Font
 
 Keep text and its background sufficiently distinct. In particular, check the label on dark-surface buttons when choosing a brand accent. Individual block color choices can override the sitewide palette appearance.
 
+### Change a homepage collection title color
+
+Open **Appearance → Editor → Templates → Front Page**. Select the Heading inside a collection image card, then use the Heading block's **Styles → Color → Text** control. The first three titles use Canvas so they read over their dark photos; the fourth uses the default dark text over its light photo. Save the template and refresh the homepage to check the title on its actual image. The editor shows the title directly on the image and uses a similar card size to the storefront.
+
+To remove a title's local text-color choice, use the Heading's native Text color reset and save. Check the resulting text against its image, then reapply Canvas if the photo needs light text.
+
 ## Change the site background
 
 1. Open **Styles → Background** and choose a color. You can use a palette color.
