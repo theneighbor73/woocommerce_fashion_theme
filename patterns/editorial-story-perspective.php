@@ -31,6 +31,7 @@ $editorial_portrait_image = esc_url( get_theme_file_uri( '/assets/images/homepag
 			<!-- wp:paragraph {"className":"editorial-story__body"} -->
 			<p class="editorial-story__body">That is the story we want to keep making space for: one shaped by the people who wear it.</p>
 			<!-- /wp:paragraph -->
+		</div>
 		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->

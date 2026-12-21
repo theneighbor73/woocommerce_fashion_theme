@@ -130,6 +130,7 @@
 .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__statement {
   grid-column: 2;
   grid-row: 1;
+  justify-self: end;
 }
 
 .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__body {
@@ -211,6 +212,10 @@
   .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__body {
     grid-column: auto;
     grid-row: auto;
+  }
+
+  .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__statement {
+    justify-self: start;
   }
 
   .editorial-story__perspective-inner,

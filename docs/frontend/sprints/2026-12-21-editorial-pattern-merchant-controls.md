@@ -19,3 +19,11 @@ The opening now uses a native Group. The editor registers the relevant pair of n
 PHP lint, JavaScript syntax and diff checks passed. Browser checks on About at 320, 390, 768 and 1440 pixels found no horizontal overflow. At 320 pixels both chapter images loaded. At 1440 pixels the page had one H1.
 
 Native parent selection, style switching, block validation, reset and saved storefront effects remain unverified until the owner tests and saves in the isolated editor. Draft PR #175 targets dev. Its diff includes #173 until the frontend PR is integrated.
+
+## Combined preview follow-up
+
+The owner reported a misplaced right-aligned heading and an invalid Portrait Group on Contact. Browser inspection confirmed the saved Group's closing delimiter was misplaced in the registered pattern. The pattern now closes its wrapper before the delimiter. Both registered patterns validate in the authenticated editor. The existing saved Contact block still needs repair or reinsertion.
+
+The Wide Opening heading now sits at the right edge of its grid column on desktop. At 1440px the heading and column right edges matched. At 390px the content stacked without horizontal overflow.
+
+The native Align text control is present for the selected Heading in the authenticated editor. Saved block choices were left untouched during inspection.
