@@ -2628,9 +2628,9 @@
       .variation-specimen-color--gray { background: #aaa; }
       .variation-specimen-image { display: block; width: 32px; height: 32px; }
       .variation-specimen-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-      .variation-specimen-text { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid #e5e5e5; white-space: nowrap; }
-      .variation-specimen-text.is-selected { border-color: var(--strong); }
-      .variation-specimen-text.is-focused { border-color: var(--strong); background: #f2e8d4; text-decoration: underline; text-underline-offset: 0.2em; }
+      .variation-specimen-text { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0 8px; border: 1px solid #e5e5e5; white-space: nowrap; }
+      .variation-specimen-text:is(.is-selected, .is-focused) { border-color: transparent; outline: 1px solid var(--strong); outline-offset: 2px; }
+      .variation-specimen-text.is-focused { background: #f2e8d4; text-decoration: underline; text-underline-offset: 0.2em; }
       .variation-specimen :is(.variation-specimen-color, .variation-specimen-image).is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
       .stock-signup-example {
         display: grid;
@@ -4261,7 +4261,7 @@
       <section class="wrap" id="variation-selectors">
         <div class="section-head"><div><h2>Variation selectors</h2></div><p class="muted">Simulated selected states using merchant-configured values.</p></div>
         <article class="card">
-          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular color swatches and square uploaded-image swatches for any attribute. Both have a 32px visible size and 44px option targets. Text options have a minimum 44px target and grow to fit longer labels. Selected swatches and keyboard-focused swatches share a single 1px outline with a 2px offset. Text options retain one border, with a tint and underline for keyboard focus. Keep native disabled semantics.</p>
+          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular color swatches and square uploaded-image swatches for any attribute. Both have a 32px visible size and 44px option targets. Text options have a 32px visible height, grow to fit longer labels, and retain a minimum 44px target. Selected and keyboard-focused options share a single 1px outline with a 2px offset across all swatch types. Text options use a tint and underline for keyboard focus. Keep native disabled semantics.</p>
           <div class="variation-specimen">
             <p><strong>Color</strong> <span class="muted">Beige</span></p>
             <div class="variation-specimen-options"><span class="variation-specimen-color is-selected" aria-label="Beige, selected"></span><span class="variation-specimen-color variation-specimen-color--gray" aria-label="Gray"></span></div>
