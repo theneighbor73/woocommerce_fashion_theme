@@ -29,14 +29,6 @@ Open the same **Text** or **All headings** Styles section, use its native **Font
 
 Keep text and its background sufficiently distinct. In particular, check the label on dark-surface buttons when choosing a brand accent. Individual block color choices can override the sitewide palette appearance.
 
-### Change a homepage collection title color
-
-Open **Appearance → Editor → Templates → Front Page**. Select the Heading inside a collection image card, then use the Heading block's **Styles → Color → Text** control. The first three titles use Canvas so they read over their dark photos; the fourth uses the default dark text over its light photo. Save the template and refresh the homepage to check the title on its actual image. The editor shows the title directly on the image and uses a similar card size to the storefront.
-
-To remove a title's local text-color choice, use the Heading's native Text color reset and save. The theme defaults to Canvas text for Everyday layers and New season, and dark text for Made for every day. If you replace an image, check the contrast and choose a different text color when needed.
-
-The collection pattern contains a **Collection cards** parent Group and a named Group for each card's Image and Heading. Open List View to select a card Group and edit its Image or Heading together. Alice exposes layout Groups in unsynced patterns throughout the Site Editor, so other theme patterns also show their nested blocks. A collection already saved in a template keeps its existing block structure until you choose to reorganize it; updating the theme does not replace your saved images, text, or color choices.
-
 ## Change the site background
 
 1. Open **Styles → Background** and choose a color. You can use a palette color.
