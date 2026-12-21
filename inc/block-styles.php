@@ -10,31 +10,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Add fixed overlay-position choices to the native Group block.
+ * Register placement styles on the parent blocks of the editorial chapters.
  *
  * @return void
  */
-function alice_theme_register_editorial_hero_image_gallery_overlay_styles() {
-	$positions = array(
-		'top-left'     => __( 'Top left', 'alice-theme' ),
-		'top-right'    => __( 'Top right', 'alice-theme' ),
-		'center-left'  => __( 'Center left', 'alice-theme' ),
-		'center-right' => __( 'Center right', 'alice-theme' ),
-		'bottom-left'  => __( 'Bottom left', 'alice-theme' ),
-		'bottom-right' => __( 'Bottom right', 'alice-theme' ),
+function alice_theme_register_editorial_portrait_styles() {
+	$styles = array(
+		'core/group'   => array(
+			'alice-theme-image-left'  => __( 'Image left', 'alice-theme' ),
+			'alice-theme-image-right' => __( 'Image right', 'alice-theme' ),
+		),
+		'core/columns' => array(
+			'alice-theme-heading-left'  => __( 'Heading left', 'alice-theme' ),
+			'alice-theme-heading-right' => __( 'Heading right', 'alice-theme' ),
+		),
 	);
 
-	foreach ( $positions as $position => $label ) {
-		register_block_style(
-			'core/group',
-			array(
-				'name'  => 'hero-overlay-' . $position,
-				'label' => $label,
-			)
-		);
+	foreach ( $styles as $block => $choices ) {
+		foreach ( $choices as $name => $label ) {
+			register_block_style(
+				$block,
+				array(
+					'name'       => $name,
+					'label'      => $label,
+					'is_default' => in_array( $name, array( 'alice-theme-image-left', 'alice-theme-heading-left' ), true ),
+				)
+			);
+		}
 	}
 }
-add_action( 'init', 'alice_theme_register_editorial_hero_image_gallery_overlay_styles' );
+add_action( 'init', 'alice_theme_register_editorial_portrait_styles' );
 
 /**
  * Register reusable presentation styles for the native Button block.

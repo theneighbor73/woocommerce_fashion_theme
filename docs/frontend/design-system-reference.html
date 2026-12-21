@@ -162,6 +162,16 @@
     .standard-page-copy h4 { margin: 1.5rem 0 .75rem; font: 400 1.5rem/1.2 var(--serif); }
     .standard-page-anatomy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
     .standard-page-anatomy span { padding: .75rem; border-top: 2px solid var(--accent); background: #F9F8F6; font-size: .75rem; }
+    .editorial-page-specimen { width: min(100%, 85rem); margin: 1rem auto; }
+    .editorial-page-specimen h4 { margin: 0 0 1rem; font: 400 2rem/1.2 var(--serif); }
+    .editorial-page-specimen img { display: block; width: 100%; }
+    .editorial-page-specimen .wide-image { aspect-ratio: 16 / 9; object-fit: cover; }
+    .editorial-page-specimen .chapter-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: 1rem 2rem; }
+    .editorial-page-specimen .portrait-chapter { display: grid; grid-template-columns: .9fr 1fr; align-items: center; gap: 2rem; border-top: 1px solid var(--accent); padding-top: 2rem; }
+    @media (max-width: 599px) {
+      .editorial-page-specimen .wide-image { aspect-ratio: 4 / 5; }
+      .editorial-page-specimen .chapter-copy, .editorial-page-specimen .portrait-chapter { grid-template-columns: 1fr; }
+    }
     .reflow-board { min-width: 0; padding: 1rem; background: #fff; }
     .reflow-board strong { display: block; margin-bottom: .65rem; font-size: .8rem; }
     .mini-grid { display: grid; gap: .5rem; }
@@ -520,6 +530,20 @@
           </div>
         </article>
         <div class="standard-page-anatomy" aria-label="Standard page content order"><span>1 · Page title</span><span>2 · Optional featured image</span><span>3 · Editable page content</span></div>
+      </div>
+
+      <div class="space-block">
+        <h3>About editorial page</h3>
+        <p class="small">About uses a dedicated editorial composition in place of the standard page sequence. A wide photographic opening introduces the story, followed by a quieter portrait and narrow text column. The image precedes its text when the portrait chapter stacks on small screens. Other pages retain the standard composition unless their author selects Editorial Content.</p>
+        <article class="editorial-page-specimen" aria-label="Illustrated About editorial composition">
+          <h4>Our story</h4>
+          <img class="wide-image" src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="Model in a white shirt beside a sunlit window">
+          <div class="chapter-copy"><h4>A wardrobe that leaves room for you.</h4><p>A short introduction accompanies the wide photograph.</p></div>
+          <div class="portrait-chapter">
+            <img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model seated against a warm neutral backdrop">
+            <div><h4>The way we see it</h4><p>A narrow text column sits beside the portrait.</p></div>
+          </div>
+        </article>
       </div>
 
       <div class="space-block">
