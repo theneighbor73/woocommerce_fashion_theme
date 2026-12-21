@@ -78,6 +78,15 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/content.css' )
 	);
 
+	if ( is_page( 'about' ) ) {
+		wp_enqueue_style(
+			'alice-theme-about',
+			get_theme_file_uri( '/assets/css/about.css' ),
+			array( 'alice-theme-content' ),
+			alice_theme_get_asset_version( 'assets/css/about.css' )
+		);
+	}
+
 	$is_blog_breadcrumb_route = is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' );
 	$is_product_breadcrumb_route = is_search()
 		|| ( function_exists( 'is_product' ) && is_product() )
@@ -278,3 +287,11 @@ function alice_theme_add_single_product_editor_style() {
 	add_editor_style( 'assets/css/single-product.css' );
 }
 add_action( 'after_setup_theme', 'alice_theme_add_single_product_editor_style', 20 );
+
+/**
+ * Make the About composition available in the Site Editor.
+ */
+function alice_theme_add_about_editor_style() {
+	add_editor_style( 'assets/css/about.css' );
+}
+add_action( 'after_setup_theme', 'alice_theme_add_about_editor_style', 20 );
