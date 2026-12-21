@@ -21,4 +21,8 @@ Make the native Heading color control for homepage collection cards predictable 
 
 ## Verification and feedback
 
-The isolated preview already contains the first three Heading blocks with `has-canvas-color has-text-color`; their computed storefront color is `rgb(249, 248, 246)` and they overlay the images. The fourth title has no text-color override and computes to `rgb(34, 34, 34)`. These values were present in the cloned preview before this sprint's owner action. Editor overlay and native reset remain unverified.
+The isolated preview already contains the first three Heading blocks with `has-canvas-color has-text-color`; their computed storefront color is `rgb(249, 248, 246)` and they overlay the images. The fourth title has no text-color override and computes to `rgb(34, 34, 34)`. These values were present in the cloned preview before this sprint's owner action. The owner reported that the titles looked good in the editor, then identified that the section was much too small there.
+
+With owner-authorized read-only login, the agent inspected the Front Page template in the port-8081 Site Editor. At 1622 × 900, the editor grid was 760 px wide with 172 px cards while the same preview's storefront grid was 1558 px wide with 378 px cards. The editor was applying its constrained 760 px content width and missing the storefront's `body.home` grid rules. Scoped editor CSS now gives the grid a 1558 px width, four 378 px cards, and 707 px image height; the storefront images are 736 px tall at that viewport. The Canvas-colored first title appears inside its image with transparent background. At 780 px, the editor uses the same 732 px two-column grid and 358 × 477 px cards as the storefront.
+
+Owner review of the enlarged editor section and native reset remain pending. No Site Editor content or setting was changed by the agent.
