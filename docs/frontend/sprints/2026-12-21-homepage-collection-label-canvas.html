@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice · Collection title canvas</title>
+<style>
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../../../assets/fonts/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f9f8f6;
+  color: #222;
+  font: 15px/1.5 system-ui, sans-serif;
+}
+main { max-width: 1660px; margin: auto; padding: clamp(16px, 3vw, 48px); }
+h1, h2, p, figure { margin: 0; }
+h1 { font: 500 clamp(32px, 4vw, 54px)/1.05 "Cormorant Garamond", Georgia, serif; }
+.intro { max-width: 70ch; margin-top: 12px; color: #555; }
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 16px;
+  margin: 24px 0;
+  padding-block: 16px;
+  border-block: 1px solid #d8d5d0;
+}
+label { display: grid; gap: 5px; font-size: 13px; font-weight: 600; }
+select, button {
+  min-height: 44px;
+  border: 1px solid #aaa69f;
+  border-radius: 0;
+  background: #fff;
+  color: #222;
+  padding: 8px 12px;
+  font: inherit;
+}
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid #766035; outline-offset: 3px; }
+.viewport { container-type: inline-size; width: 100%; max-width: 100%; margin: auto; }
+.viewport[data-size="phone"] { width: 390px; }
+.viewport[data-size="tablet"] { width: 800px; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
+.sample { min-width: 0; }
+.sample > label { margin-bottom: 10px; }
+.sample select { width: 100%; font-size: 14px; }
+.card { position: relative; margin: 0; }
+.photo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 3 / 5;
+  background: #e5e2dd;
+}
+.photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center top; }
+.photo::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.title {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  font: 400 clamp(20px, 1.8vw, 27px)/1.12 "Cormorant Garamond", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+[data-treatment="gradient"] .photo::after {
+  background: linear-gradient(to top, rgb(0 0 0 / .78), rgb(0 0 0 / .35) 19%, transparent 44%);
+}
+[data-treatment="gradient"] .title { color: white; }
+[data-treatment="elevated"] .card {
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(17 17 17 / .16), 0 1px 3px rgb(17 17 17 / .12);
+}
+[data-treatment="elevated"] .title {
+  position: static;
+  display: block;
+  padding: 14px 16px 18px;
+  color: #222;
+}
+[data-treatment="shadow"] .title {
+  color: white;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .95), 0 0 9px rgb(0 0 0 / .8), 0 2px 15px rgb(0 0 0 / .55);
+}
+[data-treatment="light"] .photo::after {
+  background: linear-gradient(to top, rgb(249 248 246 / .96), rgb(249 248 246 / .65) 17%, transparent 39%);
+}
+[data-treatment="light"] .title { color: #111; }
+.note { margin-top: 12px; color: #555; font-size: 13px; }
+@container (max-width: 1000px) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo { aspect-ratio: 3 / 4; }
+}
+@container (min-width: 720px) {
+  .viewport[data-size="fit"] .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .viewport[data-size="fit"] .photo { aspect-ratio: 3 / 5; }
+}
+@container (max-width: 520px) {
+  .gallery { gap: 20px 12px; }
+  .title { left: 8px; right: 8px; bottom: 8px; font-size: 19px; }
+  [data-treatment="elevated"] .title { padding: 10px 8px; }
+  .sample select { padding-inline: 5px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Collection title canvas</h1>
+<p class="intro">Compare four ways to keep collection names readable. Choose a treatment for each photograph, or apply one treatment to all four to compare it across different crops.</p>
+<div class="controls">
+  <label>Preview width
+    <select id="width">
+      <option value="fit">Available width</option>
+      <option value="tablet">Tablet · 800px</option>
+      <option value="phone">Phone · 390px</option>
+    </select>
+  </label>
+  <label>Apply to all images
+    <select id="all">
+      <option value="">Individual choices</option>
+      <option value="gradient">Dark gradient</option>
+      <option value="elevated">Elevated card</option>
+      <option value="shadow">Text shadow</option>
+      <option value="light">Light gradient</option>
+    </select>
+  </label>
+  <button type="button" id="reset">Reset comparison</button>
+</div>
+<div class="viewport" id="viewport" data-size="fit">
+<div class="gallery">
+  <article class="sample" data-treatment="gradient" data-initial="gradient">
+    <label>01 · Everyday layers
+      <select aria-label="Treatment for Everyday layers"></select>
+    </label>
+    <figure class="card">
+      <div class="photo">
+        <img src="../../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear">
+      </div>
+      <figcaption class="title">Everyday layers</figcaption>
+    </figure>
+  </article>
+  <article class="sample" data-treatment="elevated" data-initial="elevated">
+    <label>02 · Good thing takes effort
+      <select aria-label="Treatment for Good thing takes effort"></select>
+    </label>
+    <figure class="card">
+      <div class="photo">
+        <img src="/wp-content/uploads/2026/12/photo-1630780565118-511258d74d08-1-682x1024.avif" alt="Model seated beside a window">
+      </div>
+      <figcaption class="title">Good thing takes effort</figcaption>
+    </figure>
+  </article>
+  <article class="sample" data-treatment="shadow" data-initial="shadow">
+    <label>03 · New season
+      <select aria-label="Treatment for New season"></select>
+    </label>
+    <figure class="card">
+      <div class="photo">
+        <img src="../../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit top indoors">
+      </div>
+      <figcaption class="title">New season</figcaption>
+    </figure>
+  </article>
+  <article class="sample" data-treatment="light" data-initial="light">
+    <label>04 · Made for every day
+      <select aria-label="Treatment for Made for every day"></select>
+    </label>
+    <figure class="card">
+      <div class="photo">
+        <img src="../../../assets/images/homepage-collection-feature/collection-feature-3.jpg" alt="Model wearing a teal jacket and sunglasses">
+      </div>
+      <figcaption class="title">Made for every day</figcaption>
+    </figure>
+  </article>
+</div>
+</div>
+<p class="note">Dark gradient fades into the photograph. Elevated card places the title below the image. Text shadow keeps the photograph untouched. Light gradient uses dark lettering over a pale fade.</p>
+</main>
+<script>
+const treatments = [
+  ["gradient", "Dark gradient"],
+  ["elevated", "Elevated card"],
+  ["shadow", "Text shadow"],
+  ["light", "Light gradient"]
+];
+const samples = [...document.querySelectorAll(".sample")];
+const all = document.getElementById("all");
+const width = document.getElementById("width");
+for (const sample of samples) {
+  const select = sample.querySelector("select");
+  for (const [value, label] of treatments) select.add(new Option(label, value));
+  select.value = sample.dataset.initial;
+  select.addEventListener("change", () => {
+    sample.dataset.treatment = select.value;
+    all.value = "";
+  });
+}
+all.addEventListener("change", () => {
+  if (!all.value) return;
+  for (const sample of samples) {
+    sample.dataset.treatment = all.value;
+    sample.querySelector("select").value = all.value;
+  }
+});
+width.addEventListener("change", () => {
+  document.getElementById("viewport").dataset.size = width.value;
+});
+document.getElementById("reset").addEventListener("click", () => {
+  all.value = "";
+  width.value = "fit";
+  document.getElementById("viewport").dataset.size = "fit";
+  for (const sample of samples) {
+    sample.dataset.treatment = sample.dataset.initial;
+    sample.querySelector("select").value = sample.dataset.initial;
+  }
+});
+</script>
+</body>
+</html>
