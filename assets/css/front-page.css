@@ -185,28 +185,18 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
 .homepage-collection-title {
   position: absolute;
   z-index: 1;
-  inset: auto auto var(--md-sys-space-sm) var(--md-sys-space-sm);
-  max-width: calc(100% - 2 * var(--md-sys-space-sm));
+  inset: auto auto var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact);
+  max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
   margin: 0;
-  padding: 0;
-  background: transparent;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 0.55), 0 0 7px rgb(0 0 0 / 0.3);
+  padding: var(--md-sys-space-xs) var(--md-sys-space-alice-compact);
+  background: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
   line-height: var(--md-sys-typescale-title-medium-line-height);
   font-weight: var(--md-sys-typescale-title-medium-emphasized-weight);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   pointer-events: none;
-}
-
-.homepage-collection-grid .homepage-collection-title:not(.has-text-color) {
-  color: var(--md-ref-palette-alice-neutral-white);
-}
-
-/* The supplied light portrait needs dark lettering to remain readable. */
-.homepage-collection-grid .wp-block-column:has(.homepage-collection-image img[src*="/homepage-collection-feature/collection-feature-3.jpg"]) .homepage-collection-title:not(.has-text-color) {
-  color: var(--md-ref-palette-alice-neutral-ink);
-  text-shadow: 0 1px 3px rgb(255 255 255 / 0.65), 0 0 7px rgb(255 255 255 / 0.4);
 }
 
 .homepage-featured-products {
