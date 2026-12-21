@@ -35,6 +35,8 @@ Open **Appearance → Editor → Templates → Front Page**. Select the Heading 
 
 To remove a title's local text-color choice, use the Heading's native Text color reset and save. Check the resulting text against its image, then reapply Canvas if the photo needs light text.
 
+The collection pattern contains a **Collection cards** parent Group and a named Group for each card's Image and Heading. Open List View to select a card Group and edit its Image or Heading together. Alice exposes layout Groups in unsynced patterns throughout the Site Editor, so other theme patterns also show their nested blocks. A collection already saved in a template keeps its existing block structure until you choose to reorganize it; updating the theme does not replace your saved images, text, or color choices.
+
 ## Change the site background
 
 1. Open **Styles → Background** and choose a color. You can use a palette color.

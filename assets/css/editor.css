@@ -24,27 +24,27 @@
   gap: var(--md-sys-layout-product-grid-column-gap);
 }
 
-.editor-styles-wrapper .homepage-collection-grid:has(> .wp-block-column:nth-child(2):last-child) {
+.editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.editor-styles-wrapper .homepage-collection-grid:has(> .wp-block-column:nth-child(4):last-child) {
+.editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.editor-styles-wrapper .homepage-collection-grid > .wp-block-column {
+.editor-styles-wrapper .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card) {
   position: relative;
   min-width: 0;
 }
 
 @media (max-width: 1099px) {
-  .editor-styles-wrapper .homepage-collection-grid:has(> .wp-block-column:nth-child(4):last-child) {
+  .editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 599px) {
-  .editor-styles-wrapper .homepage-collection-grid:has(> .wp-block-column:nth-child(3):last-child) {
+  .editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(3):last-child) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

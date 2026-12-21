@@ -33,10 +33,10 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
-		<!-- wp:columns {"className":"homepage-collection-grid"} -->
-		<div class="wp-block-columns homepage-collection-grid">
-			<!-- wp:column -->
-			<div class="wp-block-column">
+		<!-- wp:group {"className":"homepage-collection-grid","metadata":{"name":"Collection cards"},"layout":{"type":"default"}} -->
+		<div class="wp-block-group homepage-collection-grid">
+			<!-- wp:group {"className":"homepage-collection-card","metadata":{"name":"Everyday layers card"},"layout":{"type":"default"}} -->
+			<div class="wp-block-group homepage-collection-card">
 				<!-- wp:image {"url":"<?php echo $collection_image_one; ?>","alt":"<?php echo esc_attr__( 'Two models wearing neutral knitwear', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image alice-scroll-card"} -->
 				<figure class="wp-block-image size-large homepage-collection-image alice-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_one; ?>" alt="<?php esc_attr_e( 'Two models wearing neutral knitwear', 'alice-theme' ); ?>" /></a></figure>
 				<!-- /wp:image -->
@@ -44,9 +44,9 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'Everyday layers', 'alice-theme' ); ?></h3>
 				<!-- /wp:heading -->
 			</div>
-			<!-- /wp:column -->
-			<!-- wp:column -->
-			<div class="wp-block-column">
+			<!-- /wp:group -->
+			<!-- wp:group {"className":"homepage-collection-card","metadata":{"name":"New season card"},"layout":{"type":"default"}} -->
+			<div class="wp-block-group homepage-collection-card">
 				<!-- wp:image {"url":"<?php echo $collection_image_two; ?>","alt":"<?php echo esc_attr__( 'Model wearing a dark knit top indoors', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image alice-scroll-card"} -->
 				<figure class="wp-block-image size-large homepage-collection-image alice-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_two; ?>" alt="<?php esc_attr_e( 'Model wearing a dark knit top indoors', 'alice-theme' ); ?>" /></a></figure>
 				<!-- /wp:image -->
@@ -54,9 +54,9 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'New season', 'alice-theme' ); ?></h3>
 				<!-- /wp:heading -->
 			</div>
-			<!-- /wp:column -->
-			<!-- wp:column -->
-			<div class="wp-block-column">
+			<!-- /wp:group -->
+			<!-- wp:group {"className":"homepage-collection-card","metadata":{"name":"Made for every day card"},"layout":{"type":"default"}} -->
+			<div class="wp-block-group homepage-collection-card">
 				<!-- wp:image {"url":"<?php echo $collection_image_three; ?>","alt":"<?php echo esc_attr__( 'Model wearing a teal jacket and sunglasses', 'alice-theme' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image alice-scroll-card"} -->
 				<figure class="wp-block-image size-large homepage-collection-image alice-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_three; ?>" alt="<?php esc_attr_e( 'Model wearing a teal jacket and sunglasses', 'alice-theme' ); ?>" /></a></figure>
 				<!-- /wp:image -->
@@ -64,9 +64,9 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'Made for every day', 'alice-theme' ); ?></h3>
 				<!-- /wp:heading -->
 			</div>
-			<!-- /wp:column -->
+			<!-- /wp:group -->
 		</div>
-		<!-- /wp:columns -->
+		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 </section>
