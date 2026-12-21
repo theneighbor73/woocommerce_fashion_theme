@@ -9,3 +9,7 @@ Select a Paragraph or Heading in the editor. Open Typography and locate Text ali
 ## Verification
 
 The owner will save choices in the isolated preview. Editor visibility, saved output and reset remain unverified.
+
+## Page pattern follow-up
+
+The Contact Page screenshot showed the pattern content-only toolbar. Alice previously disabled content-only mode for unsynced patterns in the Site Editor alone. The same setting now applies in the Page and Post editor, exposing native block controls. The owner should reload the editor and retry alignment on a selected Heading or Paragraph. Saved effects and reset still need verification.
