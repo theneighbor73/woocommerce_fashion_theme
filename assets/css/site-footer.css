@@ -1,3 +1,7 @@
+.site-footer__surface {
+  --alice-footer-content-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+}
+
 .site-footer__surface :focus-visible {
   outline-color: currentColor;
 }
@@ -5,7 +9,8 @@
 .site-footer__surface .site-footer__main {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  width: var(--alice-footer-content-width);
+  max-width: 100%;
   margin-inline: auto;
   padding: var(--md-sys-space-section-y) 0;
   gap: var(--md-sys-layout-gutter);
@@ -153,14 +158,16 @@
 }
 
 .site-footer__divider {
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  width: var(--alice-footer-content-width);
+  max-width: 100%;
   margin: 0 auto;
   border: 0;
   border-block-start: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
 
 .site-footer__surface .site-footer__bottom {
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  width: var(--alice-footer-content-width);
+  max-width: 100%;
   margin-inline: auto;
   padding: var(--md-sys-space-sm) 0 var(--md-sys-space-md);
   gap: var(--md-sys-space-sm);
@@ -184,6 +191,13 @@
 
 .site-footer__legal .wp-block-navigation__container {
   gap: var(--md-sys-space-sm);
+}
+
+@media (min-width: 840px) {
+  .site-footer__surface {
+    /* Size against the viewport so the footer's block padding does not add to the margins. */
+    --alice-footer-content-width: 71.4286vw;
+  }
 }
 
 @media (max-width: 839px) {
