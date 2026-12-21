@@ -40,9 +40,9 @@ function settleNearbyChapter() {
 	const approachRange = Math.min( 140, window.innerHeight * 0.18 );
 	const overshootRange = Math.min( 48, window.innerHeight * 0.06 );
 	const chapter = immersiveChapters.find( ( candidate ) => {
-		// Multi-row collections scroll naturally so every card remains reachable.
+		// Two portrait cards and multi-row collections scroll naturally.
 		const grid = candidate.querySelector( '.homepage-collection-grid' );
-		if ( grid && grid.lastElementChild?.getBoundingClientRect().top > grid.firstElementChild?.getBoundingClientRect().top + 1 ) {
+		if ( grid && ( 2 === grid.children.length || grid.lastElementChild?.getBoundingClientRect().top > grid.firstElementChild?.getBoundingClientRect().top + 1 ) ) {
 			return false;
 		}
 		const distance = candidate.getBoundingClientRect().top - edge;
