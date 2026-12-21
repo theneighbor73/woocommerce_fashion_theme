@@ -9,7 +9,7 @@ Make the native Heading color control for homepage collection cards predictable 
 - Base: `origin/dev` at `be187f4` (includes merged PR #163).
 - Isolated preview: http://localhost:8081/ with its own database and uploads; editor at http://localhost:8081/wp-admin/site-editor.php.
 - Affected route: homepage collection section. Native per-block Heading text color and native reset are in scope.
-- Owner agreed: show titles over images in the editor, keep white text readable with an editor-only reading surface, and test a deep blue Heading color. The owner operates Site Editor saves and resets.
+- Owner clarified that the first three image titles use the native Canvas color because their images are dark. Show titles over those images in the editor so the existing light text stays readable. A separate editor reading surface is unnecessary. The owner operates Site Editor saves and resets.
 - Preserve the reviewed storefront image, card layout, heading placement, and default color. Any change to shopper-facing design requires a separate frontend sprint before merchant wiring.
 
 ## Initial inspection
@@ -21,4 +21,4 @@ Make the native Heading color control for homepage collection cards predictable 
 
 ## Verification and feedback
 
-Implementation in progress. Owner save and reset pending.
+The isolated preview already contains the first three Heading blocks with `has-canvas-color has-text-color`; their computed storefront color is `rgb(249, 248, 246)` and they overlay the images. The fourth title has no text-color override and computes to `rgb(34, 34, 34)`. These values were present in the cloned preview before this sprint's owner action. Editor overlay and native reset remain unverified.
