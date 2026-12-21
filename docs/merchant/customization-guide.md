@@ -74,8 +74,6 @@ The default header finds the published menu by its exact name. You do not need t
 
 Product categories remain managed in WooCommerce. To change their names or hierarchy, edit **Products → Categories**.
 
-To see where the links come from, open **Appearance → Editor → Patterns → Header** and use List View. The default Header Navigation pattern contains the automatic category block and the Navigation block named **Header Navigation Menu**. Edit the menu under **Navigation** to change its links. The header editor shows the published menu when it exists.
-
 The **Custom HTML** block in the Header provides the cart link on checkout. The Mini-Cart is hidden there. Keep the HTML block in the header so the checkout cart link remains available.
 
 
