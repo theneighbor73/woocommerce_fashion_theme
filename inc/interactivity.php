@@ -222,6 +222,76 @@ function alice_theme_skip_missing_header_navigation( $pre_render, $block ) {
 add_filter( 'pre_render_block', 'alice_theme_skip_missing_header_navigation', 10, 2 );
 
 /**
+ * Supply the site's menu reference to the header editor canvas.
+ *
+ * Menu IDs differ between sites. The theme pattern stays portable while the
+ * editor receives the same published menu that the storefront resolves.
+ *
+ * @param array $blocks Parsed blocks.
+ * @param int   $menu_id Published navigation post ID.
+ * @param bool  $changed Whether a reference was added.
+ * @return array
+ */
+function alice_theme_bind_header_editor_navigation( $blocks, $menu_id, &$changed ) {
+	foreach ( $blocks as &$block ) {
+		if ( 'core/navigation' === $block['blockName'] && alice_theme_is_header_navigation_block( $block ) && empty( $block['attrs']['ref'] ) && empty( $block['innerBlocks'] ) ) {
+			$block['attrs']['ref'] = $menu_id;
+			$changed               = true;
+		}
+		if ( ! empty( $block['innerBlocks'] ) ) {
+			$block['innerBlocks'] = alice_theme_bind_header_editor_navigation( $block['innerBlocks'], $menu_id, $changed );
+		}
+	}
+	unset( $block );
+
+	return $blocks;
+}
+
+/**
+ * Resolve the named menu in the Site Editor's header template response.
+ *
+ * @param WP_REST_Response $response REST response.
+ * @param array            $handler  Route handler.
+ * @param WP_REST_Request  $request  REST request.
+ * @return WP_REST_Response
+ */
+function alice_theme_header_editor_template_response( $response, $handler, $request ) {
+	if ( ! $response instanceof WP_REST_Response || 'edit' !== $request->get_param( 'context' ) || ! current_user_can( 'edit_theme_options' ) || ! preg_match( '#^/wp/v2/template-parts(?:/|$)#', $request->get_route() ) ) {
+		return $response;
+	}
+
+	$data = $response->get_data();
+	$items = isset( $data['id'] ) ? array( $data ) : $data;
+	if ( ! is_array( $items ) ) {
+		return $response;
+	}
+
+	$updated = false;
+	foreach ( $items as &$item ) {
+		if ( ! is_array( $item ) || 'header' !== ( $item['slug'] ?? '' ) || empty( $item['content']['raw'] ) ) {
+			continue;
+		}
+		$menu_id = alice_theme_get_header_navigation_menu_id();
+		if ( ! $menu_id ) {
+			continue;
+		}
+		$changed = false;
+		$blocks  = alice_theme_bind_header_editor_navigation( parse_blocks( $item['content']['raw'] ), $menu_id, $changed );
+		if ( $changed ) {
+			$item['content']['raw'] = serialize_blocks( $blocks );
+			$updated                = true;
+		}
+	}
+	unset( $item );
+
+	if ( $updated ) {
+		$response->set_data( isset( $data['id'] ) ? $items[0] : $items );
+	}
+	return $response;
+}
+add_filter( 'rest_request_after_callbacks', 'alice_theme_header_editor_template_response', 10, 3 );
+
+/**
  * Wrap the header navigation composition in its disclosure.
  *
  * @param string $content Navigation sources.
