@@ -113,3 +113,13 @@ Unsynced patterns in the Page and Post editor expose native block controls. Sele
 4. Save the template and review the homepage. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
 
 Pattern insertions are editable copies. Changes to one copy do not update other insertions.
+
+## Edit the Single Product gallery
+
+1. Open **Appearance → Editor → Templates → Single Product**.
+2. Open **List View** and expand the product gallery. Select **Product Gallery Thumbnails** to view the controls available in your WooCommerce version.
+3. Save the template after making a change. Open a product with multiple images and check the thumbnail strip, image selection, and Previous/Next controls.
+
+Alice displays the default thumbnails in a horizontal strip. The product images come from the product's WooCommerce gallery. Edit those images under **Products → Edit product → Product gallery**.
+
+To restore the theme template, use the template's **Clear customizations** or reset action when available. This removes all saved changes to the Single Product template. Review those changes first, then confirm the storefront layout after resetting.
