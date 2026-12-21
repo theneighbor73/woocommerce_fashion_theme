@@ -202,6 +202,10 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
   color: var(--md-sys-color-on-surface);
 }
 
+.homepage-collection-card--light-text .homepage-collection-title:not(.has-text-color) {
+  color: var(--md-sys-color-on-primary);
+}
+
 .homepage-featured-products {
   background: var(--md-sys-color-surface-container-low);
 }
