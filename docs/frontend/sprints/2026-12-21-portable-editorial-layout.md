@@ -1,0 +1,15 @@
+# Editorial landing page presentation
+
+## Goal
+
+Support the hero gallery, collection features and brand editorial patterns on a separate page template. Show the page title above editable page content and preserve Editorial Content.
+
+## Scope and decisions
+
+Reuse the approved homepage presentation, including responsive grids and progressive gallery behavior. Patterns remain independent editable copies. The template supplies the title and content area. The merchant editing sprint follows this frontend work.
+
+## Review
+
+Check the three patterns separately and together, responsive widths, reduced motion, and homepage behavior. A temporary rendering fixture on the isolated preview reproduced the template structure with all three patterns. At 1440 × 900 the collection used three columns and the brand image aligned with the grid. At 390 × 844 the sections stacked without horizontal overflow. Gallery enhancement and chapter initialization were observed. The fixture was removed after review.
+
+The registered template and owner insertion workflow still need an authenticated editor check. The hero pattern supplies a level-one heading by default. When using the page title as the main heading, set the hero heading to level two in the editor. The homepage was also checked at 1440 × 900 with its gallery enhancement and three-column grid intact. Owner review is pending.
