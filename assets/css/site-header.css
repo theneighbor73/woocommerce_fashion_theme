@@ -1493,3 +1493,16 @@
 .site-header__category-navigation .site-header__navigation-sources {
   display: contents;
 }
+
+
+/* Keep the Mini-Cart portal out of page flow even before WooCommerce styles load. */
+.wc-block-components-drawer__screen-overlay:has(.wc-block-mini-cart__drawer) {
+  position: fixed;
+  inset: 0;
+}
+
+/* WooCommerce removes this class when the shopper opens the drawer. */
+.wc-block-components-drawer__screen-overlay--is-hidden:has(.wc-block-mini-cart__drawer) {
+  visibility: hidden;
+  pointer-events: none;
+}
