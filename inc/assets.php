@@ -78,6 +78,13 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/content.css' )
 	);
 
+	wp_enqueue_style(
+		'alice-theme-editorial-story',
+		get_theme_file_uri( '/assets/css/editorial-story.css' ),
+		array( 'alice-theme-content' ),
+		alice_theme_get_asset_version( 'assets/css/editorial-story.css' )
+	);
+
 	$is_blog_breadcrumb_route = is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' );
 	$is_product_breadcrumb_route = is_search()
 		|| ( function_exists( 'is_product' ) && is_product() )
@@ -278,3 +285,27 @@ function alice_theme_add_single_product_editor_style() {
 	add_editor_style( 'assets/css/single-product.css' );
 }
 add_action( 'after_setup_theme', 'alice_theme_add_single_product_editor_style', 20 );
+
+/**
+ * Make editorial story patterns available in the block editor.
+ */
+function alice_theme_add_editorial_story_editor_style() {
+	add_editor_style( 'assets/css/editorial-story.css' );
+}
+add_action( 'after_setup_theme', 'alice_theme_add_editorial_story_editor_style', 20 );
+
+/**
+ * Provide contextual native styles for editorial chapter Groups in the editor.
+ */
+function alice_theme_enqueue_editorial_chapter_styles() {
+	$script = 'assets/js/editorial-chapter-styles.js';
+
+	wp_enqueue_script(
+		'alice-theme-editorial-chapter-styles',
+		get_theme_file_uri( '/' . $script ),
+		array( 'wp-blocks', 'wp-data', 'wp-i18n', 'wp-block-editor' ),
+		alice_theme_get_asset_version( $script ),
+		true
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'alice_theme_enqueue_editorial_chapter_styles' );
