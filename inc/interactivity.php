@@ -177,58 +177,58 @@ function alice_theme_get_header_navigation_menu_id() {
 }
 
 /**
- * Render the optional native menu through the header's presentation adapter.
+ * Resolve the navigation reference for the header pattern at render time.
  *
- * @return string
+ * The pattern carries the menu name, while WordPress supplies the site ID.
+ *
+ * @param array $block Parsed block.
+ * @return array
  */
-function alice_theme_render_header_navigation_menu() {
-	$menu_id = alice_theme_get_header_navigation_menu_id();
-	if ( ! $menu_id ) {
-		return '';
+function alice_theme_resolve_header_navigation_block( $block ) {
+	if ( 'core/navigation' !== $block['blockName'] || ! alice_theme_is_header_navigation_block( $block ) ) {
+		return $block;
 	}
 
-	return render_block(
-		array(
-			'blockName'    => 'core/navigation',
-			'attrs'        => array(
-				'ref'               => $menu_id,
-				'className'         => 'site-header__merchant-navigation',
-				'overlayMenu'       => 'never',
-				'showSubmenuIcon'   => false,
-				'submenuVisibility' => 'hover',
-			),
-			'innerBlocks'  => array(),
-			'innerHTML'    => '',
-			'innerContent' => array(),
-		)
-	);
+	$block['attrs']['ref'] = alice_theme_get_header_navigation_menu_id();
+	return $block;
+}
+add_filter( 'render_block_data', 'alice_theme_resolve_header_navigation_block' );
+
+/**
+ * Check whether a block represents the header's named menu.
+ *
+ * @param array $block Parsed block.
+ * @return bool
+ */
+function alice_theme_is_header_navigation_block( $block ) {
+	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+	return in_array( 'site-header__merchant-navigation', $class_names, true );
 }
 
 /**
- * Wrap the header's automatic categories and optional merchant menu.
+ * Skip the native fallback when the named menu is unavailable.
  *
- * The class check leaves Product Categories blocks elsewhere untouched.
+ * @param string|null $pre_render Pre-rendered content.
+ * @param array       $block      Parsed block.
+ * @return string|null
+ */
+function alice_theme_skip_missing_header_navigation( $pre_render, $block ) {
+	if ( null !== $pre_render || 'core/navigation' !== $block['blockName'] || ! alice_theme_is_header_navigation_block( $block ) ) {
+		return $pre_render;
+	}
+
+	return alice_theme_get_header_navigation_menu_id() ? $pre_render : '';
+}
+add_filter( 'pre_render_block', 'alice_theme_skip_missing_header_navigation', 10, 2 );
+
+/**
+ * Wrap the header navigation composition in its disclosure.
  *
- * @param string $block_content Rendered block markup.
- * @param array  $block         Parsed block.
+ * @param string $content Navigation sources.
  * @return string
  */
-function alice_theme_wrap_header_product_categories( $block_content, $block ) {
-	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
-
-	if (
-		'woocommerce/product-categories' !== $block['blockName'] ||
-		! in_array( 'site-header__categories-block', $class_names, true )
-	) {
-		return $block_content;
-	}
-
-	if ( ! preg_match( '/<li[\s>]/i', $block_content ) ) {
-		$block_content = '';
-	}
-
-	$block_content .= alice_theme_render_header_navigation_menu();
-	if ( ! preg_match( '/<li[\s>]/i', $block_content ) ) {
+function alice_theme_wrap_header_navigation( $content ) {
+	if ( ! preg_match( '/<li[\s>]/i', $content ) ) {
 		return '';
 	}
 
@@ -256,11 +256,55 @@ function alice_theme_wrap_header_product_categories( $block_content, $block ) {
 		$context,
 		esc_attr( $panel_id ),
 		$label,
-		$block_content
+		$content
 	);
 }
-add_filter( 'render_block', 'alice_theme_wrap_header_product_categories', 10, 2 );
 
+/**
+ * Wrap the navigation sources in the header pattern. Preserve older saved
+ * headers that still contain the original category block.
+ *
+ * @param string $content Rendered block markup.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function alice_theme_wrap_header_navigation_sources( $content, $block ) {
+	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+
+	if ( 'core/group' === $block['blockName'] && in_array( 'site-header__navigation-sources', $class_names, true ) ) {
+		return alice_theme_wrap_header_navigation( $content );
+	}
+
+	if ( 'woocommerce/product-categories' !== $block['blockName'] || ! in_array( 'site-header__categories-block', $class_names, true ) ) {
+		return $content;
+	}
+
+	// Older saved headers have no pattern reference.
+	if ( ! preg_match( '/<li[\s>]/i', $content ) ) {
+		$content = '';
+	}
+	$menu_id = alice_theme_get_header_navigation_menu_id();
+	if ( $menu_id ) {
+		$content .= render_block(
+			array(
+				'blockName'    => 'core/navigation',
+				'attrs'        => array(
+					'ref'               => $menu_id,
+					'className'         => 'site-header__merchant-navigation',
+					'overlayMenu'       => 'never',
+					'showSubmenuIcon'   => false,
+					'submenuVisibility' => 'hover',
+				),
+				'innerBlocks'  => array(),
+				'innerHTML'    => '',
+				'innerContent' => array(),
+			)
+		);
+	}
+
+	return alice_theme_wrap_header_navigation( $content );
+}
+add_filter( 'render_block', 'alice_theme_wrap_header_navigation_sources', 10, 2 );
 
 /**
  * Adapt the default header Navigation block to the header's list presentation.

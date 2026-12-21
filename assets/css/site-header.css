@@ -1475,6 +1475,7 @@
 }
 
 .site-header__category-navigation .site-header__categories-block,
+.site-header__category-navigation .site-header__automatic-categories,
 .site-header__category-navigation div.site-header__merchant-navigation {
   display: contents;
 }
@@ -1508,4 +1509,9 @@
   .site-header__category-navigation {
     display: block;
   }
+}
+
+/* Keep the pattern's sources in the header navigation row. */
+.site-header__category-navigation .site-header__navigation-sources {
+  display: contents;
 }
