@@ -190,13 +190,16 @@ body.home .wc-block-product-template > *.is-touch-pressed > .wc-block-components
   margin: 0;
   padding: var(--md-sys-space-xs) var(--md-sys-space-alice-compact);
   background: transparent;
-  color: var(--md-sys-color-on-surface);
   font-family: var(--md-sys-typescale-title-medium-font);
   font-size: var(--md-sys-typescale-title-medium-size);
   line-height: var(--md-sys-typescale-title-medium-line-height);
   font-weight: var(--md-sys-typescale-title-medium-emphasized-weight);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   pointer-events: none;
+}
+
+.homepage-collection-title:not(.has-text-color) {
+  color: var(--md-sys-color-on-surface);
 }
 
 .homepage-featured-products {

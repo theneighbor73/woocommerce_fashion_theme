@@ -6,6 +6,26 @@
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
+/* The editor canvas has no body.home class, so supply the collection card frame here. */
+.editor-styles-wrapper .homepage-collection-grid > .wp-block-column {
+  position: relative;
+  min-width: 0;
+}
+
+.editor-styles-wrapper .homepage-collection-grid .homepage-collection-image {
+  aspect-ratio: 3 / 4;
+}
+
+.editor-styles-wrapper .homepage-collection-grid .homepage-collection-title {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact);
+  max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
+  margin: 0;
+  background: rgb(17 17 17 / 42%);
+  pointer-events: auto;
+}
+
 .editor-styles-wrapper
   .editorial-hero-image-gallery__overlay
   .editorial-hero-image-gallery__title {
