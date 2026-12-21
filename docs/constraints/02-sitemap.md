@@ -106,9 +106,10 @@ Implementation constraints for WordPress and WooCommerce templates, including Ca
 | Blog                 | Posts index                                            |
 | Blog Category        | Category archive                                       |
 | Blog Post            | Single Post template                                   |
-| About                | About-only editorial Page template (`page-about.html`) |
+| About                | Slug-specific editorial Page template (`page-about.html`) |
 | Contact              | Standard Page                                          |
 | Policy Pages         | Standard Page                                          |
+| Other editorial pages | Optional `editorial-content.html` Page template with page-owned patterns |
 | Search               | Search template                                        |
 | Invalid URL          | 404 template                                           |
 
