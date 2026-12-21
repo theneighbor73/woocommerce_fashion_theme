@@ -130,6 +130,7 @@
 .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__statement {
   grid-column: 2;
   grid-row: 1;
+  justify-self: end;
 }
 
 .editorial-story--opening.is-style-alice-theme-heading-right .editorial-story__body {
@@ -195,6 +196,11 @@
   line-height: var(--md-sys-typescale-headline-large-line-height);
   font-weight: var(--md-sys-typescale-headline-large-weight);
   letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+}
+
+/* Keep right-aligned blocks on the copy column's right edge. */
+.editorial-story__perspective-copy > .has-text-align-right {
+  margin-inline-start: auto;
 }
 
 .editorial-story__perspective-copy .editorial-story__body + .editorial-story__body {
