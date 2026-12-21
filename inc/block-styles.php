@@ -37,6 +37,23 @@ function alice_theme_register_editorial_hero_image_gallery_overlay_styles() {
 add_action( 'init', 'alice_theme_register_editorial_hero_image_gallery_overlay_styles' );
 
 /**
+ * Register the portrait chapter's image placement styles for its inner Group.
+ *
+ * @return void
+ */
+function alice_theme_register_editorial_portrait_styles() {
+	$styles = array(
+		'alice-theme-image-left'  => __( 'Image left', 'alice-theme' ),
+		'alice-theme-image-right' => __( 'Image right', 'alice-theme' ),
+	);
+
+	foreach ( $styles as $name => $label ) {
+		register_block_style( 'core/group', array( 'name' => $name, 'label' => $label ) );
+	}
+}
+add_action( 'init', 'alice_theme_register_editorial_portrait_styles' );
+
+/**
  * Register reusable presentation styles for the native Button block.
  *
  * @return void

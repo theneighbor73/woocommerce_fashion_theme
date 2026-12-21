@@ -32,3 +32,11 @@ After the owner-requested split, the About template references two separate `ali
 ## Outcome
 
 Pending owner review.
+
+### Portrait placement and page editing
+
+The owner requested Image left and Image right choices for the portrait chapter. Register these as native Group styles and apply them to the Group containing the image and text. The columns swap at wider widths and stack with the image first on phones. WordPress also lists these styles for other Group blocks. Their layout rules apply only to the portrait chapter.
+
+The Editorial Content template renders each selected page's own content. Authors can insert either chapter and edit its copy, image and Group style in the Page editor. About still uses the slug-specific template until Editorial Content is selected for that page. Its current chapters remain in the template, and its saved page body contains the original sample content. Move the chapters into the About page content before switching its template.
+
+Browser checks confirmed the right style swaps the columns at 1440px and stacks the image first at 390px by applying the style class in the browser. Saving the style in the authenticated editor remains unverified.
