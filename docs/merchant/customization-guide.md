@@ -104,3 +104,12 @@ The placement style controls the desktop arrangement. The image and heading keep
 Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left, center or right and save the Page or template. For right-aligned Portrait text, the label, heading and paragraphs share the copy column's right edge. Select the block's native reset control to clear its alignment where available.
 
 Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
+
+## Edit the homepage collection and brand story
+
+1. Open **Appearance → Editor → Templates → Home** and select the page content. Open the block inserter and select **Patterns**.
+2. Search for **Homepage Collection and Brand Editorial** to insert both sections together. Use **Homepage Collection Features** and **Homepage Brand Editorial Feature** when you want to insert either section separately. Avoid adding both the combined pattern and its individual sections unless you want duplicates.
+3. In **List View**, expand the combined Group to select or reorder its two sections. Edit the images, headings, links and copy using the native blocks. Keep the two sections under the same parent to share their image alignment.
+4. Save the template and review the homepage. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
+
+Pattern insertions are editable copies. Changes to one copy do not update other insertions.
