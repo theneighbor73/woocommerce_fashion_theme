@@ -23,3 +23,9 @@ Slider One contained ordinary paragraphs and images directly inside an editorial
 The preview includes the landing template from #199. A temporary read only preview of Slider One confirmed the same paragraph and image widths in both templates at desktop and mobile sizes. The temporary preview was removed and the saved page was left intact.
 
 PR #202 depends on PR #200. Integrate #200 first, then refresh and verify #202 before its separate merge approval.
+
+## Homepage patterns on Editorial Content
+
+The owner preferred the homepage patterns on 8081. Editorial Content did not load their presentation, and Slider One placed the patterns inside the introduction group. Both editorial templates now load the homepage section styles and gallery behavior. The introduction group allows full width sections while keeping its text and ordinary blocks aligned.
+
+Compared the two previews at 1440 × 900 and 390 × 844. The collection grid, section spacing, full width hero and gallery enhancement match. The homepage retained its gallery behavior. The saved page was left intact.

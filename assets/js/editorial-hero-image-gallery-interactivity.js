@@ -108,7 +108,7 @@ function initializeImmersiveChapters() {
 	}
 
 	immersiveChapters = Array.from( document.querySelectorAll(
-		'body.home .site-main--home .homepage-brand-editorial, .site-main--portable .homepage-brand-editorial'
+		'body.home .site-main--home .homepage-brand-editorial, .site-main--portable .homepage-brand-editorial, .site-main--editorial .homepage-brand-editorial'
 	) );
 	if ( ! immersiveChapters.length ) {
 		return;
@@ -184,7 +184,7 @@ function resizeHeroes() {
 		}
 
 		const stageHeight = Math.max( 1, window.innerHeight );
-		const usesCompactHeroTiming = Boolean( hero.closest( 'body.home .site-main--home, .site-main--portable' ) );
+		const usesCompactHeroTiming = Boolean( hero.closest( 'body.home .site-main--home, .site-main--portable, .site-main--editorial' ) );
 		heroState.scrollInterval = stageHeight * ( usesCompactHeroTiming ? 0.2 : 1 );
 		hero.style.setProperty( '--editorial-hero-image-gallery-stage-height', `${ stageHeight }px` );
 		hero.style.setProperty(

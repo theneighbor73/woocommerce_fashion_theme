@@ -364,3 +364,42 @@
   max-width: min(100%, var(--md-sys-layout-measure-prose));
   margin-inline: auto;
 }
+
+/* Keep sections full width when a merchant places them inside the introduction. */
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding: 0;
+}
+
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > :is(.editorial-story__eyebrow, .alice-editorial-intro__title) {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  margin-inline: auto;
+}
+
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > .editorial-story__eyebrow:first-child {
+  padding-block-start: var(--md-sys-space-xl);
+}
+
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > .alice-editorial-intro__description {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline-start: max(var(--md-sys-layout-margin), calc((100% - var(--md-sys-layout-container-max)) / 2));
+  margin-inline-end: auto;
+  padding-block-end: var(--md-sys-space-lg);
+}
+
+.site-main .alice-editorial-intro > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+.site-main .alice-editorial-intro > .wp-block-image:not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
