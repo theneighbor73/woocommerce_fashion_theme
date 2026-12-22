@@ -23,3 +23,9 @@ The owner approved grouping product and blog card titles because their typograph
 In the isolated 8086 preview, saved Medium (1.25rem) in Card titles. Shop and Blog card titles computed at 20px, while Contact's main title remained 57px. At 390px, Shop titles remained 20px and no horizontal page overflow occurred. Font family, style, weight, line height and tracking are bridged but have not each been exercised with distinct saved values. Native Size reset was saved in the 8086 editor; Shop card titles returned to 16px. Medium (1.25rem) was reapplied and saved for review. Local block overrides remain unverified for this group. The 1.25rem choice remains saved for review.
 
 Further appearance groups in the approved plan require separate sequential wiring and verification. Theme switching has not yet been checked.
+
+## Title variation list
+
+The owner asked for all distinct Title appearances to be visible together in the native Styles panel. Under Blocks & Elements → Title, WordPress now lists Card titles, Page titles, Search result titles and Editorial titles. The panel presents registered styles as a list rather than a dropdown. The existing Card titles slug and saved choice were preserved.
+
+Saved Page titles at 2.25rem: Cart's main title rendered at 36px, while Contact's editorial title stayed 57px and product cards retained their separate size. Saved Search result titles at 1.25rem: general search results rendered at 20px and had no horizontal overflow. Saved Editorial titles at 2.25rem: Contact's main title rendered at 36px without horizontal overflow. Card titles remains 1.25rem. All four choices now coexist in the isolated 8086 preview. Other typography attributes, resets for the three new controls, local block overrides, and theme switching remain unverified.

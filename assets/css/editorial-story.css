@@ -94,11 +94,12 @@
 .site-main--editorial .editorial-story__title {
   margin: 0;
   color: var(--md-sys-color-on-surface);
-  font-family: var(--md-sys-typescale-display-large-font);
-  font-size: var(--md-sys-typescale-display-large-size);
-  line-height: var(--md-sys-typescale-display-large-line-height);
-  font-weight: var(--md-sys-typescale-display-large-weight);
-  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  font-family: var(--alice-merchant-editorial-title-font, var(--md-sys-typescale-display-large-font));
+  font-style: var(--alice-merchant-editorial-title-style, normal);
+  font-size: var(--alice-merchant-editorial-title-size, var(--md-sys-typescale-display-large-size));
+  line-height: var(--alice-merchant-editorial-title-line-height, var(--md-sys-typescale-display-large-line-height));
+  font-weight: var(--alice-merchant-editorial-title-weight, var(--md-sys-typescale-display-large-weight));
+  letter-spacing: var(--alice-merchant-editorial-title-tracking, var(--md-sys-typescale-display-large-tracking));
 }
 
 .editorial-story__opening-image,

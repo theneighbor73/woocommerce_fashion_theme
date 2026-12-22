@@ -62,26 +62,62 @@ function alice_theme_register_button_styles() {
 add_action( 'init', 'alice_theme_register_button_styles' );
 
 /**
- * Register one merchant-editable typography style for card titles.
- * Product and article card titles share Alice's title-medium type role.
+ * Register distinct merchant-editable typography styles for Title blocks.
+ * The style names are persistent identifiers for saved merchant choices.
  */
-function alice_theme_register_card_title_style() {
-	register_block_style(
-		'core/post-title',
-		array(
-			'name'       => 'alice-theme-card-title',
-			'label'      => __( 'Card titles', 'alice-theme' ),
-			'style_data' => array(
-				'typography' => array(
-					'fontFamily'    => 'var:preset|font-family|sans',
-					'fontStyle'     => 'normal',
-					'fontSize'      => '1rem',
-					'fontWeight'    => '500',
-					'lineHeight'    => '1.5',
-					'letterSpacing' => '0.009375rem',
-				),
-			),
-		)
+function alice_theme_register_title_styles() {
+	$styles = array(
+		'alice-theme-card-title' => array(
+			'label' => __( 'Card titles', 'alice-theme' ),
+			'font' => 'sans',
+			'size' => '1rem',
+			'weight' => '500',
+			'line' => '1.5',
+			'tracking' => '0.009375rem',
+		),
+		'alice-theme-page-title' => array(
+			'label' => __( 'Page titles', 'alice-theme' ),
+			'font' => 'serif',
+			'size' => '2rem',
+			'weight' => '400',
+			'line' => '1.25',
+			'tracking' => '0',
+		),
+		'alice-theme-search-title' => array(
+			'label' => __( 'Search result titles', 'alice-theme' ),
+			'font' => 'serif',
+			'size' => '1.5rem',
+			'weight' => '400',
+			'line' => '1.333333',
+			'tracking' => '0',
+		),
+		'alice-theme-editorial-title' => array(
+			'label' => __( 'Editorial titles', 'alice-theme' ),
+			'font' => 'serif',
+			'size' => '3.5625rem',
+			'weight' => '400',
+			'line' => '1.122807',
+			'tracking' => '-0.015625rem',
+		),
 	);
+	foreach ( $styles as $name => $style ) {
+		register_block_style(
+			'core/post-title',
+			array(
+				'name'       => $name,
+				'label'      => $style['label'],
+				'style_data' => array(
+					'typography' => array(
+						'fontFamily'    => 'var:preset|font-family|' . $style['font'],
+						'fontStyle'     => 'normal',
+						'fontSize'      => $style['size'],
+						'fontWeight'    => $style['weight'],
+						'lineHeight'    => $style['line'],
+						'letterSpacing' => $style['tracking'],
+					),
+				),
+			)
+		);
+	}
 }
-add_action( 'init', 'alice_theme_register_card_title_style' );
+add_action( 'init', 'alice_theme_register_title_styles' );
