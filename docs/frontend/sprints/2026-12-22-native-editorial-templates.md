@@ -33,3 +33,9 @@ At 800px the homepage and Sales page matched for margins, image proportions, gri
 ## Ordinary content spacing
 
 The example keeps its opening space after immersive sections. When Page Content follows immediately, its trailing padding is removed so the example and page content share the normal 24px block gap. Sales and a read-only Editorial Content preview were checked at desktop and mobile sizes. No saved templates were changed.
+
+## Native template picker presets
+
+Added two starter patterns that reuse the shipped template markup. WordPress matches the pattern's template type against the beginning of the new template slug, so merchants name a custom template beginning with Editorial to see both choices. The merchant guide records the steps.
+
+The authenticated pattern REST response on the isolated 8084 preview contained both presets with the editorial template type, hidden from the general inserter, and resolved section blocks, header and Post Content. The actual picker click and template save were not performed. Saved templates and pages were left unchanged.
