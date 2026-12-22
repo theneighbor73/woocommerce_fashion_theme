@@ -1,5 +1,7 @@
 # Global Styles typography wiring
 
+The owner accepted the current global typography support after confirming that block-level typography customization works. No further global typography appearance groups are requested for this sprint. Permanent merchant and implementation guidance is reserved by parent #203 and will be filed after that reservation is released. This report remains until documentation closeout. PR #210 has not been authorized for merge.
+
 ## Goal and controls
 
 Issue #209 implements saved Styles → Typography → Text metrics on ordinary body text, using Alice's body large token role. The test choice is 1.38rem, weight 600, line height 1.5 and letter spacing 0.04em. Default type metrics come from UI Tokens. Native block overrides and font family support remain in place.
