@@ -12,8 +12,24 @@ The example demonstrates a heading, paragraph, image, list and a longer paragrap
 
 ## Customize one page
 
-Template edits affect every page assigned to that template. To customize one page, open **Appearance → Editor → Templates**, choose **Add template → Custom template**, and give it any descriptive name such as **Summer**. In **Choose a pattern**, select **Editorial Content** or **Editorial Landing Page**. WordPress inserts the complete layout, including the header, footer and Post Content block.
+Alice provides **Editorial Content** and **Editorial Landing Page** as starting designs. Pages assigned to the same template share its layout and template sections. Each page can still have its own title and ordinary page content. If one page needs different sections, images or introductory wording, create a separate template from an Alice preset and assign it only to that page.
 
-Edit the new template’s sections, images and text and save. Open the intended Page and select the new name under **Page settings → Template**. Save and preview the page. Keep the original template for other pages. If your WordPress version offers **Duplicate** in the template actions, you can also use that action to copy an already customized template.
+### Create your own template
+
+1. Open **Appearance → Editor → Templates**.
+2. Choose **Add template → Custom template** and enter a descriptive name, such as **Summer Campaign**.
+3. In **Choose a pattern**, select **Editorial Content** or **Editorial Landing Page**. WordPress inserts the complete starting layout, including the header, footer and Post Content block.
+4. Edit the sections, images and text for your campaign. Keep the Post Content block if you want to add ordinary content in the Page editor.
+5. Save the new template.
+
+### Assign it to a specific page
+
+1. Open **Pages** and edit the page you want to customize.
+2. In the **Page settings** sidebar, open **Template** and select your new template, such as **Summer Campaign**.
+3. Save or update the page, then preview it to confirm the layout.
+
+Other pages can continue using the original Alice templates or their own custom templates. Any pages assigned to **Summer Campaign** will share changes made to that template. To give another page a different layout, create another template from a preset and assign it to that page.
+
+If your WordPress version offers **Duplicate** in the template actions, you can also use it to copy an already customized template and give the copy a new name.
 
 The introduction’s title follows the Page title. Its eyebrow and description are template content, so customize the copied template for page-specific wording. Product and post collections remain dynamic. Saved template customizations retain their own blocks when the theme pattern changes. To use the updated example, insert a fresh **Editorial Ordinary Content Example** in the copied template and remove the old example after preserving any edits. Existing pages that already contain these sections may show duplicates after switching to these templates. Review their content and remove redundant sections from the Page or use a custom template.
