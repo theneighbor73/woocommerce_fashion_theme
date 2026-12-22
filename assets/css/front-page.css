@@ -12,6 +12,33 @@
   padding-block: var(--md-sys-space-lg);
 }
 
+/* Ordinary page blocks use a readable measure. Full and wide alignments stay available. */
+.site-main--portable > .wp-block-post-content > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+.site-main--portable > .wp-block-post-content > :where(.wp-block-image, .wp-block-gallery) img {
+  max-width: 100%;
+}
+
+.site-main--portable > .wp-block-post-content > .wp-block-image:not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+.site-main--portable > .wp-block-post-content > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+).alignwide {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
+  margin-inline: auto;
+}
+
 :is(.site-main--home, .site-main--portable > .wp-block-post-content) > .homepage-section {
   padding-block: var(--md-sys-space-section-y);
 }
