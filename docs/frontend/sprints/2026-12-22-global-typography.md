@@ -15,3 +15,11 @@ The isolated 8086 preview has its own database and uploads. Before saving, Conta
 ## Dependencies
 
 This sprint owns assets/css/theme.css and inc/assets.php. The parent #203 issue retains theme.json and permanent guide reservations. Later typography heading and block mapping, layout and other supported styles should be sequenced after this CSS work is integrated into the parent branch. No merge authorization has been given.
+
+## Card titles proof
+
+The owner approved grouping product and blog card titles because their typography is shared. Registered a native core/post-title style named Card titles with style_data. It appears at Styles → Blocks & Elements → Title → Card titles. Alice's existing product and blog card CSS reads the saved style values while preserving the established 16px/500 defaults and saved template markup.
+
+In the isolated 8086 preview, saved Medium (1.25rem) in Card titles. Shop and Blog card titles computed at 20px, while Contact's main title remained 57px. At 390px, Shop titles remained 20px and no horizontal page overflow occurred. Font family, style, weight, line height and tracking are bridged but have not each been exercised with distinct saved values. Native reset and local block override remain unverified for this group. The 1.25rem choice remains saved for review.
+
+Further appearance groups in the approved plan require separate sequential wiring and verification. Theme switching has not yet been checked.

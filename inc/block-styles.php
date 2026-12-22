@@ -60,3 +60,28 @@ function alice_theme_register_button_styles() {
 	}
 }
 add_action( 'init', 'alice_theme_register_button_styles' );
+
+/**
+ * Register one merchant-editable typography style for card titles.
+ * Product and article card titles share Alice's title-medium type role.
+ */
+function alice_theme_register_card_title_style() {
+	register_block_style(
+		'core/post-title',
+		array(
+			'name'       => 'alice-theme-card-title',
+			'label'      => __( 'Card titles', 'alice-theme' ),
+			'style_data' => array(
+				'typography' => array(
+					'fontFamily'    => 'var:preset|font-family|sans',
+					'fontStyle'     => 'normal',
+					'fontSize'      => '1rem',
+					'fontWeight'    => '500',
+					'lineHeight'    => '1.5',
+					'letterSpacing' => '0.009375rem',
+				),
+			),
+		)
+	);
+}
+add_action( 'init', 'alice_theme_register_card_title_style' );

@@ -128,11 +128,12 @@
 
 .blog-post-card .wp-block-post-title {
   margin: 0;
-  font-family: var(--md-sys-typescale-title-medium-font);
-  font-size: var(--md-sys-typescale-title-medium-size);
-  line-height: var(--md-sys-typescale-title-medium-line-height);
-  font-weight: var(--md-sys-typescale-title-medium-weight);
-  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-family: var(--alice-merchant-card-title-font, var(--md-sys-typescale-title-medium-font));
+	font-style: var(--alice-merchant-card-title-style, normal);
+  font-size: var(--alice-merchant-card-title-size, var(--md-sys-typescale-title-medium-size));
+  line-height: var(--alice-merchant-card-title-line-height, var(--md-sys-typescale-title-medium-line-height));
+  font-weight: var(--alice-merchant-card-title-weight, var(--md-sys-typescale-title-medium-weight));
+  letter-spacing: var(--alice-merchant-card-title-tracking, var(--md-sys-typescale-title-medium-tracking));
 }
 
 .blog-post-card .wp-block-post-title a {
