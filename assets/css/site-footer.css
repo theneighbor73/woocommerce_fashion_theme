@@ -59,11 +59,12 @@
 .site-footer__identity p {
   max-width: 24rem;
   margin-block: 0;
-  font-family: var(--md-sys-typescale-body-medium-font);
-  font-size: var(--md-sys-typescale-body-medium-size);
-  line-height: var(--md-sys-typescale-body-medium-line-height);
-  font-weight: var(--md-sys-typescale-body-medium-weight);
-  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  font-family: var(--alice-merchant-supporting-copy-font, var(--md-sys-typescale-body-medium-font));
+  font-style: var(--alice-merchant-supporting-copy-style, normal);
+  font-size: var(--alice-merchant-supporting-copy-size, var(--md-sys-typescale-body-medium-size));
+  line-height: var(--alice-merchant-supporting-copy-line-height, var(--md-sys-typescale-body-medium-line-height));
+  font-weight: var(--alice-merchant-supporting-copy-weight, var(--md-sys-typescale-body-medium-weight));
+  letter-spacing: var(--alice-merchant-supporting-copy-tracking, var(--md-sys-typescale-body-medium-tracking));
 }
 
 .site-footer__identity h2 {

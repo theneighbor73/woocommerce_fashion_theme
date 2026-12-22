@@ -29,3 +29,19 @@ Further appearance groups in the approved plan require separate sequential wirin
 The owner asked for all distinct Title appearances to be visible together in the native Styles panel. Under Blocks & Elements → Title, WordPress now lists Card titles, Page titles, Search result titles and Editorial titles. The panel presents registered styles as a list rather than a dropdown. The existing Card titles slug and saved choice were preserved.
 
 Saved Page titles at 2.25rem: Cart's main title rendered at 36px, while Contact's editorial title stayed 57px and product cards retained their separate size. Saved Search result titles at 1.25rem: general search results rendered at 20px and had no horizontal overflow. Saved Editorial titles at 2.25rem: Contact's main title rendered at 36px without horizontal overflow. Card titles remains 1.25rem. All four choices now coexist in the isolated 8086 preview. Other typography attributes, resets for the three new controls, local block overrides, and theme switching remain unverified.
+
+## Additional appearance controls
+
+The owner reported missing controls for header navigation, supporting copy, eyebrow, card price and detail price. Registered native block style variations for Navigation, Paragraph and WooCommerce Product Price. The same saved style bridge used by Title variations now reads each variation's typography and passes changes to Alice's matching component selectors. Defaults remain the existing token roles, and the styles are scoped to their appearance groups.
+
+| Global Styles path | Storefront targets | Saved size in isolated preview | Observed result |
+| --- | --- | --- | --- |
+| Blocks & Elements → Navigation → Header navigation | Header menu links and automatic product category links | 1rem | Homepage category link computed 16px; no horizontal overflow |
+| Blocks & Elements → Paragraph → Supporting copy | Blog card excerpts and footer identity description | 1rem | Blog excerpt and footer description computed 16px; no horizontal overflow |
+| Blocks & Elements → Paragraph → Eyebrow | Homepage and editorial story eyebrow labels | 1rem | Homepage eyebrow computed 16px; no horizontal overflow |
+| Blocks & Elements → Product Price → Card price | Product card price on Shop, Home and related products | 1rem | Shop card price computed 16px; no horizontal overflow |
+| Blocks & Elements → Product Price → Detail price | Single product purchase price | 1.75rem | Smart Pants detail price computed 28px; no horizontal overflow |
+
+All five variations appeared in the Site Editor's Style Variations list. The values above remain saved in the isolated preview for owner review. Header navigation and Supporting copy line-height edits were reset through the editor, leaving only their saved size changes. Main merchant-authored menu links were absent from this preview, so their rendered typography was not directly checked; the same header rule covers those links. Other typography attributes, native size reset for these new controls, local block overrides and theme switching remain unverified.
+
+An existing shopper-facing defect was found while checking Eyebrow. The CSS uses the documented emphasized label-small weight token, but its definition is missing. Its default currently computes 400, while the design system specifies 700. This is tracked separately in [#211](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/211) and awaits release of the #209 `assets/css/theme.css` reservation. The saved Eyebrow size change above remains verified; default weight and saved weight effects need rechecking after that frontend correction.

@@ -121,3 +121,44 @@ function alice_theme_register_title_styles() {
 	}
 }
 add_action( 'init', 'alice_theme_register_title_styles' );
+
+/**
+ * Register shared typography appearances for native and WooCommerce blocks.
+ */
+function alice_theme_register_typography_appearance_styles() {
+	$groups = array(
+		'core/navigation' => array(
+			'alice-theme-header-navigation' => array( __( 'Header navigation', 'alice-theme' ), 'sans', '0.875rem', '500', '1.428571', '0.00625rem' ),
+		),
+		'core/paragraph' => array(
+			'alice-theme-supporting-copy' => array( __( 'Supporting copy', 'alice-theme' ), 'sans', '0.875rem', '400', '1.428571', '0.015625rem' ),
+			'alice-theme-eyebrow' => array( __( 'Eyebrow', 'alice-theme' ), 'sans', '0.6875rem', '700', '1.454545', '0.03125rem' ),
+		),
+		'woocommerce/product-price' => array(
+			'alice-theme-card-price' => array( __( 'Card price', 'alice-theme' ), 'sans', '0.75rem', '400', '1.333333', '0.025rem' ),
+			'alice-theme-detail-price' => array( __( 'Detail price', 'alice-theme' ), 'sans', '1.375rem', '400', '1.272727', '0' ),
+		),
+	);
+	foreach ( $groups as $block => $styles ) {
+		foreach ( $styles as $name => $style ) {
+			register_block_style(
+				$block,
+				array(
+					'name' => $name,
+					'label' => $style[0],
+					'style_data' => array(
+						'typography' => array(
+							'fontFamily' => 'var:preset|font-family|' . $style[1],
+							'fontStyle' => 'normal',
+							'fontSize' => $style[2],
+							'fontWeight' => $style[3],
+							'lineHeight' => $style[4],
+							'letterSpacing' => $style[5],
+						),
+					),
+				)
+			);
+		}
+	}
+}
+add_action( 'init', 'alice_theme_register_typography_appearance_styles' );

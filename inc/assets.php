@@ -355,12 +355,17 @@ add_action( 'enqueue_block_editor_assets', 'alice_theme_enqueue_editorial_chapte
 /**
  * Share saved Title appearance styles with existing and saved templates.
  */
-function alice_theme_enqueue_title_metrics() {
+function alice_theme_enqueue_appearance_metrics() {
 	$groups = array(
 		'alice-theme-card-title'      => 'card-title',
 		'alice-theme-page-title'      => 'page-title',
 		'alice-theme-search-title'    => 'search-title',
 		'alice-theme-editorial-title' => 'editorial-title',
+		'alice-theme-header-navigation' => 'header-navigation',
+		'alice-theme-supporting-copy' => 'supporting-copy',
+		'alice-theme-eyebrow' => 'eyebrow',
+		'alice-theme-card-price' => 'card-price',
+		'alice-theme-detail-price' => 'detail-price',
 	);
 	$properties = array(
 		'fontFamily'    => array( 'font-family', 'font' ),
@@ -374,8 +379,16 @@ function alice_theme_enqueue_title_metrics() {
 	$context = array( 'transforms' => array( 'resolve-variables' ) );
 
 	foreach ( $groups as $variation => $group ) {
+		$block = 'core/post-title';
+		if ( 'alice-theme-header-navigation' === $variation ) {
+			$block = 'core/navigation';
+		} elseif ( in_array( $variation, array( 'alice-theme-supporting-copy', 'alice-theme-eyebrow' ), true ) ) {
+			$block = 'core/paragraph';
+		} elseif ( in_array( $variation, array( 'alice-theme-card-price', 'alice-theme-detail-price' ), true ) ) {
+			$block = 'woocommerce/product-price';
+		}
 		foreach ( $properties as $key => $property ) {
-			$path = array( 'blocks', 'core/post-title', 'variations', $variation, 'typography', $key );
+			$path = array( 'blocks', $block, 'variations', $variation, 'typography', $key );
 			$value = wp_get_global_styles( $path, $context );
 			$base = wp_get_global_styles( $path, array( 'origin' => 'base', 'transforms' => array( 'resolve-variables' ) ) );
 			if ( ! is_string( $value ) || '' === trim( $value ) || $value === $base ) {
@@ -395,4 +408,4 @@ function alice_theme_enqueue_title_metrics() {
 	wp_enqueue_style( 'alice-theme-merchant-titles' );
 	wp_add_inline_style( 'alice-theme-merchant-titles', ':root { ' . implode( ' ', $declarations ) . ' }' );
 }
-add_action( 'enqueue_block_assets', 'alice_theme_enqueue_title_metrics' );
+add_action( 'enqueue_block_assets', 'alice_theme_enqueue_appearance_metrics' );

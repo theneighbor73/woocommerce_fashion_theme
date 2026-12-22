@@ -221,11 +221,12 @@
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wc-block-components-product-price, .wp-block-woocommerce-product-price, .wc-block-grid__product-price) {
 	margin: 0 0 var(--md-sys-space-alice-compact);
 	color: var(--md-sys-color-on-surface-variant);
-	font-family: var(--md-sys-typescale-body-small-font);
-	font-size: var(--md-sys-typescale-body-small-size);
-	line-height: var(--md-sys-typescale-body-small-line-height);
-	font-weight: var(--md-sys-typescale-body-small-weight);
-	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	font-family: var(--alice-merchant-card-price-font, var(--md-sys-typescale-body-small-font));
+	font-style: var(--alice-merchant-card-price-style, normal);
+	font-size: var(--alice-merchant-card-price-size, var(--md-sys-typescale-body-small-size));
+	line-height: var(--alice-merchant-card-price-line-height, var(--md-sys-typescale-body-small-line-height));
+	font-weight: var(--alice-merchant-card-price-weight, var(--md-sys-typescale-body-small-weight));
+	letter-spacing: var(--alice-merchant-card-price-tracking, var(--md-sys-typescale-body-small-tracking));
 }
 
 :is(.alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wc-block-grid__product-price {
