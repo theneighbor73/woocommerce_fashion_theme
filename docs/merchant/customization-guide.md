@@ -79,18 +79,11 @@ The **Custom HTML** block in the Header provides the cart link on checkout. The 
 
 ## Create an editorial page
 
-Use **Editorial Content** for the wide opening and portrait composition. The template supplies the page title and the full-width editorial layout. The chapters remain editable on each page.
+Open **Pages → Add New** or edit an existing Page. In **Page settings → Template**, choose **Editorial Content** for the wide opening and portrait chapters or **Editorial Landing Page** for the hero, collections, products and recent posts. Enter the page title, save and preview.
 
-1. Open **Pages → Add New**, or edit an existing Page. Enter its title.
-2. In the Page settings sidebar, open **Template** and choose **Editorial Content**. If shown, use **Swap template** to open the choices.
-3. In the page content, open the block inserter and select **Patterns**. Search for **Editorial Story — Wide Opening** and insert it.
-4. Insert **Editorial Story — Portrait Chapter** below the opening. Either chapter can also be used on its own.
-5. Replace the sample images and text with your own. Select each chapter's outer Group in **List View → Styles** to choose its placement.
-6. Save or publish the Page, then review the storefront on desktop and mobile.
+Pages using the same template share its sections. To customize the design for one page, open **Appearance → Editor → Templates → Add template → Custom template**, name it and choose either editorial preset. Edit and save the new template, then select its name under **Page settings → Template** on the intended Page. Save the Page and preview it.
 
-The template supplies the page title, so use the chapter headings for sections. Each insertion belongs to that Page. Editing it leaves other pages unchanged.
-
-The About page already uses a dedicated editorial template and displays both chapters automatically. Its template supplies the chapters directly. To edit those chapters independently in Page content, choose **Editorial Content** and insert them on the About Page as described above.
+See [Use the editorial templates](editorial-templates.md) for the full steps, including editing ordinary page content and assigning a separate template.
 
 ## Edit editorial chapter placement
 
