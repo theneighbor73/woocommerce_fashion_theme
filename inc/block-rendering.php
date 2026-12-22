@@ -259,3 +259,67 @@ function alice_theme_limit_pagination_number_links( $block_content, $block, $ins
 	);
 }
 add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pagination_number_links', 20, 3 );
+
+/**
+ * Check whether the page starts with the editorial introduction.
+ *
+ * The introduction uses the page title as its H1. Templates retain their title
+ * for existing pages until the introduction is inserted at the start.
+ *
+ * @return bool
+ */
+function alice_theme_page_starts_with_editorial_intro() {
+	if ( ! is_page_template( array( 'editorial-content', 'editorial-content.html', 'portable-editorial', 'portable-editorial.html' ) ) ) {
+		return false;
+	}
+
+	$page = get_queried_object();
+	if ( ! $page instanceof WP_Post ) {
+		return false;
+	}
+
+	foreach ( parse_blocks( $page->post_content ) as $block ) {
+		if ( null === $block['blockName'] && '' === trim( $block['innerHTML'] ) ) {
+			continue;
+		}
+
+		$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+		return 'core/group' === $block['blockName'] && in_array( 'alice-editorial-intro', $classes, true );
+	}
+
+	return false;
+}
+
+/**
+ * Remove the template title wrapper when the page supplies an introduction.
+ *
+ * @param string $content Rendered group.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function alice_theme_editorial_intro_template_group( $content, $block ) {
+	$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+	if ( in_array( 'editorial-story__intro', $classes, true ) && alice_theme_page_starts_with_editorial_intro() ) {
+		return '';
+	}
+
+	return $content;
+}
+add_filter( 'render_block_core/group', 'alice_theme_editorial_intro_template_group', 10, 2 );
+
+/**
+ * Remove the landing template title when the page supplies an introduction.
+ *
+ * @param string $content Rendered title.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function alice_theme_editorial_intro_template_title( $content, $block ) {
+	$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
+	if ( in_array( 'portable-editorial__title', $classes, true ) && alice_theme_page_starts_with_editorial_intro() ) {
+		return '';
+	}
+
+	return $content;
+}
+add_filter( 'render_block_core/post-title', 'alice_theme_editorial_intro_template_title', 10, 2 );

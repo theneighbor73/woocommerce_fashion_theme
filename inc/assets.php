@@ -201,7 +201,14 @@ function alice_theme_enqueue_assets() {
 		);
 	}
 
-	if ( is_front_page() || is_page_template( array( 'portable-editorial', 'portable-editorial.html' ) ) ) {
+	$is_editorial_pattern_page = is_page_template( array(
+		'portable-editorial',
+		'portable-editorial.html',
+		'editorial-content',
+		'editorial-content.html',
+	) );
+
+	if ( is_front_page() || $is_editorial_pattern_page ) {
 		wp_enqueue_style(
 			'alice-theme-front-page',
 			get_theme_file_uri( '/assets/css/front-page.css' ),
@@ -233,7 +240,7 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/js/scroll-card-interactions.js' )
 	);
 
-	if ( alice_theme_view_contains_editorial_hero_image_gallery() || is_page_template( array( 'portable-editorial', 'portable-editorial.html' ) ) ) {
+	if ( alice_theme_view_contains_editorial_hero_image_gallery() || $is_editorial_pattern_page ) {
 		wp_enqueue_script_module(
 			'alice-theme-editorial-hero-image-gallery-interactivity',
 			get_theme_file_uri( '/assets/js/editorial-hero-image-gallery-interactivity.js' ),
