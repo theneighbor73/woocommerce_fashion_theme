@@ -19,3 +19,7 @@ The existing gallery uses an H1 on the homepage. The editorial variant reuses it
 The ordinary example ends with the requested long paragraph. Both editorial templates match the single-post body reading measure for ordinary content and the example, while preserving wide and full alignments.
 
 Read-only browser checks measured 796.4px for the single-post content and both editorial paragraph examples at 1440px. At 390px the editorial paragraphs measured 343px without horizontal overflow. The preview contains a saved customized template, so a temporary fixture checked the fresh theme template. Saved customizations were left untouched.
+
+## Saved preview example
+
+At the owner's request, the saved Editorial Content template in the isolated 8084 preview was updated through the Site Editor to append the paragraph inside its existing ordinary-content example. The editor confirmed “Template updated,” and reopening it confirmed the paragraph is present. The landing template already contained it. These preview database changes are separate from the theme pattern files.
