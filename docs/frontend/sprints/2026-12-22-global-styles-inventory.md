@@ -25,7 +25,7 @@ Defaults below are theme.json values or theme CSS references. Native controls ap
 
 The parent #203 report records Text 1.38rem, weight 600, line height 1.5 and letter spacing 0.04em. Home and Contact still rendered body 16px. Its layout values were 50rem and 87.5rem; the milestone reports unchanged measured content on Home, Contact, Shop, Smart Pants and Blog at 1440px. The saved Everyday layers card showed 24px padding, 32px vertical margins and a 2px dashed border with 12px radius. Its absolutely positioned heading stayed attached to the card edge as the image narrowed. This alignment needs a separate frontend decision if a visual change is required. Its 20px block gap did not move the heading.
 
-The [isolated preview](http://localhost:8085/) was started from the parent commit with its own database and uploads. Browser inspection at 780 × 493 showed body Plus Jakarta Sans, 16px, weight 400, line height 24px, tracking 0.5px, text #222 and background #f9f8f6. No horizontal overflow was detected on Home. Theme stylesheets loaded from port 8085. This preview clones the development database, so it does not establish that #203's saved values are present here. No editor controls or resets were operated for this inventory. Parent observations are recorded separately from this browser check.
+The [isolated preview](http://localhost:8085/) was started from the parent commit with its own database and uploads. Browser inspection at 780 × 493 showed body Plus Jakarta Sans, 16px, weight 400, line height 24px, tracking 0.5px, text #222 and background #f9f8f6. No horizontal overflow was detected on Home. Theme stylesheets loaded from port 8085. This preview clones the development database, so it does not establish that #203's saved values are present here. The owner subsequently authorized a Text-only editor test in this preview. Parent observations are recorded separately from this browser check.
 
 ## Sequence and reservations
 
@@ -36,3 +36,9 @@ The [isolated preview](http://localhost:8085/) was started from the parent commi
 5. Integration checks representative saved choices and resets across Home, content, blog, catalog, product, cart, checkout and account at mobile and desktop widths. After owner acceptance, update merchant and implementation guides and remove temporary reports at the appropriate closeout.
 
 All later file lists are estimates. Publish whole-file reservations in the owning issue before editing. Keep saved Global Styles and per-block overrides intact. Owner operates the Site Editor unless explicitly authorizing agent operation. Each PR targets the parent branch and requires separate merge authorization. No merge is authorized here.
+
+## Authorized Text verification
+
+In the isolated Site Editor, saved Text size 1.38rem, Semi Bold (600), line height 1.5 and tracking 0.04em. WordPress generated the matching body declarations. Home and Contact still computed 16px, 400, 24px and 0.5px tracking. Contact paragraphs matched those values. Headings retained their distinct sizes. The theme body rule in `assets/css/theme.css` owns these rendered metrics.
+
+Reset Size, Appearance, Line height and Letter spacing individually through native typography options and saved. The editor returned to 1rem, Default, 1.65 and empty tracking. Reapplied and saved the test values; confirmed the generated declarations again on Contact. The reset was checked in the editor, without a separate storefront measurement during the reset interval. Test values remain saved on port 8085. Global Text wiring remains a later sprint.
