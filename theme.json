@@ -4,8 +4,8 @@
 	"settings": {
 		"appearanceTools": true,
 		"background": {
-			"backgroundImage": true,
-			"backgroundSize": true,
+			"backgroundImage": false,
+			"backgroundSize": false,
 			"gradient": false
 		},
 		"border": {
