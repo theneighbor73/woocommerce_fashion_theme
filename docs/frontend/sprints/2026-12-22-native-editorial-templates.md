@@ -23,3 +23,9 @@ Read-only browser checks measured 796.4px for the single-post content and both e
 ## Saved preview example
 
 At the owner's request, the saved Editorial Content template in the isolated 8084 preview was updated through the Site Editor to append the paragraph inside its existing ordinary-content example. The editor confirmed “Template updated,” and reopening it confirmed the paragraph is present. The landing template already contained it. These preview database changes are separate from the theme pattern files.
+
+## Portable collection and brand styling
+
+The owner requested the homepage composition on native and copied templates. The shared pattern classes now carry the collection and brand styling across template and page-content locations. Assets are loaded when the current content or assigned template contains these sections.
+
+At 800px the homepage and Sales page matched for margins, image proportions, grid widths and section spacing. At 1440px the homepage, Sales page and a read-only simulated template copy measured identically. The simulated copy was also checked at 390px without horizontal overflow. The temporary fixture was removed. Saved template edits remain untouched.

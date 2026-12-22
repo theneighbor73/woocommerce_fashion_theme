@@ -84,18 +84,18 @@
   outline-offset: 3px;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-collection-features {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-collection-features {
   box-sizing: border-box;
   margin: var(--md-sys-layout-margin);
   padding-block: var(--md-sys-space-md);
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features .homepage-section__inner {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features .homepage-section__inner {
   width: 100%;
   max-width: none;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features .homepage-section__inner > :is(.homepage-section__heading-row, .homepage-collection-grid) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features .homepage-section__inner > :is(.homepage-section__heading-row, .homepage-collection-grid) {
   width: 100%;
   max-width: none;
   margin-inline: 0;
@@ -110,20 +110,20 @@
 }
 
 @media (min-width: 840px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-collection-features {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-collection-features {
     margin-inline: var(--md-sys-layout-margin);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features .homepage-section__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features .homepage-section__inner {
     width: 100%;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid {
     grid-template-rows: minmax(0, 1fr);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card),
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card),
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-image {
     min-height: 0;
     height: 100%;
   }
@@ -135,22 +135,22 @@
   margin-block: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid {
   display: grid;
 }
 
 /* Choose a complete row for each supported number of collection cards. */
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child),
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child),
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):only-child) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 1100px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
@@ -267,13 +267,13 @@
   list-style: none;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-brand-editorial {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-brand-editorial {
   box-sizing: border-box;
   margin: var(--md-sys-layout-margin);
   padding-block: var(--md-sys-space-md);
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
   width: 100%;
   max-width: none;
   margin-inline: auto;
@@ -284,11 +284,11 @@
 }
 
 @media (min-width: 840px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-brand-editorial {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-brand-editorial {
     margin-inline: var(--md-sys-layout-margin);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
     width: 100%;
     gap: 0;
   }
@@ -400,7 +400,7 @@
     gap: var(--md-sys-space-md);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
 }
@@ -414,7 +414,7 @@
     padding-block-start: var(--md-sys-space-lg);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(3):last-child) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(3):last-child) {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -427,7 +427,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--md-sys-space-md);
   }
@@ -444,58 +444,58 @@
 }
 
 @media (min-width: 840px) and (max-height: 720px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features,
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features,
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial {
     min-height: max(560px, calc(100svh - 32px));
   }
 }
 
 /* Landscape chapters use the same outer ruler as the quieter sections. */
 @media (min-width: 740px) and (min-height: 360px) and (orientation: landscape), (min-width: 1440px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > :is(.homepage-collection-features, .homepage-brand-editorial) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > :is(.homepage-collection-features, .homepage-brand-editorial) {
     height: calc(100svh - 2 * var(--md-sys-layout-margin));
     min-height: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-collection-features {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-collection-features {
     display: flex;
     flex-direction: column;
     padding-block: var(--md-sys-space-md) 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features .homepage-section__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features .homepage-section__inner {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
     min-height: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid {
     flex: 1 1 auto;
     min-height: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card),
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card),
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-image {
     min-height: 0;
     height: 100%;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-image {
     aspect-ratio: auto;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-brand-editorial {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-brand-editorial {
     padding-block: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial > .homepage-brand-editorial__inner {
     height: 100%;
     min-height: 0;
     grid-template-rows: minmax(0, 1fr);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-brand-editorial__image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial__image {
     height: 100%;
     min-height: 0;
     aspect-ratio: auto;
@@ -503,31 +503,31 @@
 }
 
 @media (min-width: 1440px) and (max-height: 591px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > :is(.homepage-collection-features, .homepage-brand-editorial) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > :is(.homepage-collection-features, .homepage-brand-editorial) {
     min-height: 560px;
   }
 }
 
 @media (min-width: 740px) and (max-width: 1439px) and (min-height: 360px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > :is(.homepage-collection-features, .homepage-brand-editorial) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > :is(.homepage-collection-features, .homepage-brand-editorial) {
     /* The extra 20svh is the scroll runway around the sticky image stage. */
     height: calc(120svh - 2 * var(--md-sys-layout-margin));
     min-height: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-collection-features {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-collection-features {
     display: block;
     padding-block: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > :is(.homepage-collection-features, .homepage-brand-editorial) > .homepage-section__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > :is(.homepage-collection-features, .homepage-brand-editorial) > .homepage-section__inner {
     position: sticky;
     inset-block-start: var(--md-sys-layout-margin);
     box-sizing: border-box;
     height: calc(100svh - 2 * var(--md-sys-layout-margin));
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced .homepage-collection-features > .homepage-section__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced .homepage-collection-features > .homepage-section__inner {
     padding-block-start: var(--md-sys-space-md);
   }
 
@@ -536,55 +536,55 @@
 /* Four cards need two natural-height rows below the expanded breakpoint.
    A fixed-height or sticky stage would collapse the first row. */
 @media (width < 1100px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
     display: block;
     height: auto;
     min-height: 0;
     padding-block: var(--md-sys-space-md);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) > .homepage-section__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) > .homepage-section__inner {
     position: static;
     height: auto;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) .homepage-collection-grid {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) .homepage-collection-grid {
     grid-template-rows: none;
     flex: none;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) :is(.wp-block-column, .homepage-collection-card, .homepage-collection-image) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) :is(.wp-block-column, .homepage-collection-card, .homepage-collection-image) {
     height: auto;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) .homepage-collection-image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) .homepage-collection-image {
     aspect-ratio: 3 / 4;
   }
 }
 
 /* Two cards keep their portrait frames and scroll with the page at every height. */
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) {
   display: block;
   height: auto;
   min-height: 0;
   padding-block: var(--md-sys-space-md);
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) > .homepage-section__inner {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) > .homepage-section__inner {
   position: static;
   height: auto;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) .homepage-collection-grid {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) .homepage-collection-grid {
   grid-template-rows: auto;
   flex: none;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) :is(.wp-block-column, .homepage-collection-card, .homepage-collection-image) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) :is(.wp-block-column, .homepage-collection-card, .homepage-collection-image) {
   height: auto;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) .homepage-collection-image {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-collection-features:has(.homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) .homepage-collection-image {
   aspect-ratio: 3 / 4;
 }
 
@@ -601,57 +601,65 @@
 }
 
 
+/* The composition carries its own spacing wherever it is inserted. */
+.wp-block-group.homepage-composition {
+  display: flex;
+  flex-direction: column;
+  gap: var(--md-sys-layout-margin);
+  margin-inline: var(--md-sys-layout-margin);
+}
+
 /* Sections inserted together share the same column ruler in either order. */
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-composition {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-composition {
   margin-inline: var(--md-sys-layout-margin);
   display: flex;
   flex-direction: column;
   gap: var(--md-sys-layout-margin);
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
   --homepage-composition-gap: var(--md-sys-layout-product-grid-column-gap);
   --homepage-composition-columns: 3;
   --homepage-composition-image-span: 2;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(2):last-child) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(2):last-child) {
   --homepage-composition-columns: 2;
   --homepage-composition-image-span: 1;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(4):last-child) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(4):last-child) {
   --homepage-composition-columns: 4;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features, .homepage-brand-editorial) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features, .homepage-brand-editorial) {
   height: auto;
   min-height: 0;
   display: block;
   padding-block: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
   margin-block-start: var(--md-sys-layout-margin);
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-composition:has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-composition:has(> .homepage-collection-features):has(> .homepage-brand-editorial) > :is(.homepage-collection-features + .homepage-brand-editorial, .homepage-brand-editorial + .homepage-collection-features) {
   margin-block-start: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) .homepage-composition > :is(.homepage-collection-features, .homepage-brand-editorial) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-composition > :is(.homepage-collection-features, .homepage-brand-editorial) {
   width: 100%;
   max-width: none;
   margin-inline: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-collection-features > .homepage-section__inner {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-collection-features > .homepage-section__inner {
   position: static;
   height: auto;
   padding-block: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
   position: static;
   height: auto;
   padding-block: 0;
@@ -664,14 +672,14 @@
   align-items: center;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
   grid-column: span var(--homepage-composition-image-span);
   width: 100%;
   height: auto;
   aspect-ratio: 3 / 2;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
   box-sizing: border-box;
   grid-column: span calc(var(--homepage-composition-columns) - var(--homepage-composition-image-span));
   width: 100%;
@@ -680,71 +688,71 @@
   margin: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-collection-features .homepage-collection-grid {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-collection-features .homepage-collection-grid {
   gap: var(--homepage-composition-gap);
 }
 
 @media (min-width: 600px) and (max-width: 1099px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(4):last-child) {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(.homepage-collection-grid > :nth-child(4):last-child) {
     --homepage-composition-columns: 2;
     --homepage-composition-image-span: 1;
   }
 }
 
 @media (max-width: 599px) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
     grid-column: 1 / -1;
     aspect-ratio: 4 / 5;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
     grid-column: 1 / -1;
     padding-inline: 0;
   }
 }
 
 /* Portrait collection cards keep their natural height in every composition. */
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-collection-features {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-collection-features {
   height: auto;
   min-height: 0;
   display: block;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-collection-features > .homepage-section__inner {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-collection-features > .homepage-section__inner {
   position: static;
   height: auto;
   min-height: 0;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-collection-features .homepage-collection-grid {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-collection-features .homepage-collection-grid {
   grid-template-rows: none;
   flex: none;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-collection-features :is(.homepage-collection-card, .wp-block-column, .homepage-collection-image) {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-collection-features :is(.homepage-collection-card, .wp-block-column, .homepage-collection-image) {
   height: auto;
 }
 
-:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-collection-features .homepage-collection-image {
+:is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-collection-features .homepage-collection-image {
   aspect-ratio: 3 / 4;
 }
 
 /* The editorial stage can snap whether it is alone or paired with a collection. */
 @media (min-width: 740px) and (max-width: 1439px) and (min-height: 360px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference) {
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-brand-editorial,
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-brand-editorial,
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial {
     height: calc(120svh - 2 * var(--md-sys-layout-margin));
     min-height: 0;
     display: block;
     padding-block: 0;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-brand-editorial > .homepage-brand-editorial__inner,
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-brand-editorial > .homepage-brand-editorial__inner,
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
     position: sticky;
     inset-block-start: var(--md-sys-layout-margin);
     box-sizing: border-box;
@@ -754,8 +762,8 @@
     align-items: center;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) .homepage-brand-editorial .homepage-brand-editorial__image,
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) .homepage-brand-editorial .homepage-brand-editorial__image,
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
     height: 100%;
     min-height: 0;
     aspect-ratio: auto;
