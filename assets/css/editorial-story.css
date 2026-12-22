@@ -429,3 +429,19 @@
       minmax(var(--md-sys-layout-margin), 1fr);
   }
 }
+
+/* The example uses the same reading measure as ordinary page content. */
+.alice-editorial-ordinary-content {
+  box-sizing: border-box;
+  padding-block: var(--md-sys-space-xl);
+}
+
+.alice-editorial-ordinary-content > :where(:not(.alignfull):not(.alignwide)) {
+  max-width: var(--md-sys-layout-measure-prose);
+  margin-inline: auto;
+}
+
+.alice-editorial-ordinary-content img {
+  max-width: 100%;
+  height: auto;
+}

@@ -1,0 +1,15 @@
+# Native editorial templates
+
+## Goal
+
+Include the approved editorial sections directly in the two native templates. Show ordinary content examples and retain Page Content for merchant additions.
+
+## Decisions
+
+Template edits are shared. Merchants can duplicate and assign a custom template for individual layouts. Preserve existing page introductions without repeating the H1. Reuse existing patterns and WooCommerce blocks.
+
+## Review
+
+The isolated preview on port 8084 was checked at 1440 and 390 pixels with a temporary read-only page fixture. Both templates rendered their sections with one H1. The landing gallery enhanced successfully and no horizontal overflow was observed. The fixture was removed without changing saved pages.
+
+The existing gallery uses an H1 on the homepage. The editorial variant reuses its composition with an H2. Template duplication and authenticated saving remain unverified. Dependencies are #199 and #201.
