@@ -229,6 +229,11 @@
 	letter-spacing: var(--alice-merchant-card-price-tracking, var(--md-sys-typescale-body-small-tracking));
 }
 
+/* Theme card patterns carry WooCommerce's small preset, which WordPress marks important. */
+:is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wp-block-woocommerce-product-price .wc-block-components-product-price.has-small-font-size:not([style*="font-size"]) {
+	font-size: var(--alice-merchant-card-price-size, var(--md-sys-typescale-body-small-size)) !important;
+}
+
 :is(.alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wc-block-grid__product-price {
 	text-align: left;
 }
