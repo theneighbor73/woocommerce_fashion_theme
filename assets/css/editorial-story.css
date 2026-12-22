@@ -269,7 +269,7 @@
   display: grid;
   grid-template-columns:
     minmax(var(--md-sys-layout-margin), 1fr)
-    minmax(0, var(--md-sys-layout-measure-prose))
+    minmax(0, var(--md-sys-layout-container-max))
     minmax(var(--md-sys-layout-margin), 1fr);
   width: 100%;
   max-width: none;
@@ -378,6 +378,13 @@
   margin-inline: 0;
 }
 
+/* Use the same outer edge as the header logo. Keep longer copy readable. */
+.site-main .alice-editorial-intro > :where(
+  p, ul, ol, .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: var(--md-sys-layout-measure-prose);
+}
+
 .site-main .alice-editorial-intro > .alignfull,
 .site-main .alice-editorial-intro > .alignwide {
   grid-column: 1 / -1;
@@ -402,4 +409,23 @@
   max-width: 100%;
   height: auto;
   margin-inline: auto;
+}
+
+/* On compact headers, the logo follows the menu button. */
+@media (max-width: 599px) {
+  .site-main .alice-editorial-intro {
+    grid-template-columns:
+      minmax(calc(var(--md-sys-layout-margin) + 3rem), 1fr)
+      minmax(0, var(--md-sys-layout-container-max))
+      minmax(var(--md-sys-layout-margin), 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-main .alice-editorial-intro {
+    grid-template-columns:
+      minmax(calc(var(--md-sys-layout-margin) + 2.875rem), 1fr)
+      minmax(0, var(--md-sys-layout-container-max))
+      minmax(var(--md-sys-layout-margin), 1fr);
+  }
 }

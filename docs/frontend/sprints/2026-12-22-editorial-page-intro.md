@@ -35,3 +35,9 @@ Compared the two previews at 1440 × 900 and 390 × 844. The collection grid, se
 Owner feedback showed the title and description aligned to the outer page margin while the list used the reading column. The introduction now shares the reading column with ordinary blocks and removes the extra description padding before the list. Full width sections retain their width.
 
 Slider One was reviewed at 1440 × 900 and 390 × 844. The intro and list align, the hero remains full width, and the collection stacks on mobile without horizontal overflow.
+
+## Logo alignment
+
+The owner requested the introduction align with the site logo. The introduction now follows the header's outer width, with readable copy widths. On compact headers the text follows the logo's position after the menu button.
+
+Slider One was checked at 1440, 390 and 320 pixels wide. The title and logo share the same left edge, and the hero remains full width.
