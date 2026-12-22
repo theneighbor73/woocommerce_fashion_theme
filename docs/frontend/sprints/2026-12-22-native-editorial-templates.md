@@ -45,3 +45,17 @@ The authenticated pattern REST response on the isolated 8084 preview contained b
 The owner’s screenshot showed a custom template named my-template. The previous prefix restriction excluded it. The presets now match all valid custom slug initials, allowing any custom template name. WordPress also offers them in other new-template pickers because the native filter matches slug prefixes without a custom-only option. Existing templates and pages are unchanged.
 
 The live API now returns a JSON array of prefixes for each preset. Opening the existing my-template editor in a separate browser session showed both editorial descriptions in the Choose a pattern dialog. No template was selected or saved.
+
+## Documentation closeout preparation
+
+The merchant instructions are prepared in [Use the editorial templates](../../merchant/editorial-templates.md). They cover assigning either template, creating a custom template from the picker, editing and assigning the copy, and the effect of shared template edits.
+
+Technical mapping for the UI Implementation Guide
+
+- The shipped layouts live in `templates/editorial-content.html` and `templates/portable-editorial.html`. Both retain the Post Content block.
+- `inc/theme-setup.php` registers the two complete layouts as starter patterns. WordPress matches template types against slug prefixes, so the presets also appear in other new template pickers.
+- The introduction uses the page title for H1. The template owns its eyebrow and description. Ordinary page content uses the single post reading width.
+- Shared pattern classes and conditional asset loading preserve the homepage collection, brand editorial and gallery presentation in editorial templates and copies.
+- Saved template customizations remain in the WordPress database. Existing copies do not automatically receive later theme pattern changes.
+
+After final owner acceptance, add the merchant guide link and verified control steps to the Merchant Customization Guide, and transfer the technical mapping to the UI Implementation Guide. Those files are reserved by #203. Coordinate their updates with that sprint before removing this temporary report. Record any unverified selection or save behavior accurately, then commit the closeout and run the final checks before requesting merge authorization for #206.
