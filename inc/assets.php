@@ -31,6 +31,50 @@ function alice_theme_get_asset_version( $relative_path ) {
 }
 
 /**
+ * Check whether a view uses the collection or brand pattern, including in a copied template.
+ *
+ * @param string $content Serialized block content.
+ * @return bool
+ */
+function alice_theme_content_has_collection_or_brand( $content ) {
+	return false !== strpos( $content, 'homepage-composition' )
+		|| false !== strpos( $content, 'homepage-collection-editorial' )
+		|| false !== strpos( $content, 'homepage-collection-features' )
+		|| false !== strpos( $content, 'homepage-brand-editorial' );
+}
+
+/**
+ * Find portable homepage sections in the current page and its assigned template.
+ *
+ * @return bool
+ */
+function alice_theme_view_has_collection_or_brand() {
+	if ( is_front_page() ) {
+		return true;
+	}
+
+	if ( ! is_singular() ) {
+		return false;
+	}
+
+	$post = get_queried_object();
+	if ( $post instanceof WP_Post && alice_theme_content_has_collection_or_brand( $post->post_content ) ) {
+		return true;
+	}
+
+	if ( is_page() ) {
+		$slug = get_page_template_slug();
+		if ( $slug ) {
+			$id = false !== strpos( $slug, '//' ) ? $slug : get_stylesheet() . '//' . $slug;
+			$template = get_block_template( $id );
+			return $template && alice_theme_content_has_collection_or_brand( $template->content );
+		}
+	}
+
+	return false;
+}
+
+/**
  * Enqueue theme styles and progressive visual enhancements.
  *
  * @return void
@@ -201,7 +245,25 @@ function alice_theme_enqueue_assets() {
 		);
 	}
 
-	if ( is_front_page() ) {
+	$is_editorial_pattern_page = is_page_template( array(
+		'portable-editorial',
+		'portable-editorial.html',
+		'editorial-content',
+		'editorial-content.html',
+	) );
+
+	if ( ! $is_editorial_pattern_page && is_page() ) {
+		$template_slug = get_page_template_slug();
+		if ( $template_slug ) {
+			$template_id = false !== strpos( $template_slug, '//' ) ? $template_slug : get_stylesheet() . '//' . $template_slug;
+			$template = get_block_template( $template_id );
+			$is_editorial_pattern_page = $template && ( false !== strpos( $template->content, 'site-main--portable' ) || false !== strpos( $template->content, 'site-main--editorial' ) );
+		}
+	}
+
+	$has_collection_or_brand = alice_theme_view_has_collection_or_brand();
+
+	if ( is_front_page() || $is_editorial_pattern_page || $has_collection_or_brand ) {
 		wp_enqueue_style(
 			'alice-theme-front-page',
 			get_theme_file_uri( '/assets/css/front-page.css' ),
@@ -233,7 +295,7 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/js/scroll-card-interactions.js' )
 	);
 
-	if ( alice_theme_view_contains_editorial_hero_image_gallery() ) {
+	if ( alice_theme_view_contains_editorial_hero_image_gallery() || $is_editorial_pattern_page || $has_collection_or_brand ) {
 		wp_enqueue_script_module(
 			'alice-theme-editorial-hero-image-gallery-interactivity',
 			get_theme_file_uri( '/assets/js/editorial-hero-image-gallery-interactivity.js' ),

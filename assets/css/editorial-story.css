@@ -264,3 +264,224 @@
     padding-block: var(--md-sys-space-xl);
   }
 }
+
+/* The introduction shares the editorial template's outer alignment. */
+.site-main .alice-editorial-intro {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns:
+    minmax(var(--md-sys-layout-margin), 1fr)
+    minmax(0, var(--md-sys-layout-container-max))
+    minmax(var(--md-sys-layout-margin), 1fr);
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-block: var(--md-sys-space-xl) var(--md-sys-space-lg);
+}
+
+.site-main .alice-editorial-intro > *,
+.editor-styles-wrapper .alice-editorial-intro > * {
+  margin-inline: 0;
+}
+
+.site-main .alice-editorial-intro__title,
+.editor-styles-wrapper .alice-editorial-intro__title {
+  margin-block: 0;
+  color: var(--md-sys-color-on-surface);
+  font-family: var(--md-sys-typescale-display-large-font);
+  font-size: var(--md-sys-typescale-display-large-size);
+  line-height: var(--md-sys-typescale-display-large-line-height);
+  font-weight: var(--md-sys-typescale-display-large-weight);
+  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+}
+
+.site-main .alice-editorial-intro__description,
+.editor-styles-wrapper .alice-editorial-intro__description {
+  max-width: var(--md-sys-layout-measure-prose);
+  margin-block-end: 0;
+}
+
+@media (max-width: 599px) {
+  .site-main .alice-editorial-intro__title,
+  .editor-styles-wrapper .alice-editorial-intro__title {
+    font-size: var(--md-sys-typescale-headline-large-size);
+    line-height: var(--md-sys-typescale-headline-large-line-height);
+  }
+}
+
+/* Match the reading width and image alignment of the Editorial Landing Page. */
+.site-main--editorial > .editorial-story__content > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+.site-main--editorial > .editorial-story__content > :where(.wp-block-image, .wp-block-gallery) img {
+  max-width: 100%;
+}
+
+.site-main--editorial > .editorial-story__content > .wp-block-image:not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+.site-main--editorial > .editorial-story__content > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+).alignwide {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
+  margin-inline: auto;
+}
+
+/* Ordinary blocks added inside an editorial chapter follow the same reading width. */
+:is(.site-main--editorial, .site-main--portable) .editorial-story > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not([class*="editorial-story__"]):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+:is(.site-main--editorial, .site-main--portable) .editorial-story > :where(
+  .wp-block-image:not([class*="editorial-story__"]), .wp-block-gallery
+) img {
+  max-width: 100%;
+}
+
+:is(.site-main--editorial, .site-main--portable) .editorial-story > .wp-block-image:not([class*="editorial-story__"]):not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+:is(.site-main--editorial, .site-main--portable) .editorial-story > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+).alignwide:not([class*="editorial-story__"]) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
+  margin-inline: auto;
+}
+
+.editor-styles-wrapper .editorial-story > .block-editor-block-list__layout > :where(
+  .wp-block-paragraph, .wp-block-heading, .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not([class*="editorial-story__"]):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(100%, var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+/* Keep text in one column and allow sections to span the page. */
+.site-main .alice-editorial-intro > * {
+  grid-column: 2;
+  min-width: 0;
+  max-width: none;
+  margin-inline: 0;
+}
+
+/* Use the same outer edge as the header logo. Keep longer copy readable. */
+.site-main .alice-editorial-intro > :where(
+  p, ul, ol, .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: var(--md-sys-layout-measure-prose);
+}
+
+.site-main .alice-editorial-intro > .alignfull,
+.site-main .alice-editorial-intro > .alignwide {
+  grid-column: 1 / -1;
+}
+
+.site-main .alice-editorial-intro > .alignwide {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
+  margin-inline: auto;
+}
+
+/* An introduction can also contain the rest of the page. */
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) {
+  padding-block: 0 var(--md-sys-space-lg);
+}
+
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > :first-child {
+  padding-block-start: var(--md-sys-space-xl);
+}
+
+.site-main .alice-editorial-intro > .wp-block-image:not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* On compact headers, the logo follows the menu button. */
+@media (max-width: 599px) {
+  .site-main .alice-editorial-intro {
+    grid-template-columns:
+      minmax(calc(var(--md-sys-layout-margin) + 3rem), 1fr)
+      minmax(0, var(--md-sys-layout-container-max))
+      minmax(var(--md-sys-layout-margin), 1fr);
+  }
+}
+
+@media (max-width: 359px) {
+  .site-main .alice-editorial-intro {
+    grid-template-columns:
+      minmax(calc(var(--md-sys-layout-margin) + 2.875rem), 1fr)
+      minmax(0, var(--md-sys-layout-container-max))
+      minmax(var(--md-sys-layout-margin), 1fr);
+  }
+}
+
+/* Match the single-post reading measure using the same body-sized parent. */
+.site-main--portable {
+  container-type: inline-size;
+}
+
+:is(.site-main--editorial, .site-main--portable) > .editorial-story__content,
+.site-main .alice-editorial-ordinary-content,
+.editor-styles-wrapper .alice-editorial-ordinary-content {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--md-sys-layout-margin));
+  max-width: var(--md-sys-layout-measure-prose);
+  margin-inline: auto;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  overflow-wrap: anywhere;
+}
+
+:is(.site-main--editorial, .site-main--portable) > .wp-block-post-content.editorial-story__content > :not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright),
+.site-main .alice-editorial-ordinary-content > :where(:not(.alignfull):not(.alignwide)),
+.editor-styles-wrapper .alice-editorial-ordinary-content > :where(:not(.alignfull):not(.alignwide)) {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Wide and full blocks can still extend beyond the reading column. */
+:is(.site-main--editorial, .site-main--portable) > .wp-block-post-content.editorial-story__content > .alignwide {
+  width: min(100cqw, var(--md-sys-layout-media-section-max));
+  max-width: none;
+  margin-inline: calc((100% - min(100cqw, var(--md-sys-layout-media-section-max))) / 2);
+}
+
+:is(.site-main--editorial, .site-main--portable) > .wp-block-post-content.editorial-story__content > .alignfull {
+  width: 100cqw;
+  max-width: none;
+  margin-inline: calc((100% - 100cqw) / 2);
+}
+
+.alice-editorial-ordinary-content {
+  padding-block: var(--md-sys-space-xl);
+}
+
+/* Continue the reading flow when page content follows the example. */
+.alice-editorial-ordinary-content:has(+ .editorial-story__content) {
+  padding-block-end: 0;
+}
+
+.alice-editorial-ordinary-content img {
+  max-width: 100%;
+  height: auto;
+}
