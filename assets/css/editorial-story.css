@@ -266,9 +266,14 @@
 /* The introduction shares the editorial template's outer alignment. */
 .site-main .alice-editorial-intro {
   box-sizing: border-box;
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  display: grid;
+  grid-template-columns:
+    minmax(var(--md-sys-layout-margin), 1fr)
+    minmax(0, var(--md-sys-layout-measure-prose))
+    minmax(var(--md-sys-layout-margin), 1fr);
+  width: 100%;
   max-width: none;
-  margin-inline: auto;
+  margin-inline: 0;
   padding-block: var(--md-sys-space-xl) var(--md-sys-space-lg);
 }
 
@@ -365,36 +370,31 @@
   margin-inline: auto;
 }
 
-/* Keep sections full width when a merchant places them inside the introduction. */
-.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) {
-  width: 100%;
+/* Keep text in one column and allow sections to span the page. */
+.site-main .alice-editorial-intro > * {
+  grid-column: 2;
+  min-width: 0;
   max-width: none;
   margin-inline: 0;
-  padding: 0;
 }
 
-.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > :is(.editorial-story__eyebrow, .alice-editorial-intro__title) {
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+.site-main .alice-editorial-intro > .alignfull,
+.site-main .alice-editorial-intro > .alignwide {
+  grid-column: 1 / -1;
+}
+
+.site-main .alice-editorial-intro > .alignwide {
+  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
   margin-inline: auto;
 }
 
-.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > .editorial-story__eyebrow:first-child {
+/* An introduction can also contain the rest of the page. */
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) {
+  padding-block: 0 var(--md-sys-space-lg);
+}
+
+.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > :first-child {
   padding-block-start: var(--md-sys-space-xl);
-}
-
-.site-main .alice-editorial-intro:has(> :not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description)) > .alice-editorial-intro__description {
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
-  margin-inline-start: max(var(--md-sys-layout-margin), calc((100% - var(--md-sys-layout-container-max)) / 2));
-  margin-inline-end: auto;
-  padding-block-end: var(--md-sys-space-lg);
-}
-
-.site-main .alice-editorial-intro > :where(
-  p, h1, h2, h3, h4, h5, h6, ul, ol,
-  .wp-block-image, .wp-block-gallery, .wp-block-quote
-):not(.editorial-story__eyebrow):not(.alice-editorial-intro__title):not(.alice-editorial-intro__description):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
-  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
-  margin-inline: auto;
 }
 
 .site-main .alice-editorial-intro > .wp-block-image:not(.alignfull):not(.alignleft):not(.alignright) img {

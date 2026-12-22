@@ -29,3 +29,9 @@ PR #202 depends on PR #200. Integrate #200 first, then refresh and verify #202 b
 The owner preferred the homepage patterns on 8081. Editorial Content did not load their presentation, and Slider One placed the patterns inside the introduction group. Both editorial templates now load the homepage section styles and gallery behavior. The introduction group allows full width sections while keeping its text and ordinary blocks aligned.
 
 Compared the two previews at 1440 × 900 and 390 × 844. The collection grid, section spacing, full width hero and gallery enhancement match. The homepage retained its gallery behavior. The saved page was left intact.
+
+## Introduction spacing
+
+Owner feedback showed the title and description aligned to the outer page margin while the list used the reading column. The introduction now shares the reading column with ordinary blocks and removes the extra description padding before the list. Full width sections retain their width.
+
+Slider One was reviewed at 1440 × 900 and 390 × 844. The intro and list align, the hero remains full width, and the collection stacks on mobile without horizontal overflow.
