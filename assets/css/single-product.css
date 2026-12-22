@@ -156,8 +156,12 @@
 
 .alice-product-detail__purchase .wp-block-woocommerce-product-price {
   margin-block: var(--md-sys-space-xs) 0;
-  font-size: var(--md-sys-typescale-title-large-size);
-  font-weight: var(--md-sys-typescale-title-large-weight);
+  font-family: var(--alice-merchant-detail-price-font, var(--md-sys-typescale-title-large-font));
+  font-style: var(--alice-merchant-detail-price-style, normal);
+  line-height: var(--alice-merchant-detail-price-line-height, var(--md-sys-typescale-title-large-line-height));
+  letter-spacing: var(--alice-merchant-detail-price-tracking, var(--md-sys-typescale-title-large-tracking));
+  font-size: var(--alice-merchant-detail-price-size, var(--md-sys-typescale-title-large-size));
+  font-weight: var(--alice-merchant-detail-price-weight, var(--md-sys-typescale-title-large-weight));
 }
 
 .alice-product-detail__purchase .wp-block-woocommerce-product-price del {

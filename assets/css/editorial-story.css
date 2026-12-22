@@ -83,22 +83,24 @@
 .editorial-story__eyebrow {
   margin: 0 0 var(--md-sys-space-sm);
   color: var(--md-sys-color-on-surface-variant);
-  font-family: var(--md-sys-typescale-label-small-font);
-  font-size: var(--md-sys-typescale-label-small-size);
-  line-height: var(--md-sys-typescale-label-small-line-height);
-  font-weight: var(--md-sys-typescale-label-small-emphasized-weight);
-  letter-spacing: var(--md-sys-typescale-label-small-tracking);
+  font-family: var(--alice-merchant-eyebrow-font, var(--md-sys-typescale-label-small-font));
+  font-style: var(--alice-merchant-eyebrow-style, normal);
+  font-size: var(--alice-merchant-eyebrow-size, var(--md-sys-typescale-label-small-size));
+  line-height: var(--alice-merchant-eyebrow-line-height, var(--md-sys-typescale-label-small-line-height));
+  font-weight: var(--alice-merchant-eyebrow-weight, var(--md-sys-typescale-label-small-emphasized-weight));
+  letter-spacing: var(--alice-merchant-eyebrow-tracking, var(--md-sys-typescale-label-small-tracking));
   text-transform: uppercase;
 }
 
 .site-main--editorial .editorial-story__title {
   margin: 0;
   color: var(--md-sys-color-on-surface);
-  font-family: var(--md-sys-typescale-display-large-font);
-  font-size: var(--md-sys-typescale-display-large-size);
-  line-height: var(--md-sys-typescale-display-large-line-height);
-  font-weight: var(--md-sys-typescale-display-large-weight);
-  letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  font-family: var(--alice-merchant-editorial-title-font, var(--md-sys-typescale-display-large-font));
+  font-style: var(--alice-merchant-editorial-title-style, normal);
+  font-size: var(--alice-merchant-editorial-title-size, var(--md-sys-typescale-display-large-size));
+  line-height: var(--alice-merchant-editorial-title-line-height, var(--md-sys-typescale-display-large-line-height));
+  font-weight: var(--alice-merchant-editorial-title-weight, var(--md-sys-typescale-display-large-weight));
+  letter-spacing: var(--alice-merchant-editorial-title-tracking, var(--md-sys-typescale-display-large-tracking));
 }
 
 .editorial-story__opening-image,

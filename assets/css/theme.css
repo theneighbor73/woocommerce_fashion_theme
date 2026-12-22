@@ -72,10 +72,10 @@
   --md-sys-typescale-title-medium-weight: var(--md-ref-alice-typescale-title-medium-weight);
   --md-sys-typescale-title-medium-tracking: var(--md-ref-alice-typescale-title-medium-tracking);
   --md-sys-typescale-body-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-body-large-size: var(--md-ref-alice-typescale-body-large-size);
-  --md-sys-typescale-body-large-line-height: var(--md-ref-alice-typescale-body-large-line-height);
-  --md-sys-typescale-body-large-weight: var(--md-ref-alice-typescale-body-large-weight);
-  --md-sys-typescale-body-large-tracking: var(--md-ref-alice-typescale-body-large-tracking);
+  --md-sys-typescale-body-large-size: var(--alice-merchant-text-size, var(--md-ref-alice-typescale-body-large-size));
+  --md-sys-typescale-body-large-line-height: var(--alice-merchant-text-line-height, var(--md-ref-alice-typescale-body-large-line-height));
+  --md-sys-typescale-body-large-weight: var(--alice-merchant-text-weight, var(--md-ref-alice-typescale-body-large-weight));
+  --md-sys-typescale-body-large-tracking: var(--alice-merchant-text-tracking, var(--md-ref-alice-typescale-body-large-tracking));
   --md-sys-typescale-body-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-body-medium-size: var(--md-ref-alice-typescale-body-medium-size);
   --md-sys-typescale-body-medium-line-height: var(--md-ref-alice-typescale-body-medium-line-height);
@@ -202,6 +202,7 @@ body {
   font-size: var(--md-sys-typescale-body-large-size);
   line-height: var(--md-sys-typescale-body-large-line-height);
   font-weight: var(--md-sys-typescale-body-large-weight);
+  font-style: var(--alice-merchant-text-style, normal);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 

@@ -25,6 +25,15 @@
   letter-spacing: var(--md-sys-typescale-headline-large-tracking);
 }
 
+.site-main:not(.site-main--editorial) h1.wp-block-post-title {
+  font-family: var(--alice-merchant-page-title-font, var(--md-sys-typescale-headline-large-font));
+	font-style: var(--alice-merchant-page-title-style, normal);
+  font-size: var(--alice-merchant-page-title-size, var(--md-sys-typescale-headline-large-size));
+  line-height: var(--alice-merchant-page-title-line-height, var(--md-sys-typescale-headline-large-line-height));
+  font-weight: var(--alice-merchant-page-title-weight, var(--md-sys-typescale-headline-large-weight));
+  letter-spacing: var(--alice-merchant-page-title-tracking, var(--md-sys-typescale-headline-large-tracking));
+}
+
 .site-main h2 {
   color: var(--md-sys-color-primary);
   font-family: var(--md-sys-typescale-headline-medium-font);
@@ -128,11 +137,12 @@
 
 .blog-post-card .wp-block-post-title {
   margin: 0;
-  font-family: var(--md-sys-typescale-title-medium-font);
-  font-size: var(--md-sys-typescale-title-medium-size);
-  line-height: var(--md-sys-typescale-title-medium-line-height);
-  font-weight: var(--md-sys-typescale-title-medium-weight);
-  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-family: var(--alice-merchant-card-title-font, var(--md-sys-typescale-title-medium-font));
+	font-style: var(--alice-merchant-card-title-style, normal);
+  font-size: var(--alice-merchant-card-title-size, var(--md-sys-typescale-title-medium-size));
+  line-height: var(--alice-merchant-card-title-line-height, var(--md-sys-typescale-title-medium-line-height));
+  font-weight: var(--alice-merchant-card-title-weight, var(--md-sys-typescale-title-medium-weight));
+  letter-spacing: var(--alice-merchant-card-title-tracking, var(--md-sys-typescale-title-medium-tracking));
 }
 
 .blog-post-card .wp-block-post-title a {
@@ -148,11 +158,12 @@
 .blog-post-card__excerpt {
 	margin-block: var(--md-sys-space-sm) 0;
 	color: var(--md-sys-color-on-surface-variant);
-	font-family: var(--md-sys-typescale-body-medium-font);
-	font-size: var(--md-sys-typescale-body-medium-size);
-	line-height: var(--md-sys-typescale-body-medium-line-height);
-	font-weight: var(--md-sys-typescale-body-medium-weight);
-	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	font-family: var(--alice-merchant-supporting-copy-font, var(--md-sys-typescale-body-medium-font));
+	font-style: var(--alice-merchant-supporting-copy-style, normal);
+	font-size: var(--alice-merchant-supporting-copy-size, var(--md-sys-typescale-body-medium-size));
+	line-height: var(--alice-merchant-supporting-copy-line-height, var(--md-sys-typescale-body-medium-line-height));
+	font-weight: var(--alice-merchant-supporting-copy-weight, var(--md-sys-typescale-body-medium-weight));
+	letter-spacing: var(--alice-merchant-supporting-copy-tracking, var(--md-sys-typescale-body-medium-tracking));
 }
 
 .blog-post-card__excerpt .wp-block-post-excerpt__more-text {

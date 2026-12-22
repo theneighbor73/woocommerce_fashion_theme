@@ -107,11 +107,12 @@
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
   color: var(--md-sys-color-primary);
-  font-family: var(--md-sys-typescale-label-large-font);
-  font-size: var(--md-sys-typescale-label-large-size);
-  line-height: var(--md-sys-typescale-label-large-line-height);
-  font-weight: var(--md-sys-typescale-label-large-weight);
-  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-family: var(--alice-merchant-header-navigation-font, var(--md-sys-typescale-label-large-font));
+  font-style: var(--alice-merchant-header-navigation-style, normal);
+  font-size: var(--alice-merchant-header-navigation-size, var(--md-sys-typescale-label-large-size));
+  line-height: var(--alice-merchant-header-navigation-line-height, var(--md-sys-typescale-label-large-line-height));
+  font-weight: var(--alice-merchant-header-navigation-weight, var(--md-sys-typescale-label-large-weight));
+  letter-spacing: var(--alice-merchant-header-navigation-tracking, var(--md-sys-typescale-label-large-tracking));
   text-decoration: none;
   touch-action: manipulation;
 }
@@ -225,11 +226,12 @@
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
   color: var(--md-sys-color-primary);
-  font-family: var(--md-sys-typescale-label-large-font);
-  font-size: var(--md-sys-typescale-label-large-size);
-  line-height: var(--md-sys-typescale-label-large-line-height);
-  font-weight: var(--md-sys-typescale-label-large-weight);
-  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  font-family: var(--alice-merchant-header-navigation-font, var(--md-sys-typescale-label-large-font));
+  font-style: var(--alice-merchant-header-navigation-style, normal);
+  font-size: var(--alice-merchant-header-navigation-size, var(--md-sys-typescale-label-large-size));
+  line-height: var(--alice-merchant-header-navigation-line-height, var(--md-sys-typescale-label-large-line-height));
+  font-weight: var(--alice-merchant-header-navigation-weight, var(--md-sys-typescale-label-large-weight));
+  letter-spacing: var(--alice-merchant-header-navigation-tracking, var(--md-sys-typescale-label-large-tracking));
   text-decoration: none;
 }
 

@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
 	"version": 3,
 	"settings": {
-		"appearanceTools": false,
+		"appearanceTools": true,
 		"background": {
 			"backgroundImage": false,
 			"backgroundSize": false,
@@ -10,9 +10,9 @@
 		},
 		"border": {
 			"color": true,
-			"radius": false,
-			"style": false,
-			"width": false
+			"radius": true,
+			"style": true,
+			"width": true
 		},
 		"color": {
 			"background": true,
@@ -42,27 +42,25 @@
 		"layout": {
 			"contentSize": "47.5rem",
 			"wideSize": "85rem",
-			"allowEditing": false,
-			"allowCustomContentAndWideSize": false
+			"allowEditing": true,
+			"allowCustomContentAndWideSize": true
 		},
 		"dimensions": {
-			"aspectRatio": false,
-			"defaultAspectRatios": false,
-			"height": false,
-			"minHeight": false,
-			"minWidth": false,
-			"width": false
+			"aspectRatio": true,
+			"defaultAspectRatios": true,
+			"height": true,
+			"minHeight": true,
+			"minWidth": true,
+			"width": true
 		},
-		"position": { "sticky": false },
-		"shadow": { "defaultPresets": false, "presets": [] },
-		"transform": { "rotate": false, "translate": false, "scale": false },
+		"position": { "sticky": true },
+		"shadow": { "defaultPresets": true },
 		"spacing": {
 			"padding": true,
 			"margin": true,
 			"blockGap": true,
-			"customSpacingSize": false,
+			"customSpacingSize": true,
 			"defaultSpacingSizes": false,
-			"units": ["rem", "%"],
 			"spacingSizes": [
 				{ "slug": "20", "size": "0.5rem", "name": "Extra small" },
 				{ "slug": "30", "size": "1rem", "name": "Small" },
@@ -73,18 +71,18 @@
 			]
 		},
 		"typography": {
-			"customFontSize": false,
+			"customFontSize": true,
 			"defaultFontSizes": false,
-			"fontStyle": false,
-			"fontWeight": false,
-			"letterSpacing": false,
-			"lineHeight": false,
-			"dropCap": false,
-			"textColumns": false,
-			"textDecoration": false,
-			"textShadow": false,
-			"textTransform": false,
-			"writingMode": false,
+			"fontStyle": true,
+			"fontWeight": true,
+			"letterSpacing": true,
+			"lineHeight": true,
+			"dropCap": true,
+			"textColumns": true,
+			"textDecoration": true,
+			"textShadow": true,
+			"textTransform": true,
+			"writingMode": true,
 			"textAlign": true,
 			"fontFamilies": [
 				{
