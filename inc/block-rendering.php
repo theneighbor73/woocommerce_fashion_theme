@@ -269,10 +269,6 @@ add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pag
  * @return bool
  */
 function alice_theme_page_starts_with_editorial_intro() {
-	if ( ! is_page_template( array( 'editorial-content', 'editorial-content.html', 'portable-editorial', 'portable-editorial.html' ) ) ) {
-		return false;
-	}
-
 	$page = get_queried_object();
 	if ( ! $page instanceof WP_Post ) {
 		return false;
@@ -299,7 +295,7 @@ function alice_theme_page_starts_with_editorial_intro() {
  */
 function alice_theme_editorial_intro_template_group( $content, $block ) {
 	$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
-	if ( in_array( 'editorial-story__intro', $classes, true ) && alice_theme_page_starts_with_editorial_intro() ) {
+	if ( array_intersect( array( 'editorial-story__intro', 'alice-editorial-template-intro' ), $classes ) && alice_theme_page_starts_with_editorial_intro() ) {
 		return '';
 	}
 

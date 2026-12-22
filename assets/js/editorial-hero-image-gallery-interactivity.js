@@ -107,9 +107,7 @@ function initializeImmersiveChapters() {
 		return;
 	}
 
-	immersiveChapters = Array.from( document.querySelectorAll(
-		'body.home .site-main--home .homepage-brand-editorial, .site-main--portable .homepage-brand-editorial, .site-main--editorial .homepage-brand-editorial'
-	) );
+	immersiveChapters = Array.from( document.querySelectorAll( '.homepage-brand-editorial' ) );
 	if ( ! immersiveChapters.length ) {
 		return;
 	}

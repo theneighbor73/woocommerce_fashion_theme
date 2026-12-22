@@ -429,3 +429,57 @@
       minmax(var(--md-sys-layout-margin), 1fr);
   }
 }
+
+/* Match the single-post reading measure using the same body-sized parent. */
+.site-main--portable {
+  container-type: inline-size;
+}
+
+:is(.site-main--editorial, .site-main--portable) > .editorial-story__content,
+.site-main .alice-editorial-ordinary-content,
+.editor-styles-wrapper .alice-editorial-ordinary-content {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--md-sys-layout-margin));
+  max-width: var(--md-sys-layout-measure-prose);
+  margin-inline: auto;
+  font-family: var(--md-sys-typescale-body-large-font);
+  font-size: var(--md-sys-typescale-body-large-size);
+  line-height: var(--md-sys-typescale-body-large-line-height);
+  font-weight: var(--md-sys-typescale-body-large-weight);
+  letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  overflow-wrap: anywhere;
+}
+
+:is(.site-main--editorial, .site-main--portable) > .wp-block-post-content.editorial-story__content > :not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright),
+.site-main .alice-editorial-ordinary-content > :where(:not(.alignfull):not(.alignwide)),
+.editor-styles-wrapper .alice-editorial-ordinary-content > :where(:not(.alignfull):not(.alignwide)) {
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Wide and full blocks can still extend beyond the reading column. */
+:is(.site-main--editorial, .site-main--portable) > .wp-block-post-content.editorial-story__content > .alignwide {
+  width: min(100cqw, var(--md-sys-layout-media-section-max));
+  max-width: none;
+  margin-inline: calc((100% - min(100cqw, var(--md-sys-layout-media-section-max))) / 2);
+}
+
+:is(.site-main--editorial, .site-main--portable) > .wp-block-post-content.editorial-story__content > .alignfull {
+  width: 100cqw;
+  max-width: none;
+  margin-inline: calc((100% - 100cqw) / 2);
+}
+
+.alice-editorial-ordinary-content {
+  padding-block: var(--md-sys-space-xl);
+}
+
+/* Continue the reading flow when page content follows the example. */
+.alice-editorial-ordinary-content:has(+ .editorial-story__content) {
+  padding-block-end: 0;
+}
+
+.alice-editorial-ordinary-content img {
+  max-width: 100%;
+  height: auto;
+}
