@@ -39,3 +39,9 @@ The example keeps its opening space after immersive sections. When Page Content 
 Added two starter patterns that reuse the shipped template markup. WordPress matches the pattern's template type against the beginning of the new template slug, so merchants name a custom template beginning with Editorial to see both choices. The merchant guide records the steps.
 
 The authenticated pattern REST response on the isolated 8084 preview contained both presets with the editorial template type, hidden from the general inserter, and resolved section blocks, header and Post Content. The actual picker click and template save were not performed. Saved templates and pages were left unchanged.
+
+## Picker name correction
+
+The owner’s screenshot showed a custom template named my-template. The previous prefix restriction excluded it. The presets now match all valid custom slug initials, allowing any custom template name. WordPress also offers them in other new-template pickers because the native filter matches slug prefixes without a custom-only option. Existing templates and pages are unchanged.
+
+The live API now returns a JSON array of prefixes for each preset. Opening the existing my-template editor in a separate browser session showed both editorial descriptions in the Choose a pattern dialog. No template was selected or saved.

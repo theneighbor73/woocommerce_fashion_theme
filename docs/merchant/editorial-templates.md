@@ -12,7 +12,7 @@ The example demonstrates a heading, paragraph, image, list and a longer paragrap
 
 ## Customize one page
 
-Template edits affect every page assigned to that template. To customize one page, open **Appearance → Editor → Templates**, choose **Add template → Custom template**, and give it a name beginning with **Editorial** such as **Editorial Summer**. In **Choose a pattern**, select **Editorial Content** or **Editorial Landing Page**. WordPress inserts the complete layout, including the header, footer and Post Content block. The name prefix makes these choices available in the native picker.
+Template edits affect every page assigned to that template. To customize one page, open **Appearance → Editor → Templates**, choose **Add template → Custom template**, and give it any descriptive name such as **Summer**. In **Choose a pattern**, select **Editorial Content** or **Editorial Landing Page**. WordPress inserts the complete layout, including the header, footer and Post Content block.
 
 Edit the new template’s sections, images and text and save. Open the intended Page and select the new name under **Page settings → Template**. Save and preview the page. Keep the original template for other pages. If your WordPress version offers **Duplicate** in the template actions, you can also use that action to copy an already customized template.
 
