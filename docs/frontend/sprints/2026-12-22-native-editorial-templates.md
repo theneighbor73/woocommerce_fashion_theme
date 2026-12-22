@@ -13,3 +13,9 @@ Template edits are shared. Merchants can duplicate and assign a custom template 
 The isolated preview on port 8084 was checked at 1440 and 390 pixels with a temporary read-only page fixture. Both templates rendered their sections with one H1. The landing gallery enhanced successfully and no horizontal overflow was observed. The fixture was removed without changing saved pages.
 
 The existing gallery uses an H1 on the homepage. The editorial variant reuses its composition with an H2. Template duplication and authenticated saving remain unverified. Dependencies are #199 and #201.
+
+## Reading width and paragraph example
+
+The ordinary example ends with the requested long paragraph. Both editorial templates match the single-post body reading measure for ordinary content and the example, while preserving wide and full alignments.
+
+Read-only browser checks measured 796.4px for the single-post content and both editorial paragraph examples at 1440px. At 390px the editorial paragraphs measured 343px without horizontal overflow. The preview contains a saved customized template, so a temporary fixture checked the fresh theme template. Saved customizations were left untouched.
