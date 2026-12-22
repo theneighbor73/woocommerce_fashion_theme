@@ -301,3 +301,66 @@
     line-height: var(--md-sys-typescale-headline-large-line-height);
   }
 }
+
+/* Match the reading width and image alignment of the Editorial Landing Page. */
+.site-main--editorial > .editorial-story__content > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+.site-main--editorial > .editorial-story__content > :where(.wp-block-image, .wp-block-gallery) img {
+  max-width: 100%;
+}
+
+.site-main--editorial > .editorial-story__content > .wp-block-image:not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+.site-main--editorial > .editorial-story__content > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+).alignwide {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
+  margin-inline: auto;
+}
+
+/* Ordinary blocks added inside an editorial chapter follow the same reading width. */
+:is(.site-main--editorial, .site-main--portable) .editorial-story > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not([class*="editorial-story__"]):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}
+
+:is(.site-main--editorial, .site-main--portable) .editorial-story > :where(
+  .wp-block-image:not([class*="editorial-story__"]), .wp-block-gallery
+) img {
+  max-width: 100%;
+}
+
+:is(.site-main--editorial, .site-main--portable) .editorial-story > .wp-block-image:not([class*="editorial-story__"]):not(.alignfull):not(.alignleft):not(.alignright) img {
+  display: block;
+  height: auto;
+  margin-inline: auto;
+}
+
+:is(.site-main--editorial, .site-main--portable) .editorial-story > :where(
+  p, h1, h2, h3, h4, h5, h6, ul, ol,
+  .wp-block-image, .wp-block-gallery, .wp-block-quote
+).alignwide:not([class*="editorial-story__"]) {
+  max-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-media-section-max));
+  margin-inline: auto;
+}
+
+.editor-styles-wrapper .editorial-story > .block-editor-block-list__layout > :where(
+  .wp-block-paragraph, .wp-block-heading, .wp-block-image, .wp-block-gallery, .wp-block-quote
+):not([class*="editorial-story__"]):not(.alignfull):not(.alignwide):not(.alignleft):not(.alignright) {
+  max-width: min(100%, var(--md-sys-layout-measure-prose));
+  margin-inline: auto;
+}

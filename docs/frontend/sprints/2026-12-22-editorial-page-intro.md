@@ -15,3 +15,11 @@ A temporary, read only rendering fixture on the isolated preview showed one H1 a
 The actual landing template depends on #199. Its integrated behavior and authenticated pattern insertion remain unverified. The owner can review the pattern in the [isolated editor](http://localhost:8082/wp-admin/post-new.php?post_type=page).
 
 Draft PR [#202](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/202) is ready for owner review. The preview uses commit d3cc8bc plus this documentation update.
+
+## Follow-up on ordinary blocks
+
+Slider One contained ordinary paragraphs and images directly inside an editorial chapter. Those blocks now use the same reading width in both templates. The chapter's named image and copy blocks retain their layout.
+
+The preview includes the landing template from #199. A temporary read only preview of Slider One confirmed the same paragraph and image widths in both templates at desktop and mobile sizes. The temporary preview was removed and the saved page was left intact.
+
+PR #202 depends on PR #200. Integrate #200 first, then refresh and verify #202 before its separate merge approval.
