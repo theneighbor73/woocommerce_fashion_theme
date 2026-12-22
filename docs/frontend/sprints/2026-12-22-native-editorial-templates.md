@@ -29,3 +29,7 @@ At the owner's request, the saved Editorial Content template in the isolated 808
 The owner requested the homepage composition on native and copied templates. The shared pattern classes now carry the collection and brand styling across template and page-content locations. Assets are loaded when the current content or assigned template contains these sections.
 
 At 800px the homepage and Sales page matched for margins, image proportions, grid widths and section spacing. At 1440px the homepage, Sales page and a read-only simulated template copy measured identically. The simulated copy was also checked at 390px without horizontal overflow. The temporary fixture was removed. Saved template edits remain untouched.
+
+## Ordinary content spacing
+
+The example keeps its opening space after immersive sections. When Page Content follows immediately, its trailing padding is removed so the example and page content share the normal 24px block gap. Sales and a read-only Editorial Content preview were checked at desktop and mobile sizes. No saved templates were changed.

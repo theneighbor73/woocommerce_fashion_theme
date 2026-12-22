@@ -474,6 +474,11 @@
   padding-block: var(--md-sys-space-xl);
 }
 
+/* Continue the reading flow when page content follows the example. */
+.alice-editorial-ordinary-content:has(+ .editorial-story__content) {
+  padding-block-end: 0;
+}
+
 .alice-editorial-ordinary-content img {
   max-width: 100%;
   height: auto;
