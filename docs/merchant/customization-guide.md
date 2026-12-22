@@ -2,6 +2,20 @@
 
 Alice uses WordPress's native Styles controls. Save a change in the Site Editor, then refresh the storefront to see it. A font choice made for one block takes precedence over the sitewide choice for that block.
 
+## Adjust typography by appearance
+
+Open **Appearance → Editor → Styles → Blocks & Elements**. Choose the block and then its style variation under **Style Variations**. Adjust Typography, save, and refresh the storefront.
+
+| Block | Style variation | Where to look |
+| --- | --- | --- |
+| Title | Card titles | Product and blog cards |
+| Title | Page titles, Search result titles, Editorial titles | Main page titles, search results, and editorial headlines respectively |
+| Navigation | Header navigation | Header menu and category links |
+| Paragraph | Supporting copy, Eyebrow | Blog excerpts and footer description, or short uppercase lead-ins |
+| Product Price | Card price, Detail price | Product cards or the single product purchase area |
+
+For ordinary reading text, use **Styles → Typography → Text**. To restore a variation setting, open that same variation, reset the individual typography control where available, and save. For a one-off change, select the block in its page or template and use its Typography controls. Clear the local choice to return to the shared setting. Check the affected pages after saving.
+
 ## Change the display and body typefaces
 
 1. Open **Appearance → Editor → Styles** in your WordPress dashboard.
