@@ -858,3 +858,23 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 		background-color: ButtonText;
 	}
 }
+
+/* Apply saved catalog typography to the visible count and trigger. */
+.catalog-results-count {
+	font-family: var(--alice-merchant-catalog-count-font, inherit);
+	font-style: var(--alice-merchant-catalog-count-style, inherit);
+	font-size: var(--alice-merchant-catalog-count-size, inherit);
+	font-weight: var(--alice-merchant-catalog-count-weight, inherit);
+	line-height: var(--alice-merchant-catalog-count-line-height, inherit);
+	letter-spacing: var(--alice-merchant-catalog-count-tracking, inherit);
+}
+
+/* A local Product Filters typography choice takes precedence over the shared trigger. */
+.catalog-filters--drawer:not([style*="font-"]):not([style*="line-height"]):not([style*="letter-spacing"]):not([class*="-font-size"]):not([class*="-font-family"]) .wc-block-product-filters__open-overlay {
+	font-family: var(--alice-merchant-catalog-trigger-font, inherit);
+	font-style: var(--alice-merchant-catalog-trigger-style, inherit);
+	font-size: var(--alice-merchant-catalog-trigger-size, inherit);
+	font-weight: var(--alice-merchant-catalog-trigger-weight, inherit);
+	line-height: var(--alice-merchant-catalog-trigger-line-height, inherit);
+	letter-spacing: var(--alice-merchant-catalog-trigger-tracking, normal);
+}
