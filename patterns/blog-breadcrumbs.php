@@ -5,7 +5,7 @@
  * Categories: text
  * Inserter: no
  *
- * @package Alice
+ * @package Linciel
  */
 ?>
 <!-- wp:group {"className":"blog-breadcrumbs-slot","layout":{"type":"default"}} -->

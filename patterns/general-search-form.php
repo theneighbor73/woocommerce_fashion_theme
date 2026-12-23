@@ -5,16 +5,16 @@
  * Categories: posts
  * Description: A native search form for finding content across the site.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: linciel
  *
- * @package Alice
+ * @package Linciel
  */
 
 $search_attributes = array(
-	'label'         => __( 'Search the site', 'alice-theme' ),
+	'label'         => __( 'Search the site', 'linciel' ),
 	'showLabel'     => true,
-	'placeholder'  => __( 'Enter a search term', 'alice-theme' ),
-	'buttonText'    => __( 'Search', 'alice-theme' ),
+	'placeholder'  => __( 'Enter a search term', 'linciel' ),
+	'buttonText'    => __( 'Search', 'linciel' ),
 	'buttonPosition' => 'button-inside',
 	'buttonUseIcon' => true,
 	'className'     => 'general-search__form',
