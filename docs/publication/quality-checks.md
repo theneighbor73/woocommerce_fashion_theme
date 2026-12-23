@@ -12,7 +12,7 @@ Checked on 2026-12-23 against dev `f89110991bd41f284f8715f69937a7fb184b3e64`. Re
 Ran the [Theme Check](https://wordpress.org/plugins/theme-check/) 20260901 check engine against the active theme in the isolated preview and again under the intended `alice-theme` directory on the minimum-version test site. Both returned failure.
 
 - Required license and license URI headers are missing. A copyright notice was also requested. Resolve during publication metadata and licensing work.
-- The checkout directory is `alice`, while the project specifies `alice-theme`. Theme Check expects `alice` from the theme name and flags the mismatch. Under `alice-theme`, it instead warns that the directory differs from the name-derived slug. Resolve the naming decision before submission and account for saved theme identifiers.
+- The checkout directory is `alice`, while the project specifies `alice-theme`. Theme Check derives `alice` from the theme name. The [WordPress.org Alice listing](https://wordpress.org/themes/alice/) already uses that name and slug. The [directory requirements](https://make.wordpress.org/themes/handbook/review/required/#language-internationalization) align the name-derived slug, folder and text domain. Obtain owner approval for a distinct public name and migration of saved identifiers before renaming.
 - The check detects the `woocommerce` translation domain in calls intended to translate WooCommerce strings. Review those calls against directory requirements while preserving the intended translations.
 - It recommends major/minor PHP and major WordPress header versions. Tags are absent. Confirm metadata against the tested versions during publication preparation.
 - Large PNG warnings cover both desktop hero images, the screenshot and development evidence images. Review optimization and exclude development evidence from the eventual package. Theme Check also flags the shell command in `toolkit.md` as a WordPress spelling issue. Recheck the clean package when authorized.
@@ -29,7 +29,7 @@ Reviewed the long special-character title, formatted HTML and tables, image alig
 
 Used Chromium 141 with axe-core WCAG 2 A/AA, 2.1 A/AA and 2.2 AA rules on Home, Shop, Oxford Shirt, Cart, My Account and representative unit-test pages. Empty checkout redirected to Cart on the reference store. Tested desktop and narrow layouts. The first Tab reached the visible skip link on the narrow routes. On Home, 18 successive Tab presses showed visible focus and did not enter an aria-hidden ancestor. Opening the mini-cart with Enter focused Close, and Escape returned focus to its trigger. At 375 pixels, the account login fields had associated labels and a deliberately invalid test username produced an error message.
 
-- The inactive product Reviews tab had 2.68:1 contrast. [#224](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/224) and [PR #225](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/225) restore full tab opacity. The separate preview passed the contrast check at both widths and keyboard activation selected Reviews. This fix awaits owner review and integration.
+- The inactive product Reviews tab had 2.68:1 contrast. [#224](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/224) and [PR #225](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/225) restore full tab opacity. The separate preview passed the contrast check at both widths and keyboard activation selected Reviews. The owner accepted the rendered correction. Merge authorization and integration remain pending.
 - Axe reported focusable content inside the closed WooCommerce mini-cart drawer and a required-children error in the native product variation selector. The closed drawer was absent from the sampled Tab sequence. Investigate the native markup and supported WooCommerce versions before choosing a theme correction.
 - Automated checks and sampled keyboard interactions do not establish full WCAG 2.2 AA conformance. Screen-reader testing, complete form error handling, zoom and reflow at all required sizes, and broader browser coverage remain open.
 
@@ -54,7 +54,7 @@ Three sequential navigations per route used the browser's LCP and layout-shift o
 | Checkout | 920, 904, 872 | 0.136, 0, 0.136 |
 | My Account | 876, 676, 1068 | 0, 0, 0 |
 
-The first Home run had a 13.7-second response start. Checkout exceeded the 0.1 CLS target twice. Investigate both with a controlled repeat run before release. These local lab samples are provisional. Field Core Web Vitals, 75th-percentile results and INP remain unavailable.
+The first Home run had a 13.7-second response start. Checkout exceeded the 0.1 CLS target twice. A further three Checkout runs showed one 0.136 shift involving the native WooCommerce form and container, followed by two runs without shifts. Investigate this intermittent behavior and the Home outlier with a controlled repeat run before release. These local lab samples are provisional. Field Core Web Vitals, 75th-percentile results and INP remain unavailable.
 
 ## Reproduction
 
