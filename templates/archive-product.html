@@ -18,8 +18,16 @@
 
 	<!-- wp:group {"className":"catalog-toolbar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group catalog-toolbar">
-		<!-- wp:woocommerce/product-results-count {"className":"catalog-results-count"} /-->
-		<!-- wp:pattern {"slug":"alice-theme/catalog-filters"} /-->
+		<!-- wp:group {"className":"catalog-results-count-typography","metadata":{"name":"Product results count typography"},"layout":{"type":"default"}} -->
+		<div class="wp-block-group catalog-results-count-typography">
+			<!-- wp:woocommerce/product-results-count {"className":"catalog-results-count"} /-->
+		</div>
+		<!-- /wp:group -->
+		<!-- wp:group {"className":"catalog-filter-trigger-typography","metadata":{"name":"Filter and sort typography"},"layout":{"type":"default"}} -->
+		<div class="wp-block-group catalog-filter-trigger-typography">
+			<!-- wp:pattern {"slug":"alice-theme/catalog-filters"} /-->
+		</div>
+		<!-- /wp:group -->
 	</div>
 	<!-- /wp:group -->
 
