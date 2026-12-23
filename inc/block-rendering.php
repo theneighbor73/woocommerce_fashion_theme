@@ -2,7 +2,7 @@
 /**
  * Theme-owned block rendering compatibility.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

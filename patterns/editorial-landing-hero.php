@@ -6,7 +6,7 @@
  * Description: The editorial gallery with a section heading below the page introduction.
  * Viewport Width: 1600
  * Keywords: editorial, hero, gallery, landing
- * Text Domain: alice-theme
+ * Text Domain: linciel
  */
 
 // Reuse the gallery composition with a section heading beneath the page H1.

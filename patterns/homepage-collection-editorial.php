@@ -6,7 +6,7 @@
  * Description: Collection cards and a brand story with aligned photography. Reorder the two sections in List View.
  * Viewport Width: 1600
  * Keywords: homepage, collection, editorial
- * Text Domain: alice-theme
+ * Text Domain: linciel
  */
 ?>
 <!-- wp:group {"align":"full","className":"homepage-composition","metadata":{"name":"Collection and brand editorial"},"layout":{"type":"default"}} -->

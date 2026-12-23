@@ -2,7 +2,7 @@
 /**
  * Selected attribute captions for WooCommerce's native variation selectors.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -27,7 +27,7 @@ function alice_theme_variation_caption( $content, $parsed, $block ) {
 	$value   = $product ? $product->get_variation_default_attribute( $name ) : '';
 	$term    = $value && taxonomy_exists( $name ) ? get_term_by( 'slug', $value, $name ) : false;
 	$label   = $term && ! is_wp_error( $term ) ? $term->name : $value;
-	$prompt  = __( 'Select an option', 'alice-theme' );
+	$prompt  = __( 'Select an option', 'linciel' );
 	$context = wp_json_encode( array( 'placeholder' => $prompt ) );
 
 	return $content . sprintf(
@@ -112,7 +112,7 @@ function alice_theme_gallery_zoom_button( $content ) {
 
 	$button = sprintf(
 		'<button type="button" class="alice-product-gallery-zoom" aria-label="%s" data-wp-interactive="woocommerce/product-gallery" data-wp-on--click="actions.openDialog"><span aria-hidden="true"></span></button>',
-		esc_attr__( 'Zoom product image', 'alice-theme' )
+		esc_attr__( 'Zoom product image', 'linciel' )
 	);
 
 	return substr_replace( $content, $button, $end, 0 );

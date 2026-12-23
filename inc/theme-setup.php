@@ -2,7 +2,7 @@
 /**
  * Theme supports and editor setup.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -90,10 +90,10 @@ add_action( 'pre_get_posts', 'alice_theme_blog_posts_per_page' );
  */
 function alice_theme_register_catalog_patterns() {
 	$patterns = array(
-		'catalog-filters'           => __( 'Catalog Filters', 'alice-theme' ),
-		'catalog-no-results'        => __( 'Catalog No Results', 'alice-theme' ),
-		'catalog-product-card'      => __( 'Catalog Product Card', 'alice-theme' ),
-		'product-search-no-results' => __( 'Product Search No Results', 'alice-theme' ),
+		'catalog-filters'           => __( 'Catalog Filters', 'linciel' ),
+		'catalog-no-results'        => __( 'Catalog No Results', 'linciel' ),
+		'catalog-product-card'      => __( 'Catalog Product Card', 'linciel' ),
+		'product-search-no-results' => __( 'Product Search No Results', 'linciel' ),
 	);
 
 	foreach ( $patterns as $slug => $title ) {
@@ -135,13 +135,13 @@ function alice_theme_register_editorial_template_patterns() {
 	$initials = array_merge( range( 'a', 'z' ), array_map( 'strval', range( 0, 9 ) ), array( '_', '-' ) );
 	$layouts  = array(
 		'template-editorial-content' => array(
-			'title'       => __( 'Editorial Content', 'alice-theme' ),
-			'description' => __( 'An introduction, wide opening, portrait chapter and ordinary content.', 'alice-theme' ),
+			'title'       => __( 'Editorial Content', 'linciel' ),
+			'description' => __( 'An introduction, wide opening, portrait chapter and ordinary content.', 'linciel' ),
 			'file'        => '/templates/editorial-content.html',
 		),
 		'template-editorial-landing' => array(
-			'title'       => __( 'Editorial Landing Page', 'alice-theme' ),
-			'description' => __( 'An introduction, hero, collections, products, posts and ordinary content.', 'alice-theme' ),
+			'title'       => __( 'Editorial Landing Page', 'linciel' ),
+			'description' => __( 'An introduction, hero, collections, products, posts and ordinary content.', 'linciel' ),
 			'file'        => '/templates/portable-editorial.html',
 		),
 	);
