@@ -32,4 +32,3 @@ require the plugin to be active.
 * Plus Jakarta Sans: Copyright 2020 the Plus Jakarta Sans Project Authors
   (https://github.com/tokotype/PlusJakartaSans), SIL Open Font License 1.1.
   See assets/fonts/Plus_Jakarta_Sans/OFL.txt.
-
