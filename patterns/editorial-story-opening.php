@@ -19,8 +19,8 @@ $editorial_opening_image = esc_url( get_theme_file_uri( '/assets/images/editoria
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-	<!-- wp:image {"url":"<?php echo $editorial_opening_image; ?>","alt":"<?php echo esc_attr__( 'Model in a white shirt standing beside a sunlit window', 'linciel' ); ?>","sizeSlug":"full","className":"editorial-story__opening-image"} -->
-	<figure class="wp-block-image size-full editorial-story__opening-image"><img src="<?php echo $editorial_opening_image; ?>" alt="<?php esc_attr_e( 'Model in a white shirt standing beside a sunlit window', 'linciel' ); ?>" /></figure>
+	<!-- wp:image {"url":"<?php echo $editorial_opening_image; ?>","alt":"<?php echo esc_attr__( 'Woman in an ivory shirt in a sunlit modern interior', 'linciel' ); ?>","sizeSlug":"full","className":"editorial-story__opening-image"} -->
+	<figure class="wp-block-image size-full editorial-story__opening-image"><img src="<?php echo $editorial_opening_image; ?>" alt="<?php esc_attr_e( 'Woman in an ivory shirt in a sunlit modern interior', 'linciel' ); ?>" /></figure>
 	<!-- /wp:image -->
 	<!-- wp:group {"className":"editorial-story__opening-copy","layout":{"type":"default"}} -->
 	<div class="wp-block-group editorial-story__opening-copy">

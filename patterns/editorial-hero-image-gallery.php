@@ -18,14 +18,14 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
   <div class="wp-block-group editorial-hero-image-gallery__stage">
     <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides"} -->
     <figure class="wp-block-gallery has-nested-images columns-1 is-cropped editorial-hero-image-gallery__slides">
-      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Woman in an ivory shirt in a sunlit modern interior', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>" />
+        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Woman in an ivory shirt in a sunlit modern interior', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
-      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Woman in a dark coat in a pale stone courtyard', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>" />
+        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Woman in a dark coat in a pale stone courtyard', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
     </figure>
