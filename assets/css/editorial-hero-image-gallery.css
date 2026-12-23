@@ -121,11 +121,19 @@
   letter-spacing: var(--md-sys-typescale-display-large-tracking);
 }
 
-.editorial-hero-image-gallery.is-style-hero-overlay-bottom-left
-  .editorial-hero-image-gallery__title,
-.editorial-hero-image-gallery__overlay--left
-  .editorial-hero-image-gallery__title {
+/* Keep the heading box aligned with its native text alignment inside the overlay. */
+.editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__title {
   margin-inline: 0 !important;
+}
+
+.editorial-hero-image-gallery__overlay
+  .editorial-hero-image-gallery__title.has-text-align-center {
+  margin-inline: auto !important;
+}
+
+.editorial-hero-image-gallery__overlay
+  .editorial-hero-image-gallery__title.has-text-align-right {
+  margin-inline-start: auto !important;
 }
 
 .editorial-hero-image-gallery__description {
