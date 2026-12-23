@@ -107,9 +107,7 @@ function initializeImmersiveChapters() {
 		return;
 	}
 
-	immersiveChapters = Array.from( document.querySelectorAll(
-		'body.home .site-main--home > :is(.homepage-collection-features, .homepage-brand-editorial)'
-	) );
+	immersiveChapters = Array.from( document.querySelectorAll( '.homepage-brand-editorial' ) );
 	if ( ! immersiveChapters.length ) {
 		return;
 	}
@@ -184,8 +182,8 @@ function resizeHeroes() {
 		}
 
 		const stageHeight = Math.max( 1, window.innerHeight );
-		const isHomepageHero = Boolean( hero.closest( 'body.home .site-main--home' ) );
-		heroState.scrollInterval = stageHeight * ( isHomepageHero ? 0.2 : 1 );
+		const usesCompactHeroTiming = Boolean( hero.closest( 'body.home .site-main--home, .site-main--portable, .site-main--editorial' ) );
+		heroState.scrollInterval = stageHeight * ( usesCompactHeroTiming ? 0.2 : 1 );
 		hero.style.setProperty( '--editorial-hero-image-gallery-stage-height', `${ stageHeight }px` );
 		hero.style.setProperty(
 			'--editorial-hero-image-gallery-scroll-height',
@@ -263,6 +261,13 @@ function disableHeroEnhancements() {
 		} );
 		heroStates.delete( hero );
 	} );
+}
+
+// Brand sections can appear on a page without a hero gallery.
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', initializeImmersiveChapters, { once: true } );
+} else {
+	initializeImmersiveChapters();
 }
 
 if ( reducedMotionQuery ) {

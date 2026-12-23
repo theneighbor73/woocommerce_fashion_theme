@@ -1,15 +1,16 @@
 .site-footer__surface {
-  color: var(--md-sys-color-on-primary);
+  --alice-footer-content-width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
 }
 
 .site-footer__surface :focus-visible {
-  outline-color: var(--md-sys-color-on-primary);
+  outline-color: currentColor;
 }
 
 .site-footer__surface .site-footer__main {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: var(--alice-footer-content-width);
+  max-width: 100%;
   margin-inline: auto;
   padding: var(--md-sys-space-section-y) 0;
   gap: var(--md-sys-layout-gutter);
@@ -22,7 +23,10 @@
   flex-direction: column;
   align-items: flex-start;
   justify-self: start;
+  grid-column: 1;
+  grid-row: 1;
   gap: var(--md-sys-space-xs);
+  text-align: left;
 }
 
 .site-footer__identity > :where(*) {
@@ -31,7 +35,7 @@
 
 .site-footer__identity > .site-footer__wordmark {
   margin-block: 0;
-  color: var(--md-sys-color-on-primary);
+  color: inherit;
   font-family: var(--md-sys-typescale-headline-small-font);
   font-size: var(--md-sys-typescale-headline-small-size);
   line-height: var(--md-sys-typescale-headline-small-line-height);
@@ -44,7 +48,7 @@
   display: inline-flex;
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
-  color: var(--md-sys-color-on-primary);
+  color: inherit;
   text-decoration: none;
 }
 
@@ -55,16 +59,17 @@
 .site-footer__identity p {
   max-width: 24rem;
   margin-block: 0;
-  font-family: var(--md-sys-typescale-body-medium-font);
-  font-size: var(--md-sys-typescale-body-medium-size);
-  line-height: var(--md-sys-typescale-body-medium-line-height);
-  font-weight: var(--md-sys-typescale-body-medium-weight);
-  letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  font-family: var(--alice-merchant-supporting-copy-font, var(--md-sys-typescale-body-medium-font));
+  font-style: var(--alice-merchant-supporting-copy-style, normal);
+  font-size: var(--alice-merchant-supporting-copy-size, var(--md-sys-typescale-body-medium-size));
+  line-height: var(--alice-merchant-supporting-copy-line-height, var(--md-sys-typescale-body-medium-line-height));
+  font-weight: var(--alice-merchant-supporting-copy-weight, var(--md-sys-typescale-body-medium-weight));
+  letter-spacing: var(--alice-merchant-supporting-copy-tracking, var(--md-sys-typescale-body-medium-tracking));
 }
 
 .site-footer__identity h2 {
   margin-block: var(--md-sys-space-md) var(--md-sys-space-xs);
-  color: var(--md-sys-color-on-primary);
+  color: inherit;
   font-family: var(--md-sys-typescale-title-small-font);
   font-size: var(--md-sys-typescale-title-small-size);
   line-height: var(--md-sys-typescale-title-small-line-height);
@@ -84,7 +89,7 @@
 
 .site-footer__links h2 {
   margin-block: 0 var(--md-sys-space-sm);
-  color: var(--md-sys-color-on-primary);
+  color: inherit;
   font-family: var(--md-sys-typescale-title-small-font);
   font-size: var(--md-sys-typescale-title-small-size);
   line-height: var(--md-sys-typescale-title-small-line-height);
@@ -98,17 +103,25 @@
   gap: var(--md-sys-space-alice-compact);
 }
 
-.site-footer__surface .wp-block-navigation-item__content,
-.site-footer__social .wp-block-social-link-anchor {
-  display: inline-flex;
-  min-height: var(--md-sys-layout-target-min);
-  align-items: center;
-  color: var(--md-sys-color-on-primary);
+/* Set defaults on the navigation block so its native typography controls
+   reach the links. Individual link choices can still override inheritance. */
+.site-footer__surface nav.site-footer__navigation {
+  color: inherit;
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
   line-height: var(--md-sys-typescale-label-medium-line-height);
   font-weight: var(--md-sys-typescale-label-medium-weight);
   letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+}
+
+.site-footer__surface .wp-block-navigation-item__content,
+.site-footer__social .wp-block-social-link-anchor {
+  display: inline-flex;
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
   text-decoration: none;
 }
 
@@ -116,28 +129,63 @@
   color: var(--md-sys-color-inverse-primary);
 }
 
+/* Keep links readable when a merchant changes the footer group's text color. */
+.site-footer__surface:not(.has-canvas-color) .wp-block-navigation-item__content:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .site-footer__social {
   min-width: 0;
+  gap: var(--md-sys-space-xs);
+}
+
+.site-footer__social .wp-block-social-link-anchor {
+  box-sizing: border-box;
+  width: var(--md-sys-layout-target-min);
+  justify-content: flex-start;
+  font-size: inherit;
+  padding: 0;
+}
+
+.site-footer__follow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  grid-column: 4;
+  grid-row: 1;
+}
+
+.site-footer__surface .site-footer__main .site-footer__follow > :where(*) {
+  margin-inline: 0 !important;
+  text-align: left;
+}
+
+.site-footer__follow .site-footer__social {
+  justify-content: flex-start;
+  margin-block-start: 0 !important;
 }
 
 .site-footer__divider {
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  width: var(--alice-footer-content-width);
+  max-width: 100%;
   margin: 0 auto;
   border: 0;
   border-block-start: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
 }
 
 .site-footer__surface .site-footer__bottom {
-  width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
+  width: var(--alice-footer-content-width);
+  max-width: 100%;
   margin-inline: auto;
   padding: var(--md-sys-space-sm) 0 var(--md-sys-space-md);
   gap: var(--md-sys-space-sm);
 }
 
-.site-footer__copyright,
-.site-footer__legal .wp-block-navigation-item__content {
+.site-footer__copyright > :where(p, .wp-block-site-title),
+nav.site-footer__legal {
   margin: 0;
-  color: var(--md-sys-color-on-primary);
+  color: inherit;
   font-family: var(--md-sys-typescale-body-small-font);
   font-size: var(--md-sys-typescale-body-small-size);
   line-height: var(--md-sys-typescale-body-small-line-height);
@@ -147,20 +195,33 @@
 
 .site-footer__copyright .wp-block-site-title {
   margin: 0;
-  color: var(--md-sys-color-on-primary);
+  color: inherit;
 }
 
 .site-footer__legal .wp-block-navigation__container {
   gap: var(--md-sys-space-sm);
 }
 
+@media (min-width: 840px) {
+  .site-footer__surface {
+    /* Size against the viewport so the footer's block padding does not add to the margins. */
+    --alice-footer-content-width: 71.4286vw;
+  }
+}
+
 @media (max-width: 839px) {
   .site-footer__surface .site-footer__main {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .site-footer__identity {
-    grid-column: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-footer__follow {
+    grid-column: 2;
+    grid-row: 2;
   }
 }
 
@@ -171,7 +232,13 @@
   }
 
   .site-footer__identity {
-    grid-column: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-footer__follow {
+    grid-column: 1;
+    grid-row: 4;
   }
 
   .site-footer__surface .site-footer__bottom {

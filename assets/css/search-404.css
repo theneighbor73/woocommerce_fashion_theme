@@ -187,8 +187,12 @@
 
 .site-main--search .general-search__result-title {
   margin-block: 0 var(--md-sys-space-xs);
-  font-size: var(--md-sys-typescale-headline-small-size);
-  line-height: var(--md-sys-typescale-headline-small-line-height);
+  font-family: var(--alice-merchant-search-title-font, var(--md-sys-typescale-headline-small-font));
+  font-style: var(--alice-merchant-search-title-style, normal);
+  font-size: var(--alice-merchant-search-title-size, var(--md-sys-typescale-headline-small-size));
+  font-weight: var(--alice-merchant-search-title-weight, var(--md-sys-typescale-headline-small-weight));
+  letter-spacing: var(--alice-merchant-search-title-tracking, var(--md-sys-typescale-headline-small-tracking));
+  line-height: var(--alice-merchant-search-title-line-height, var(--md-sys-typescale-headline-small-line-height));
 }
 
 .site-main--search .general-search__result-excerpt,

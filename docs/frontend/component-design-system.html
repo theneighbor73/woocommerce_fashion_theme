@@ -341,6 +341,29 @@
         box-shadow: none;
         transform: translateY(1px);
       }
+      .light-button-board .button.sub-primary,
+      .light-button-board .button.sub-secondary.is-hovered {
+        border-color: transparent;
+        background: #111;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.sub-primary.is-hovered,
+      .light-button-board .button.sub-secondary {
+        border-color: transparent;
+        background: #666;
+        color: #f9f8f6;
+      }
+      .light-button-board .button.sub-primary:is(.is-pressed, .focus-demo),
+      .light-button-board .button.sub-secondary:is(.is-pressed, .focus-demo) {
+        border-color: transparent;
+        background: #dcc69b;
+        color: #111;
+        transform: translateY(1px);
+      }
+      .light-button-board .button.sub-secondary.focus-demo {
+        outline: 2px solid #111;
+        outline-offset: 3px;
+      }
       .dark-button-board .button.is-pressed,
       .dark-button-board .button.focus-demo {
         border-color: transparent;
@@ -739,9 +762,6 @@
       }
       .nav-state-row .is-hovered {
         background: var(--line);
-      }
-      .menu-parent {
-        border-bottom: 1px solid var(--ink);
       }
       .drawer-demo {
         max-width: 24rem;
@@ -1333,6 +1353,30 @@
         font: 400 0.75rem/1rem var(--sans);
         letter-spacing: 0.025rem;
       }
+      .collection-title-pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        max-width: 38rem;
+      }
+      .collection-title-example {
+        position: relative;
+        width: min(100%, 18rem);
+        margin: 1rem 0;
+      }
+      .collection-title-example img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center top;
+      }
+      .collection-title-example figcaption {
+        position: absolute;
+        inset: auto 0.5rem 0.5rem;
+        color: white;
+        font: 400 clamp(1rem, 2.5vw, 1.5rem)/1.3 var(--serif);
+      }
       .product-card.is-sold-out .product-image img {
         opacity: 0.72;
       }
@@ -1626,15 +1670,49 @@
       }
       .shell-footer {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 1rem;
         padding: 1rem;
         background: var(--strong);
         color: var(--canvas);
       }
-      .shell-footer a {
+      .shell-footer > div {
+        min-width: 0;
+      }
+      .shell-footer-card {
+        grid-column: 1 / -1;
+      }
+      .shell-footer strong {
         display: block;
-        min-height: 36px;
+        margin-bottom: 0.5rem;
+      }
+      .shell-footer a {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        color: inherit;
+      }
+      .shell-footer-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .shell-footer-social a {
+        width: 44px;
+        min-width: 44px;
+        justify-content: flex-start;
+        font-size: 0.75rem;
+        text-decoration: none;
+      }
+      .shell-footer-legal {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        border-top: 1px solid currentColor;
+        padding-top: 0.75rem;
+        font-size: 0.75rem;
       }
       .states {
         display: grid;
@@ -1688,6 +1766,9 @@
         :root {
           --margin: 32px;
         }
+        .shell-footer {
+          padding-inline: 14.2857%;
+        }
       }
       @media (max-width: 839px) {
         .product-grid-specimen {
@@ -1707,6 +1788,9 @@
         }
         .catalog-header-edge-examples {
           grid-template-columns: 1fr;
+        }
+        .shell-footer {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
         .states,
         .search-states,
@@ -2228,6 +2312,46 @@
         border: 1px solid var(--line);
         background: var(--paper);
       }
+      .order-summary-example {
+        container-type: inline-size;
+        width: min(100%, 38rem);
+      }
+      .order-summary-example table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid var(--line);
+      }
+      .order-summary-example :is(th, td) {
+        padding: 0.75rem;
+        border-block-end: 1px solid var(--line);
+        text-align: start;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+      }
+      .order-summary-example .variation {
+        display: grid;
+        grid-template-columns: fit-content(45%) minmax(0, 1fr);
+        gap: 0.25rem 0.75rem;
+        margin: 0.25rem 0 0;
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 400;
+      }
+      .order-summary-example .variation dd {
+        margin: 0;
+      }
+      @container (max-width: 18rem) {
+        .order-summary-example .variation {
+          display: block;
+        }
+        .order-summary-example .variation :is(dt, dd) {
+          display: inline;
+        }
+        .order-summary-example .variation dd::after {
+          content: "";
+          display: block;
+        }
+      }
       .cart-summary-example h4 {
         margin: 0;
         color: var(--strong);
@@ -2560,13 +2684,15 @@
       .gallery-nav-example--next { right: 0; }
       .variation-specimen { max-width: 24rem; }
       .variation-specimen p { display: flex; gap: 1rem; margin-top: 1.5rem; }
-      .variation-specimen-options { display: flex; gap: 1rem; align-items: center; padding: 4px; }
+      .variation-specimen-options { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: 4px; }
       .variation-specimen-color { display: inline-block; width: 32px; height: 32px; border-radius: 50%; background: #a87b32; }
       .variation-specimen-color--gray { background: #aaa; }
-      .variation-specimen-size { display: grid; place-items: center; width: 32px; height: 32px; font: 600 20px/1 var(--sans); }
-      .variation-specimen-material { display: block; width: 48px; height: 32px; }
-      .variation-specimen-material img { width: 100%; height: 100%; object-fit: cover; }
-      .variation-specimen .is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
+      .variation-specimen-image { display: block; width: 32px; height: 32px; }
+      .variation-specimen-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
+      .variation-specimen-text { display: grid; place-items: center; min-width: 32px; min-height: 32px; padding: 0 8px; border: 1px solid #e5e5e5; white-space: nowrap; }
+      .variation-specimen-text:is(.is-selected, .is-focused) { border-color: transparent; outline: 1px solid var(--strong); outline-offset: 2px; }
+      .variation-specimen-text.is-focused { background: #f2e8d4; text-decoration: underline; text-underline-offset: 0.2em; }
+      .variation-specimen :is(.variation-specimen-color, .variation-specimen-image).is-selected { outline: 1px solid var(--strong); outline-offset: 2px; }
       .stock-signup-example {
         display: grid;
         gap: 8px;
@@ -2601,7 +2727,7 @@
           ><a href="#icon-buttons">Icon buttons</a
           ><a href="#content-cards">Content cards</a
           ><a href="#galleries">Galleries</a><a href="#quantity-stepper">Quantity</a
-          ><a href="#cart-presentation">Cart rows</a><a href="#tabs">Tabs</a>
+          ><a href="#cart-presentation">Cart rows</a><a href="#order-summary">Order summary</a><a href="#tabs">Tabs</a>
           ><a href="#shell">Site shell</a>
         </nav>
       </div>
@@ -2791,6 +2917,44 @@
                 Focus uses the pressed appearance for both variants and
                 remains until focus moves. Verify visibility against the actual light surface.
               </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Sub-primary and Sub-secondary</h3>
+            <p>
+              On light surfaces, Sub-primary follows Primary and Sub-secondary
+              follows Secondary. Sub-primary’s hover matches Sub-secondary’s
+              default fill and label. Use these optional variants when a
+              filled supporting action is useful. Keep one leading action per
+              group.
+            </p>
+            <div class="light-button-board" aria-label="Sub-primary and Sub-secondary states">
+              <h4>Default</h4>
+              <div class="demo-row">
+                <span class="button sub-primary">Sub-primary</span>
+                <span class="button sub-secondary">Sub-secondary</span>
+              </div>
+              <h4>Hover</h4>
+              <div class="demo-row">
+                <span class="button sub-primary is-hovered">Sub-primary</span>
+                <span class="button sub-secondary is-hovered">Sub-secondary</span>
+              </div>
+              <h4>Keyboard focus</h4>
+              <div class="demo-row">
+                <span class="button sub-primary focus-demo">Sub-primary</span>
+                <span class="button sub-secondary focus-demo">Sub-secondary</span>
+              </div>
+              <h4>Pressed</h4>
+              <div class="demo-row">
+                <span class="button sub-primary is-pressed">Sub-primary</span>
+                <span class="button sub-secondary is-pressed">Sub-secondary</span>
+              </div>
+            </div>
+            <ul>
+              <li>Sub-primary uses the Primary fill and label at rest. On hover it uses the Muted text palette color as its fill and Canvas as its label.</li>
+              <li>Sub-secondary uses Muted text and Canvas at rest. On hover it uses the Primary fill and label.</li>
+              <li>Both use the light-gold pressed and focused appearance. Sub-secondary also shows a visible keyboard-focus outline. Pressed and focused states take precedence over hover.</li>
+              <li>These are optional styles for native buttons. The editorial hero retains its original Primary — Light button.</li>
             </ul>
           </article>
           <article class="card">
@@ -3338,11 +3502,10 @@
         </div>
         <div class="grid">
           <article class="card">
-            <h3>Expanded navigation</h3>
-            <nav class="nav-demo" aria-label="Example primary navigation">
-              <a href="#" aria-current="page">Home</a
-              ><a class="menu-parent" href="#">Categories　⌄</a
-              ><a href="#">Journal</a><a href="#">About</a>
+            <h3>Expanded header navigation</h3>
+            <nav class="nav-demo" aria-label="Example header navigation">
+              <a href="#" aria-current="page">Men</a
+              ><a href="#">Women</a><a href="#">About</a><a href="#">Blog</a>
             </nav>
             <div class="nav-state-row" aria-label="Navigation state examples">
               <div>
@@ -3363,8 +3526,11 @@
                 Inline primary destinations where they fit without crowding.
               </li>
               <li>
-                Distinguish expandable parents from direct destinations and
-                expose current-page state.
+                In the shared storefront header, omit chevrons beside
+                top-level labels to keep long category rows quiet. Parent
+                links reveal their submenu on hover or keyboard focus, and
+                the compact menu keeps nested links visible. Expose
+                current-page state where applicable.
               </li>
               <li>
                 Keep focus visible; pointer presence or keyboard focus must not
@@ -3479,7 +3645,7 @@
                   </details>
                   <details class="catalog-filter-section">
                     <summary>Material</summary>
-                    <div class="catalog-filter-options"><span class="variation-specimen-material"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span></div>
+                    <div class="catalog-filter-options"><span class="variation-specimen-image"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span></div>
                   </details>
                 </div>
                 <footer class="catalog-filter-panel-foot"><span>Show results</span></footer>
@@ -3662,6 +3828,26 @@
             The title and descriptive line share the same left edge as each
             image; change the content, not this shared type hierarchy.
           </p>
+          <p>
+            Homepage collection cards may place the title over the photograph.
+            Keep the title background transparent and choose a readable heading
+            color for each image and crop.
+          </p>
+          <p>
+            When the homepage collection contains two cards, both retain their
+            3:4 portrait frames. The section scrolls with the page so shoppers
+            can see the full images and their titles.
+          </p>
+          <div class="collection-title-pair">
+            <figure class="collection-title-example">
+              <img src="../../assets/images/homepage-collection-feature/collection-feature-1.jpg" alt="Two models wearing neutral knitwear" />
+              <figcaption>Everyday layers</figcaption>
+            </figure>
+            <figure class="collection-title-example">
+              <img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model wearing a dark knit top indoors" />
+              <figcaption>New season</figcaption>
+            </figure>
+          </div>
         </article>
         <div class="grid">
           <article class="card product-card-component">
@@ -4158,16 +4344,16 @@
       <section class="wrap" id="variation-selectors">
         <div class="section-head"><div><h2>Variation selectors</h2></div><p class="muted">Simulated selected states using merchant-configured values.</p></div>
         <article class="card">
-          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular colors, rectangular material textures and square size images. Color, size and material swatches share a 32px visible height and retain 44px option targets. Text-only attributes retain native text options. Selected swatches have a 1px outline with a uniform 2px offset. Keep native disabled semantics and distinguish keyboard focus from selection.</p>
+          <p>Put the attribute name and quieter selected-value caption on one line without a leading separator. Use circular color swatches and square uploaded-image swatches for any attribute. Both have a 32px visible size and 44px option targets. Text options have a 32px visible height, grow to fit longer labels, and retain a minimum 44px target. Selected and keyboard-focused options share a single 1px outline with a 2px offset across all swatch types. Text options use a tint and underline for keyboard focus. Keep native disabled semantics.</p>
           <div class="variation-specimen">
             <p><strong>Color</strong> <span class="muted">Beige</span></p>
             <div class="variation-specimen-options"><span class="variation-specimen-color is-selected" aria-label="Beige, selected"></span><span class="variation-specimen-color variation-specimen-color--gray" aria-label="Gray"></span></div>
-            <p><strong>Size</strong> <span class="muted">Medium</span></p>
-            <div class="variation-specimen-options"><span class="variation-specimen-size is-selected">M</span><span class="variation-specimen-size">S</span></div>
             <p><strong>Material</strong> <span class="muted">Cotton</span></p>
-            <div class="variation-specimen-options"><span class="variation-specimen-material is-selected"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span><span class="variation-specimen-material"><img src="/wp-content/uploads/2026/12/wool-150x150.jpg" alt="Wool texture" /></span></div>
+            <div class="variation-specimen-options"><span class="variation-specimen-image is-selected"><img src="/wp-content/uploads/2026/12/cotton-150x150.jpg" alt="Cotton texture" /></span><span class="variation-specimen-image"><img src="/wp-content/uploads/2026/12/wool-150x150.jpg" alt="Wool texture" /></span></div>
+            <p><strong>Text options</strong> <span class="muted">No</span></p>
+            <div class="variation-specimen-options"><span class="variation-specimen-text is-selected">No</span><span class="variation-specimen-text">Yes</span><span class="variation-specimen-text is-focused">Extra large</span></div>
           </div>
-          <p class="muted">The material images illustrate the reference store's configured terms. See the <a href="product-variation-integration.md">product variation integration notes</a> for native block mappings and compatibility.</p>
+          <p class="muted">The material images illustrate the reference store's configured terms. The underlined text option illustrates keyboard focus. See the <a href="product-variation-integration.md">product variation integration notes</a> for native block mappings and compatibility.</p>
         </article>
       </section>
 
@@ -4387,6 +4573,42 @@
         </div>
       </section>
 
+      <section class="wrap" id="order-summary">
+        <div class="section-head">
+          <div><h2>Order summary</h2></div>
+          <p class="muted">Keep selected options and prices easy to associate with each product at checkout.</p>
+        </div>
+        <article class="card">
+          <h3>Product details in the summary</h3>
+          <p>Align each price with the product name and quantity. Place selected options beneath the name in smaller, muted text. Align labels and values in columns where space allows, and let each pair flow together on very narrow screens.</p>
+          <div class="order-summary-example">
+            <table aria-label="Illustrated checkout order summary">
+              <thead>
+                <tr><th scope="col">Product</th><th scope="col">Subtotal</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Smart Pants <strong>× 1</strong>
+                    <dl class="variation">
+                      <dt>Color:</dt> <dd>Beige</dd>
+                      <dt>Material:</dt> <dd>Cotton</dd>
+                      <dt>Size:</dt> <dd>Medium</dd>
+                    </dl>
+                  </td>
+                  <td>15 $</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Subtotal</th><td><strong>15 $</strong></td></tr>
+                <tr><th scope="row">Shipment</th><td><strong>Free shipping</strong></td></tr>
+                <tr><th scope="row">Total</th><td><strong>15 $</strong></td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+      </section>
+
       <section class="wrap" id="tabs">
         <div class="section-head">
           <div><h2>Tabs</h2></div>
@@ -4517,21 +4739,59 @@
               </li>
             </ul>
           </article>
-          <article class="card">
+          <article class="card shell-footer-card">
             <h3>Footer anatomy</h3>
             <div class="shell-footer">
-              <div><strong>Alice</strong><a href="#">About</a></div>
-              <div><strong>Help</strong><a href="#">Shipping</a></div>
-              <div><strong>Follow</strong><a href="#">Instagram</a></div>
+              <div>
+                <strong>Alice</strong><span>Make your statement</span>
+              </div>
+              <div>
+                <strong>Explore</strong>
+                <a href="#">Home</a>
+                <a href="#">Shop</a>
+                <a href="#">Our story</a>
+                <a href="#">Journal</a>
+              </div>
+              <div>
+                <strong>Customer care</strong>
+                <a href="#">Shipping &amp; Returns</a>
+                <a href="#">Contact</a>
+                <a href="#">Account</a>
+              </div>
+              <div>
+                <strong>Follow us</strong>
+                <div class="shell-footer-social">
+                  <a href="#" aria-label="Instagram">IG</a>
+                  <a href="#" aria-label="TikTok">♪</a>
+                  <a href="#" aria-label="LinkedIn">in</a>
+                </div>
+              </div>
+              <div class="shell-footer-legal">
+                <span>© Alice</span><span>Privacy policy · Terms</span>
+              </div>
             </div>
             <ul>
               <li>
-                Group editable brand/contact information, useful navigation,
-                social and legal links.
+                Use four equal columns for brand identity, Explore, Customer
+                Care, and Follow us. Keep the title and tagline on one start
+                edge. Align the Follow us heading with the visible social icon
+                marks.
               </li>
               <li>
-                Keep hierarchy readable and stack groups sensibly on narrow
-                screens.
+                At 840px and above, center the footer columns with one seventh
+                of the viewport on each side. Align the divider and legal row
+                to the same edges. This footer exception keeps the spacing
+                proportional across desktop widths.
+              </li>
+              <li>
+                At 839px and below, use two columns. At 599px and below, stack
+                the groups in one column.
+              </li>
+              <li>
+                Use the native Social Links block with Logos Only, small icons,
+                the footer text color, and 44px square link targets. Keep social
+                links accessible by name. The specimen uses short text marks to
+                show the icon targets.
               </li>
               <li>
                 A newsletter form requires an existing approved signup

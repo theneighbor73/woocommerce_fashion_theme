@@ -26,8 +26,8 @@
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:paragraph {"className":"homepage-section__action"} -->
-			<p class="homepage-section__action"><a href="/blog/"><?php esc_html_e('Read all stories', 'alice-theme'); ?> →</a></p>
+			<!-- wp:paragraph {"className":"homepage-section__action alice-action-text-link"} -->
+			<p class="homepage-section__action alice-action-text-link"><a href="/blog/"><?php esc_html_e('Read all stories', 'alice-theme'); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

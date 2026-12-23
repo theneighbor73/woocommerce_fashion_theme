@@ -6,10 +6,96 @@
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
+/* The editor canvas has no body.home class, so supply the collection card frame here. */
+.editor-styles-wrapper .homepage-collection-features .homepage-section__inner {
+  width: calc(100% - 2 * var(--md-sys-layout-margin));
+  max-width: none;
+}
+
+.editor-styles-wrapper .homepage-collection-features .homepage-section__inner > :is(.homepage-section__heading-row, .homepage-collection-grid) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.editor-styles-wrapper .homepage-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--md-sys-layout-product-grid-column-gap);
+}
+
+.editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(2):last-child) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.editor-styles-wrapper .homepage-collection-grid > :is(.wp-block-column, .homepage-collection-card) {
+  position: relative;
+  min-width: 0;
+}
+
+@media (max-width: 1099px) {
+  .editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .editor-styles-wrapper .homepage-collection-grid:has(> :is(.wp-block-column, .homepage-collection-card):nth-child(3):last-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.editor-styles-wrapper .homepage-collection-grid .homepage-collection-image {
+  aspect-ratio: 3 / 4;
+}
+
+@media (min-width: 1440px) {
+  .editor-styles-wrapper .homepage-collection-grid .homepage-collection-image {
+    height: calc(100vh - 2 * var(--md-sys-layout-margin));
+    aspect-ratio: auto;
+  }
+}
+
+.editor-styles-wrapper .homepage-collection-grid .homepage-collection-title {
+  position: absolute;
+  z-index: 1;
+  inset: auto auto var(--md-sys-space-alice-compact) var(--md-sys-space-alice-compact);
+  max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
+  margin: 0;
+  pointer-events: auto;
+}
+
 .editor-styles-wrapper
   .editorial-hero-image-gallery__overlay
   .editorial-hero-image-gallery__title {
   color: inherit;
+}
+
+/* Keep the header in the canvas flow so it cannot cover the hero while editing. */
+.editor-styles-wrapper .site-header {
+  position: relative !important;
+  inset-block-start: auto !important;
+  z-index: auto !important;
+  transform: none !important;
+}
+
+/* The block editor positions Group blocks relatively for selection outlines. */
+.editor-styles-wrapper
+  .editorial-hero-image-gallery__stage
+  > .editorial-hero-image-gallery__overlay {
+  position: absolute !important;
+  margin: 0 !important;
+}
+
+/* Keep left and right placements distinct in the narrower desktop editor canvas. */
+.editor-styles-wrapper .is-desktop-preview
+  .editorial-hero-image-gallery__stage
+  > .editorial-hero-image-gallery__overlay {
+  width: min(38rem, 55%);
 }
 
 .editor-styles-wrapper .editorial-hero-image-gallery__stage {
@@ -83,4 +169,75 @@
   aspect-ratio: auto;
   object-fit: cover;
   object-position: center;
+}
+
+/* Keep the standalone editorial pattern in a grid in the editor canvas. */
+.editor-styles-wrapper .homepage-brand-editorial .homepage-brand-editorial__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: var(--md-sys-space-lg);
+  width: calc(100% - 2 * var(--md-sys-layout-margin));
+  max-width: none;
+  margin-inline: auto;
+}
+
+.editor-styles-wrapper .homepage-brand-editorial__image {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+}
+
+.editor-styles-wrapper .homepage-brand-editorial__copy {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+/* Only sections with the same parent share the collection's column edges. */
+.editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
+  --homepage-composition-columns: 3;
+  --homepage-composition-image-span: 2;
+}
+
+.editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(> .homepage-collection-features .homepage-collection-grid > :nth-child(2 of :is(.wp-block-column, .homepage-collection-card)):nth-last-child(1 of :is(.wp-block-column, .homepage-collection-card))) {
+  --homepage-composition-columns: 2;
+  --homepage-composition-image-span: 1;
+}
+
+@media (min-width: 1100px) {
+  .editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(> .homepage-collection-features .homepage-collection-grid > :nth-child(4 of :is(.wp-block-column, .homepage-collection-card))) {
+    --homepage-composition-columns: 4;
+    --homepage-composition-image-span: 2;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1099px) {
+  .editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial):has(> .homepage-collection-features .homepage-collection-grid > :nth-child(4 of :is(.wp-block-column, .homepage-collection-card))) {
+    --homepage-composition-columns: 2;
+    --homepage-composition-image-span: 1;
+  }
+}
+
+.editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__inner {
+  grid-template-columns: repeat(var(--homepage-composition-columns), minmax(0, 1fr));
+  gap: var(--md-sys-layout-product-grid-column-gap);
+}
+
+.editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+  grid-column: span var(--homepage-composition-image-span);
+}
+
+@media (max-width: 599px) {
+  .editor-styles-wrapper .homepage-brand-editorial .homepage-brand-editorial__inner,
+  .editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .editor-styles-wrapper .homepage-brand-editorial__image,
+  .editor-styles-wrapper :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 5;
+  }
 }

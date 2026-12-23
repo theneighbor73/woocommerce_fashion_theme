@@ -2,7 +2,7 @@
   width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
   min-height: 45vh;
   margin-inline: auto;
-  padding-block: var(--md-sys-space-section-y);
+  padding-block: var(--alice-merchant-section-start, var(--md-sys-space-section-y)) var(--alice-merchant-section-end, var(--md-sys-space-section-y));
 }
 
 .site-main--home {
@@ -23,6 +23,15 @@
   line-height: var(--md-sys-typescale-headline-large-line-height);
   font-weight: var(--md-sys-typescale-headline-large-weight);
   letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+}
+
+.site-main:not(.site-main--editorial) h1.wp-block-post-title {
+  font-family: var(--alice-merchant-page-title-font, var(--md-sys-typescale-headline-large-font));
+	font-style: var(--alice-merchant-page-title-style, normal);
+  font-size: var(--alice-merchant-page-title-size, var(--md-sys-typescale-headline-large-size));
+  line-height: var(--alice-merchant-page-title-line-height, var(--md-sys-typescale-headline-large-line-height));
+  font-weight: var(--alice-merchant-page-title-weight, var(--md-sys-typescale-headline-large-weight));
+  letter-spacing: var(--alice-merchant-page-title-tracking, var(--md-sys-typescale-headline-large-tracking));
 }
 
 .site-main h2 {
@@ -128,11 +137,12 @@
 
 .blog-post-card .wp-block-post-title {
   margin: 0;
-  font-family: var(--md-sys-typescale-title-medium-font);
-  font-size: var(--md-sys-typescale-title-medium-size);
-  line-height: var(--md-sys-typescale-title-medium-line-height);
-  font-weight: var(--md-sys-typescale-title-medium-weight);
-  letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  font-family: var(--alice-merchant-card-title-font, var(--md-sys-typescale-title-medium-font));
+	font-style: var(--alice-merchant-card-title-style, normal);
+  font-size: var(--alice-merchant-card-title-size, var(--md-sys-typescale-title-medium-size));
+  line-height: var(--alice-merchant-card-title-line-height, var(--md-sys-typescale-title-medium-line-height));
+  font-weight: var(--alice-merchant-card-title-weight, var(--md-sys-typescale-title-medium-weight));
+  letter-spacing: var(--alice-merchant-card-title-tracking, var(--md-sys-typescale-title-medium-tracking));
 }
 
 .blog-post-card .wp-block-post-title a {
@@ -148,11 +158,12 @@
 .blog-post-card__excerpt {
 	margin-block: var(--md-sys-space-sm) 0;
 	color: var(--md-sys-color-on-surface-variant);
-	font-family: var(--md-sys-typescale-body-medium-font);
-	font-size: var(--md-sys-typescale-body-medium-size);
-	line-height: var(--md-sys-typescale-body-medium-line-height);
-	font-weight: var(--md-sys-typescale-body-medium-weight);
-	letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+	font-family: var(--alice-merchant-supporting-copy-font, var(--md-sys-typescale-body-medium-font));
+	font-style: var(--alice-merchant-supporting-copy-style, normal);
+	font-size: var(--alice-merchant-supporting-copy-size, var(--md-sys-typescale-body-medium-size));
+	line-height: var(--alice-merchant-supporting-copy-line-height, var(--md-sys-typescale-body-medium-line-height));
+	font-weight: var(--alice-merchant-supporting-copy-weight, var(--md-sys-typescale-body-medium-weight));
+	letter-spacing: var(--alice-merchant-supporting-copy-tracking, var(--md-sys-typescale-body-medium-tracking));
 }
 
 .blog-post-card__excerpt .wp-block-post-excerpt__more-text {
@@ -457,36 +468,19 @@
   text-underline-offset: 0.2em;
 }
 
-.single-post-discovery__all a {
-  color: var(--md-sys-color-on-surface);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 @media (hover: hover) {
   .single-post__content :where(a:not(.wp-element-button):not(.wp-block-file__button):not(:has(img))):hover {
-    text-decoration: none;
-  }
-
-  .single-post-discovery__all a:is(:hover, :active) {
     text-decoration: none;
   }
 }
 
 /* Linked text retains Alice's target size, including in author-written prose. */
-.single-post__content :where(p, li) a,
-.single-post-discovery__all a {
+.single-post__content :where(p, li) a {
   display: inline-block;
   min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-layout-target-min);
   max-width: 100%;
   align-content: center;
-}
-
-.single-post-discovery__all a:focus-visible {
-  text-decoration: underline;
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
 }
 
 .article-further-reading {
