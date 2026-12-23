@@ -16,14 +16,6 @@ Open **Appearance → Editor → Styles → Blocks & Elements**. Choose the bloc
 
 For ordinary reading text, use **Styles → Typography → Text**. To restore a variation setting, open that same variation, reset the individual typography control where available, and save. For a one-off change, select the block in its page or template and use its Typography controls. Clear the local choice to return to the shared setting. Check the affected pages after saving.
 
-## Adjust catalog toolbar typography
-
-Open **Appearance → Editor → Templates → Product Catalog**. In List View, select **Product Results Count** or **Catalog Filters** and open Typography. Adjust the desired font, size, weight, line height or letter spacing, then save the template and check Shop or a product category.
-
-The count and filter trigger can be adjusted independently. The filter drawer keeps its own typography. Product search uses a separate template.
-
-If a saved template contains Groups named **Product results count** and **Filter and sort**, expand them and select the blocks inside. Saved templates take precedence over the theme version. Clear a block's local typography choices to restore its inherited appearance. Clear template customizations only after preserving any other edits you want to keep.
-
 ## Adjust shared layout and spacing
 
 Open **Appearance → Editor → Styles → Layout**. Adjust Content width for readable content, Wide width for shared wide containers, or Block spacing for the default gap between blocks. Save and refresh a page or article to check the result. Local block spacing can take precedence.
