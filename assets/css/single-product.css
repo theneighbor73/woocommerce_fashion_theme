@@ -459,6 +459,7 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 }
 
 .alice-product-detail .alice-product-detail__information.is-style-minimal .woocommerce-tabs ul.tabs.wc-tabs li {
+  opacity: 1;
   display: flex;
   min-width: 0;
   margin: 0;
