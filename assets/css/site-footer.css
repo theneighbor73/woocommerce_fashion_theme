@@ -105,7 +105,7 @@
 
 /* Set defaults on the navigation block so its native typography controls
    reach the links. Individual link choices can still override inheritance. */
-.site-footer__surface .site-footer__navigation {
+.site-footer__surface nav.site-footer__navigation {
   color: inherit;
   font-family: var(--md-sys-typescale-label-medium-font);
   font-size: var(--md-sys-typescale-label-medium-size);
@@ -183,7 +183,7 @@
 }
 
 .site-footer__copyright > :where(p, .wp-block-site-title),
-.site-footer__legal {
+nav.site-footer__legal {
   margin: 0;
   color: inherit;
   font-family: var(--md-sys-typescale-body-small-font);
