@@ -1,16 +1,18 @@
 # Catalog merchant typography
 
-## Goal and control
-The owner redirected this sprint to **Appearance → Editor → Templates → Product Catalog**. In List View, select the Group named **Product results count typography** or **Filter and sort typography**. Use the Group's Typography controls, save the template, and check Shop and product archives.
+## Goal and controls
+In **Appearance → Editor → Templates → Product Catalog**, select **Product Results Count** or **Catalog Filters** in List View. Use each block's Typography controls and save the template. The count changes independently of the filter trigger. The filter drawer retains its own typography.
 
-The first Group contains the native Product Results Count block. The second contains the catalog filters pattern. WooCommerce generates the trigger inside Product Filters, so the trigger inherits the Group's typography. Scoped CSS keeps the drawer typography independent. Product search uses a separate template and retains its defaults.
+The theme exposes native typography support on the two WooCommerce block types. Scoped catalog CSS connects the filter block's typography to its generated trigger. The separate product search template retains its appearance.
 
-## Verification
-The default Shop typography matches the original at 390, 800 and 1280px. Browser-only changes to the two Groups independently changed the count and trigger. The drawer heading retained its default typography. The drawer opened and closed without horizontal overflow. Removing the simulated choices restored the defaults.
+## Implementation and verification
+The template uses native blocks directly. The shared filter controls are expanded inside Product Filters to retain WooCommerce's parent context. Without that context, attribute choices are empty.
 
-The shared Playwright MCP browser was busy, so a separate local Playwright browser was used. Actual Site Editor save and reset remain unverified.
+Request-only testing of the theme template and representative block typography confirmed 12px defaults, independent 20px bold count and 18px italic trigger, unchanged drawer heading, and working drawer opening at 390, 800 and 1280px. Attribute choices also rendered with the context fix. PHP and JavaScript syntax checks passed.
+
+The isolated preview contains a saved custom Product Catalog template with the earlier Groups. WordPress prioritizes it over the theme file. The owner can clear template customizations to load the new version, after preserving any desired edits. No saved template was changed by the agent.
 
 ## Review handoff
 [Draft PR #219](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/219) · [Site Editor](http://localhost:8081/wp-admin/site-editor.php) · [Shop](http://localhost:8081/shop/).
 
-In the isolated editor, open Product Catalog and use List View to select each named Group. Save a 20px bold count and an 18px italic trigger. Check Shop and a product category. Reset the Group typography, check the defaults, and reapply the review choices. Report the save and reset results.
+Check the controls in the editor, save representative typography, verify Shop and a product archive, then reset the block typography and reapply the review choices. Editor visibility, persistence and reset remain unverified.

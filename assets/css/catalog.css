@@ -859,21 +859,26 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	}
 }
 
-/* The template group controls the trigger without changing the drawer typography. */
-.catalog-filter-trigger-typography {
+/* Product Filters controls the trigger without changing the drawer typography. */
+.site-main--catalog:not(.site-main--product-search) .catalog-filters--drawer {
 	letter-spacing: normal;
 }
 
-.catalog-filter-trigger-typography .wc-block-product-filters__open-overlay {
+.site-main--catalog:not(.site-main--product-search) .catalog-filters--drawer .wc-block-product-filters__open-overlay {
 	letter-spacing: inherit;
 }
 
-/* Keep the drawer's typography independent of the trigger's template group. */
-.catalog-filter-trigger-typography .wc-block-product-filters__overlay {
+/* Keep the drawer's typography independent of the trigger's block. */
+.site-main--catalog:not(.site-main--product-search) .catalog-filters--drawer .wc-block-product-filters__overlay {
 	font-family: var(--md-sys-typescale-body-small-font);
 	font-size: var(--md-sys-typescale-body-small-size);
 	font-style: var(--alice-merchant-text-style, normal);
 	font-weight: var(--md-sys-typescale-body-small-weight);
 	line-height: var(--md-sys-typescale-body-small-line-height);
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+}
+
+/* Scale the toolbar line height when a block has a local font size. */
+.site-main--catalog:not(.site-main--product-search) :is(.catalog-results-count, .catalog-filters--drawer):is([style*="font-size"], [class*="-font-size"]) {
+	line-height: 1.333333;
 }
