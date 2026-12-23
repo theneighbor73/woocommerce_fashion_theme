@@ -2,7 +2,7 @@
 /**
  * Merchant-editable shared layout and spacing.
  *
- * @package Codi
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,11 +15,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 function alice_theme_register_layout_styles() {
 	$styles = array(
 		'alice-theme-section-spacing' => array(
-			'label'   => __( 'Section spacing', 'codi' ),
+			'label'   => __( 'Section spacing', 'linciel' ),
 			'padding' => array( 'top' => '4rem', 'bottom' => '4rem' ),
 		),
 		'alice-theme-page-margins'    => array(
-			'label'   => __( 'Page margins', 'codi' ),
+			'label'   => __( 'Page margins', 'linciel' ),
 			'padding' => array( 'left' => '1.5rem', 'right' => '1.5rem' ),
 		),
 	);

@@ -5,9 +5,9 @@
  * Categories: woocommerce
  * Description: Native price and attribute filters for product archives.
  * Inserter: no
- * Text Domain: codi
+ * Text Domain: linciel
  *
- * @package Codi
+ * @package Linciel
  */
 ?>
 <!-- wp:woocommerce/product-filters {"className":"catalog-filters catalog-filters--drawer"} -->

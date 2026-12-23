@@ -1,6 +1,6 @@
-# Codi — WordPress Fashion Theme
+# Linciel — WordPress Fashion Theme
 
-Codi is an editorial WordPress block theme for fashion stores. It brings a
+Linciel is an editorial WordPress block theme for fashion stores. It brings a
 lifestyle-focused presentation to collections, product pages, and stories,
 with native WordPress editing and WooCommerce storefront features.
 
@@ -15,11 +15,11 @@ with native WordPress editing and WooCommerce storefront features.
 ## Getting started
 
 For a fashion store, install and activate WooCommerce first, then install and
-activate Codi from **Appearance → Themes**. Configure your WooCommerce store
+activate Linciel from **Appearance → Themes**. Configure your WooCommerce store
 pages and products using WooCommerce. Open **Appearance → Editor** to customize
 the theme's templates and styles.
 
-Codi also supports general WordPress pages without WooCommerce. Store
+Linciel also supports general WordPress pages without WooCommerce. Store
 features require the WooCommerce plugin to be active.
 
 ## Project resources
@@ -35,4 +35,4 @@ Final implementation, compatibility checks, and asset licensing review remain
 pending before submission.
 
 
-See [Identity migration](docs/publication/identity-migration.md) before switching an existing installation to the codi directory.
+See [Identity migration](docs/publication/identity-migration.md) before switching an existing installation to the linciel directory.

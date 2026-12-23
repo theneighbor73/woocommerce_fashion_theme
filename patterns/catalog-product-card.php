@@ -5,9 +5,9 @@
  * Categories: woocommerce
  * Description: Shared native product-card blocks for archive collections.
  * Inserter: no
- * Text Domain: codi
+ * Text Domain: linciel
  *
- * @package Codi
+ * @package Linciel
  */
 ?>
 <!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"single"} -->

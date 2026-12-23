@@ -2,7 +2,7 @@
 /**
  * Interactivity API integration for theme-owned presentation behavior.
  *
- * @package Codi
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -312,7 +312,7 @@ function alice_theme_wrap_header_navigation( $content ) {
 			)
 		)
 	);
-	$label    = esc_html__( 'Site navigation', 'codi' );
+	$label    = esc_html__( 'Site navigation', 'linciel' );
 
 	return sprintf(
 		'<details class="site-header__categories" open data-wp-interactive="alice/header-categories" ' .

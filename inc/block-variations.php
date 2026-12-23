@@ -2,7 +2,7 @@
 /**
  * Inserter variations for native WordPress blocks.
  *
- * @package Codi
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,15 +23,15 @@ function alice_theme_action_text_link_variation( $variations, $block_type ) {
 
 	$variations[] = array(
 		'name'        => 'alice-action-text-link',
-		'title'       => __( 'Action Text Link', 'codi' ),
-		'description' => __( 'Insert a quiet text link with an editable label and destination.', 'codi' ),
+		'title'       => __( 'Action Text Link', 'linciel' ),
+		'description' => __( 'Insert a quiet text link with an editable label and destination.', 'linciel' ),
 		'category'    => 'design',
 		'icon'        => 'button',
-		'keywords'    => array( __( 'action', 'codi' ), __( 'link', 'codi' ) ),
+		'keywords'    => array( __( 'action', 'linciel' ), __( 'link', 'linciel' ) ),
 		'scope'       => array( 'inserter' ),
 		'attributes'  => array(
 			'className' => 'alice-action-text-link',
-			'content'   => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Explore more →', 'codi' ) . '</a>',
+			'content'   => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Explore more →', 'linciel' ) . '</a>',
 		),
 	);
 

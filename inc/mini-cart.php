@@ -2,7 +2,7 @@
 /**
  * Focused Mini-Cart presentation integration.
  *
- * @package Codi
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -54,7 +54,7 @@ function alice_theme_checkout_cart_link_count( $content ) {
 		'aria-label',
 		sprintf(
 			/* translators: %d: quantity of items in the cart. */
-			_n( 'Cart, %d item', 'Cart, %d items', $count, 'codi' ),
+			_n( 'Cart, %d item', 'Cart, %d items', $count, 'linciel' ),
 			$count
 		)
 	);

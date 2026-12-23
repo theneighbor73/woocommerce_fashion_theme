@@ -2,7 +2,7 @@
 /**
  * Theme asset versioning and enqueueing.
  *
- * @package Codi
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

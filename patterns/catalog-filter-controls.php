@@ -5,16 +5,16 @@
  * Categories: woocommerce
  * Description: Shared native controls inside the catalog filter drawer.
  * Inserter: no
- * Text Domain: codi
+ * Text Domain: linciel
  *
- * @package Codi
+ * @package Linciel
  */
 ?>
 	<!-- wp:heading {"level":2} -->
-	<h2 class="wp-block-heading"><?php esc_html_e( 'Filter & sort', 'codi' ); ?></h2>
+	<h2 class="wp-block-heading"><?php esc_html_e( 'Filter & sort', 'linciel' ); ?></h2>
 	<!-- /wp:heading -->
 	<!-- wp:heading {"level":3} -->
-	<h3 class="wp-block-heading"><?php esc_html_e( 'Sort by', 'codi' ); ?></h3>
+	<h3 class="wp-block-heading"><?php esc_html_e( 'Sort by', 'linciel' ); ?></h3>
 	<!-- /wp:heading -->
 	<!-- wp:woocommerce/catalog-sorting {"className":"catalog-sorting"} /-->
 	<!-- wp:woocommerce/product-filter-active -->
@@ -26,7 +26,7 @@
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-alice-secondary"} -->
-				<div class="wp-block-button wc-block-product-filter-clear-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'codi' ); ?></a></div>
+				<div class="wp-block-button wc-block-product-filter-clear-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'linciel' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
@@ -39,7 +39,7 @@
 		<!-- wp:woocommerce/product-filter-price -->
 		<div class="wp-block-woocommerce-product-filter-price">
 			<!-- wp:details {"showContent":true} -->
-			<details class="wp-block-details" open><summary><?php esc_html_e( 'Price', 'codi' ); ?></summary>
+			<details class="wp-block-details" open><summary><?php esc_html_e( 'Price', 'linciel' ); ?></summary>
 				<!-- wp:woocommerce/product-filter-price-slider -->
 				<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>
 				<!-- /wp:woocommerce/product-filter-price-slider -->
@@ -50,9 +50,9 @@
 
 		<?php
 		$catalog_attributes = array(
-			'size'     => __( 'Size', 'codi' ),
-			'color'    => __( 'Color', 'codi' ),
-			'material' => __( 'Material', 'codi' ),
+			'size'     => __( 'Size', 'linciel' ),
+			'color'    => __( 'Color', 'linciel' ),
+			'material' => __( 'Material', 'linciel' ),
 		);
 		foreach ( $catalog_attributes as $attribute_slug => $attribute_label ) :
 			?>

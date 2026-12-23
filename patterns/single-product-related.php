@@ -3,9 +3,9 @@
  * Title: Related products
  * Slug: alice-theme/single-product-related
  * Inserter: no
- * Text Domain: codi
+ * Text Domain: linciel
  *
- * @package Codi
+ * @package Linciel
  */
 
 $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '';
@@ -14,7 +14,7 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 <!-- wp:group {"tagName":"section","className":"alice-product-detail__related","layout":{"type":"default"}} -->
 <section class="wp-block-group alice-product-detail__related">
 	<!-- wp:heading {"anchor":"related-products"} -->
-	<h2 class="wp-block-heading" id="related-products"><?php esc_html_e( 'Related products', 'codi' ); ?></h2>
+	<h2 class="wp-block-heading" id="related-products"><?php esc_html_e( 'Related products', 'linciel' ); ?></h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:woocommerce/product-collection {"queryId":0,"query":{"perPage":4,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":[],"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[],"filterable":false,"relatedBy":{"categories":true,"tags":true}},"tagName":"div","dimensions":{"widthType":"fill"},"displayLayout":{"type":"flex","columns":4,"shrinkColumns":true},"queryContextIncludes":["collection"],"collection":"woocommerce/product-collection/related"} -->
@@ -34,11 +34,11 @@ $shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 
 	<!-- wp:group {"className":"alice-product-detail__related-empty","layout":{"type":"default"}} -->
 	<div class="wp-block-group alice-product-detail__related-empty">
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'No related products are available right now.', 'codi' ); ?></p>
+		<p><?php esc_html_e( 'No related products are available right now.', 'linciel' ); ?></p>
 		<!-- /wp:paragraph -->
 		<?php if ( $shop_url ) : ?>
 			<!-- wp:paragraph -->
-			<p><a href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Browse the shop', 'codi' ); ?> →</a></p>
+			<p><a href="<?php echo esc_url( $shop_url ); ?>"><?php esc_html_e( 'Browse the shop', 'linciel' ); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		<?php endif; ?>
 	</div>

@@ -5,16 +5,16 @@
  * Categories: posts
  * Description: A native search form for finding content across the site.
  * Inserter: no
- * Text Domain: codi
+ * Text Domain: linciel
  *
- * @package Codi
+ * @package Linciel
  */
 
 $search_attributes = array(
-	'label'         => __( 'Search the site', 'codi' ),
+	'label'         => __( 'Search the site', 'linciel' ),
 	'showLabel'     => true,
-	'placeholder'  => __( 'Enter a search term', 'codi' ),
-	'buttonText'    => __( 'Search', 'codi' ),
+	'placeholder'  => __( 'Enter a search term', 'linciel' ),
+	'buttonText'    => __( 'Search', 'linciel' ),
 	'buttonPosition' => 'button-inside',
 	'buttonUseIcon' => true,
 	'className'     => 'general-search__form',

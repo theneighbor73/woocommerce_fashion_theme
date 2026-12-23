@@ -2,7 +2,7 @@
 /**
  * Place the native stock signup after the purchase block.
  *
- * @package Codi
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

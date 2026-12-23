@@ -7,7 +7,7 @@
  * Description: A full-width fashion image hero with editable copy and a shop call to action.
  * Viewport Width: 1600
  * Keywords: hero, fashion, editorial, gallery, banner
- * Text Domain: codi
+ * Text Domain: linciel
  */
 $hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png'));
 $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image2.png'));
@@ -18,14 +18,14 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
   <div class="wp-block-group editorial-hero-image-gallery__stage">
     <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides"} -->
     <figure class="wp-block-gallery has-nested-images columns-1 is-cropped editorial-hero-image-gallery__slides">
-      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'codi'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'codi'); ?>" />
+        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
-      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'codi'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'codi'); ?>" />
+        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
     </figure>
@@ -34,22 +34,22 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
     <!-- wp:group {"className":"editorial-hero-image-gallery__overlay","layout":{"type":"constrained"}} -->
     <div class="wp-block-group editorial-hero-image-gallery__overlay">
       <!-- wp:paragraph {"className":"editorial-hero-image-gallery__eyebrow"} -->
-      <p class="editorial-hero-image-gallery__eyebrow"><?php esc_html_e('The new season', 'codi'); ?></p>
+      <p class="editorial-hero-image-gallery__eyebrow"><?php esc_html_e('The new season', 'linciel'); ?></p>
       <!-- /wp:paragraph -->
 
       <!-- wp:heading {"level":1,"className":"editorial-hero-image-gallery__title"} -->
-      <h1 class="wp-block-heading editorial-hero-image-gallery__title"><?php esc_html_e('A quieter kind of statement.', 'codi'); ?></h1>
+      <h1 class="wp-block-heading editorial-hero-image-gallery__title"><?php esc_html_e('A quieter kind of statement.', 'linciel'); ?></h1>
       <!-- /wp:heading -->
 
       <!-- wp:paragraph {"className":"editorial-hero-image-gallery__description"} -->
-      <p class="editorial-hero-image-gallery__description"><?php esc_html_e('Thoughtful silhouettes and considered details for everyday dressing.', 'codi'); ?></p>
+      <p class="editorial-hero-image-gallery__description"><?php esc_html_e('Thoughtful silhouettes and considered details for everyday dressing.', 'linciel'); ?></p>
       <!-- /wp:paragraph -->
 
       <!-- wp:buttons {"className":"editorial-hero-image-gallery__actions","layout":{"type":"flex"}} -->
       <div class="wp-block-buttons editorial-hero-image-gallery__actions">
         <!-- wp:button {"className":"is-style-alice-theme-primary-light"} -->
         <div class="wp-block-button is-style-alice-theme-primary-light">
-          <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'codi' ); ?></a>
+          <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'linciel' ); ?></a>
         </div>
         <!-- /wp:button -->
       </div>
