@@ -111,22 +111,60 @@
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
 }
 
+:is(.wc-block-product-template, .alice-product-card-grid) > .outofstock {
+	position: relative;
+}
+
+:is(.wc-block-product-template, .alice-product-card-grid) > .outofstock :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale) {
+	display: none;
+}
+
+:is(.wc-block-product-template, .alice-product-card-grid) > .outofstock > .wc-block-components-product-stock-indicator {
+	position: absolute;
+	top: var(--md-sys-space-alice-compact);
+	left: var(--md-sys-space-alice-compact);
+	z-index: 2;
+	width: fit-content;
+	max-width: calc(100% - 2 * var(--md-sys-space-alice-compact));
+	margin: 0;
+	padding: 0.25rem var(--md-sys-space-xs);
+	border-radius: var(--md-sys-shape-corner-alice-small);
+	background: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-surface-variant);
+	font-size: var(--md-sys-typescale-label-small-size);
+	font-weight: var(--md-sys-typescale-label-small-weight);
+	line-height: var(--md-sys-typescale-label-small-line-height);
+	letter-spacing: var(--md-sys-typescale-label-small-tracking);
+	text-align: start;
+}
+
+.catalog-products .wc-block-product-template > :nth-child(9n).outofstock > .wc-block-components-product-stock-indicator {
+	top: var(--md-sys-space-sm);
+	left: var(--md-sys-space-sm);
+}
+
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wp-block-post-title, .wc-block-components-product-title, .wc-block-grid__product-title) {
 	margin: var(--md-sys-space-alice-compact) 0 0;
-	font-family: var(--md-sys-typescale-title-medium-font);
-	font-size: var(--md-sys-typescale-title-medium-size);
-	line-height: var(--md-sys-typescale-title-medium-line-height);
-	font-weight: var(--md-sys-typescale-title-medium-weight);
-	letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+	font-family: var(--alice-merchant-card-title-font, var(--md-sys-typescale-title-medium-font));
+	font-style: var(--alice-merchant-card-title-style, normal);
+	font-size: var(--alice-merchant-card-title-size, var(--md-sys-typescale-title-medium-size));
+	line-height: var(--alice-merchant-card-title-line-height, var(--md-sys-typescale-title-medium-line-height));
+	font-weight: var(--alice-merchant-card-title-weight, var(--md-sys-typescale-title-medium-weight));
+	letter-spacing: var(--alice-merchant-card-title-tracking, var(--md-sys-typescale-title-medium-tracking));
 }
 
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wp-block-post-title, .wc-block-components-product-title) a {
-	display: inline-flex;
-	min-height: var(--md-sys-layout-target-min);
-	align-items: flex-start;
-	padding-block: var(--md-sys-space-xs);
+	display: -webkit-box;
+	min-height: calc(2 * var(--md-sys-typescale-title-medium-line-height));
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
 	color: var(--md-sys-color-on-surface);
 	text-decoration: none;
+}
+
+:is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wp-block-post-title, .wc-block-components-product-title) {
+	padding-block: var(--md-sys-space-xs);
 }
 
 :is(.alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wc-block-grid__product-link {
@@ -140,10 +178,13 @@
 }
 
 :is(.alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wc-block-grid__product-title {
-	display: flex;
-	min-height: var(--md-sys-layout-target-min);
-	align-items: flex-start;
-	padding-block: var(--md-sys-space-xs);
+	display: -webkit-box;
+	min-height: calc(2 * var(--md-sys-typescale-title-medium-line-height));
+	margin-block: calc(var(--md-sys-space-alice-compact) + var(--md-sys-space-xs)) var(--md-sys-space-xs);
+	padding-block: 0;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
 }
 
 @media (hover: hover) {
@@ -180,11 +221,17 @@
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) :is(.wc-block-components-product-price, .wp-block-woocommerce-product-price, .wc-block-grid__product-price) {
 	margin: 0 0 var(--md-sys-space-alice-compact);
 	color: var(--md-sys-color-on-surface-variant);
-	font-family: var(--md-sys-typescale-body-small-font);
-	font-size: var(--md-sys-typescale-body-small-size);
-	line-height: var(--md-sys-typescale-body-small-line-height);
-	font-weight: var(--md-sys-typescale-body-small-weight);
-	letter-spacing: var(--md-sys-typescale-body-small-tracking);
+	font-family: var(--alice-merchant-card-price-font, var(--md-sys-typescale-body-small-font));
+	font-style: var(--alice-merchant-card-price-style, normal);
+	font-size: var(--alice-merchant-card-price-size, var(--md-sys-typescale-body-small-size));
+	line-height: var(--alice-merchant-card-price-line-height, var(--md-sys-typescale-body-small-line-height));
+	font-weight: var(--alice-merchant-card-price-weight, var(--md-sys-typescale-body-small-weight));
+	letter-spacing: var(--alice-merchant-card-price-tracking, var(--md-sys-typescale-body-small-tracking));
+}
+
+/* Theme card patterns carry WooCommerce's small preset, which WordPress marks important. */
+:is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wp-block-woocommerce-product-price .wc-block-components-product-price.has-small-font-size:not([style*="font-size"]) {
+	font-size: var(--alice-merchant-card-price-size, var(--md-sys-typescale-body-small-size)) !important;
 }
 
 :is(.alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wc-block-grid__product-price {
@@ -262,13 +309,13 @@
 }
 
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .alice-product-card__swatch {
-	width: 0.875rem;
-	height: 0.875rem;
+	width: 1rem;
+	height: 0.625rem;
 	display: block;
-	border: 1px solid var(--md-sys-color-outline-variant);
-	border-radius: 50%;
+	border: 0;
+	border-radius: 0;
 	background: var(--alice-product-card-swatch-color);
-	box-shadow: 0 0 0 1px var(--md-sys-color-surface);
+	box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,100 +1,102 @@
 /* Alice semantic tokens and shared presentation. */
 :root {
-  --md-sys-color-surface: var(--md-ref-palette-alice-neutral-canvas);
-  --md-sys-color-on-surface: var(--md-ref-palette-alice-neutral-body);
-  --md-sys-color-primary: var(--md-ref-palette-alice-neutral-ink);
-  --md-sys-color-on-primary: var(--md-ref-palette-alice-neutral-canvas);
-  --md-sys-color-secondary: var(--md-ref-palette-alice-neutral-muted);
-  --md-sys-color-on-secondary: var(--md-ref-palette-alice-neutral-canvas);
+  /* Native palette presets carry saved merchant colors; references retain theme defaults. */
+  --md-sys-color-surface: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
+  --md-sys-color-on-surface: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
+  --md-sys-color-primary: var(--wp--preset--color--primary, var(--md-ref-palette-alice-neutral-ink));
+  --md-sys-color-on-primary: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
+  --md-sys-color-secondary: var(--wp--preset--color--muted, var(--md-ref-palette-alice-neutral-muted));
+  --md-sys-color-on-secondary: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
   --md-sys-color-tertiary: var(--md-ref-palette-alice-brand-gold-dark);
-  --md-sys-color-on-tertiary: var(--md-ref-palette-alice-neutral-canvas);
-  --md-sys-color-primary-container: var(--md-ref-palette-alice-brand-gold-soft);
-  --md-sys-color-on-primary-container: var(--md-ref-palette-alice-neutral-body);
-  --md-sys-color-secondary-container: var(--md-ref-palette-alice-neutral-outline);
-  --md-sys-color-on-secondary-container: var(--md-ref-palette-alice-neutral-body);
-  --md-sys-color-tertiary-container: var(--md-ref-palette-alice-brand-gold-soft);
-  --md-sys-color-on-tertiary-container: var(--md-ref-palette-alice-neutral-body);
-  --md-sys-color-error: var(--md-ref-palette-alice-error);
+  --md-sys-color-on-tertiary: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
+  --md-sys-color-primary-container: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-alice-brand-gold-soft));
+  --md-sys-color-on-primary-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
+  --md-sys-color-secondary-container: var(--wp--preset--color--border, var(--md-ref-palette-alice-neutral-outline));
+  --md-sys-color-on-secondary-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
+  --md-sys-color-tertiary-container: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-alice-brand-gold-soft));
+  --md-sys-color-on-tertiary-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
+  --md-sys-color-error: var(--wp--preset--color--alert, var(--md-ref-palette-alice-error));
   --md-sys-color-on-error: var(--md-ref-palette-alice-neutral-white);
   --md-sys-color-error-container: var(--md-ref-palette-alice-error-soft);
-  --md-sys-color-on-error-container: var(--md-ref-palette-alice-neutral-body);
-  --md-sys-color-surface-variant: var(--md-ref-palette-alice-brand-gold-soft);
-  --md-sys-color-on-surface-variant: var(--md-ref-palette-alice-neutral-muted);
+  --md-sys-color-on-error-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
+  --md-sys-color-surface-variant: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-alice-brand-gold-soft));
+  --md-sys-color-on-surface-variant: var(--wp--preset--color--muted, var(--md-ref-palette-alice-neutral-muted));
   --md-sys-color-surface-container-lowest: var(--md-ref-palette-alice-neutral-white);
-  --md-sys-color-surface-container-low: var(--md-ref-palette-alice-neutral-canvas);
-  --md-sys-color-surface-container: var(--md-ref-palette-alice-neutral-canvas);
-  --md-sys-color-outline: var(--md-ref-palette-alice-neutral-muted);
-  --md-sys-color-outline-variant: var(--md-ref-palette-alice-neutral-outline);
-  --md-sys-color-alice-brand-accent: var(--md-ref-palette-alice-brand-gold);
-  --md-sys-color-inverse-surface: var(--md-ref-palette-alice-neutral-ink);
-  --md-sys-color-inverse-on-surface: var(--md-ref-palette-alice-neutral-canvas);
+  --md-sys-color-surface-container-low: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
+  --md-sys-color-surface-container: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
+  --md-sys-color-outline: var(--wp--preset--color--muted, var(--md-ref-palette-alice-neutral-muted));
+  --md-sys-color-outline-variant: var(--wp--preset--color--border, var(--md-ref-palette-alice-neutral-outline));
+  --md-sys-color-alice-brand-accent: var(--wp--preset--color--accent, var(--md-ref-palette-alice-brand-gold));
+  --md-sys-color-alice-button-pressed: var(--md-ref-palette-alice-brand-gold-light);
+  --md-sys-color-inverse-surface: var(--wp--preset--color--primary, var(--md-ref-palette-alice-neutral-ink));
+  --md-sys-color-inverse-on-surface: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
   --md-sys-color-inverse-primary: var(--md-ref-palette-alice-brand-gold-light);
   --md-sys-color-scrim: var(--md-ref-palette-alice-neutral-ink);
   --md-sys-color-shadow: var(--md-ref-palette-alice-neutral-ink);
-  --md-sys-color-focus: var(--md-ref-palette-alice-neutral-ink);
-  --md-sys-color-success: var(--md-ref-palette-alice-success);
-  --md-sys-typescale-display-large-font: var(--md-ref-typeface-brand);
+  --md-sys-color-focus: var(--wp--preset--color--primary, var(--md-ref-palette-alice-neutral-ink));
+  --md-sys-color-success: var(--wp--preset--color--success, var(--md-ref-palette-alice-success));
+  --md-sys-typescale-display-large-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
   --md-sys-typescale-display-large-size: var(--md-ref-alice-typescale-display-large-size);
   --md-sys-typescale-display-large-line-height: var(--md-ref-alice-typescale-display-large-line-height);
   --md-sys-typescale-display-large-weight: var(--md-ref-alice-typescale-display-large-weight);
   --md-sys-typescale-display-large-tracking: var(--md-ref-alice-typescale-display-large-tracking);
-  --md-sys-typescale-headline-large-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-large-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
   --md-sys-typescale-headline-large-size: var(--md-ref-alice-typescale-headline-large-size);
   --md-sys-typescale-headline-large-line-height: var(--md-ref-alice-typescale-headline-large-line-height);
   --md-sys-typescale-headline-large-weight: var(--md-ref-alice-typescale-headline-large-weight);
   --md-sys-typescale-headline-large-tracking: var(--md-ref-alice-typescale-headline-large-tracking);
-  --md-sys-typescale-headline-medium-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-medium-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
   --md-sys-typescale-headline-medium-size: var(--md-ref-alice-typescale-headline-medium-size);
   --md-sys-typescale-headline-medium-line-height: var(--md-ref-alice-typescale-headline-medium-line-height);
   --md-sys-typescale-headline-medium-weight: var(--md-ref-alice-typescale-headline-medium-weight);
   --md-sys-typescale-headline-medium-tracking: var(--md-ref-alice-typescale-headline-medium-tracking);
-  --md-sys-typescale-headline-small-font: var(--md-ref-typeface-brand);
+  --md-sys-typescale-headline-small-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
   --md-sys-typescale-headline-small-size: var(--md-ref-alice-typescale-headline-small-size);
   --md-sys-typescale-headline-small-line-height: var(--md-ref-alice-typescale-headline-small-line-height);
   --md-sys-typescale-headline-small-weight: var(--md-ref-alice-typescale-headline-small-weight);
   --md-sys-typescale-headline-small-tracking: var(--md-ref-alice-typescale-headline-small-tracking);
-  --md-sys-typescale-title-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-small-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-title-small-size: var(--md-ref-alice-typescale-title-small-size);
   --md-sys-typescale-title-small-line-height: var(--md-ref-alice-typescale-title-small-line-height);
   --md-sys-typescale-title-small-weight: var(--md-ref-alice-typescale-title-small-weight);
   --md-sys-typescale-title-small-tracking: var(--md-ref-alice-typescale-title-small-tracking);
   --md-sys-typescale-title-small-emphasized-weight: var(--md-ref-alice-typescale-title-small-emphasized-weight);
-  --md-sys-typescale-title-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-title-large-size: var(--md-ref-alice-typescale-title-large-size);
   --md-sys-typescale-title-large-line-height: var(--md-ref-alice-typescale-title-large-line-height);
   --md-sys-typescale-title-large-weight: var(--md-ref-alice-typescale-title-large-weight);
   --md-sys-typescale-title-large-tracking: var(--md-ref-alice-typescale-title-large-tracking);
-  --md-sys-typescale-title-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-title-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-title-medium-size: var(--md-ref-alice-typescale-title-medium-size);
   --md-sys-typescale-title-medium-line-height: var(--md-ref-alice-typescale-title-medium-line-height);
   --md-sys-typescale-title-medium-weight: var(--md-ref-alice-typescale-title-medium-weight);
   --md-sys-typescale-title-medium-tracking: var(--md-ref-alice-typescale-title-medium-tracking);
-  --md-sys-typescale-body-large-font: var(--md-ref-typeface-plain);
-  --md-sys-typescale-body-large-size: var(--md-ref-alice-typescale-body-large-size);
-  --md-sys-typescale-body-large-line-height: var(--md-ref-alice-typescale-body-large-line-height);
-  --md-sys-typescale-body-large-weight: var(--md-ref-alice-typescale-body-large-weight);
-  --md-sys-typescale-body-large-tracking: var(--md-ref-alice-typescale-body-large-tracking);
-  --md-sys-typescale-body-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-body-large-size: var(--alice-merchant-text-size, var(--md-ref-alice-typescale-body-large-size));
+  --md-sys-typescale-body-large-line-height: var(--alice-merchant-text-line-height, var(--md-ref-alice-typescale-body-large-line-height));
+  --md-sys-typescale-body-large-weight: var(--alice-merchant-text-weight, var(--md-ref-alice-typescale-body-large-weight));
+  --md-sys-typescale-body-large-tracking: var(--alice-merchant-text-tracking, var(--md-ref-alice-typescale-body-large-tracking));
+  --md-sys-typescale-body-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-body-medium-size: var(--md-ref-alice-typescale-body-medium-size);
   --md-sys-typescale-body-medium-line-height: var(--md-ref-alice-typescale-body-medium-line-height);
   --md-sys-typescale-body-medium-weight: var(--md-ref-alice-typescale-body-medium-weight);
   --md-sys-typescale-body-medium-tracking: var(--md-ref-alice-typescale-body-medium-tracking);
-  --md-sys-typescale-body-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-body-small-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-body-small-size: var(--md-ref-alice-typescale-body-small-size);
   --md-sys-typescale-body-small-line-height: var(--md-ref-alice-typescale-body-small-line-height);
   --md-sys-typescale-body-small-weight: var(--md-ref-alice-typescale-body-small-weight);
   --md-sys-typescale-body-small-tracking: var(--md-ref-alice-typescale-body-small-tracking);
-  --md-sys-typescale-label-large-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-label-large-size: var(--md-ref-alice-typescale-label-large-size);
   --md-sys-typescale-label-large-line-height: var(--md-ref-alice-typescale-label-large-line-height);
   --md-sys-typescale-label-large-weight: var(--md-ref-alice-typescale-label-large-weight);
   --md-sys-typescale-label-large-tracking: var(--md-ref-alice-typescale-label-large-tracking);
-  --md-sys-typescale-label-medium-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-label-medium-size: var(--md-ref-alice-typescale-label-medium-size);
   --md-sys-typescale-label-medium-line-height: var(--md-ref-alice-typescale-label-medium-line-height);
   --md-sys-typescale-label-medium-weight: var(--md-ref-alice-typescale-label-medium-weight);
   --md-sys-typescale-label-medium-tracking: var(--md-ref-alice-typescale-label-medium-tracking);
-  --md-sys-typescale-label-small-font: var(--md-ref-typeface-plain);
+  --md-sys-typescale-label-small-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
   --md-sys-typescale-label-small-size: var(--md-ref-alice-typescale-label-small-size);
   --md-sys-typescale-label-small-line-height: var(--md-ref-alice-typescale-label-small-line-height);
   --md-sys-typescale-label-small-weight: var(--md-ref-alice-typescale-label-small-weight);
@@ -118,13 +120,13 @@
   --md-sys-layout-gutter-compact: var(--md-ref-alice-layout-ruler-compact);
   --md-sys-layout-gutter-medium: var(--md-ref-alice-layout-ruler-medium);
   --md-sys-layout-gutter-expanded: var(--md-ref-alice-layout-ruler-expanded);
-  --md-sys-layout-margin: var(--md-sys-layout-margin-compact);
+  --md-sys-layout-margin: var(--alice-merchant-page-margin, var(--md-sys-layout-margin-compact));
   --md-sys-layout-gutter: var(--md-sys-layout-gutter-compact);
-  --md-sys-layout-container-max: var(--md-ref-alice-layout-container-max);
+  --md-sys-layout-container-max: var(--alice-merchant-wide-width, var(--md-ref-alice-layout-container-max));
   --md-sys-layout-media-section-max: var(--md-ref-alice-layout-media-section-max);
   --md-sys-layout-product-grid-column-gap: var(--md-ref-alice-layout-product-grid-column-gap);
   --md-sys-layout-product-grid-row-gap: var(--md-ref-alice-layout-product-grid-row-gap);
-  --md-sys-layout-measure-prose: var(--md-ref-alice-layout-measure-prose);
+  --md-sys-layout-measure-prose: var(--alice-merchant-content-width, var(--md-ref-alice-layout-measure-prose));
   --md-sys-layout-target-min: var(--md-ref-alice-layout-target-min);
   --md-sys-layout-safe-area-top: var(--md-ref-alice-layout-safe-area-top);
   --md-sys-layout-safe-area-right: var(--md-ref-alice-layout-safe-area-right);
@@ -166,7 +168,7 @@
 
 @media (min-width: 600px) {
   :root {
-    --md-sys-layout-margin: var(--md-sys-layout-margin-medium);
+    --md-sys-layout-margin: var(--alice-merchant-page-margin, var(--md-sys-layout-margin-medium));
     --md-sys-layout-gutter: var(--md-sys-layout-gutter-medium);
     --md-sys-space-section-y: var(--md-sys-space-section-y-medium);
   }
@@ -174,7 +176,7 @@
 
 @media (min-width: 840px) {
   :root {
-    --md-sys-layout-margin: var(--md-sys-layout-margin-expanded);
+    --md-sys-layout-margin: var(--alice-merchant-page-margin, var(--md-sys-layout-margin-expanded));
     --md-sys-layout-gutter: var(--md-sys-layout-gutter-expanded);
     --md-sys-space-section-y: var(--md-sys-space-section-y-expanded);
   }
@@ -195,12 +197,12 @@ html {
 
 body {
   margin: 0;
-  background: var(--md-sys-color-surface);
-  color: var(--md-sys-color-on-surface);
+  /* WordPress supplies the saved global background and text colors. */
   font-family: var(--md-sys-typescale-body-large-font);
   font-size: var(--md-sys-typescale-body-large-size);
   line-height: var(--md-sys-typescale-body-large-line-height);
   font-weight: var(--md-sys-typescale-body-large-weight);
+  font-style: var(--alice-merchant-text-style, normal);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
@@ -218,13 +220,151 @@ a {
   display: none;
 }
 
-:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
+/* Focus changes the existing field border without adding a ring or shadow. */
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
+  :is(
+    input:not([type]),
+    input[type="text"],
+    input[type="search"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    input[type="time"],
+    input[type="datetime-local"],
+    input[type="month"],
+    input[type="week"],
+    textarea,
+    select:not(.select2-hidden-accessible)
+  ):focus {
+  border-color: var(--md-sys-color-focus);
+  outline: none;
+  box-shadow: none;
+}
+
+/* Quantity and search inputs use their container border. */
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
+  .wc-block-components-quantity-selector:has(.wc-block-components-quantity-selector__input:focus) {
+  border-color: var(--md-sys-color-focus);
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus, .wp-block-search__button:focus) {
+  border-color: var(--md-sys-color-focus);
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper input.wp-block-search__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+:is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+  .wp-block-search__inside-wrapper button.wp-block-search__button:focus {
+  background-color: var(--md-sys-color-primary-container);
+  outline: none;
+  box-shadow: none;
+  transition: none;
+}
+
+@media (forced-colors: active) {
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header, .wc-block-mini-cart__drawer)
+    :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+      input[type="password"], input[type="tel"], input[type="url"], input[type="number"],
+      input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"],
+      textarea, select:not(.select2-hidden-accessible)):focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+    .wp-block-search__inside-wrapper:has(.wp-block-search__input:focus, .wp-block-search__button:focus) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  :is(.wp-site-blocks, .editor-styles-wrapper, .site-main, .site-header)
+    .wp-block-search__inside-wrapper button.wp-block-search__button:focus {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+
+/* Standalone action links retain their underline on touch and at rest. */
+:is(.alice-action-text-link, .is-style-alice-action-text-link) a {
+  display: inline-block;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  max-width: 100%;
+  align-content: center;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.25em;
+}
+
+@media (hover: hover) {
+  :is(.alice-action-text-link, .is-style-alice-action-text-link) a:is(:hover, :active) {
+    text-decoration: none;
+  }
+}
+
+:is(.alice-action-text-link, .is-style-alice-action-text-link) a:focus-visible {
+  text-decoration: underline;
+  outline: var(--md-sys-border-width-thick) solid currentColor;
+  outline-offset: 3px;
+}
+
+
+/* Preserve the appearance of Buttons saved with the former Action Text Link style. */
+:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
+  display: inline-flex;
+  min-width: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  text-transform: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  transform: none;
+  box-shadow: none;
+  transition: none;
+}
+
+:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):is(:hover, :focus, :active) {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  transform: none;
+  box-shadow: none;
+}
+
+:root .alice-theme-inverse-surface .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
+  color: var(--md-sys-color-inverse-on-surface);
+}
+
+@media (hover: hover) {
+  :root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):hover {
+    text-decoration: none;
+  }
+}
+
+:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):focus-visible {
+  text-decoration: underline;
+  outline: var(--md-sys-border-width-thick) solid currentColor;
+  outline-offset: 3px;
 }

@@ -40,6 +40,7 @@
   flex: 0 0 var(--md-sys-layout-target-min);
   place-items: center;
   color: var(--md-sys-color-primary);
+  opacity: 0.6;
   cursor: pointer;
 }
 
@@ -84,7 +85,7 @@
   mask: center / contain no-repeat url("../svg/icons/light/minus-light.svg");
 }
 
-/* Suppress WooCommerce's inset click halo; keyboard focus keeps the outer ring below. */
+/* Suppress WooCommerce's inset click halo. */
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
   .wc-block-components-quantity-selector__button:focus {
@@ -101,14 +102,17 @@
 
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
-  .wc-block-components-quantity-selector__button:not(:disabled):active {
-  background: var(--md-sys-color-primary-container);
+  .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
+  background: var(--md-sys-color-alice-button-pressed);
+  opacity: 1;
+  outline: none;
+  box-shadow: none;
 }
 
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
   .wc-block-components-quantity-selector__button:disabled {
-  color: var(--md-sys-color-on-surface-variant);
+  color: var(--md-sys-color-primary);
   cursor: default;
 }
 
@@ -120,25 +124,14 @@
   flex: 0 0 2.75rem;
   appearance: textfield;
   text-align: center;
-  font-size: var(--md-sys-typescale-body-medium-size);
+  /* Match the compact number in the existing product stepper. */
+  font-size: 0.8125rem;
 }
 
 .wc-block-components-quantity-selector input::-webkit-inner-spin-button,
 .wc-block-components-quantity-selector input::-webkit-outer-spin-button {
   margin: 0;
   appearance: none;
-}
-
-:is(body.woocommerce, body.woocommerce-cart)
-  .wc-block-components-quantity-selector
-  :is(
-    .wc-block-components-quantity-selector__button,
-    .wc-block-components-quantity-selector__input
-  ):focus-visible {
-  position: relative;
-  z-index: 1;
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
 }
 
 /* The classic shortcode cart exposes a number field without +/- buttons. */
@@ -155,12 +148,23 @@
   text-align: center;
 }
 
-.site-main--cart .woocommerce-cart-form .quantity .qty:focus-visible {
-  outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-  outline-offset: 3px;
-}
-
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector[hidden] {
   display: none;
+}
+
+/* Pointer focus may remain on a button after the quantity updates. */
+:is(body.woocommerce, body.woocommerce-cart)
+  .wc-block-components-quantity-selector
+  .wc-block-components-quantity-selector__button:focus:not(:focus-visible, :active, :hover) {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Add to Cart + Options wraps the shared stepper in its own bordered block. */
+.alice-product-detail__purchase .wp-block-woocommerce-add-to-cart-with-options-quantity-selector {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
 }

@@ -26,8 +26,8 @@
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:paragraph {"className":"homepage-section__action"} -->
-			<p class="homepage-section__action"><a href="/blog/"><?php esc_html_e('Read all stories', 'alice-theme'); ?> →</a></p>
+			<!-- wp:paragraph {"className":"homepage-section__action alice-action-text-link"} -->
+			<p class="homepage-section__action alice-action-text-link"><a href="/blog/"><?php esc_html_e('Read all stories', 'alice-theme'); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -44,6 +44,7 @@
 						<!-- wp:post-date {"format":"M j, Y","className":"blog-post-card__date"} /-->
 					</div>
 					<!-- /wp:group -->
+					<!-- wp:post-excerpt {"excerptLength":22,"moreText":"","showMoreOnNewLine":false,"className":"blog-post-card__excerpt"} /-->
 				</article>
 				<!-- /wp:group -->
 			<!-- /wp:post-template -->

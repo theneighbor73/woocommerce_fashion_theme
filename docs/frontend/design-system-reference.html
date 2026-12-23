@@ -133,7 +133,7 @@
     .chapter-stage-label { position: absolute; inset: auto auto .5rem .5rem; padding: .3rem .5rem; background: rgb(249 248 246 / 94%); color: var(--strong); font-size: .72rem; }
     .chapter-mechanics { display: grid; align-content: center; gap: .65rem; padding: 1rem; background: #fff; }
     .chapter-mechanics p { margin: 0; font-size: .78rem; }
-    .chapter-runway { height: .5rem; background: linear-gradient(90deg, var(--accent) 0 45%, #E7E4E0 45%); }
+    .chapter-runway { height: .5rem; background: linear-gradient(90deg, var(--accent) 0 20%, #E7E4E0 20%); }
     .chapter-portrait { display: grid; grid-template-columns: minmax(0, 1fr) minmax(10rem, .8fr); gap: .75rem; align-items: center; padding: 1rem; background: #F0EEEB; }
     .chapter-portrait img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
     .chapter-portrait p { margin: 0; font-size: .78rem; }
@@ -162,6 +162,16 @@
     .standard-page-copy h4 { margin: 1.5rem 0 .75rem; font: 400 1.5rem/1.2 var(--serif); }
     .standard-page-anatomy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1rem; }
     .standard-page-anatomy span { padding: .75rem; border-top: 2px solid var(--accent); background: #F9F8F6; font-size: .75rem; }
+    .editorial-page-specimen { width: min(100%, 85rem); margin: 1rem auto; }
+    .editorial-page-specimen h4 { margin: 0 0 1rem; font: 400 2rem/1.2 var(--serif); }
+    .editorial-page-specimen img { display: block; width: 100%; }
+    .editorial-page-specimen .wide-image { aspect-ratio: 16 / 9; object-fit: cover; }
+    .editorial-page-specimen .chapter-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-block: 1rem 2rem; }
+    .editorial-page-specimen .portrait-chapter { display: grid; grid-template-columns: .9fr 1fr; align-items: center; gap: 2rem; border-top: 1px solid var(--accent); padding-top: 2rem; }
+    @media (max-width: 599px) {
+      .editorial-page-specimen .wide-image { aspect-ratio: 4 / 5; }
+      .editorial-page-specimen .chapter-copy, .editorial-page-specimen .portrait-chapter { grid-template-columns: 1fr; }
+    }
     .reflow-board { min-width: 0; padding: 1rem; background: #fff; }
     .reflow-board strong { display: block; margin-bottom: .65rem; font-size: .8rem; }
     .mini-grid { display: grid; gap: .5rem; }
@@ -349,7 +359,7 @@
           <div class="chapter-viewport" aria-label="Illustration of an image stage centered within a landscape viewport margin">
             <div class="chapter-stage"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><span class="chapter-stage-label">Image stage · viewport height minus top and bottom margins</span></div>
           </div>
-          <div class="chapter-mechanics"><p><strong>Settle:</strong> ease the section into the shared outer-margin position.</p><p><strong>Hold:</strong> keep the stage in view for 45svh of scroll.</p><div class="chapter-runway" aria-label="45svh hold followed by natural scrolling"></div><p><strong>Release:</strong> return to ordinary scrolling. Respect reduced-motion preferences.</p></div>
+          <div class="chapter-mechanics"><p><strong>Settle:</strong> ease the section into the shared outer-margin position.</p><p><strong>Hold:</strong> keep the stage in view for 20svh of scroll.</p><div class="chapter-runway" aria-label="20svh hold followed by natural scrolling"></div><p><strong>Release:</strong> return to ordinary scrolling. Respect reduced-motion preferences.</p></div>
         </div>
         <div class="chapter-portrait"><img src="../../assets/images/homepage-brand-editorial-feature/brand-editorial-feature-landscape.png" alt=""><p><strong>Portrait:</strong> preserve responsive margins and content-led height; avoid stretching a section to fill the viewport when the image does not.</p></div>
         <p class="muted">These are reusable layout and motion principles, not a prescribed page sequence. Use the same calculation for any editorial chapter that benefits from a focused viewport moment.</p>
@@ -362,6 +372,7 @@
     </section>
     <section class="wrap" id="color">
       <div class="section-head"><div><p class="eyebrow">Roles before values</p><h2>Color</h2></div><p>Brand colors are reference values. System roles describe what a color does, and every foreground is paired with the surface it appears on. A role name alone does not guarantee contrast.</p></div>
+      <p class="note">Use existing palette colors first. When those options are exhausted, agents may suggest a derived color using existing semantic roles. Obtain owner approval before using it. Use merchant palette mappings where available and check contrast against the adjacent surface. New reference colors and merchant presets also require owner approval.</p>
       <div class="role-grid" aria-label="Color roles and their paired foregrounds">
         <div class="role-pair" style="--fill:#111111;--fill-ink:#F9F8F6;--on-fill:#F9F8F6;--on-ink:#111111"><div class="role-fill"><strong>Primary</strong><code>#111111</code></div><div class="role-on"><strong>On primary</strong><code>#F9F8F6</code></div><div class="role-caption"><span>Primary / foreground pair</span></div></div>
         <div class="role-pair" style="--fill:#666666;--fill-ink:#F9F8F6;--on-fill:#F9F8F6;--on-ink:#666666"><div class="role-fill"><strong>Secondary</strong><code>#666666</code></div><div class="role-on"><strong>On secondary</strong><code>#F9F8F6</code></div><div class="role-caption"><span>Secondary / foreground pair</span></div></div>
@@ -382,10 +393,11 @@
         <div class="neutral-role" style="background:#F9F8F6;color:#111111">Inverse on surface<br>#F9F8F6</div>
       </div>
       <div class="grid" style="margin-top:1rem">
-        <article class="card"><h3>Brand accent</h3><div style="height:2.5rem;margin-bottom:.75rem;background:#C5A059"></div><p><code>reference accent · #C5A059</code><br>The original gold remains part of Alice’s palette. It is decorative emphasis on the light canvas; the darker tertiary role is used when text or icons need stronger contrast.</p></article>
+        <article class="card"><h3>Brand accent</h3><div style="height:2.5rem;margin-bottom:.75rem;background:#C5A059"></div><div style="height:2.5rem;margin-bottom:.75rem;background:#DCC69B"></div><p><code>reference accent · #C5A059</code><br>The original gold remains part of Alice’s palette. It is decorative emphasis on the light canvas; the darker tertiary role is used when text or icons need stronger contrast.<br>Light gold (#DCC69B) is used for pressed and focused buttons on light surfaces.</p></article>
         <article class="card"><h3>Role boundaries</h3><div class="role-example" aria-label="Gold accent, quiet divider, and stronger control boundary examples"><span class="accent-rule" title="Decorative accent"></span><span class="quiet-rule" title="Quiet divider"></span><span class="control-rule">Control boundary</span></div><p>Accent gold is expressive emphasis, not a default text color on canvas. Outline-variant is a quiet divider; essential control boundaries need a stronger role or treatment. Status meaning must include a clear text or shape cue.</p></article>
       </div>
       <p class="note">The colors documented in <a href="08.ui-tokens.md">UI Tokens</a> are the approved palette for the current light scheme. Verify foreground/background contrast for actual pairings against WCAG 2.2 AA. Surface containers are optional neutral hierarchy levels; use only the levels a real layout needs.</p>
+      <p class="note">Light-surface buttons use the existing light gold (#DCC69B) for pressed and focused fills, with a dark label (#111111) and no contrasting border. Label contrast is 11.32:1. Visible button borders are reserved for transparent backgrounds. Dark-surface buttons retain brand gold for pressed and focused fills.</p>
       <p class="note">The approved palette supports the current light scheme. Adding or changing a color requires project-owner approval and documentation in both UI Tokens and Design Foundations, including its semantic role and verified contrast pairings. Keep the system-token structure extensible for a future dark-mode switch; additional reference colors may be approved if that mode needs them. No dark-mode values or behavior are defined now.</p>
     </section>
     <section class="wrap" id="type">
@@ -519,6 +531,20 @@
           </div>
         </article>
         <div class="standard-page-anatomy" aria-label="Standard page content order"><span>1 · Page title</span><span>2 · Optional featured image</span><span>3 · Editable page content</span></div>
+      </div>
+
+      <div class="space-block">
+        <h3>About editorial page</h3>
+        <p class="small">About uses a dedicated editorial composition in place of the standard page sequence. A wide photographic opening introduces the story, followed by a quieter portrait and narrow text column. The image precedes its text when the portrait chapter stacks on small screens. Other pages retain the standard composition unless their author selects Editorial Content.</p>
+        <article class="editorial-page-specimen" aria-label="Illustrated About editorial composition">
+          <h4>Our story</h4>
+          <img class="wide-image" src="../../assets/images/editorial-hero-image-gallery/desktop-hero-image1.png" alt="Model in a white shirt beside a sunlit window">
+          <div class="chapter-copy"><h4>A wardrobe that leaves room for you.</h4><p>A short introduction accompanies the wide photograph.</p></div>
+          <div class="portrait-chapter">
+            <img src="../../assets/images/homepage-collection-feature/collection-feature-2.jpg" alt="Model seated against a warm neutral backdrop">
+            <div><h4>The way we see it</h4><p>A narrow text column sits beside the portrait.</p></div>
+          </div>
+        </article>
       </div>
 
       <div class="space-block">

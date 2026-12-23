@@ -3,7 +3,7 @@
  * Title: Catalog Filters
  * Slug: alice-theme/catalog-filters
  * Categories: woocommerce
- * Description: Native price and availability filters for product archives.
+ * Description: Native price and attribute filters for product archives.
  * Inserter: no
  * Text Domain: alice-theme
  *
@@ -50,17 +50,26 @@
 		</div>
 		<!-- /wp:woocommerce/product-filter-price -->
 
-		<!-- wp:woocommerce/product-filter-status -->
-		<div class="wp-block-woocommerce-product-filter-status">
-			<!-- wp:details {"showContent":true} -->
-			<details class="wp-block-details" open><summary><?php esc_html_e( 'Availability', 'alice-theme' ); ?></summary>
-				<!-- wp:woocommerce/product-filter-checkbox-list -->
-				<div class="wp-block-woocommerce-product-filter-checkbox-list wc-block-product-filter-checkbox-list"></div>
-				<!-- /wp:woocommerce/product-filter-checkbox-list -->
-			</details>
-			<!-- /wp:details -->
-		</div>
-		<!-- /wp:woocommerce/product-filter-status -->
+		<?php
+		$catalog_attributes = array(
+			'size'     => __( 'Size', 'alice-theme' ),
+			'color'    => __( 'Color', 'alice-theme' ),
+			'material' => __( 'Material', 'alice-theme' ),
+		);
+		foreach ( $catalog_attributes as $attribute_slug => $attribute_label ) :
+			?>
+			<!-- wp:woocommerce/product-filter-attribute {"queryType":"or","selectType":"multiple","className":"catalog-filter-attribute--<?php echo esc_attr( $attribute_slug ); ?>"} -->
+			<div class="wp-block-woocommerce-product-filter-attribute catalog-filter-attribute--<?php echo esc_attr( $attribute_slug ); ?>">
+				<!-- wp:details {"showContent":true} -->
+				<details class="wp-block-details" open><summary><?php echo esc_html( $attribute_label ); ?></summary>
+					<!-- wp:woocommerce/product-filter-chips -->
+					<div class="wp-block-woocommerce-product-filter-chips wc-block-product-filter-chips"></div>
+					<!-- /wp:woocommerce/product-filter-chips -->
+				</details>
+				<!-- /wp:details -->
+			</div>
+			<!-- /wp:woocommerce/product-filter-attribute -->
+		<?php endforeach; ?>
 	</div>
 	<!-- /wp:group -->
 </div>

@@ -20,7 +20,7 @@ foreach ( array(
 	'WP_REDIS_DISABLED'    => true,
 	'WP_DEVELOPMENT_MODE'  => 'theme',
 	'WP_CACHE_KEY_SALT'    => 'alice-preview-' . $alice_preview_id,
-	'DISALLOW_FILE_MODS'   => true,
+	'DISALLOW_FILE_MODS'   => '1' !== getenv( 'ALICE_PREVIEW_ISOLATED' ),
 	'WP_AUTO_UPDATE_CORE'  => false,
 ) as $alice_preview_constant => $alice_preview_value ) {
 	if ( ! defined( $alice_preview_constant ) ) {

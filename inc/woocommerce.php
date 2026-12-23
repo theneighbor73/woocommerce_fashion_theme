@@ -10,6 +10,91 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Add a presentation switch for the native My Account forms.
+ *
+ * Native radio controls let visitors switch views with a keyboard, even when
+ * JavaScript is unavailable. WooCommerce continues to process both forms.
+ */
+function alice_theme_account_form_switch() {
+	if ( ! function_exists( 'is_account_page' ) || ! is_account_page() || is_user_logged_in() || 'yes' !== get_option( 'woocommerce_enable_myaccount_registration' ) ) {
+		return;
+	}
+
+	// Keep the signup view open when WooCommerce redisplays a failed submission.
+	$is_registration = isset( $_POST['register'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Display state only.
+	?>
+	<fieldset class="alice-account-switch">
+		<legend class="screen-reader-text"><?php esc_html_e( 'Account form', 'alice-theme' ); ?></legend>
+		<input type="radio" name="alice_account_view" id="alice-account-login" value="login" <?php checked( ! $is_registration ); ?>>
+		<label for="alice-account-login"><?php esc_html_e( 'Log in', 'alice-theme' ); ?></label>
+		<input type="radio" name="alice_account_view" id="alice-account-signup" value="signup" <?php checked( $is_registration ); ?>>
+		<label for="alice-account-signup"><?php esc_html_e( 'Sign up', 'alice-theme' ); ?></label>
+	</fieldset>
+	<?php
+}
+add_action( 'woocommerce_before_customer_login_form', 'alice_theme_account_form_switch' );
+
+
+/**
+ * Shorten the address action labels while the native address template renders.
+ *
+ * @param string $translation Translated WooCommerce text.
+ * @param string $text        Original WooCommerce text.
+ * @return string
+ */
+function alice_theme_account_address_action_label( $translation, $text ) {
+	if ( 'Edit %s' === $text ) {
+		return __( 'Edit', 'woocommerce' );
+	}
+
+	if ( 'Add %s' === $text ) {
+		return __( 'Add', 'woocommerce' );
+	}
+
+	return $translation;
+}
+
+/**
+ * Limit the label adjustment to the native account address template.
+ *
+ * @param string $template_name WooCommerce template name.
+ */
+function alice_theme_account_address_labels_start( $template_name ) {
+	if ( 'myaccount/my-address.php' === $template_name && function_exists( 'is_account_page' ) && is_account_page() ) {
+		add_filter( 'gettext_woocommerce', 'alice_theme_account_address_action_label', 10, 2 );
+	}
+}
+
+/**
+ * Restore normal translations after the address template renders.
+ *
+ * @param string $template_name WooCommerce template name.
+ */
+function alice_theme_account_address_labels_end( $template_name ) {
+	if ( 'myaccount/my-address.php' === $template_name ) {
+		remove_filter( 'gettext_woocommerce', 'alice_theme_account_address_action_label', 10 );
+	}
+}
+add_action( 'woocommerce_before_template_part', 'alice_theme_account_address_labels_start' );
+add_action( 'woocommerce_after_template_part', 'alice_theme_account_address_labels_end' );
+
+
+/**
+ * Show only the native View action in the account order list.
+ *
+ * @param array $actions Order actions keyed by action slug.
+ * @return array
+ */
+function alice_theme_account_order_actions( $actions ) {
+	if ( ! is_array( $actions ) ) {
+		return array();
+	}
+
+	return array_intersect_key( $actions, array( 'view' => true ) );
+}
+add_filter( 'woocommerce_my_account_my_orders_actions', 'alice_theme_account_order_actions', 1000 );
+
+/**
  * Use the uncropped, responsive product image source in the native Cart block.
  *
  * WooCommerce uses its square catalog thumbnail for Cart item images by
@@ -185,6 +270,7 @@ function alice_theme_catalog_drawer_labels( $block_content, $block ) {
 		return $block_content;
 	}
 	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'alice-theme/catalog-drawer::actions.open', 'alice-theme/catalog-drawer::actions.escape', 'alice-theme/catalog-drawer::actions.close' ), $block_content );
+	$block_content = str_replace( 'class="wc-block-product-filters__overlay-wrapper"', 'class="wc-block-product-filters__overlay-wrapper" data-wp-on--click="alice-theme/catalog-drawer::actions.closeOnBackdrop"', $block_content );
 	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'alice-theme' ), $block_content );
 	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'alice-theme' ), $block_content );
 	return $block_content;
@@ -425,3 +511,88 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 	return $block_content;
 }
 add_filter( 'render_block_woocommerce/product-image', 'alice_theme_render_product_card_previews', 10, 2 );
+
+/**
+ * Resolve the drawer's global attributes by slug on each render.
+ *
+ * Attribute IDs belong to the store and can differ between installations.
+ * Missing attributes are omitted until the merchant creates them.
+ *
+ * @param mixed $pre_render Pre-rendered block output.
+ * @param array $block      Parsed block.
+ * @return mixed
+ */
+function alice_theme_catalog_attribute_filter_render( $pre_render, $block ) {
+	if ( null !== $pre_render || 'woocommerce/product-filter-attribute' !== ( $block['blockName'] ?? '' ) ) {
+		return $pre_render;
+	}
+
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( ! preg_match( '/(?:^|\\s)catalog-filter-attribute--(size|color|material)(?:\\s|$)/', $class_name, $matches ) ) {
+		return $pre_render;
+	}
+
+	if ( ! function_exists( 'wc_attribute_taxonomy_id_by_name' ) || ! wc_attribute_taxonomy_id_by_name( $matches[1] ) ) {
+		return '';
+	}
+
+	return $pre_render;
+}
+add_filter( 'pre_render_block', 'alice_theme_catalog_attribute_filter_render', 10, 2 );
+
+/**
+ * Supply the store's attribute ID to the native WooCommerce filter block.
+ *
+ * @param array $block Parsed block.
+ * @return array
+ */
+function alice_theme_catalog_attribute_filter_data( $block ) {
+	if ( 'woocommerce/product-filter-attribute' !== ( $block['blockName'] ?? '' ) || ! function_exists( 'wc_attribute_taxonomy_id_by_name' ) ) {
+		return $block;
+	}
+
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( preg_match( '/(?:^|\\s)catalog-filter-attribute--(size|color|material)(?:\\s|$)/', $class_name, $matches ) ) {
+		$block['attrs']['attributeId'] = (int) wc_attribute_taxonomy_id_by_name( $matches[1] );
+	}
+
+	return $block;
+}
+add_filter( 'render_block_data', 'alice_theme_catalog_attribute_filter_data' );
+
+/**
+ * Show selected terms beside each catalog attribute label.
+ *
+ * WooCommerce renders and updates the native filter controls and their
+ * selected states. Read those states for the caption on each page render.
+ *
+ * @param string $content Rendered attribute filter.
+ * @param array  $block   Parsed block.
+ * @return string
+ */
+function alice_theme_catalog_filter_caption( $content, $block ) {
+	$class_name = $block['attrs']['className'] ?? '';
+	if ( ! preg_match( '/(?:^|\s)catalog-filter-attribute--(size|color|material)(?:\s|$)/', $class_name ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $content;
+	}
+
+	$tags     = new WP_HTML_Tag_Processor( $content );
+	$selected = array();
+	while ( $tags->next_tag( array( 'tag_name' => 'BUTTON', 'class_name' => 'wc-block-product-filter-chips__item' ) ) ) {
+		if ( 'true' === $tags->get_attribute( 'aria-checked' ) ) {
+			$label = $tags->get_attribute( 'aria-label' ) ?: $tags->get_attribute( 'title' );
+			if ( is_string( $label ) && '' !== $label ) {
+				$selected[] = $label;
+			}
+		}
+	}
+
+	if ( empty( $selected ) ) {
+		return $content;
+	}
+
+	$caption = '<span class="alice-catalog-filter-caption">' . esc_html( implode( ', ', $selected ) ) . '</span>';
+	$summary_end = strpos( $content, '</summary>' );
+	return false === $summary_end ? $content : substr_replace( $content, $caption, $summary_end, 0 );
+}
+add_filter( 'render_block_woocommerce/product-filter-attribute', 'alice_theme_catalog_filter_caption', 10, 2 );

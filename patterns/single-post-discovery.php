@@ -28,6 +28,7 @@
 						<!-- wp:post-date {"format":"M j, Y","className":"blog-post-card__date"} /-->
 					</div>
 					<!-- /wp:group -->
+					<!-- wp:post-excerpt {"excerptLength":22,"moreText":"","showMoreOnNewLine":false,"className":"blog-post-card__excerpt"} /-->
 				</article>
 				<!-- /wp:group -->
 			<!-- /wp:post-template -->
@@ -35,8 +36,8 @@
 		<!-- /wp:query -->
 	</section>
 	<!-- /wp:group -->
-	<!-- wp:paragraph {"className":"single-post-discovery__all"} -->
-	<p class="single-post-discovery__all"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All stories', 'alice-theme' ); ?></a></p>
+	<!-- wp:paragraph {"className":"single-post-discovery__all alice-action-text-link"} -->
+	<p class="single-post-discovery__all alice-action-text-link"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All stories', 'alice-theme' ); ?> →</a></p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

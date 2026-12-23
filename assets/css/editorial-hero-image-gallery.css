@@ -121,11 +121,19 @@
   letter-spacing: var(--md-sys-typescale-display-large-tracking);
 }
 
-.editorial-hero-image-gallery.is-style-hero-overlay-bottom-left
-  .editorial-hero-image-gallery__title,
-.editorial-hero-image-gallery__overlay--left
-  .editorial-hero-image-gallery__title {
+/* Keep the heading box aligned with its native text alignment inside the overlay. */
+.editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__title {
   margin-inline: 0 !important;
+}
+
+.editorial-hero-image-gallery__overlay
+  .editorial-hero-image-gallery__title.has-text-align-center {
+  margin-inline: auto !important;
+}
+
+.editorial-hero-image-gallery__overlay
+  .editorial-hero-image-gallery__title.has-text-align-right {
+  margin-inline-start: auto !important;
 }
 
 .editorial-hero-image-gallery__description {
@@ -291,49 +299,6 @@
     line-height: 1.4;
   }
 
-  .editorial-hero-image-gallery__overlay
-    .editorial-hero-image-gallery__actions
-    .wp-block-button__link {
-    position: relative;
-    isolation: isolate;
-    min-height: var(--md-sys-layout-target-min);
-    padding-block: 0;
-    padding-inline: 0.5rem;
-    border-color: transparent;
-    background-color: transparent;
-    font-size: 0.6875rem;
-    line-height: 1;
-  }
-
-  .editorial-hero-image-gallery__overlay
-    .editorial-hero-image-gallery__actions
-    .wp-block-button__link::before {
-    position: absolute;
-    inset: 6px 0;
-    z-index: -1;
-    border-radius: inherit;
-    background-color: var(--md-sys-color-primary);
-    content: "";
-  }
-
-  .editorial-hero-image-gallery__overlay
-    .editorial-hero-image-gallery__actions
-    .wp-block-button__link:hover,
-  .editorial-hero-image-gallery__overlay
-    .editorial-hero-image-gallery__actions
-    .wp-block-button__link:active {
-    border-color: transparent;
-    background-color: transparent;
-  }
-
-  .editorial-hero-image-gallery__overlay
-    .editorial-hero-image-gallery__actions
-    .wp-block-button__link:hover::before,
-  .editorial-hero-image-gallery__overlay
-    .editorial-hero-image-gallery__actions
-    .wp-block-button__link:active::before {
-    background-color: var(--md-sys-color-inverse-on-surface);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

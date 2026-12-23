@@ -9,7 +9,19 @@
 	<div class="wp-block-group alice-product-detail__intro">
 		<!-- wp:group {"className":"alice-product-detail__gallery","layout":{"type":"default"}} -->
 		<div class="wp-block-group alice-product-detail__gallery">
-			<!-- wp:woocommerce/product-image-gallery /-->
+			<!-- wp:woocommerce/product-gallery -->
+			<div class="wp-block-woocommerce-product-gallery wc-block-product-gallery">
+				<!-- wp:woocommerce/product-gallery-large-image -->
+				<div class="wp-block-woocommerce-product-gallery-large-image wc-block-product-gallery-large-image__inner-blocks">
+					<!-- wp:woocommerce/product-image {"className":"alice-product-gallery-image","aspectRatio":"4/5","showSaleBadge":false,"showProductLink":false} /-->
+					<!-- wp:woocommerce/product-gallery-large-image-next-previous -->
+					<div class="wp-block-woocommerce-product-gallery-large-image-next-previous"></div>
+					<!-- /wp:woocommerce/product-gallery-large-image-next-previous -->
+				</div>
+				<!-- /wp:woocommerce/product-gallery-large-image -->
+				<!-- wp:woocommerce/product-gallery-thumbnails {"thumbnailSize":"12%","activeThumbnailStyle":"border"} /-->
+			</div>
+			<!-- /wp:woocommerce/product-gallery -->
 		</div>
 		<!-- /wp:group -->
 
@@ -19,7 +31,7 @@
 			<!-- wp:woocommerce/product-rating /-->
 			<!-- wp:woocommerce/product-price /-->
 			<!-- wp:post-excerpt {"__woocommerceNamespace":"woocommerce/product-summary","excerptLength":100} /-->
-			<!-- wp:woocommerce/add-to-cart-form {"quantitySelectorStyle":"stepper"} /-->
+			<!-- wp:woocommerce/add-to-cart-with-options /-->
 		</div>
 		<!-- /wp:group -->
 	</div>

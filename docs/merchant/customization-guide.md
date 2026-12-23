@@ -1,0 +1,135 @@
+# Customize Alice in the Site Editor
+
+Alice uses WordPress's native Styles controls. Save a change in the Site Editor, then refresh the storefront to see it. A font choice made for one block takes precedence over the sitewide choice for that block.
+
+## Adjust typography by appearance
+
+Open **Appearance → Editor → Styles → Blocks & Elements**. Choose the block and then its style variation under **Style Variations**. Adjust Typography, save, and refresh the storefront.
+
+| Block | Style variation | Where to look |
+| --- | --- | --- |
+| Title | Card titles | Product and blog cards |
+| Title | Page titles, Search result titles, Editorial titles | Main page titles, search results, and editorial headlines respectively |
+| Navigation | Header navigation | Header menu and category links |
+| Paragraph | Supporting copy, Eyebrow | Blog excerpts and footer description, or short uppercase lead-ins |
+| Product Price | Card price, Detail price | Product cards or the single product purchase area |
+
+For ordinary reading text, use **Styles → Typography → Text**. To restore a variation setting, open that same variation, reset the individual typography control where available, and save. For a one-off change, select the block in its page or template and use its Typography controls. Clear the local choice to return to the shared setting. Check the affected pages after saving.
+
+## Adjust shared layout and spacing
+
+Open **Appearance → Editor → Styles → Layout**. Adjust Content width for readable content, Wide width for shared wide containers, or Block spacing for the default gap between blocks. Save and refresh a page or article to check the result. Local block spacing can take precedence.
+
+For section spacing or page margins, open **Styles → Blocks & Elements → Group**, then choose the named entry under **Style Variations**.
+
+- **Section spacing** uses Padding → Top and Bottom for the shared vertical space around standard sections.
+- **Page margins** uses Padding → Left and Right for the shared horizontal inset. Keep the sides linked for centered layouts.
+
+Save and check the homepage and shop at desktop and mobile widths. Product grid gaps and specialized component spacing remain independent. To restore a setting, reopen the same Layout control or Group style variation, reset the changed control, and save. The theme's responsive defaults return when the shared override is cleared.
+
+## Change the display and body typefaces
+
+1. Open **Appearance → Editor → Styles** in your WordPress dashboard.
+2. To use a font of your own, open **Typography → Manage fonts** and upload its font file through the WordPress Font Library. Add each available style, such as regular and italic, that you want WordPress to use. The font then appears in the Font picker.
+3. For Alice's display typeface, open **Blocks & Elements → All headings → Typography → Font**. Choose the font for prominent headings.
+4. For Alice's body typeface, return to **Styles → Typography → Text → Font**. Choose the font for reading text, labels, product titles, and smaller headings.
+5. Choose **Review changes**, then **Save**. Refresh the storefront. Check the homepage heading and introductory text, plus a product page or the shop, to see both choices together.
+
+Alice includes Cormorant Garamond and Plus Jakarta Sans as its default fonts. Your uploaded fonts belong to the WordPress site and are not added to the Alice theme files.
+
+### Change one block
+
+Select a block in the editor and use its **Typography → Font** control when that block supports font selection. Save the page or template. That block's font choice takes precedence over the sitewide role. Use the block's native reset control to return it to the sitewide choice.
+
+### Return to a default font
+
+Open the same **Text** or **All headings** Styles section, use its native **Font** reset, then save. Reset each section separately if you changed both. Refresh the storefront to confirm the default typeface has returned. Resetting a sitewide choice does not remove a font you uploaded to the Font Library.
+
+## Change the color palette
+
+1. Open **Appearance → Editor → Styles → Colors → Edit palette**.
+2. Under **Theme**, open **⋮ → Edit colors**. Select an existing color and enter your preferred value. Canvas controls the palette surface used by cards and other sections.
+3. Choose **Done**, then **Save** and refresh the storefront. Check the shop, a product page and the footer. Review text, focus and button states against their backgrounds.
+4. To restore the theme palette, return to the Theme palette menu and choose **Reset colors**. Save and refresh. Reapply any colors you want to keep.
+
+Keep text and its background sufficiently distinct. In particular, check the label on dark-surface buttons when choosing a brand accent. Individual block color choices can override the sitewide palette appearance.
+
+## Change the site background
+
+1. Open **Styles → Background** and choose a color. You can use a palette color.
+2. Save and refresh the storefront. The page background changes while sections and cards with their own colors retain those colors.
+3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.
+
+
+## Insert an Action Text Link
+
+1. Open the page or template in the Site Editor.
+2. Open the block inserter and browse **Design → Action Text Link**. Look for the Button icon.
+3. Insert the block, edit its linked label and arrow, and use the link control to set the destination.
+4. Save the page or template and refresh the storefront.
+
+The inserted paragraph supports native text and typography controls where available. Reset individual choices using the block's reset controls.
+
+## Choose a button style
+
+Select the individual Button block inside Buttons and open **Styles**. Choose a style that matches the action and its background. Save your changes and check the storefront on the matching surface.
+
+| Style | Use |
+| --- | --- |
+| Primary — Light | The main action on a light surface, such as Shop the collection. |
+| Secondary — Light | A supporting action on a light surface. Its background is transparent at rest. |
+| Primary — Dark | The main action on a dark surface. Use a stable dark background. |
+| Secondary — Dark | A supporting action on a dark surface. Its background is transparent at rest. |
+| Sub-primary | An optional filled supporting style with a Primary fill at rest and Muted text fill on hover. |
+| Sub-secondary | An optional filled supporting style with a Muted text fill at rest and Primary fill on hover. |
+
+Both Sub styles use Canvas labels and light gold on focus and press. Sub-secondary has a visible keyboard-focus outline. Keep the editorial hero’s Primary — Light choice when it already serves the main action.
+
+Style selection changes the button appearance. Set the surrounding section’s background separately. Edit the label and link on the Button block. The theme palette and body typeface supply the shared colors and typography. Use the native block reset to remove local overrides when needed.
+
+
+## Add links to the header navigation
+
+1. Open **Appearance → Editor → Navigation**.
+2. Create a menu named exactly **Header Navigation Menu**, or open the existing menu with that name.
+3. Add and reorder links. Nest a link under a parent to show it in the dropdown.
+4. Save the menu and refresh the storefront. Alice adds these links after the automatic WooCommerce product categories.
+
+The default header finds the published menu by its exact name. You do not need to edit or save the Header template. Renaming the menu, removing it, or leaving it empty returns the header to categories only. Restore the exact name and save a menu with links to bring them back. Avoid duplicate menus with this name because Alice uses the oldest published match.
+
+Product categories remain managed in WooCommerce. To change their names or hierarchy, edit **Products → Categories**.
+
+The **Custom HTML** block in the Header provides the cart link on checkout. The Mini-Cart is hidden there. Keep the HTML block in the header so the checkout cart link remains available.
+
+
+## Create an editorial page
+
+Open **Pages → Add New** or edit an existing Page. In **Page settings → Template**, choose **Editorial Content** for the wide opening and portrait chapters or **Editorial Landing Page** for the hero, collections, products and recent posts. Enter the page title, save and preview.
+
+Pages using the same template share its sections. To customize the design for one page, open **Appearance → Editor → Templates → Add template → Custom template**, name it and choose either editorial preset. Edit and save the new template, then select its name under **Page settings → Template** on the intended Page. Save the Page and preview it.
+
+See [Use the editorial templates](editorial-templates.md) for the full steps, including editing ordinary page content and assigning a separate template.
+
+## Edit editorial chapter placement
+
+1. Open the Page in the block editor. Insert **Editorial Story — Portrait Chapter** or **Editorial Story — Wide Opening** if needed.
+2. In **List View**, select the chapter's outer **Group**. Open **Styles**.
+3. Choose **Image left** or **Image right** for Portrait, or **Heading left** or **Heading right** for Wide Opening. Save the Page.
+4. Use the native **Default** style to remove the local style selection. Check the storefront after saving.
+
+The placement style controls the desktop arrangement. The image and heading keep their reading order when the layout stacks.
+
+## Align text in a block
+
+Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left, center or right and save the Page or template. For right-aligned Portrait text, the label, heading and paragraphs share the copy column's right edge. Select the block's native reset control to clear its alignment where available.
+
+Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
+
+## Edit the homepage collection and brand story
+
+1. Open **Appearance → Editor → Templates → Home** and select the page content. Open the block inserter and select **Patterns**.
+2. Search for **Homepage Collection and Brand Editorial** to insert both sections together. Use **Homepage Collection Features** and **Homepage Brand Editorial Feature** when you want to insert either section separately. Avoid adding both the combined pattern and its individual sections unless you want duplicates.
+3. In **List View**, expand the combined Group to select or reorder its two sections. Edit the images, headings, links and copy using the native blocks. Keep the two sections under the same parent to share their image alignment.
+4. Save the template and review the homepage. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
+
+Pattern insertions are editable copies. Changes to one copy do not update other insertions.
