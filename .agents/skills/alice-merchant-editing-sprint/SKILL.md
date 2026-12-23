@@ -7,6 +7,8 @@ description: Wire merchant-saved WordPress settings to Alice's storefront and do
 
 Use the Project Tracker and Technical Constraints to frame the merchant task. Follow the Alice Git workflow for issue, file reservation, worktree, draft PR, acceptance, and merge steps. Assign the agreed milestone only to the sprint issue and link the PR to that issue, with the PR targeting `dev`. Keep issue and PR decisions separate. Use the UX/UI audit skill for affected storefront states. If the task reveals a shopper-facing design, layout, or interaction outcome, notify the owner and open a separate issue and PR. Resolve that frontend task first under the frontend sprint skill, then resume merchant wiring.
 
+For a task that maps shared storefront appearances to Global Styles controls, use [Alice Global Styles wiring](../alice-global-styles-wiring/SKILL.md) alongside this workflow.
+
 ## Frame the task
 
 Agree with the owner on the merchant action before implementation: the native WordPress control path, representative value to save, expected editor and storefront effects, affected routes and states, and native reset behavior. Check current `theme.json`, theme CSS, block styles, patterns, and the UI Implementation Guide to confirm the control is available. Preserve saved Global Styles and per-block overrides. Treat native controls outside the task as available unless WordPress or an approved project decision restricts them. Clarify consequential ambiguity before implementing.
