@@ -596,3 +596,93 @@ function alice_theme_catalog_filter_caption( $content, $block ) {
 	return false === $summary_end ? $content : substr_replace( $content, $caption, $summary_end, 0 );
 }
 add_filter( 'render_block_woocommerce/product-filter-attribute', 'alice_theme_catalog_filter_caption', 10, 2 );
+
+/**
+ * Expose native typography controls on the catalog count and filter blocks.
+ *
+ * @param array  $args Block registration arguments.
+ * @param string $name Block name.
+ * @return array
+ */
+function alice_theme_catalog_typography_support( $args, $name ) {
+	if ( ! in_array( $name, array( 'woocommerce/product-results-count', 'woocommerce/product-filters' ), true ) ) {
+		return $args;
+	}
+
+	$typography = $args['supports']['typography'] ?? array();
+	$args['supports']['typography'] = array_merge(
+		(array) $typography,
+		array(
+			'fontSize'                  => true,
+			'lineHeight'                => true,
+			'__experimentalFontFamily'  => true,
+			'__experimentalFontWeight'  => true,
+			'__experimentalFontStyle'   => true,
+			'__experimentalLetterSpacing' => true,
+		)
+	);
+
+	return $args;
+}
+add_filter( 'register_block_type_args', 'alice_theme_catalog_typography_support', 10, 2 );
+
+/**
+ * Install the editor filter before WooCommerce registers its blocks.
+ */
+function alice_theme_catalog_typography_editor_script() {
+	$script = get_theme_file_path( '/assets/js/catalog-typography-editor.js' );
+	if ( ! is_readable( $script ) ) {
+		return;
+	}
+
+	$contents = file_get_contents( $script );
+	if ( false !== $contents ) {
+		wp_add_inline_script( 'wp-blocks', $contents, 'after' );
+	}
+}
+add_action( 'enqueue_block_editor_assets', 'alice_theme_catalog_typography_editor_script', 0 );
+
+/**
+ * Render the shared filter controls as children of Product Filters.
+ *
+ * A nested pattern otherwise renders outside the parent block's WooCommerce
+ * context, leaving its attribute choices empty.
+ *
+ * @param array $block Parsed block.
+ * @return array
+ */
+function alice_theme_catalog_filter_controls_context( $block ) {
+	if ( 'woocommerce/product-filters' !== ( $block['blockName'] ?? '' ) ) {
+		return $block;
+	}
+
+	$children = array();
+	$content  = array();
+	$index    = 0;
+	foreach ( $block['innerContent'] as $part ) {
+		if ( null !== $part ) {
+			$content[] = $part;
+			continue;
+		}
+
+		$child = $block['innerBlocks'][ $index++ ];
+		if ( 'core/pattern' === $child['blockName'] && 'alice-theme/catalog-filter-controls' === ( $child['attrs']['slug'] ?? '' ) ) {
+			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'alice-theme/catalog-filter-controls' );
+			if ( ! empty( $pattern['content'] ) ) {
+				foreach ( parse_blocks( $pattern['content'] ) as $control ) {
+					$children[] = $control;
+					$content[]  = null;
+				}
+				continue;
+			}
+		}
+
+		$children[] = $child;
+		$content[]  = null;
+	}
+
+	$block['innerBlocks']  = $children;
+	$block['innerContent'] = $content;
+	return $block;
+}
+add_filter( 'render_block_data', 'alice_theme_catalog_filter_controls_context' );

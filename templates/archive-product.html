@@ -19,7 +19,11 @@
 	<!-- wp:group {"className":"catalog-toolbar","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
 	<div class="wp-block-group catalog-toolbar">
 		<!-- wp:woocommerce/product-results-count {"className":"catalog-results-count"} /-->
-		<!-- wp:pattern {"slug":"alice-theme/catalog-filters"} /-->
+		<!-- wp:woocommerce/product-filters {"className":"catalog-filters catalog-filters--drawer","metadata":{"name":"Catalog Filters"}} -->
+		<div class="wp-block-woocommerce-product-filters wc-block-product-filters catalog-filters catalog-filters--drawer">
+			<!-- wp:pattern {"slug":"alice-theme/catalog-filter-controls"} /-->
+		</div>
+		<!-- /wp:woocommerce/product-filters -->
 	</div>
 	<!-- /wp:group -->
 
