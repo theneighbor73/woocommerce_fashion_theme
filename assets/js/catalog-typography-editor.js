@@ -12,6 +12,7 @@
 
 			return {
 				...settings,
+				attributes: { ...settings.attributes },
 				supports: {
 					...settings.supports,
 					typography: {
