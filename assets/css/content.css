@@ -2,7 +2,7 @@
   width: min(calc(100% - 2 * var(--md-sys-layout-margin)), var(--md-sys-layout-container-max));
   min-height: 45vh;
   margin-inline: auto;
-  padding-block: var(--md-sys-space-section-y);
+  padding-block: var(--alice-merchant-section-start, var(--md-sys-space-section-y)) var(--alice-merchant-section-end, var(--md-sys-space-section-y));
 }
 
 .site-main--home {
