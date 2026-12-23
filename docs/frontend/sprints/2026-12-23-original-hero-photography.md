@@ -1,6 +1,6 @@
 # Original hero photography — temporary sprint record
 
-**State:** Owner review
+**State:** Owner review of second image
 
 **Scope:** Replace the two hero images with owner-requested original generated editorial scenes. Preserve existing hero layout and copy. The story opening shares the first image.
 
@@ -8,7 +8,7 @@
 
 ## Direction
 
-Use a warm sunlit interior and a pale stone courtyard. Keep the subjects centered, with restrained clothing and color. Check both images at desktop and portrait widths and verify the gallery transition and text legibility.
+Use a restrained sunlit window portrait and a pale stone courtyard. Keep the subjects centered, with restrained clothing and color. Check both images at desktop and portrait widths and verify the gallery transition and text legibility. The owner selected a composed, forward-looking expression for the first image and approved applying it with muted color.
 
 ## Rendered review
 
@@ -20,4 +20,4 @@ The preview uses the current shared store data. The story opening references the
 
 ## Outcome
 
-Owner review and publication license confirmation pending.
+First image approved for application on 2026-12-23. Second image owner review and publication license confirmation pending.

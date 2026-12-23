@@ -17,9 +17,9 @@ Use the listed assets for their matching UI. New media requires explicit owner a
 
 ## Hero image provenance
 
-Generated on 2026-12-23 with the built-in OpenAI image generation tool from text-only prompts. No source photographs or reference images were supplied to the generator.
+Generated on 2026-12-23 with the built-in OpenAI image generation tool. The first drafts used text-only prompts. The revised first image used earlier AI-generated drafts and an owner-supplied pose photograph as visual references. The pose photograph is not bundled. The second image used a text-only prompt.
 
-- `desktop-hero-image1.png` — centered adult woman in an ivory shirt and charcoal trousers in a warm, sunlit modernist interior. Wide, restrained editorial fashion photography with a dark lower-left area for text.
+- `desktop-hero-image1.png` — centered adult Asian woman with long dark hair, an ivory linen shirt and slim dark belt at an old painted window, with muted sunlit greenery outside. Restrained near-monochrome editorial lifestyle photography.
 - `desktop-hero-image2.png` — centered adult Black woman in a dark chocolate coat and sand knit in a pale limestone courtyard. Wide, restrained editorial fashion photography with muted colors.
 
 Both images are 1672 × 941 pixels. The prompts requested centered subjects suitable for portrait crops and no text or logos.
