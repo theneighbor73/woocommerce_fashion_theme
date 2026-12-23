@@ -99,6 +99,15 @@ Pages using the same template share its sections. To customize the design for on
 
 See [Use the editorial templates](editorial-templates.md) for the full steps, including editing ordinary page content and assigning a separate template.
 
+## Edit hero typography placement
+
+1. Open **Appearance → Editor → Templates → Front Page**.
+2. In **List View**, select the editorial hero's outer **Group** and open **Styles**.
+3. Choose **Top left**, **Top right**, **Center left**, **Center right**, **Bottom left**, or **Bottom right**. The default placement is Bottom left.
+4. Save the template and preview the storefront. Use **Default** in Styles to clear the local choice.
+
+To change the text alignment independently, select the heading inside the hero Group and use **Align text** in its toolbar. Save and preview the result. The editor keeps the header in the canvas flow and shows distinct left and right positions in desktop preview.
+
 ## Edit editorial chapter placement
 
 1. Open the Page in the block editor. Insert **Editorial Story — Portrait Chapter** or **Editorial Story — Wide Opening** if needed.
