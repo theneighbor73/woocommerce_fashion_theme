@@ -2,21 +2,6 @@
 
 Alice uses WordPress's native Styles controls. Save a change in the Site Editor, then refresh the storefront to see it. A font choice made for one block takes precedence over the sitewide choice for that block.
 
-## Adjust typography in the footer
-
-Open **Appearance → Editor → Template Parts → Footer**. Open List View and select the block you want to change. In the block sidebar, open **Typography** and use the available font, size, weight, line height or letter spacing controls. The typography options menu reveals additional controls where supported.
-
-| Select in the footer | Changes |
-| --- | --- |
-| Site Title | The main Alice wordmark |
-| Site Tagline | The description beneath the wordmark |
-| Heading | Explore, Customer care or Follow us |
-| Navigation | The links in the selected footer navigation, including the legal links |
-| Navigation Link or Home Link | One link where its block supports typography |
-| Paragraph or the lower Site Title | The copyright symbol or site name |
-
-Save the template part and refresh the storefront. A local link choice takes precedence over the Navigation choice. To restore the shared appearance, reset the changed typography control on the same block and save. Social icon size is controlled by the Social Icons block's icon size setting.
-
 ## Adjust typography by appearance
 
 Open **Appearance → Editor → Styles → Blocks & Elements**. Choose the block and then its style variation under **Style Variations**. Adjust Typography, save, and refresh the storefront.
