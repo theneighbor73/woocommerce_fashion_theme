@@ -75,6 +75,29 @@
   color: inherit;
 }
 
+/* Keep the header in the canvas flow so it cannot cover the hero while editing. */
+.editor-styles-wrapper .site-header {
+  position: relative !important;
+  inset-block-start: auto !important;
+  z-index: auto !important;
+  transform: none !important;
+}
+
+/* The block editor positions Group blocks relatively for selection outlines. */
+.editor-styles-wrapper
+  .editorial-hero-image-gallery__stage
+  > .editorial-hero-image-gallery__overlay {
+  position: absolute !important;
+  margin: 0 !important;
+}
+
+/* Keep left and right placements distinct in the narrower desktop editor canvas. */
+.editor-styles-wrapper .is-desktop-preview
+  .editorial-hero-image-gallery__stage
+  > .editorial-hero-image-gallery__overlay {
+  width: min(38rem, 55%);
+}
+
 .editor-styles-wrapper .editorial-hero-image-gallery__stage {
   position: relative;
   height: min(70vh, 38rem);
