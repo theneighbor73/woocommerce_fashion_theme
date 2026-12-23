@@ -40,7 +40,7 @@
 }
 
 :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-section {
-  padding-block: var(--md-sys-space-section-y);
+  padding-block: var(--alice-merchant-section-start, var(--md-sys-space-section-y)) var(--alice-merchant-section-end, var(--md-sys-space-section-y));
 }
 
 .homepage-section__inner {
@@ -328,7 +328,7 @@
 }
 
 :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-featured-products {
-  padding-block: var(--md-sys-space-section-y) var(--md-sys-space-md);
+  padding-block: var(--alice-merchant-section-start, var(--md-sys-space-section-y)) var(--md-sys-space-md);
 }
 
 :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-recent-posts {
@@ -408,7 +408,7 @@
 
 @media (max-width: 599px) {
   :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-section {
-    padding-block: var(--md-sys-space-section-y-compact);
+    padding-block: var(--alice-merchant-section-start, var(--md-sys-space-section-y-compact)) var(--alice-merchant-section-end, var(--md-sys-space-section-y-compact));
   }
 
   :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro) > .homepage-featured-products {

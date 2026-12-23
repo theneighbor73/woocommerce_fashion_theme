@@ -16,6 +16,17 @@ Open **Appearance → Editor → Styles → Blocks & Elements**. Choose the bloc
 
 For ordinary reading text, use **Styles → Typography → Text**. To restore a variation setting, open that same variation, reset the individual typography control where available, and save. For a one-off change, select the block in its page or template and use its Typography controls. Clear the local choice to return to the shared setting. Check the affected pages after saving.
 
+## Adjust shared layout and spacing
+
+Open **Appearance → Editor → Styles → Layout**. Adjust Content width for readable content, Wide width for shared wide containers, or Block spacing for the default gap between blocks. Save and refresh a page or article to check the result. Local block spacing can take precedence.
+
+For section spacing or page margins, open **Styles → Blocks & Elements → Group**, then choose the named entry under **Style Variations**.
+
+- **Section spacing** uses Padding → Top and Bottom for the shared vertical space around standard sections.
+- **Page margins** uses Padding → Left and Right for the shared horizontal inset. Keep the sides linked for centered layouts.
+
+Save and check the homepage and shop at desktop and mobile widths. Product grid gaps and specialized component spacing remain independent. To restore a setting, reopen the same Layout control or Group style variation, reset the changed control, and save. The theme's responsive defaults return when the shared override is cleared.
+
 ## Change the display and body typefaces
 
 1. Open **Appearance → Editor → Styles** in your WordPress dashboard.
