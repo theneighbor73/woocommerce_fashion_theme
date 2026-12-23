@@ -5,9 +5,9 @@
  * Categories: woocommerce
  * Description: Native price and attribute filters for product archives.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  *
- * @package Alice
+ * @package Codi
  */
 ?>
 <!-- wp:woocommerce/product-filters {"className":"catalog-filters catalog-filters--drawer"} -->

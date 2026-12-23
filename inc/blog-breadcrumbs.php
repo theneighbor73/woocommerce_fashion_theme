@@ -2,7 +2,7 @@
 /**
  * Blog breadcrumb presentation.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -147,20 +147,20 @@ function alice_theme_render_blog_breadcrumbs() {
 		$posts_page_id = (int) get_option( 'page_for_posts' );
 
 		if ( $posts_page_id > 0 ) {
-			alice_theme_add_blog_breadcrumb( $crumbs, __( 'Home', 'alice-theme' ), home_url( '/' ) );
+			alice_theme_add_blog_breadcrumb( $crumbs, __( 'Home', 'codi' ), home_url( '/' ) );
 		}
 
 		alice_theme_add_blog_breadcrumb(
 			$crumbs,
-			_x( 'Journal', 'blog breadcrumb', 'alice-theme' ),
+			_x( 'Journal', 'blog breadcrumb', 'codi' ),
 			'',
 			true
 		);
 	} else {
-		alice_theme_add_blog_breadcrumb( $crumbs, __( 'Home', 'alice-theme' ), home_url( '/' ) );
+		alice_theme_add_blog_breadcrumb( $crumbs, __( 'Home', 'codi' ), home_url( '/' ) );
 		alice_theme_add_blog_breadcrumb(
 			$crumbs,
-			_x( 'Journal', 'blog breadcrumb', 'alice-theme' ),
+			_x( 'Journal', 'blog breadcrumb', 'codi' ),
 			alice_theme_get_blog_breadcrumb_index_url()
 		);
 	}
@@ -225,7 +225,7 @@ function alice_theme_render_blog_breadcrumbs() {
 		return '';
 	}
 
-	$output = '<nav class="blog-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'alice-theme' ) . '">';
+	$output = '<nav class="blog-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'codi' ) . '">';
 	$output .= '<ol class="blog-breadcrumbs__list">';
 
 	foreach ( $crumbs as $index => $crumb ) {

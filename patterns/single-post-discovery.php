@@ -5,7 +5,7 @@
  * Categories: posts
  * Description: Two recent stories and a link to the configured posts index after an article.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  */
 ?>
 <!-- wp:group {"className":"single-post-discovery","layout":{"type":"default"}} -->
@@ -13,7 +13,7 @@
 	<!-- wp:group {"tagName":"section","className":"single-post-discovery__stories","layout":{"type":"default"}} -->
 	<section class="wp-block-group single-post-discovery__stories">
 		<!-- wp:heading -->
-		<h2 class="wp-block-heading"><?php esc_html_e( 'More stories', 'alice-theme' ); ?></h2>
+		<h2 class="wp-block-heading"><?php esc_html_e( 'More stories', 'codi' ); ?></h2>
 		<!-- /wp:heading -->
 		<!-- wp:query {"query":{"perPage":2,"pages":1,"offset":0,"postType":"post","order":"desc","orderBy":"date","sticky":"ignore","inherit":false,"excludeCurrent":true}} -->
 		<div class="wp-block-query">
@@ -37,7 +37,7 @@
 	</section>
 	<!-- /wp:group -->
 	<!-- wp:paragraph {"className":"single-post-discovery__all alice-action-text-link"} -->
-	<p class="single-post-discovery__all alice-action-text-link"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All stories', 'alice-theme' ); ?> →</a></p>
+	<p class="single-post-discovery__all alice-action-text-link"><a href="<?php echo esc_url( get_post_type_archive_link( 'post' ) ); ?>"><?php esc_html_e( 'All stories', 'codi' ); ?> →</a></p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

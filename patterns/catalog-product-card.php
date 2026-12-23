@@ -5,9 +5,9 @@
  * Categories: woocommerce
  * Description: Shared native product-card blocks for archive collections.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  *
- * @package Alice
+ * @package Codi
  */
 ?>
 <!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"single"} -->

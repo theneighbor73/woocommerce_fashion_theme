@@ -2,7 +2,7 @@
 /**
  * Site icon and header logo fallbacks.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -50,7 +50,7 @@ function alice_theme_render_header_site_logo_fallback( $block_content, $block ) 
 	$site_name = get_bloginfo( 'name' );
 
 	if ( '' === $site_name ) {
-		$site_name = __( 'Home', 'alice-theme' );
+		$site_name = __( 'Home', 'codi' );
 	}
 
 	return sprintf(

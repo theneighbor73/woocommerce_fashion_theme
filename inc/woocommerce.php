@@ -2,7 +2,7 @@
 /**
  * Guarded WooCommerce presentation integration.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -24,11 +24,11 @@ function alice_theme_account_form_switch() {
 	$is_registration = isset( $_POST['register'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Display state only.
 	?>
 	<fieldset class="alice-account-switch">
-		<legend class="screen-reader-text"><?php esc_html_e( 'Account form', 'alice-theme' ); ?></legend>
+		<legend class="screen-reader-text"><?php esc_html_e( 'Account form', 'codi' ); ?></legend>
 		<input type="radio" name="alice_account_view" id="alice-account-login" value="login" <?php checked( ! $is_registration ); ?>>
-		<label for="alice-account-login"><?php esc_html_e( 'Log in', 'alice-theme' ); ?></label>
+		<label for="alice-account-login"><?php esc_html_e( 'Log in', 'codi' ); ?></label>
 		<input type="radio" name="alice_account_view" id="alice-account-signup" value="signup" <?php checked( $is_registration ); ?>>
-		<label for="alice-account-signup"><?php esc_html_e( 'Sign up', 'alice-theme' ); ?></label>
+		<label for="alice-account-signup"><?php esc_html_e( 'Sign up', 'codi' ); ?></label>
 	</fieldset>
 	<?php
 }
@@ -224,7 +224,7 @@ function alice_theme_woocommerce_admin_notice() {
 	}
 	?>
 	<div class="notice notice-warning">
-		<p><?php echo esc_html__( 'Alice provides the general WordPress theme layout without WooCommerce. Install and activate WooCommerce to use the store features.', 'alice-theme' ); ?></p>
+		<p><?php echo esc_html__( 'Alice provides the general WordPress theme layout without WooCommerce. Install and activate WooCommerce to use the store features.', 'codi' ); ?></p>
 	</div>
 	<?php
 }
@@ -271,8 +271,8 @@ function alice_theme_catalog_drawer_labels( $block_content, $block ) {
 	}
 	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'alice-theme/catalog-drawer::actions.open', 'alice-theme/catalog-drawer::actions.escape', 'alice-theme/catalog-drawer::actions.close' ), $block_content );
 	$block_content = str_replace( 'class="wc-block-product-filters__overlay-wrapper"', 'class="wc-block-product-filters__overlay-wrapper" data-wp-on--click="alice-theme/catalog-drawer::actions.closeOnBackdrop"', $block_content );
-	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'alice-theme' ), $block_content );
-	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'alice-theme' ), $block_content );
+	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'codi' ), $block_content );
+	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'codi' ), $block_content );
 	return $block_content;
 }
 add_filter( 'render_block_woocommerce/product-filters', 'alice_theme_catalog_drawer_labels', 10, 2 );
@@ -487,7 +487,7 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 			}
 
 			if ( '' !== $swatches ) {
-				$swatches_markup = '<ul class="alice-product-card__swatches" aria-label="' . esc_attr__( 'Available colors', 'alice-theme' ) . '">' . $swatches . '</ul>';
+				$swatches_markup = '<ul class="alice-product-card__swatches" aria-label="' . esc_attr__( 'Available colors', 'codi' ) . '">' . $swatches . '</ul>';
 			}
 			if ( '' !== $variation_images ) {
 				$variation_images_markup = '<div class="alice-product-card__variation-images" aria-hidden="true">' . $variation_images . '</div>';

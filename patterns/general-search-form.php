@@ -5,16 +5,16 @@
  * Categories: posts
  * Description: A native search form for finding content across the site.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  *
- * @package Alice
+ * @package Codi
  */
 
 $search_attributes = array(
-	'label'         => __( 'Search the site', 'alice-theme' ),
+	'label'         => __( 'Search the site', 'codi' ),
 	'showLabel'     => true,
-	'placeholder'  => __( 'Enter a search term', 'alice-theme' ),
-	'buttonText'    => __( 'Search', 'alice-theme' ),
+	'placeholder'  => __( 'Enter a search term', 'codi' ),
+	'buttonText'    => __( 'Search', 'codi' ),
 	'buttonPosition' => 'button-inside',
 	'buttonUseIcon' => true,
 	'className'     => 'general-search__form',

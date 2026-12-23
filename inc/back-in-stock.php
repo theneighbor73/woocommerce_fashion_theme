@@ -2,7 +2,7 @@
 /**
  * Place the native stock signup after the purchase block.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

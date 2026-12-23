@@ -5,18 +5,18 @@
  * Categories: woocommerce
  * Description: Empty product results with recovery through the native filters above.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  *
- * @package Alice
+ * @package Codi
  */
 ?>
 <!-- wp:group {"className":"catalog-no-results","layout":{"type":"default"}} -->
 <div class="wp-block-group catalog-no-results">
 	<!-- wp:heading -->
-	<h2 class="wp-block-heading"><?php esc_html_e( 'No products found', 'alice-theme' ); ?></h2>
+	<h2 class="wp-block-heading"><?php esc_html_e( 'No products found', 'codi' ); ?></h2>
 	<!-- /wp:heading -->
 	<!-- wp:paragraph -->
-	<p><?php esc_html_e( 'Try adjusting or clearing the filters above, or browse another category.', 'alice-theme' ); ?></p>
+	<p><?php esc_html_e( 'Try adjusting or clearing the filters above, or browse another category.', 'codi' ); ?></p>
 	<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->

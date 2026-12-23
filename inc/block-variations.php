@@ -2,7 +2,7 @@
 /**
  * Inserter variations for native WordPress blocks.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,15 +23,15 @@ function alice_theme_action_text_link_variation( $variations, $block_type ) {
 
 	$variations[] = array(
 		'name'        => 'alice-action-text-link',
-		'title'       => __( 'Action Text Link', 'alice-theme' ),
-		'description' => __( 'Insert a quiet text link with an editable label and destination.', 'alice-theme' ),
+		'title'       => __( 'Action Text Link', 'codi' ),
+		'description' => __( 'Insert a quiet text link with an editable label and destination.', 'codi' ),
 		'category'    => 'design',
 		'icon'        => 'button',
-		'keywords'    => array( __( 'action', 'alice-theme' ), __( 'link', 'alice-theme' ) ),
+		'keywords'    => array( __( 'action', 'codi' ), __( 'link', 'codi' ) ),
 		'scope'       => array( 'inserter' ),
 		'attributes'  => array(
 			'className' => 'alice-action-text-link',
-			'content'   => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Explore more →', 'alice-theme' ) . '</a>',
+			'content'   => '<a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Explore more →', 'codi' ) . '</a>',
 		),
 	);
 

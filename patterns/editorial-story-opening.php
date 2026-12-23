@@ -6,7 +6,7 @@
  * Description: A wide photograph with an editorial statement and short body copy.
  * Viewport Width: 1600
  * Keywords: story, editorial, photography
- * Text Domain: alice-theme
+ * Text Domain: codi
  */
 $editorial_opening_image = esc_url( get_theme_file_uri( '/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png' ) );
 ?>
@@ -19,8 +19,8 @@ $editorial_opening_image = esc_url( get_theme_file_uri( '/assets/images/editoria
 		<!-- /wp:paragraph -->
 	</div>
 	<!-- /wp:group -->
-	<!-- wp:image {"url":"<?php echo $editorial_opening_image; ?>","alt":"<?php echo esc_attr__( 'Model in a white shirt standing beside a sunlit window', 'alice-theme' ); ?>","sizeSlug":"full","className":"editorial-story__opening-image"} -->
-	<figure class="wp-block-image size-full editorial-story__opening-image"><img src="<?php echo $editorial_opening_image; ?>" alt="<?php esc_attr_e( 'Model in a white shirt standing beside a sunlit window', 'alice-theme' ); ?>" /></figure>
+	<!-- wp:image {"url":"<?php echo $editorial_opening_image; ?>","alt":"<?php echo esc_attr__( 'Model in a white shirt standing beside a sunlit window', 'codi' ); ?>","sizeSlug":"full","className":"editorial-story__opening-image"} -->
+	<figure class="wp-block-image size-full editorial-story__opening-image"><img src="<?php echo $editorial_opening_image; ?>" alt="<?php esc_attr_e( 'Model in a white shirt standing beside a sunlit window', 'codi' ); ?>" /></figure>
 	<!-- /wp:image -->
 	<!-- wp:group {"className":"editorial-story__opening-copy","layout":{"type":"default"}} -->
 	<div class="wp-block-group editorial-story__opening-copy">

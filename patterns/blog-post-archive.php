@@ -5,7 +5,7 @@
  * Categories: posts
  * Description: Two-column latest-first journal cards with native pagination.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  */
 ?>
 <!-- wp:query {"query":{"perPage":8,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"layout":{"type":"default"}} -->
@@ -27,7 +27,7 @@
 	<!-- /wp:post-template -->
 	<!-- wp:query-no-results -->
 		<!-- wp:paragraph -->
-		<p><?php esc_html_e( 'No posts are available in this archive yet.', 'alice-theme' ); ?></p>
+		<p><?php esc_html_e( 'No posts are available in this archive yet.', 'codi' ); ?></p>
 		<!-- /wp:paragraph -->
 	<!-- /wp:query-no-results -->
 	<!-- wp:query-pagination {"paginationArrow":"arrow","layout":{"type":"flex","justifyContent":"center","flexWrap":"wrap"}} -->

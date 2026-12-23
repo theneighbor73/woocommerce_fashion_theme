@@ -2,7 +2,7 @@
 /**
  * Alice theme bootstrap.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

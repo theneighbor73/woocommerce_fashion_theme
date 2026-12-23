@@ -2,7 +2,7 @@
 /**
  * Theme asset versioning and enqueueing.
  *
- * @package Alice
+ * @package Codi
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

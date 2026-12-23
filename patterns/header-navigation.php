@@ -5,7 +5,7 @@
  * Categories: header
  * Description: Automatic product categories followed by the Header Navigation Menu.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  */
 ?>
 <!-- wp:group {"className":"site-header__navigation-sources","layout":{"type":"default"}} -->

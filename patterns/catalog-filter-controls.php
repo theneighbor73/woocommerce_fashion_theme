@@ -5,16 +5,16 @@
  * Categories: woocommerce
  * Description: Shared native controls inside the catalog filter drawer.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  *
- * @package Alice
+ * @package Codi
  */
 ?>
 	<!-- wp:heading {"level":2} -->
-	<h2 class="wp-block-heading"><?php esc_html_e( 'Filter & sort', 'alice-theme' ); ?></h2>
+	<h2 class="wp-block-heading"><?php esc_html_e( 'Filter & sort', 'codi' ); ?></h2>
 	<!-- /wp:heading -->
 	<!-- wp:heading {"level":3} -->
-	<h3 class="wp-block-heading"><?php esc_html_e( 'Sort by', 'alice-theme' ); ?></h3>
+	<h3 class="wp-block-heading"><?php esc_html_e( 'Sort by', 'codi' ); ?></h3>
 	<!-- /wp:heading -->
 	<!-- wp:woocommerce/catalog-sorting {"className":"catalog-sorting"} /-->
 	<!-- wp:woocommerce/product-filter-active -->
@@ -26,7 +26,7 @@
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
 				<!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-alice-secondary"} -->
-				<div class="wp-block-button wc-block-product-filter-clear-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'alice-theme' ); ?></a></div>
+				<div class="wp-block-button wc-block-product-filter-clear-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'codi' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->
@@ -39,7 +39,7 @@
 		<!-- wp:woocommerce/product-filter-price -->
 		<div class="wp-block-woocommerce-product-filter-price">
 			<!-- wp:details {"showContent":true} -->
-			<details class="wp-block-details" open><summary><?php esc_html_e( 'Price', 'alice-theme' ); ?></summary>
+			<details class="wp-block-details" open><summary><?php esc_html_e( 'Price', 'codi' ); ?></summary>
 				<!-- wp:woocommerce/product-filter-price-slider -->
 				<div class="wp-block-woocommerce-product-filter-price-slider wc-block-product-filter-price-slider"></div>
 				<!-- /wp:woocommerce/product-filter-price-slider -->
@@ -50,9 +50,9 @@
 
 		<?php
 		$catalog_attributes = array(
-			'size'     => __( 'Size', 'alice-theme' ),
-			'color'    => __( 'Color', 'alice-theme' ),
-			'material' => __( 'Material', 'alice-theme' ),
+			'size'     => __( 'Size', 'codi' ),
+			'color'    => __( 'Color', 'codi' ),
+			'material' => __( 'Material', 'codi' ),
 		);
 		foreach ( $catalog_attributes as $attribute_slug => $attribute_label ) :
 			?>

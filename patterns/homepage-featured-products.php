@@ -7,7 +7,7 @@
  * Description: A native WooCommerce product collection for the homepage.
  * Viewport Width: 1600
  * Keywords: homepage, products, shop
- * Text Domain: alice-theme
+ * Text Domain: codi
  */
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"homepage-section homepage-featured-products","layout":{"type":"constrained"}} -->
@@ -19,15 +19,15 @@
 			<!-- wp:group {"layout":{"type":"constrained"}} -->
 			<div class="wp-block-group">
 				<!-- wp:paragraph {"className":"homepage-eyebrow"} -->
-				<p class="homepage-eyebrow"><?php esc_html_e('A considered edit', 'alice-theme'); ?></p>
+				<p class="homepage-eyebrow"><?php esc_html_e('A considered edit', 'codi'); ?></p>
 				<!-- /wp:paragraph -->
 				<!-- wp:heading {"level":2,"className":"homepage-section__title"} -->
-				<h2 class="wp-block-heading homepage-section__title"><?php esc_html_e('Selected for everyday', 'alice-theme'); ?></h2>
+				<h2 class="wp-block-heading homepage-section__title"><?php esc_html_e('Selected for everyday', 'codi'); ?></h2>
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:paragraph {"className":"homepage-section__action alice-action-text-link"} -->
-			<p class="homepage-section__action alice-action-text-link"><a href="/shop/"><?php esc_html_e('Shop all products', 'alice-theme'); ?> →</a></p>
+			<p class="homepage-section__action alice-action-text-link"><a href="/shop/"><?php esc_html_e('Shop all products', 'codi'); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

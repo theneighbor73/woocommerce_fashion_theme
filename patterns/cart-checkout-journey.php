@@ -5,24 +5,24 @@
  * Categories: woocommerce
  * Description: Icon-led orientation for the cart, checkout, and order confirmation steps.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: codi
  *
- * @package Alice
+ * @package Codi
  */
 
 $steps = array(
 	array(
-		'label' => __( 'Cart', 'alice-theme' ),
+		'label' => __( 'Cart', 'codi' ),
 		'icon'  => get_theme_file_uri( 'assets/svg/icons/light/shopping-cart.svg' ),
 		'class' => 'cart-checkout-journey__step--cart',
 	),
 	array(
-		'label' => __( 'Checkout', 'alice-theme' ),
+		'label' => __( 'Checkout', 'codi' ),
 		'icon'  => get_theme_file_uri( 'assets/svg/icons/light/truck.svg' ),
 		'class' => 'cart-checkout-journey__step--checkout',
 	),
 	array(
-		'label' => __( 'Order received', 'alice-theme' ),
+		'label' => __( 'Order received', 'codi' ),
 		'icon'  => get_theme_file_uri( 'assets/svg/icons/light/circle-check-light.svg' ),
 		'class' => 'cart-checkout-journey__step--confirmation',
 	),
@@ -30,7 +30,7 @@ $steps = array(
 ?>
 <!-- wp:html -->
 <div class="cart-checkout-journey">
-	<ol class="cart-checkout-journey__steps" aria-label="<?php esc_attr_e( 'Purchase journey', 'alice-theme' ); ?>">
+	<ol class="cart-checkout-journey__steps" aria-label="<?php esc_attr_e( 'Purchase journey', 'codi' ); ?>">
 		<?php foreach ( $steps as $step ) : ?>
 			<li class="cart-checkout-journey__step <?php echo esc_attr( $step['class'] ); ?>">
 				<img src="<?php echo esc_url( $step['icon'] ); ?>" alt="" width="24" height="24" />
