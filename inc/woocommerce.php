@@ -174,8 +174,8 @@ function alice_theme_empty_cart_recommendation_product_image( $image_markup, $pr
 	$processor->set_attribute( 'width', (string) $image[1] );
 	$processor->set_attribute( 'height', (string) $image[2] );
 
-	$color_previews = alice_theme_product_card_color_preview_markup( $product );
-	return $processor->get_updated_html() . $color_previews['variation_images'] . $color_previews['swatches'];
+	$card_previews = alice_theme_product_card_preview_markup( $product );
+	return $processor->get_updated_html() . $card_previews['alternate_image'] . $card_previews['variation_images'] . $card_previews['swatches'];
 }
 add_filter( 'woocommerce_product_get_image', 'alice_theme_empty_cart_recommendation_product_image', 10, 6 );
 
@@ -331,17 +331,60 @@ function alice_theme_product_card_color_value( $taxonomy, $slug ) {
 }
 
 /**
- * Build the shared visual color swatches and variation-image previews for a product.
+ * Build the shared gallery and color previews for a product card.
  *
- * @param WC_Product $product Variable product to inspect.
- * @return array Swatch and variation-preview markup, or empty markup when no configured colors exist.
+ * @param WC_Product $product Product to inspect.
+ * @return array Alternate gallery image, swatch and variation-preview markup.
  */
-function alice_theme_product_card_color_preview_markup( $product ) {
+function alice_theme_product_card_preview_markup( $product ) {
+	$alternate_image_markup  = '';
 	$swatches_markup         = '';
 	$variation_images_markup = '';
 
-	if ( ! is_object( $product ) || ! method_exists( $product, 'is_type' ) || ! $product->is_type( 'variable' ) ) {
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_image_id' ) ) {
 		return array(
+			'alternate_image'  => $alternate_image_markup,
+			'swatches'          => $swatches_markup,
+			'variation_images' => $variation_images_markup,
+		);
+	}
+
+	$featured_image_id  = $product->get_image_id();
+	$alternate_image_id = 0;
+	foreach ( $product->get_gallery_image_ids() as $gallery_image_id ) {
+		if ( (int) $gallery_image_id !== (int) $featured_image_id ) {
+			$alternate_image_id = absint( $gallery_image_id );
+			break;
+		}
+	}
+
+	if ( $alternate_image_id && $featured_image_id ) {
+		$featured_src    = wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
+		$alternate_src   = wp_get_attachment_image_url( $alternate_image_id, 'woocommerce_single' );
+		$alternate_image = false;
+		if ( $featured_src !== $alternate_src ) {
+			$alternate_image = wp_get_attachment_image(
+				$alternate_image_id,
+				'woocommerce_single',
+				false,
+				array(
+					'class'       => 'alice-product-card__alternate',
+					'alt'         => '',
+					'aria-hidden' => 'true',
+					'loading'     => 'lazy',
+					'decoding'    => 'async',
+				)
+			);
+		}
+
+		if ( $alternate_image ) {
+			$alternate_image_markup = $alternate_image;
+		}
+	}
+
+	if ( ! method_exists( $product, 'is_type' ) || ! $product->is_type( 'variable' ) ) {
+		return array(
+			'alternate_image'  => $alternate_image_markup,
 			'swatches'          => $swatches_markup,
 			'variation_images' => $variation_images_markup,
 		);
@@ -363,6 +406,7 @@ function alice_theme_product_card_color_preview_markup( $product ) {
 
 	if ( '' === $color_attribute_name || ! is_array( $color_options ) ) {
 		return array(
+			'alternate_image'  => $alternate_image_markup,
 			'swatches'          => $swatches_markup,
 			'variation_images' => $variation_images_markup,
 		);
@@ -391,7 +435,6 @@ function alice_theme_product_card_color_preview_markup( $product ) {
 
 	$swatches         = '';
 	$variation_images = '';
-	$featured_image_id = $product->get_image_id();
 	foreach ( array_slice( array_unique( $color_options ), 0, 6 ) as $index => $option ) {
 		$value = $option;
 		if ( taxonomy_exists( $color_attribute_name ) ) {
@@ -453,6 +496,7 @@ function alice_theme_product_card_color_preview_markup( $product ) {
 	}
 
 	return array(
+		'alternate_image'  => $alternate_image_markup,
 		'swatches'          => $swatches_markup,
 		'variation_images' => $variation_images_markup,
 	);
@@ -465,10 +509,10 @@ function alice_theme_product_card_color_preview_markup( $product ) {
  * @return array Public card-preview markup for this product.
  */
 function alice_theme_product_card_store_api_data( $product ) {
-	$color_previews = alice_theme_product_card_color_preview_markup( $product );
+	$color_previews = alice_theme_product_card_preview_markup( $product );
 
 	return array(
-		'preview_markup' => $color_previews['variation_images'] . $color_previews['swatches'],
+		'preview_markup' => $color_previews['alternate_image'] . $color_previews['variation_images'] . $color_previews['swatches'],
 	);
 }
 
@@ -532,42 +576,8 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$alternate_image_markup = '';
-	$gallery                = $product->get_gallery_image_ids();
-	$featured_image_id      = $product->get_image_id();
-	$alternate_image_id     = 0;
-	foreach ( $gallery as $gallery_image_id ) {
-		if ( (int) $gallery_image_id !== (int) $featured_image_id ) {
-			$alternate_image_id = absint( $gallery_image_id );
-			break;
-		}
-	}
-
-	if ( $alternate_image_id && $featured_image_id ) {
-		$featured_src    = wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
-		$alternate_src   = wp_get_attachment_image_url( $alternate_image_id, 'woocommerce_single' );
-		$alternate_image = false;
-		if ( $featured_src !== $alternate_src ) {
-			$alternate_image = wp_get_attachment_image(
-				$alternate_image_id,
-				'woocommerce_single',
-				false,
-				array(
-					'class'       => 'alice-product-card__alternate',
-					'alt'         => '',
-					'aria-hidden' => 'true',
-					'loading'     => 'lazy',
-					'decoding'    => 'async',
-				)
-			);
-		}
-
-		if ( $alternate_image ) {
-			$alternate_image_markup = $alternate_image;
-		}
-	}
-
-	$color_previews          = alice_theme_product_card_color_preview_markup( $product );
+	$color_previews          = alice_theme_product_card_preview_markup( $product );
+	$alternate_image_markup  = $color_previews['alternate_image'];
 	$swatches_markup         = $color_previews['swatches'];
 	$variation_images_markup = $color_previews['variation_images'];
 	if ( '' === $alternate_image_markup && '' === $swatches_markup && '' === $variation_images_markup ) {

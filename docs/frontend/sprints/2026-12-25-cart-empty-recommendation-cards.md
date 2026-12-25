@@ -14,7 +14,7 @@ Expected result: recommendation cards match standard Product cards and approved 
 
 ## Owner feedback
 
-The owner confirmed that empty-Cart recommendations should use the same color swatches as homepage Product cards: 16×10px borderless, noninteractive chips at the lower left of the product image. Render them only for variable products with a merchant-configured, recognized global Color / image attribute value of type color. Do not infer colors from product or option names. A variation image may preview on pointer hover without selecting the variation. The product card remains linked to its product page.
+The owner confirmed that empty-Cart recommendations should use the same color swatches as homepage Product cards: 16×10px borderless, noninteractive chips at the lower left of the product image. Render them only for variable products with a merchant-configured, recognized global Color / image attribute value of type color. Do not infer colors from product or option names. A variation image may preview on swatch hover without selecting the variation. The owner also confirmed that cards with gallery images should reveal the first alternate gallery image on image hover, matching the homepage card.
 
 Keep the observed sale-price order mismatch separate from this swatch change; the same mismatch also appears in the normal homepage cards.
 
@@ -24,7 +24,9 @@ Preview: [Cart](http://localhost:8084/cart/) on `codex/243-cart-empty-recommenda
 
 - At 360px and 800px, the grid uses two columns; at 840px, it uses four. At 360px, cards are 156px wide and swatch chips are 16×10px.
 - Oxford Shirt and Smart Pants each show two configured swatches; only Smart Pants has two variation-image previews. Simple recommendation cards show no swatches.
+- All four visible recommendations have an alternate gallery image; pointer hover fades the featured image and reveals the alternate. Smart Pants swatch hover continues to show its selected variation image.
 - Verified direct empty-state markup and the client-rendered state after removing the last Cart item both display one swatch set. Smart Pants variation-image preview appears on pointer hover; card navigation remains the product page.
+- Exercised the Store API client enhancement with server preview markup absent; it restored the alternate gallery image and configured swatches without duplication.
 - Normal homepage cards retain their existing swatches and previews. Sale-price order mismatch was observed there too and remains separate from this sprint.
 - Frontend owner acceptance is pending.
 

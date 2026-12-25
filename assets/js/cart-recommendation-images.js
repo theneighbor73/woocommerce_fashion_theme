@@ -76,7 +76,7 @@ async function updateCartRecommendationColorPreviews( root ) {
 		return;
 	}
 
-	const cards = [ ...recommendation.querySelectorAll( '.wc-block-grid__product' ) ].filter( ( card ) => ! card.querySelector( '.alice-product-card__swatches' ) && ! card.dataset.lincielPreviewRequested );
+	const cards = [ ...recommendation.querySelectorAll( '.wc-block-grid__product' ) ].filter( ( card ) => ! card.querySelector( '.alice-product-card__alternate, .alice-product-card__swatches' ) && ! card.dataset.lincielPreviewRequested );
 	const productIds = cards.map( ( card ) => {
 		const addToCart = card.querySelector( '.wc-block-grid__product-add-to-cart [data-product_id]' );
 		const productId = Number( addToCart?.dataset.product_id );
