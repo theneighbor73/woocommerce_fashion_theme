@@ -441,6 +441,11 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   margin-block-end: var(--md-sys-space-sm);
 }
 
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title::before,
+.site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title::after {
+  display: none;
+}
+
 .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-Address-title h2 {
   float: none;
   margin: 0;
@@ -455,6 +460,7 @@ body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigatio
   display: inline-flex;
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
+  margin: 0;
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content address {
@@ -707,37 +713,175 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
   }
 }
 
-@media (max-width: 767px) {
+/* A native disclosure replaces the long, wrapping destination strip on phones. */
+.alice-account-mobile-navigation {
+  display: none;
+}
+
+@media (max-width: 767px), (max-width: 950px) and (max-height: 500px) {
   .site-main .woocommerce:has(.woocommerce-MyAccount-navigation) {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--md-sys-space-md);
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-navigation ul {
-    flex-direction: row;
-    flex-wrap: wrap;
+  .site-main .woocommerce .woocommerce-MyAccount-navigation {
+    display: none;
+  }
+
+  .site-main .woocommerce .alice-account-mobile-navigation {
+    display: block;
+    min-width: 0;
+  }
+
+  .alice-account-mobile-navigation__disclosure {
+    border-block: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  }
+
+  .alice-account-mobile-navigation__disclosure summary {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--md-sys-layout-target-min);
+    align-items: center;
+    min-height: calc(var(--md-sys-layout-target-min) + var(--md-sys-space-sm));
+    padding-block: var(--md-sys-space-xs);
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .alice-account-mobile-navigation__disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .alice-account-mobile-navigation__disclosure summary::after {
+    display: block;
+    width: var(--md-sys-space-xs);
+    height: var(--md-sys-space-xs);
+    justify-self: center;
+    border-inline-end: var(--md-sys-border-width-thin) solid currentColor;
+    border-block-end: var(--md-sys-border-width-thin) solid currentColor;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  .alice-account-mobile-navigation__disclosure[open] summary::after {
+    transform: rotate(225deg);
+  }
+
+  .alice-account-mobile-navigation__disclosure summary:focus-visible {
+    outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+    outline-offset: -3px;
+  }
+
+  .alice-account-mobile-navigation__eyebrow,
+  .alice-account-mobile-navigation__current {
+    grid-column: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .alice-account-mobile-navigation__eyebrow {
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+  }
+
+  .alice-account-mobile-navigation__current {
+    color: var(--md-sys-color-primary);
+    font-family: var(--md-sys-typescale-title-large-font);
+    font-size: var(--md-sys-typescale-title-large-size);
+    font-weight: var(--md-sys-typescale-title-large-weight);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+  }
+
+  .alice-account-mobile-navigation__disclosure ul {
+    display: grid;
     gap: var(--md-sys-space-xs);
-    padding-block-end: var(--md-sys-space-sm);
-    border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+    margin: 0;
+    padding: 0 0 var(--md-sys-space-sm);
+    list-style: none;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-navigation a {
-    padding-inline: var(--md-sys-space-xs);
-    border-inline-start: 0;
-    border-block-end: var(--md-sys-border-width-thick) solid transparent;
+  .alice-account-mobile-navigation__item {
+    margin: 0;
+    padding: 0;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-navigation .is-active a {
-    border-block-end-color: var(--md-sys-color-primary);
+  .alice-account-mobile-navigation__item a {
+    box-sizing: border-box;
+    display: flex;
+    min-height: var(--md-sys-layout-target-min);
+    align-items: center;
+    padding: var(--md-sys-space-xs) var(--md-sys-space-sm);
+    border-inline-start: var(--md-sys-border-width-thick) solid transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-sys-typescale-label-large-font);
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    text-decoration: none;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-navigation-link--customer-logout {
-    margin-block-start: 0;
-    align-self: center;
+  .alice-account-mobile-navigation__item a[aria-current="page"] {
+    border-inline-start-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .alice-account-mobile-navigation__item a:focus-visible {
+    outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+    outline-offset: -3px;
+  }
+
+  .alice-account-mobile-navigation__item--logout {
+    padding-block-start: var(--md-sys-space-sm);
+    border-block-start: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
+  }
+
+  .alice-account-mobile-navigation__item--logout a {
+    display: inline-flex;
+    min-height: var(--md-sys-control-height);
+    border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
+    padding-inline: var(--md-sys-control-padding-button-inline);
+    color: var(--md-sys-color-on-surface);
   }
 
   .site-main .woocommerce .woocommerce-MyAccount-content {
     padding-block-start: 0;
+  }
+}
+
+@media (hover: hover) {
+  .alice-account-mobile-navigation__item a:hover {
+    color: var(--md-sys-color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .alice-account-mobile-navigation__item--logout a:hover {
+    border-color: transparent;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    text-decoration: none;
+  }
+}
+
+.alice-account-mobile-navigation__item--logout a:active {
+  border-color: transparent;
+  background: var(--md-sys-color-alice-button-pressed);
+  color: var(--md-sys-color-primary);
+}
+
+/* Short phone landscapes need the first account task above the fold. */
+@media (max-width: 950px) and (max-height: 500px) {
+  body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigation) {
+    padding-block-start: var(--alice-merchant-section-start, var(--md-sys-space-sm));
+  }
+
+  body.woocommerce-account .site-main--single:has(.woocommerce-MyAccount-navigation) .single-post__content {
+    margin-block-start: var(--md-sys-space-sm);
   }
 }
 
