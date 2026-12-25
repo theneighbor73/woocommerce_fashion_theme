@@ -23,7 +23,7 @@ In `assets/css/site-header.css`, make the drawer contents a border-box, full-hei
 
 ## Rendered verification
 
-- At 667×375 with four products, the drawer stayed at `scrollHeight/clientHeight: 375/375`. The items region was `709/192` and its `scrollTop` advanced from 0 to 168 on PageDown. The footer remained at y=234 through y=375, the page behind the drawer remained at scroll position 0, and the focused quantity remained 1.
+- At 667×375 with four products, the drawer stayed at `scrollHeight/clientHeight: 375/375`. The items region was `709/192` and its `scrollTop` advanced from 0 to 168 on PageDown. The footer remained at y=234 through y=375, the page behind the drawer remained at scroll position 0, and the focused quantity remained 1. Escape closed the drawer and returned focus to the Mini-Cart opener.
 - At 390×844, the drawer filled the viewport, the footer remained at the bottom (y=703 through 844), and the item region was scrollable (`709/661`). Document width matched the viewport.
 - At 1280×800, the drawer retained its 480px panel width and viewport height; the footer remained at the bottom (y=659 through 800), and the item region was scrollable (`709/617`). Document width matched the viewport.
 
