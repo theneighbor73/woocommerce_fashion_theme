@@ -19,6 +19,7 @@ require_once get_theme_file_path( '/inc/block-styles.php' );
 require_once get_theme_file_path( '/inc/block-variations.php' );
 require_once get_theme_file_path( '/inc/interactivity.php' );
 require_once get_theme_file_path( '/inc/woocommerce.php' );
+require_once get_theme_file_path( '/inc/account-navigation.php' );
 require_once get_theme_file_path( '/inc/back-in-stock.php' );
 require_once get_theme_file_path( '/inc/mini-cart.php' );
 require_once get_theme_file_path( '/inc/product-swatches.php' );
