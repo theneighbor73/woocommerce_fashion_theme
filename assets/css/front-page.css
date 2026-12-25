@@ -803,4 +803,13 @@
     height: auto;
     grid-template-rows: auto;
   }
+
+  :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__copy {
+    padding-inline: 0;
+  }
+
+  .homepage-brand-editorial__copy .homepage-section__title {
+    font-size: var(--md-sys-typescale-headline-small-size);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
+  }
 }

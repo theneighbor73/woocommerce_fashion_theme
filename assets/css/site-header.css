@@ -1446,6 +1446,38 @@
   white-space: nowrap;
 }
 
+/* Keep variable-product actions beside the thumbnail, even with a sale total. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__items table.wc-block-cart-items .wc-block-cart-items__row {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__product,
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__total {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__total {
+  justify-self: end;
+  align-self: start;
+  width: auto;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__wrap > :is(.wc-block-components-product-name, .wc-block-cart-item__prices, .wc-block-components-product-metadata) {
+  max-width: calc(100% - 4.5rem);
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__quantity {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 339px) {
+  .wc-block-mini-cart__drawer .wc-block-mini-cart__items table.wc-block-cart-items .wc-block-cart-items__row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    margin-inline-start: 0;
+  }
+}
+
 
 /* Both native sources share one header navigation landmark and list layout. */
 .site-header__category-navigation {
