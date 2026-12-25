@@ -772,7 +772,7 @@
 }
 
 /* Short phone landscape viewports need room for the full brand story. */
-@media (min-width: 740px) and (max-width: 999px) and (max-height: 500px) and (orientation: landscape) {
+@media (min-width: 600px) and (max-width: 999px) and (max-height: 500px) and (orientation: landscape) {
   :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-brand-editorial,
   :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))).is-immersive-enhanced :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-brand-editorial {
     height: auto;
@@ -792,6 +792,7 @@
     height: auto;
     aspect-ratio: 3 / 2;
   }
+
   :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
     --homepage-composition-columns: 2;
     --homepage-composition-image-span: 1;
