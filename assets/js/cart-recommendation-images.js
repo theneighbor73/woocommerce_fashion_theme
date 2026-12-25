@@ -7,6 +7,15 @@
 
 const recommendationSelector = '.site-main--cart .wp-block-product-new';
 const squareIntermediateImage = /-(\d+)x(\d+)(?=\.[^./]+$)/;
+const productCardPreviewNamespace = 'linciel-product-card';
+
+function getRecommendation( root ) {
+	return root instanceof Element
+		? root.matches( recommendationSelector )
+			? root
+			: root.closest( recommendationSelector ) || root.querySelector( recommendationSelector )
+		: root.querySelector?.( recommendationSelector );
+}
 
 function useUncroppedImage( image ) {
 	if ( ! image.matches( '.attachment-woocommerce_thumbnail' ) ) {
@@ -47,11 +56,7 @@ function useUncroppedImage( image ) {
 }
 
 function updateCartRecommendationImages( root ) {
-	const recommendation = root instanceof Element
-		? root.matches( recommendationSelector )
-			? root
-			: root.closest( recommendationSelector ) || root.querySelector( recommendationSelector )
-		: root.querySelector?.( recommendationSelector );
+	const recommendation = getRecommendation( root );
 
 	if ( ! recommendation ) {
 		return;
@@ -65,7 +70,60 @@ function updateCartRecommendationImages( root ) {
 	recommendation.querySelectorAll( 'img' ).forEach( useUncroppedImage );
 }
 
+async function updateCartRecommendationColorPreviews( root ) {
+	const recommendation = getRecommendation( root );
+	if ( ! recommendation ) {
+		return;
+	}
+
+	const cards = [ ...recommendation.querySelectorAll( '.wc-block-grid__product' ) ].filter( ( card ) => ! card.querySelector( '.alice-product-card__swatches' ) && ! card.dataset.lincielPreviewRequested );
+	const productIds = cards.map( ( card ) => {
+		const addToCart = card.querySelector( '.wc-block-grid__product-add-to-cart [data-product_id]' );
+		const productId = Number( addToCart?.dataset.product_id );
+		if ( productId ) {
+			card.dataset.lincielPreviewRequested = 'true';
+		}
+		return productId;
+	} ).filter( Boolean );
+
+	if ( ! productIds.length ) {
+		return;
+	}
+
+	const endpoint = new URL( '/wp-json/wc/store/v1/products', window.location.origin );
+	endpoint.searchParams.set( 'include', productIds.join( ',' ) );
+	endpoint.searchParams.set( 'per_page', String( productIds.length ) );
+
+	try {
+		const response = await fetch( endpoint, { credentials: 'same-origin' } );
+		if ( ! response.ok ) {
+			return;
+		}
+
+		const products = await response.json();
+		const productsById = new Map( products.map( ( product ) => [ product.id, product ] ) );
+		cards.forEach( ( card ) => {
+			const addToCart = card.querySelector( '.wc-block-grid__product-add-to-cart [data-product_id]' );
+			const product = productsById.get( Number( addToCart?.dataset.product_id ) );
+			const markup = product?.extensions?.[ productCardPreviewNamespace ]?.preview_markup;
+			const image = card.querySelector( '.wc-block-grid__product-image' );
+			if ( ! markup || ! image || ! card.isConnected ) {
+				return;
+			}
+
+			const template = document.createElement( 'template' );
+			template.innerHTML = markup;
+			image.append( template.content );
+		} );
+	} catch {
+		cards.forEach( ( card ) => {
+			delete card.dataset.lincielPreviewRequested;
+		} );
+	}
+}
+
 updateCartRecommendationImages( document );
+updateCartRecommendationColorPreviews( document );
 
 const observer = new MutationObserver( ( mutations ) => {
 	mutations.forEach( ( mutation ) => {
@@ -83,6 +141,7 @@ const observer = new MutationObserver( ( mutations ) => {
 		mutation.addedNodes.forEach( ( node ) => {
 			if ( node instanceof Element ) {
 				updateCartRecommendationImages( node );
+				updateCartRecommendationColorPreviews( node );
 			}
 		} );
 	} );

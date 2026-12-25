@@ -12,9 +12,21 @@ Reproduce on the empty Cart page and inspect “New in store” at 360px and 800
 
 Expected result: recommendation cards match standard Product cards and approved grid rules; empty message and heading stay intact. Recheck normal catalog cards, sale price and badge, product links, keyboard focus/hover appearance, image crops, and populated Cart layout.
 
+## Owner feedback
+
+The owner confirmed that empty-Cart recommendations should use the same color swatches as homepage Product cards: 16×10px borderless, noninteractive chips at the lower left of the product image. Render them only for variable products with a merchant-configured, recognized global Color / image attribute value of type color. Do not infer colors from product or option names. A variation image may preview on pointer hover without selecting the variation. The product card remains linked to its product page.
+
+Keep the observed sale-price order mismatch separate from this swatch change; the same mismatch also appears in the normal homepage cards.
+
 ## Rendered review
 
-Preview: [Cart](http://localhost:8084/cart/) on `codex/243-cart-empty-recommendation-cards` at `8037f25` plus uncommitted sprint edits. Preview helper reports the worktree mounted and ready.
+Preview: [Cart](http://localhost:8084/cart/) on `codex/243-cart-empty-recommendation-cards`; preview helper reports the worktree mounted and ready.
+
+- At 360px and 800px, the grid uses two columns; at 840px, it uses four. At 360px, cards are 156px wide and swatch chips are 16×10px.
+- Oxford Shirt and Smart Pants each show two configured swatches; only Smart Pants has two variation-image previews. Simple recommendation cards show no swatches.
+- Verified direct empty-state markup and the client-rendered state after removing the last Cart item both display one swatch set. Smart Pants variation-image preview appears on pointer hover; card navigation remains the product page.
+- Normal homepage cards retain their existing swatches and previews. Sale-price order mismatch was observed there too and remains separate from this sprint.
+- Frontend owner acceptance is pending.
 
 Reproduced both differences on the empty Cart: 360px showed two columns; 800px showed four, unlike the shared 2-column-under-840px rule. The 800px server-rendered images also used a 225px source for 368px-wide cards because the native server and client `sizes` hints still switched at 699px.
 
