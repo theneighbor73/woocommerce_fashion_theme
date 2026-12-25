@@ -2678,6 +2678,81 @@
         gap: 0.5rem;
         align-content: start;
       }
+      .account-navigation-example__mobile {
+        display: none;
+      }
+      .account-navigation-example__mobile summary {
+        position: relative;
+        display: grid;
+        min-height: 66px;
+        align-content: center;
+        padding: 0.5rem 2rem 0.5rem 0;
+        border-block: 1px solid var(--line);
+        cursor: pointer;
+        list-style: none;
+      }
+      .account-navigation-example__mobile summary::-webkit-details-marker {
+        display: none;
+      }
+      .account-navigation-example__mobile summary::after {
+        position: absolute;
+        top: 50%;
+        right: 0.75rem;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        transform: translateY(-70%) rotate(45deg);
+        content: "";
+      }
+      .account-navigation-example__mobile details[open] summary::after {
+        transform: translateY(-20%) rotate(225deg);
+      }
+      .account-navigation-example__mobile summary span {
+        color: var(--muted);
+        font: 0.875rem/1.4 var(--sans);
+      }
+      .account-navigation-example__mobile summary strong {
+        color: var(--strong);
+        font: 500 1.25rem/1.4 var(--sans);
+      }
+      .account-navigation-example__mobile summary:focus-visible {
+        outline: 2px solid var(--strong);
+        outline-offset: -2px;
+      }
+      .account-navigation-example__mobile ul {
+        display: grid;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0 0 1rem;
+        list-style: none;
+      }
+      .account-navigation-example__mobile a {
+        display: flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 0.5rem 1rem;
+        color: var(--muted);
+        text-decoration: none;
+      }
+      .account-navigation-example__mobile a[aria-current="page"] {
+        border-inline-start: 2px solid var(--strong);
+        background: var(--line);
+        color: var(--strong);
+        text-decoration: underline;
+      }
+      .account-navigation-example__mobile a:focus-visible {
+        outline: 2px solid var(--strong);
+        outline-offset: -2px;
+      }
+      .account-navigation-example__mobile li:last-child {
+        padding-block-start: 1rem;
+        border-block-start: 1px solid var(--line);
+      }
+      .account-navigation-example__mobile .account-navigation-example__action {
+        display: inline-flex;
+        margin: 0;
+      }
       .account-navigation-example__destination {
         display: flex;
         min-height: 44px;
@@ -2732,11 +2807,12 @@
           gap: 1.5rem;
         }
         .account-navigation-example__destinations {
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
+          display: none;
         }
-        .account-navigation-example__action {
+        .account-navigation-example__mobile {
+          display: block;
+        }
+        .account-navigation-example__mobile .account-navigation-example__action {
           margin-block-start: 0;
         }
         .account-navigation-example__content {
@@ -3606,12 +3682,27 @@
             <h3>Destinations and actions</h3>
             <p class="muted">Simulated account navigation and content</p>
             <div class="account-navigation-example">
+              <nav class="account-navigation-example__mobile" aria-label="Simulated compact account navigation">
+                <details>
+                  <summary><span>Account sections</span><strong>Addresses</strong></summary>
+                  <ul>
+                    <li><a href="#navigation">Dashboard</a></li>
+                    <li><a href="#navigation">Orders</a></li>
+                    <li><a href="#navigation" aria-current="page">Addresses</a></li>
+                    <li><a href="#navigation">Payment methods</a></li>
+                    <li><a href="#navigation">Account details</a></li>
+                    <li><a href="#navigation">Stock notifications</a></li>
+                    <li><span class="button secondary account-navigation-example__action">Log out</span></li>
+                  </ul>
+                </details>
+              </nav>
               <div class="account-navigation-example__destinations">
                 <span class="account-navigation-example__destination">Dashboard</span>
                 <span class="account-navigation-example__destination">Orders</span>
                 <span class="account-navigation-example__destination is-current">Addresses</span>
                 <span class="account-navigation-example__destination">Payment methods</span>
                 <span class="account-navigation-example__destination">Account details</span>
+                <span class="account-navigation-example__destination">Stock notifications</span>
                 <span class="button secondary account-navigation-example__action">Log out</span>
               </div>
               <div class="account-navigation-example__content">
@@ -3634,7 +3725,11 @@
               Align the first content line with the navigation labels on wide
               layouts. Equal information columns share a top edge and use
               plain type for headings. Place each Edit action beside its
-              heading and stack the columns when space is limited.
+              heading and stack the columns when space is limited. On phones,
+              show the current section in a compact disclosure above its content;
+              opening it reveals all destinations and keeps Log out separate.
+              Keep the native labels and actions in populated tables readable
+              when their rows stack.
             </p>
           </article>
           <article class="card">
