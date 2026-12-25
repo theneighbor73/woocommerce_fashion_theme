@@ -771,6 +771,30 @@
   }
 }
 
+/* Medium portrait keeps the brand image taller than its supporting copy. */
+@media (min-width: 600px) and (max-width: 839px) {
+  :is(body.home, body:has(.homepage-brand-editorial)) .homepage-brand-editorial .homepage-brand-editorial__image,
+  :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+    height: auto;
+    min-height: var(--homepage-brand-editorial-min-image-height, 0px);
+    aspect-ratio: 5 / 4;
+  }
+
+  .homepage-brand-editorial__copy {
+    align-self: center;
+  }
+}
+
+/* Keep the full description in the document while limiting its visible lines. */
+@media (min-width: 600px) and (max-width: 839px), (min-width: 840px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  .homepage-brand-editorial__copy > p:not(.homepage-eyebrow) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
 /* Short phone landscape viewports need room for the full brand story. */
 @media (min-width: 600px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
   :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) :is(.site-main--home, .site-main--portable > .wp-block-post-content, .site-main--editorial > .wp-block-post-content, .alice-editorial-intro, .site-main, .wp-block-post-content) > .homepage-brand-editorial,
@@ -788,10 +812,11 @@
     grid-template-rows: auto;
   }
 
-  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial__image {
-    height: 100%;
-    min-height: 0;
-    aspect-ratio: auto;
+  :is(body.home, body:has(:is(.site-main--portable, .site-main--editorial, .homepage-composition, .homepage-collection-features, .homepage-brand-editorial))) .homepage-brand-editorial__image,
+  :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+    height: auto;
+    min-height: var(--homepage-brand-editorial-min-image-height, 0px);
+    aspect-ratio: 27 / 25;
   }
 
   :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
@@ -811,11 +836,23 @@
 
   :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-    align-items: stretch;
+    align-items: center;
   }
 
   .homepage-brand-editorial__copy .homepage-section__title {
     font-size: var(--md-sys-typescale-headline-small-size);
     line-height: var(--md-sys-typescale-headline-small-line-height);
+  }
+}
+
+@media (min-width: 700px) and (max-width: 839px) and (max-height: 500px) and (orientation: landscape) {
+  :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+    aspect-ratio: 13 / 10;
+  }
+}
+
+@media (min-width: 840px) and (max-width: 1023px) and (max-height: 500px) and (orientation: landscape) {
+  :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
+    aspect-ratio: 3 / 2;
   }
 }
