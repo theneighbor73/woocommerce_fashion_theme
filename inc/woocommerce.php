@@ -170,7 +170,7 @@ function alice_theme_empty_cart_recommendation_product_image( $image_markup, $pr
 
 	$processor->set_attribute( 'src', esc_url( $image[0] ) );
 	$processor->set_attribute( 'srcset', $srcset );
-	$processor->set_attribute( 'sizes', '(max-width: 699px) 50vw, 25vw' );
+	$processor->set_attribute( 'sizes', '(max-width: 839px) 50vw, 25vw' );
 	$processor->set_attribute( 'width', (string) $image[1] );
 	$processor->set_attribute( 'height', (string) $image[2] );
 

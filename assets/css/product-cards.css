@@ -258,6 +258,11 @@
 	text-decoration: none;
 }
 
+/* The empty-Cart recommendations match standard Product cards, which omit ratings. */
+.site-main--cart .wp-block-product-new .wc-block-grid__product-rating {
+	display: none;
+}
+
 :is(.wc-block-product-template, .alice-product-card-grid, :where(.site-main--cart .wp-block-product-new .wc-block-grid__products)) .wc-block-components-product-image .alice-product-card__alternate {
 	opacity: 0;
 	transition: opacity var(--md-sys-motion-duration-fast) var(--md-sys-motion-easing-standard);

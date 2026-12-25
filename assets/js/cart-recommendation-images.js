@@ -40,7 +40,7 @@ function useUncroppedImage( image ) {
 	image.addEventListener( 'error', useOriginalImage, { once: true } );
 	image.addEventListener( 'load', clearFallback, { once: true } );
 	image.srcset = `${ url.href } 600w`;
-	image.sizes = '(max-width: 699px) 50vw, 25vw';
+	image.sizes = '(max-width: 839px) 50vw, 25vw';
 	image.width = 600;
 	image.height = 800;
 	image.src = url.href;
