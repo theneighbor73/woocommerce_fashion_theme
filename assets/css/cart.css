@@ -531,6 +531,7 @@
 @media (max-width: 1359px) {
   .site-main--cart .wp-block-woocommerce-cart table.wc-block-cart-items .wc-block-cart-items__row {
     padding: var(--md-sys-space-sm);
+    border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
   }
 
   .site-main--cart .wp-block-woocommerce-cart .wc-block-cart-item__image img {
