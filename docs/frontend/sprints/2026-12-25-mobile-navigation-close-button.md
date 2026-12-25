@@ -15,7 +15,9 @@
 
 ## Rendered review
 
-Pending browser access. Check phone drawer open state, close control visibility and activation, keyboard focus/return, and expanded desktop navigation.
+- Preview helper reports the dedicated worktree mounted and ready at http://localhost:8085/ on branch `codex/244-mobile-navigation-close-button`, commit `a99220bb688e2dbf711f046750570cc72fbc87f0`. The homepage responds HTTP 200.
+- Theme checks passed on draft PR #245. `git diff --check` passed before the scoped change was committed.
+- Playwright interaction review remains blocked because its shared browser profile is already in use. Phone drawer visibility and activation, keyboard focus/return, and desktop navigation have not been self-reviewed.
 
 ## Outcome
 
