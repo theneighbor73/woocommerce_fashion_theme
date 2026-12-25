@@ -55,3 +55,7 @@ The owner requested slightly smaller account and cart artwork in phone portrait 
 ## Seventh owner review follow-up
 
 The owner liked the centered paired footer but found the two columns too close together. The medium layout keeps the two 10rem tracks and `justify-content: center`, with a wider responsive gap of `clamp(5rem, 18vw, 8rem)`. At 768×1024, the column starts moved from 189/405px to 153/441px. The outer track margins within the content viewport remain balanced (the 15px difference in `innerWidth` measurements is the scrollbar). At 600×360 the starts are 79/347px; at 667×375, 106/386px; at 932×430, 234/522px. The 1024px four-column layout remains unchanged.
+
+## Eighth owner review follow-up
+
+The owner found that tapping a regular navigation parent on a touch landscape phone or iPad followed its URL while a product category parent opened its panel. The About item has a native child list, but the touch handler only recognized a WooCommerce category child list. It now recognizes either direct child list. At 667×375 and 768×1024 in touch browser contexts, the first About tap keeps the home URL and displays its child panel; at 667×375 Men still expands, while Blog, which has no children, follows its URL. At 390×844, the compact drawer already displays both category and regular child links inline; the parent remains a direct link in that layout. Physical device verification remains pending.

@@ -100,7 +100,7 @@ store('alice/header-categories', {
 			}
 
 			const item = link.parentElement;
-			if (!item.querySelector(':scope > .wc-block-product-categories-list')) {
+			if (!item.querySelector(':scope > :is(.wc-block-product-categories-list, .site-header__navigation-list)')) {
 				context.lastTopLevelHref = '';
 				context.lastTopLevelTap = 0;
 				return;
