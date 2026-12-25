@@ -25,6 +25,8 @@ A real sale product, AIRism Cotton Oversized T-Shirt, was added through the prod
 
 Image-source check: WooCommerce set `sizes="80px"` even when the theme rendered a 104×139px thumbnail. The Cart-only presentation script now sets a responsive 80px/104px slot on native Cart row images with `srcset`. At 390px, all three images select their supplied 225×300px source with `sizes` resolving to 104px; their reported intrinsic CSS size is 104×138px against the 104×139px box (one pixel of rounding). At 320px the slot resolves to 80px for the 80×107px box. The source has sufficient physical pixels for the displayed crops, and the browser check showed all images loaded. The script changes image presentation and title markers only; native Cart state and controls remain WooCommerce-owned.
 
+Earlier iPad-price feedback was rechecked with the populated Cart. At 960px and 1180px the unit price and line-total text boxes align vertically within 1px. A browser-only long metadata value at 390px, 960px, and 1180px stayed on one clipped line, put the title on one line, and did not overlap the unit price or change row height. It was discarded by navigation. The real sale row remained 172px high with its badge hidden after the native quantity control changed the amount from 1 to 2; quantity was restored to 1.
+
 ## Outcome
 
 The visible thumbnail below 375px follows the supplied Cart example. Issue #241 is assigned to the closed Alice Release Preparation milestone without reopening it.
