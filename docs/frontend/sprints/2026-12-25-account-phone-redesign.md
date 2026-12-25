@@ -1,6 +1,6 @@
 # My Account phone redesign — temporary sprint record
 
-**State:** Building. Owner delegated phone design and requested feedback after all account views are ready.  
+**State:** Owner review. Owner delegated phone design and requested feedback after all account views are ready.  
 **Scope:** Logged-in My Account dashboard, orders, addresses, payment methods, account details, and stock notifications at phone portrait and landscape widths. Include endpoint subviews (order/address/payment form) where available, navigation and empty states, and a proportionate iPad transition audit. Desktop is the reference and should remain visually stable. Logged-out sign-in is a nearby regression check.  
 **Problem:** Current phone navigation is a wrapping multirow link strip. It consumes vertical space and weakens the current section hierarchy. Endpoint content also needs per-view narrow-width review; no per-view defect is assumed before rendering.
 
@@ -19,7 +19,7 @@ Research: [Baymard account-dashboard examples](https://baymard.com/ecommerce-des
 
 ## Rendered review
 
-Dedicated preview: [My Account](http://localhost:8085/my-account/) · branch `codex/247-account-phone-redesign`. Direct Playwright MCP encountered shared-profile contention; the approved isolated bridge launched Chromium and completed the rendered checks. No personal account contents or credentials are stored in this report.
+Dedicated preview: [My Account](http://localhost:8085/my-account/) · [Draft PR #249](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/249) · branch `codex/247-account-phone-redesign`. Direct Playwright MCP encountered shared-profile contention; the approved isolated bridge launched Chromium and completed the rendered checks. No personal account contents or credentials are stored in this report.
 
 - **Desktop reference, 1440px:** WooCommerce's native side rail and content grid remain visible. The mobile disclosure is hidden. The dashboard is unchanged.
 - **Dashboard:** The current section appears above the native greeting and task links. Compact and expanded nav states were reviewed at 390px. Enter on the focused summary opened the disclosure; all six links and Log out were visible. Clicking Orders navigated to its native endpoint, updated the current label, and reset the disclosure to closed.
