@@ -977,6 +977,37 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
   .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive tr:nth-child(even) {
     background: transparent;
   }
+
+  /* These action cells already have named buttons; native data-title labels add noise. */
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td:is(.woocommerce-orders-table__cell-order-actions, .payment-method-actions)::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td:is(.woocommerce-orders-table__cell-order-actions, .payment-method-actions) {
+    text-align: end !important;
+  }
+
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td:is(.woocommerce-orders-table__cell-order-actions, .payment-method-actions) .button {
+    margin: 0;
+  }
+
+  /* Keep item prices with their product name, above potentially long variation lists. */
+  .site-main .woocommerce .woocommerce-MyAccount-content table.order_details td.product-total {
+    vertical-align: top;
+  }
+
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-details .woocommerce-column--shipping-address {
+    margin-block-start: var(--md-sys-space-md);
+  }
+}
+
+/* Preserve variation labels in the product column on the narrowest phones. */
+@container (max-width: 20rem) {
+  .site-main .woocommerce .woocommerce-MyAccount-content table.order_details .wc-item-meta {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+  }
 }
 
 .site-main .woocommerce .woocommerce-MyAccount-content .select2-container {
