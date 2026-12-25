@@ -1,6 +1,6 @@
 # Cart item rows on small screens — temporary sprint record
 
-**State:** Building
+**State:** Owner review
 **Scope:** Populated Cart item listing on small screens, keeping WooCommerce block and classic Cart behavior native. No Mini-Cart changes.
 **Problem:** The supplied Cart screenshot shows row heights growing when product text wraps. The supplied Mini-Cart screenshot demonstrates a compact portrait image, one-line product metadata, and clear separators.
 
