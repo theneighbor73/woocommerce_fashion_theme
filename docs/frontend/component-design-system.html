@@ -2347,9 +2347,10 @@
         .order-summary-example .variation :is(dt, dd) {
           display: inline;
         }
-        .order-summary-example .variation dd::after {
+        .order-summary-example .variation dd:not(:last-child)::after {
           content: "";
           display: block;
+          height: 0.25rem;
         }
       }
       .cart-summary-example h4 {
@@ -4580,7 +4581,7 @@
         </div>
         <article class="card">
           <h3>Product details in the summary</h3>
-          <p>Align each price with the product name and quantity. Place selected options beneath the name in smaller, muted text. Align labels and values in columns where space allows, and let each pair flow together on very narrow screens.</p>
+          <p>Align each price with the product name and quantity. Place selected options beneath the name in smaller, muted text. Align labels and values in columns where space allows. Below 600px, let each label and value flow inline as a pair; short pairs stay on one line and only longer pairs wrap. Show every character of merchant-provided attribute names.</p>
           <div class="order-summary-example">
             <table aria-label="Illustrated checkout order summary">
               <thead>
@@ -4592,7 +4593,7 @@
                     Smart Pants <strong>× 1</strong>
                     <dl class="variation">
                       <dt>Color:</dt> <dd>Beige</dd>
-                      <dt>Material:</dt> <dd>Cotton</dd>
+                      <dt>Care instructions for delicate fabrics:</dt> <dd>Machine washable at a low temperature</dd>
                       <dt>Size:</dt> <dd>Medium</dd>
                     </dl>
                   </td>
@@ -4723,7 +4724,10 @@
               </li>
               <li>
                 Header categories use the native WooCommerce Product Categories
-                hierarchy, presented as a menu only in the header. On desktop,
+                hierarchy, presented as a menu only in the header. The compact
+                menu starts closed on page load. Phone account and cart artwork
+                use 20px visible icons while keeping 44px targets; larger
+                header layouts retain 24px artwork. On desktop,
                 hover or keyboard focus opens only the active category subtree;
                 keep the panel open as the pointer enters it. On tablet and
                 landscape touch, the first tap opens, a later tap closes, and a
@@ -4784,8 +4788,10 @@
                 proportional across desktop widths.
               </li>
               <li>
-                At 839px and below, use two columns. At 599px and below, stack
-                the groups in one column.
+                At 600–839px and short landscape widths through 1023px, pair
+                brand identity with Follow us, then Explore with Customer care.
+                Center the two rows with balanced outer space. At 599px and
+                below, stack the groups in one column.
               </li>
               <li>
                 Use the native Social Links block with Logos Only, small icons,
