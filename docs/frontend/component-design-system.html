@@ -2601,6 +2601,69 @@
           overflow-wrap: anywhere;
         }
       }
+      .cart-row-copy a,
+      .cart-row-copy span {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      .cart-row-save {
+        display: block;
+        width: max-content;
+        margin-inline-start: auto;
+        padding-inline: 0.25rem;
+        background: var(--line);
+        font-size: 0.75rem;
+      }
+      @media (max-width: 1359px) {
+        .cart-item-row-example > img {
+          display: block;
+          width: 104px;
+          height: 139px;
+        }
+      }
+      @media (min-width: 900px) and (max-width: 1359px) {
+        .cart-item-row-example {
+          grid-template-columns: 104px minmax(0, 1fr) 7rem 6rem;
+        }
+      }
+      @media (max-width: 899px) {
+        .cart-item-row-example {
+          grid-template-columns: 104px minmax(0, 1fr) 5rem;
+          min-height: 171px;
+          padding: 0.5rem;
+        }
+        .cart-item-row-example > img {
+          grid-column: 1;
+          grid-row: 1 / span 4;
+          width: 104px;
+        }
+        .cart-row-copy,
+        .cart-row-unit,
+        .cart-row-actions {
+          grid-column: 2;
+        }
+        .cart-row-total {
+          grid-column: 3;
+          grid-row: 1;
+        }
+      }
+      @media (max-width: 599px) and (orientation: portrait) {
+        .cart-row-save {
+          display: none;
+        }
+      }
+      @media (max-width: 374px) {
+        .cart-item-row-example {
+          grid-template-columns: 80px minmax(0, 1fr) 4rem;
+        }
+        .cart-item-row-example > img {
+          display: block;
+          width: 80px;
+          height: 107px;
+        }
+      }
       .account-navigation-example-card {
         grid-column: 1 / -1;
       }
@@ -4390,23 +4453,13 @@
         <article class="card">
           <h3>Cart item row</h3>
           <p>
-            <strong>Anatomy:</strong> the Product column begins with the
-            thumbnail, product name, and any selected options. Keep the product
-            name as a standalone text link and let long names wrap. Show unit
-            price as its own value, then group the quantity stepper with the
-            remove icon button. Align the line total at the opposite edge and
-            vertically center it against the full row. Use one quiet divider
-            between items.
+            <strong>Cart row:</strong> lead each item with a consistent 3:4 portrait thumbnail, with modest space above and below it and a quiet divider between equal-height rows. Keep the thumbnail visible at phone, iPad, and intermediate widths; below 375px use the smaller 80px-wide thumbnail, and from 375px through 1359px use 104px. Keep the linked product name, selected options, unit price, quantity stepper, and remove action compact beside it. The line total remains at the outer edge.
           </p>
           <p>
-            <strong>Responsive layout:</strong> at expanded widths, keep product
-            identity, unit price, quantity/removal, and line total in distinct
-            columns. Between 900px and 1359px, move quantity/removal below the
-            product name while keeping unit price and total vertically centered.
-            Below 900px, stack product details, unit price, and quantity/removal
-            together, with line total at the row edge. At widths below 375px,
-            hide the thumbnail to protect the product name and total. Keep the
-            Product and Total headings aligned with their respective columns.
+            <strong>Text and prices:</strong> at widths through 1359px, allow two title lines when a product has no metadata and show an ellipsis only if the title overflows. With metadata, use one title line and one truncated metadata line. Preserve the full native product link text. Between 900px and 1359px, place the unit price and line total on the same horizontal text line, with space between the price and product description. At narrower widths, stack the product details, unit price, and quantity/removal beside the thumbnail. Keep the line total at the row edge. In phone portrait, omit savings badges from Cart rows while keeping prices visible.
+          </p>
+          <p>
+            At expanded widths, keep product identity, unit price, quantity/removal, and line total in distinct columns. Keep the Product and Total headings aligned with their respective columns. Quantity and removal retain native WooCommerce behavior and accessible targets.
           </p>
           <div class="cart-row-labels">
             <span>Product</span><span>Total</span>
@@ -4427,7 +4480,7 @@
                 <img src="../../assets/svg/icons/light/remove-light.svg" alt="" />
               </span>
             </div>
-            <p class="cart-row-total">42 $</p>
+            <p class="cart-row-total">42 $<span class="cart-row-save">Save 5 $</span></p>
           </div>
           <p class="muted">
             The quantity control follows the shared Quantity stepper rules above.
@@ -4443,7 +4496,7 @@
             fixed-header/fixed-footer pattern in Filter and sort drawer. Keep
             product content scrollable above the footer. Use a portrait 3:4
             thumbnail in a fixed crop container (104px wide, or 80px below 340px) beside the linked product
-            name, price, quantity control, and remove action. Product names use 14px text and retain the standalone link states. Both the name and supporting metadata occupy one line with ellipsis overflow. Preserve their full accessible text. In a paired footer action
+            name, price, quantity control, and remove action. Product names use 14px text and retain the standalone link states. Names without metadata may occupy two lines; show an ellipsis when the title overflows. With metadata, keep the name to one line and clip metadata to one line. Preserve full accessible text and the 44px minimum link target. In a paired footer action
             group, make View my cart secondary and Go to checkout primary; both
             use the same 48px height and equal width. The secondary uses a clear
             1px #666 outline, matching the primary hover border.
