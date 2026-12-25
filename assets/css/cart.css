@@ -358,7 +358,7 @@
   display: none;
 }
 
-@container (max-width: 699px) {
+@media (max-width: 839px) {
   .site-main--cart .wp-block-product-new .wc-block-grid__products {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

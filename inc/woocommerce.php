@@ -170,11 +170,12 @@ function alice_theme_empty_cart_recommendation_product_image( $image_markup, $pr
 
 	$processor->set_attribute( 'src', esc_url( $image[0] ) );
 	$processor->set_attribute( 'srcset', $srcset );
-	$processor->set_attribute( 'sizes', '(max-width: 699px) 50vw, 25vw' );
+	$processor->set_attribute( 'sizes', '(max-width: 839px) 50vw, 25vw' );
 	$processor->set_attribute( 'width', (string) $image[1] );
 	$processor->set_attribute( 'height', (string) $image[2] );
 
-	return $processor->get_updated_html();
+	$card_previews = alice_theme_product_card_preview_markup( $product );
+	return $processor->get_updated_html() . $card_previews['alternate_image'] . $card_previews['variation_images'] . $card_previews['swatches'];
 }
 add_filter( 'woocommerce_product_get_image', 'alice_theme_empty_cart_recommendation_product_image', 10, 6 );
 
@@ -330,6 +331,226 @@ function alice_theme_product_card_color_value( $taxonomy, $slug ) {
 }
 
 /**
+ * Build the shared gallery and color previews for a product card.
+ *
+ * @param WC_Product $product Product to inspect.
+ * @return array Alternate gallery image, swatch and variation-preview markup.
+ */
+function alice_theme_product_card_preview_markup( $product ) {
+	$alternate_image_markup  = '';
+	$swatches_markup         = '';
+	$variation_images_markup = '';
+
+	if ( ! is_object( $product ) || ! method_exists( $product, 'get_image_id' ) ) {
+		return array(
+			'alternate_image'  => $alternate_image_markup,
+			'swatches'          => $swatches_markup,
+			'variation_images' => $variation_images_markup,
+		);
+	}
+
+	$featured_image_id  = $product->get_image_id();
+	$alternate_image_id = 0;
+	foreach ( $product->get_gallery_image_ids() as $gallery_image_id ) {
+		if ( (int) $gallery_image_id !== (int) $featured_image_id ) {
+			$alternate_image_id = absint( $gallery_image_id );
+			break;
+		}
+	}
+
+	if ( $alternate_image_id && $featured_image_id ) {
+		$featured_src    = wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
+		$alternate_src   = wp_get_attachment_image_url( $alternate_image_id, 'woocommerce_single' );
+		$alternate_image = false;
+		if ( $featured_src !== $alternate_src ) {
+			$alternate_image = wp_get_attachment_image(
+				$alternate_image_id,
+				'woocommerce_single',
+				false,
+				array(
+					'class'       => 'alice-product-card__alternate',
+					'alt'         => '',
+					'aria-hidden' => 'true',
+					'loading'     => 'lazy',
+					'decoding'    => 'async',
+				)
+			);
+		}
+
+		if ( $alternate_image ) {
+			$alternate_image_markup = $alternate_image;
+		}
+	}
+
+	if ( ! method_exists( $product, 'is_type' ) || ! $product->is_type( 'variable' ) ) {
+		return array(
+			'alternate_image'  => $alternate_image_markup,
+			'swatches'          => $swatches_markup,
+			'variation_images' => $variation_images_markup,
+		);
+	}
+
+	$variation_attributes = $product->get_variation_attributes();
+	$color_attribute_name = '';
+	$color_options        = array();
+	$visual_attribute_meta = '\\Automattic\\WooCommerce\\Internal\\ProductAttributes\\VisualAttributeTermMeta';
+	foreach ( $variation_attributes as $attribute_key => $options ) {
+		$attribute_name  = preg_replace( '/^attribute_/', '', $attribute_key );
+		$attribute_label = strtolower( $attribute_name . ' ' . wc_attribute_label( $attribute_name, $product ) );
+		if ( preg_match( '/color|colour|couleur/', $attribute_label ) && class_exists( $visual_attribute_meta ) && is_callable( array( $visual_attribute_meta, 'is_visual_attribute_taxonomy' ) ) && $visual_attribute_meta::is_visual_attribute_taxonomy( $attribute_name ) ) {
+			$color_attribute_name = $attribute_name;
+			$color_options        = is_array( $options ) ? $options : array( $options );
+			break;
+		}
+	}
+
+	if ( '' === $color_attribute_name || ! is_array( $color_options ) ) {
+		return array(
+			'alternate_image'  => $alternate_image_markup,
+			'swatches'          => $swatches_markup,
+			'variation_images' => $variation_images_markup,
+		);
+	}
+
+	$variation_image_ids = array();
+	foreach ( $product->get_children() as $variation_id ) {
+		$variation = wc_get_product( $variation_id );
+		if ( ! $variation || ! $variation->is_type( 'variation' ) ) {
+			continue;
+		}
+
+		$attributes  = $variation->get_variation_attributes();
+		$color_value = '';
+		foreach ( $attributes as $attribute_name => $attribute_value ) {
+			if ( preg_replace( '/^attribute_/', '', $attribute_name ) === $color_attribute_name ) {
+				$color_value = $attribute_value;
+				break;
+			}
+		}
+		$image_id = $variation->get_image_id();
+		if ( '' !== $color_value && $image_id ) {
+			$variation_image_ids[ strtolower( $color_value ) ] = $image_id;
+		}
+	}
+
+	$swatches         = '';
+	$variation_images = '';
+	foreach ( array_slice( array_unique( $color_options ), 0, 6 ) as $index => $option ) {
+		$value = $option;
+		if ( taxonomy_exists( $color_attribute_name ) ) {
+			$term = is_numeric( $option )
+				? get_term( absint( $option ), $color_attribute_name )
+				: get_term_by( 'slug', $option, $color_attribute_name );
+			if ( $term && ! is_wp_error( $term ) ) {
+				$value = $term->name;
+			}
+		}
+
+		$color = alice_theme_product_card_color_value( $color_attribute_name, $option );
+		if ( ! $color ) {
+			continue;
+		}
+
+		$preview_index = (string) $index;
+		$variation_src = isset( $variation_image_ids[ strtolower( $option ) ] )
+			? wp_get_attachment_image_url( $variation_image_ids[ strtolower( $option ) ], 'woocommerce_single' )
+			: false;
+		$has_preview  = $variation_src && $variation_src !== wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
+		$swatch_class = $has_preview ? 'alice-product-card__swatch-item has-preview' : 'alice-product-card__swatch-item';
+
+		$swatches .= sprintf(
+			'<li class="%1$s"%2$s><span class="alice-product-card__swatch" style="--alice-product-card-swatch-color:%3$s" title="%4$s"><span class="screen-reader-text">%5$s</span></span></li>',
+			esc_attr( $swatch_class ),
+			$has_preview ? ' data-preview-index="' . esc_attr( $preview_index ) . '"' : '',
+			esc_attr( $color ),
+			esc_attr( $value ),
+			esc_html( $value )
+		);
+
+		if ( $has_preview ) {
+			$variation_image = wp_get_attachment_image(
+				$variation_image_ids[ strtolower( $option ) ],
+				'woocommerce_single',
+				false,
+				array(
+					'class'              => 'alice-product-card__variation-preview',
+					'data-preview-index' => $preview_index,
+					'alt'                => '',
+					'aria-hidden'        => 'true',
+					'loading'             => 'lazy',
+					'decoding'            => 'async',
+				)
+			);
+
+			if ( $variation_image ) {
+				$variation_images .= $variation_image;
+			}
+		}
+	}
+
+	if ( '' !== $swatches ) {
+		$swatches_markup = '<ul class="alice-product-card__swatches" aria-label="' . esc_attr__( 'Available colors', 'linciel' ) . '">' . $swatches . '</ul>';
+	}
+	if ( '' !== $variation_images ) {
+		$variation_images_markup = '<div class="alice-product-card__variation-images" aria-hidden="true">' . $variation_images . '</div>';
+	}
+
+	return array(
+		'alternate_image'  => $alternate_image_markup,
+		'swatches'          => $swatches_markup,
+		'variation_images' => $variation_images_markup,
+	);
+}
+
+/**
+ * Expose visual color previews for recommendations rendered by the Cart client.
+ *
+ * @param WC_Product $product Product included in a Store API response.
+ * @return array Public card-preview markup for this product.
+ */
+function alice_theme_product_card_store_api_data( $product ) {
+	$color_previews = alice_theme_product_card_preview_markup( $product );
+
+	return array(
+		'preview_markup' => $color_previews['alternate_image'] . $color_previews['variation_images'] . $color_previews['swatches'],
+	);
+}
+
+/**
+ * Describe the public card-preview markup returned by the Product Store API.
+ *
+ * @return array Product card-preview response schema.
+ */
+function alice_theme_product_card_store_api_schema() {
+	return array(
+		'properties' => array(
+			'preview_markup' => array(
+				'type' => 'string',
+			),
+		),
+	);
+}
+
+/** Register visual card-preview data with WooCommerce's native Store API. */
+function alice_theme_register_product_card_store_api_data() {
+	$schema_class = '\\Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\ProductSchema';
+	if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) || ! class_exists( $schema_class ) ) {
+		return;
+	}
+
+	woocommerce_store_api_register_endpoint_data(
+		array(
+			'endpoint'        => constant( $schema_class . '::IDENTIFIER' ),
+			'namespace'       => 'linciel-product-card',
+			'data_callback'   => 'alice_theme_product_card_store_api_data',
+			'schema_callback' => 'alice_theme_product_card_store_api_schema',
+			'schema_type'     => ARRAY_A,
+		)
+	);
+}
+add_action( 'init', 'alice_theme_register_product_card_store_api_data', 20 );
+
+/**
  * Add visual-only product gallery and color previews to native product images.
  *
  * The native product link, variation selection flow, price, and availability
@@ -355,146 +576,10 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$alternate_image_markup = '';
-	$swatches_markup        = '';
-	$variation_images_markup = '';
-	$gallery                = $product->get_gallery_image_ids();
-	$featured_image_id      = $product->get_image_id();
-	$alternate_image_id     = 0;
-	foreach ( $gallery as $gallery_image_id ) {
-		if ( (int) $gallery_image_id !== (int) $featured_image_id ) {
-			$alternate_image_id = absint( $gallery_image_id );
-			break;
-		}
-	}
-
-	if ( $alternate_image_id && $featured_image_id ) {
-		$featured_src       = wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
-		$alternate_src      = wp_get_attachment_image_url( $alternate_image_id, 'woocommerce_single' );
-		$alternate_image    = false;
-		if ( $featured_src !== $alternate_src ) {
-			$alternate_image = wp_get_attachment_image(
-				$alternate_image_id,
-				'woocommerce_single',
-				false,
-				array(
-					'class'       => 'alice-product-card__alternate',
-					'alt'         => '',
-					'aria-hidden' => 'true',
-					'loading'     => 'lazy',
-					'decoding'    => 'async',
-				)
-			);
-		}
-
-		if ( $alternate_image ) {
-			$alternate_image_markup = $alternate_image;
-		}
-	}
-
-	if ( $product->is_type( 'variable' ) ) {
-		$variation_attributes = $product->get_variation_attributes();
-		$color_attribute_key  = '';
-		$color_attribute_name = '';
-		$color_options        = array();
-		foreach ( $variation_attributes as $attribute_key => $options ) {
-			$attribute_name  = preg_replace( '/^attribute_/', '', $attribute_key );
-			$attribute_label = strtolower( $attribute_name . ' ' . wc_attribute_label( $attribute_name, $product ) );
-			$visual_attribute_meta = '\\Automattic\\WooCommerce\\Internal\\ProductAttributes\\VisualAttributeTermMeta';
-			if ( preg_match( '/color|colour|couleur/', $attribute_label ) && class_exists( $visual_attribute_meta ) && is_callable( array( $visual_attribute_meta, 'is_visual_attribute_taxonomy' ) ) && $visual_attribute_meta::is_visual_attribute_taxonomy( $attribute_name ) ) {
-				$color_attribute_key  = $attribute_key;
-				$color_attribute_name = $attribute_name;
-				$color_options        = is_array( $options ) ? $options : array( $options );
-				break;
-			}
-		}
-
-		if ( '' !== $color_attribute_key && is_array( $color_options ) ) {
-			$variation_image_ids = array();
-			foreach ( $product->get_children() as $variation_id ) {
-				$variation = wc_get_product( $variation_id );
-				if ( ! $variation || ! $variation->is_type( 'variation' ) ) {
-					continue;
-				}
-
-				$attributes  = $variation->get_variation_attributes();
-				$color_value = '';
-				foreach ( $attributes as $attribute_name => $attribute_value ) {
-					if ( preg_replace( '/^attribute_/', '', $attribute_name ) === $color_attribute_name ) {
-						$color_value = $attribute_value;
-						break;
-					}
-				}
-				$image_id     = $variation->get_image_id();
-				if ( '' !== $color_value && $image_id ) {
-					$variation_image_ids[ strtolower( $color_value ) ] = $image_id;
-				}
-			}
-
-			$swatches = '';
-			$variation_images = '';
-			foreach ( array_slice( array_unique( $color_options ), 0, 6 ) as $index => $option ) {
-				$value = $option;
-				if ( taxonomy_exists( $color_attribute_name ) ) {
-					$term = is_numeric( $option )
-						? get_term( absint( $option ), $color_attribute_name )
-						: get_term_by( 'slug', $option, $color_attribute_name );
-					if ( $term && ! is_wp_error( $term ) ) {
-						$value = $term->name;
-					}
-				}
-
-				$color = alice_theme_product_card_color_value( $color_attribute_name, $option );
-				if ( ! $color ) {
-					continue;
-				}
-
-				$preview_index = (string) $index;
-				$variation_src = isset( $variation_image_ids[ strtolower( $option ) ] )
-					? wp_get_attachment_image_url( $variation_image_ids[ strtolower( $option ) ], 'woocommerce_single' )
-					: false;
-				$has_preview   = $variation_src && $variation_src !== wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
-				$swatch_class  = $has_preview ? 'alice-product-card__swatch-item has-preview' : 'alice-product-card__swatch-item';
-
-				$swatches .= sprintf(
-					'<li class="%1$s"%2$s><span class="alice-product-card__swatch" style="--alice-product-card-swatch-color:%3$s" title="%4$s"><span class="screen-reader-text">%5$s</span></span></li>',
-					esc_attr( $swatch_class ),
-					$has_preview ? ' data-preview-index="' . esc_attr( $preview_index ) . '"' : '',
-					esc_attr( $color ),
-					esc_attr( $value ),
-					esc_html( $value )
-				);
-
-				if ( $has_preview ) {
-					$variation_image = wp_get_attachment_image(
-						$variation_image_ids[ strtolower( $option ) ],
-						'woocommerce_single',
-						false,
-						array(
-							'class'              => 'alice-product-card__variation-preview',
-							'data-preview-index' => $preview_index,
-							'alt'                => '',
-							'aria-hidden'        => 'true',
-							'loading'             => 'lazy',
-							'decoding'            => 'async',
-						)
-					);
-
-					if ( $variation_image ) {
-						$variation_images .= $variation_image;
-					}
-				}
-			}
-
-			if ( '' !== $swatches ) {
-				$swatches_markup = '<ul class="alice-product-card__swatches" aria-label="' . esc_attr__( 'Available colors', 'linciel' ) . '">' . $swatches . '</ul>';
-			}
-			if ( '' !== $variation_images ) {
-				$variation_images_markup = '<div class="alice-product-card__variation-images" aria-hidden="true">' . $variation_images . '</div>';
-			}
-		}
-	}
-
+	$color_previews          = alice_theme_product_card_preview_markup( $product );
+	$alternate_image_markup  = $color_previews['alternate_image'];
+	$swatches_markup         = $color_previews['swatches'];
+	$variation_images_markup = $color_previews['variation_images'];
 	if ( '' === $alternate_image_markup && '' === $swatches_markup && '' === $variation_images_markup ) {
 		return $block_content;
 	}
