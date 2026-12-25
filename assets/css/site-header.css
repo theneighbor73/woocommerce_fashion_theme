@@ -468,6 +468,22 @@
 
 .site-header__navigation
   .wp-block-navigation__responsive-container.is-menu-open
+  .wp-block-navigation__responsive-container-close {
+  display: inline-grid;
+  width: var(--md-sys-layout-target-min);
+  min-width: var(--md-sys-layout-target-min);
+  height: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  inset-block-start: var(--md-sys-space-sm);
+  inset-inline-end: var(--md-sys-space-sm);
+  place-items: center;
+  z-index: 3;
+  color: var(--md-sys-color-on-surface);
+  background: var(--md-sys-color-surface);
+}
+
+.site-header__navigation
+  .wp-block-navigation__responsive-container.is-menu-open
   .wp-block-navigation__responsive-container-content {
   align-items: flex-start;
   padding-block-start: var(--md-sys-space-xl);
