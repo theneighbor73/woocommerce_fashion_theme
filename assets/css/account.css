@@ -974,7 +974,9 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
     box-sizing: border-box;
   }
 
-  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive tr:nth-child(even) {
+  /* WooCommerce tints the cells, so clearing only the row leaves a partial band. */
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive tr:nth-child(even),
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive tr:nth-child(even) td {
     background: transparent;
   }
 
