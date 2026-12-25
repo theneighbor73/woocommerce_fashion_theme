@@ -21,4 +21,4 @@ The long product title occupies a fixed two-line space; short titles reserve the
 
 ## Outcome
 
-The visible thumbnail below 375px follows the supplied Cart example. Milestone assignment is pending because Alice Release Preparation is closed on GitHub.
+The visible thumbnail below 375px follows the supplied Cart example. Issue #241 is assigned to the closed Alice Release Preparation milestone without reopening it.
