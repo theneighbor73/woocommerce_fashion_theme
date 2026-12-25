@@ -866,17 +866,17 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
   display: none;
 }
 
-.alice-product-detail__related .wc-block-product-template.is-flex-container {
+.alice-product-detail__related .wc-block-product-template {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.alice-product-detail__related .wc-block-product-template.is-flex-container > li {
+.alice-product-detail__related .wc-block-product-template > li {
   width: auto;
 }
 
-@media (min-width: 600px) {
-  .alice-product-detail__related .wc-block-product-template.is-flex-container {
+@media (min-width: 840px) {
+  .alice-product-detail__related .wc-block-product-template {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
