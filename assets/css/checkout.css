@@ -564,12 +564,17 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
   }
 
   .site-main--checkout .woocommerce-checkout-review-order-table .variation {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
+    display: block;
   }
 
-  .site-main--checkout .woocommerce-checkout-review-order-table .variation dt:not(:first-child) {
-    margin-block-start: var(--md-sys-space-xs);
+  .site-main--checkout .woocommerce-checkout-review-order-table .variation :is(dt, dd, dd p) {
+    display: inline;
+  }
+
+  .site-main--checkout .woocommerce-checkout-review-order-table .variation dd:not(:last-child)::after {
+    display: block;
+    height: var(--md-sys-space-xs);
+    content: "";
   }
 
   .site-main--checkout,
