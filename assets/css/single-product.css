@@ -1063,6 +1063,8 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 
 .alice-product-detail__gallery .wc-block-product-gallery-thumbnails {
   width: 100%;
+  aspect-ratio: auto !important;
+  height: auto !important;
 }
 
 .alice-product-detail__gallery .alice-product-gallery-image {
@@ -1136,12 +1138,14 @@ body.single-product .site-main .alice-product-detail__purchase .wc-block-add-to-
 
 .alice-product-detail__gallery .wc-block-product-gallery-thumbnails__thumbnail {
   flex: 0 0 min(var(--md-sys-space-2xl), calc((100% - 3 * var(--md-sys-space-xs)) / 4));
+  aspect-ratio: var(--md-sys-media-product-ratio);
 }
 
 .alice-product-detail__gallery .wc-block-product-gallery-thumbnails__thumbnail__image {
   display: block;
   width: 100%;
-  height: auto;
+  height: auto !important;
+  max-height: none !important;
   aspect-ratio: var(--md-sys-media-product-ratio) !important;
   object-fit: cover;
   object-position: center top;

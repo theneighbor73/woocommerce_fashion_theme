@@ -105,6 +105,28 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 add_filter( 'render_block_core/image', 'alice_theme_normalize_saved_image_urls', 10, 1 );
 
 /**
+ * Account for the portrait viewport crop when selecting editorial hero sources.
+ * These slides use cover, so their landscape source must fill the stage height.
+ *
+ * @param string $block_content Rendered hero Group markup.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function linciel_set_editorial_hero_image_sizes( $block_content, $block ) {
+	if ( false === strpos( $block_content, 'editorial-hero-image-gallery__slides' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $block_content );
+	while ( $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
+		$processor->set_attribute( 'sizes', '(orientation: portrait) 178svh, 100vw' );
+	}
+
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block_core/gallery', 'linciel_set_editorial_hero_image_sizes', 20, 2 );
+
+/**
  * Match the image slot to the Single Product grid and its outer margins.
  *
  * @return string Responsive sizes attribute for a product gallery image.
