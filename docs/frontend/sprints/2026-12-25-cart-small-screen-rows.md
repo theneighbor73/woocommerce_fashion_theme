@@ -13,6 +13,7 @@ The Component Design System's Cart row guidance currently allows product names t
 ## Rendered review
 
 Dedicated preview: http://localhost:8084/
+Draft PR: https://github.com/theneighbor73/woocommerce_fashion_theme/pull/242
 
 At 366px, two populated block Cart rows have matching 109px heights with 60×80px portrait thumbnails. A long product name stays on one line and clips with ellipsis while its complete DOM text remains present. At 390px, both rows measure 105px with identical 64×85px thumbnails. At 320px, the document has no horizontal overflow and the quantity/removal controls remain within the row. The thumbnail source is the supplied 225×300px image asset; the browser reports 80×106 CSS-pixel intrinsic dimensions at DPR 1, covering the 60×80 rendered box without upscaling.
 
