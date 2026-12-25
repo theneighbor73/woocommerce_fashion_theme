@@ -1,12 +1,12 @@
 /**
- * Match responsive Cart images and mark titles that overflow their two-line space.
+ * Match responsive Cart images and mark Cart and Mini-Cart titles that overflow.
  * The full product name remains in the native link for assistive technology.
  *
  * @package Alice
  */
 
 const titleSelector =
-	'.site-main--cart .wp-block-woocommerce-cart .wc-block-cart-items__row .wc-block-components-product-name';
+	'.site-main--cart .wp-block-woocommerce-cart .wc-block-cart-items__row .wc-block-components-product-name, .wc-block-mini-cart__drawer .wc-block-cart-items__row .wc-block-components-product-name:not([hidden])';
 const imageSelector =
 	'.site-main--cart .wp-block-woocommerce-cart .wc-block-cart-items__row .wc-block-cart-item__image img';
 const imageSizes = '(max-width: 374px) 80px, (max-width: 1359px) 104px, 80px';
@@ -33,7 +33,11 @@ function updateCartItems() {
 		const metadata = title.closest( '.wc-block-cart-item__wrap' )
 			?.querySelector( '.wc-block-components-product-metadata' );
 		const hasMetadata = metadata && metadata.textContent.trim();
-		const usesTwoLines = window.matchMedia( '(max-width: 1359px)' ).matches;
+		const usesTwoLines =
+			title.closest( '.wc-block-mini-cart__drawer' ) ||
+			window.matchMedia( '(max-width: 1359px)' ).matches;
+
+		title.classList.toggle( 'has-product-metadata', Boolean( hasMetadata ) );
 
 		title.classList.toggle(
 			'is-truncated',
@@ -53,7 +57,7 @@ function queueCartItems() {
 
 new MutationObserver( queueCartItems ).observe( document.body, {
 	attributes: true,
-	attributeFilter: [ 'sizes', 'srcset' ],
+	attributeFilter: [ 'hidden', 'sizes', 'srcset' ],
 	childList: true,
 	characterData: true,
 	subtree: true,

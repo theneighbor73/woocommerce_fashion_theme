@@ -1,7 +1,7 @@
 # Cart item rows on small screens — temporary sprint record
 
 **State:** Owner review
-**Scope:** Populated Cart item listing on small screens, keeping WooCommerce block and classic Cart behavior native. No Mini-Cart changes.
+**Scope:** Populated Cart item listing on small screens and the same title/metadata truncation treatment in the filled Mini-Cart drawer, keeping WooCommerce block and classic Cart behavior native.
 **Problem:** The supplied Cart screenshot shows row heights growing when product text wraps. The supplied Mini-Cart screenshot demonstrates a compact portrait image, one-line product metadata, and clear separators.
 
 ## Focused refinement
@@ -26,6 +26,12 @@ A real sale product, AIRism Cotton Oversized T-Shirt, was added through the prod
 Image-source check: WooCommerce set `sizes="80px"` even when the theme rendered a 104×139px thumbnail. The Cart-only presentation script now sets a responsive 80px/104px slot on native Cart row images with `srcset`. At 390px, all three images select their supplied 225×300px source with `sizes` resolving to 104px; their reported intrinsic CSS size is 104×138px against the 104×139px box (one pixel of rounding). At 320px the slot resolves to 80px for the 80×107px box. The source has sufficient physical pixels for the displayed crops, and the browser check showed all images loaded. The script changes image presentation and title markers only; native Cart state and controls remain WooCommerce-owned.
 
 Earlier iPad-price feedback was rechecked with the populated Cart. At 960px and 1180px the unit price and line-total text boxes align vertically within 1px. A browser-only long metadata value at 390px, 960px, and 1180px stayed on one clipped line, put the title on one line, and did not overlap the unit price or change row height. It was discarded by navigation. The real sale row remained 172px high with its badge hidden after the native quantity control changed the amount from 1 to 2; quantity was restored to 1.
+
+The owner extended this sprint's title/metadata truncation treatment to filled Mini-Cart rows in the same PR. The drawer already truncated every title to one line, so the Cart presentation script now marks drawer titles that genuinely overflow two lines and identifies titles with nonempty metadata. The drawer's own CSS keeps the native 44px title link target, allows two lines and a visible `...` when metadata is absent, and uses one title line plus one clipped metadata line when metadata exists. WooCommerce's shared row markup and native controls are reused; Cart-page and drawer CSS remain separate because their available widths and composition differ. The script is loaded globally because the drawer can open from any storefront page. PR #129 for the previously reserved `site-header.css` was merged and issue #128 closed before claiming the file here.
+
+The filled drawer was opened from Shop with three live Cart items. At 320×568, all rows measured 169px, with 80×107px visible thumbnails; the long Stretch and AIRism names showed `...`. At 390×844, all rows measured 172px with 104×139px thumbnails; Stretch showed `...`, and the short title had no marker. Phone landscape, iPad portrait, and iPad landscape rows stayed 172px and did not show a marker when text fit. Browser-only long metadata at 320px, 390px, and 820px switched the title to one line, clipped metadata to one line, and did not change row height. It was discarded by navigation. The full native title text remains in the DOM.
+
+The drawer's native quantity stepper updated AIRism from 1 to 2 and back to 1 at 390px; the row remained 172px after the update. The drawer title remains a native product link with a 44px target and its complete accessible name. No Cart state is changed by the presentation script.
 
 ## Outcome
 

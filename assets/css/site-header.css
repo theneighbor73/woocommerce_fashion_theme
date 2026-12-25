@@ -1489,6 +1489,32 @@
   white-space: nowrap;
 }
 
+/* Give names without options two lines while keeping the native 44px link target. */
+.wc-block-mini-cart__drawer .wc-block-cart-items__row .wc-block-cart-item__wrap > .wc-block-components-product-name:not([hidden]) {
+  box-sizing: border-box;
+  position: relative;
+  height: var(--md-sys-layout-target-min);
+  min-height: var(--md-sys-layout-target-min);
+  padding-block: calc((var(--md-sys-layout-target-min) - 2lh) / 2);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.wc-block-mini-cart__drawer .wc-block-cart-items__row .wc-block-cart-item__wrap > .wc-block-components-product-name.has-product-metadata {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wc-block-mini-cart__drawer .wc-block-cart-items__row .wc-block-cart-item__wrap > .wc-block-components-product-name.is-truncated::after {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc((var(--md-sys-layout-target-min) - 2lh) / 2);
+  padding-inline-start: 0.2em;
+  background: var(--md-sys-color-surface);
+  content: "...";
+}
+
 /* Keep variable-product actions beside the thumbnail, even with a sale total. */
 .wc-block-mini-cart__drawer .wc-block-mini-cart__items table.wc-block-cart-items .wc-block-cart-items__row {
   grid-template-columns: 6.5rem minmax(0, 1fr);
