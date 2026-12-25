@@ -51,3 +51,7 @@ The footer's unequal track ratio pushed the second group too far right. The medi
 ## Sixth owner review follow-up
 
 The owner requested slightly smaller account and cart artwork in phone portrait and short phone landscape header layouts. The visual masks and signed-in account icon fallback now measure 20×20px in those viewports; the 44×44px native links and buttons remain unchanged. The portrait account rule that enlarged its SVG to 26.4px is neutralized within the same phone media scope. Browser checks at 320×700, 390×844, 667×375, and 932×430 measured 20px icons and 44px targets; 1024×768 retained 24px icons and 44px targets. A shopper-session cart badge remained positioned with the smaller cart icon. The signed-in avatar replacement was covered by CSS but was not authenticated for rendered verification.
+
+## Seventh owner review follow-up
+
+The owner liked the centered paired footer but found the two columns too close together. The medium layout keeps the two 10rem tracks and `justify-content: center`, with a wider responsive gap of `clamp(5rem, 18vw, 8rem)`. At 768×1024, the column starts moved from 189/405px to 153/441px. The outer track margins within the content viewport remain balanced (the 15px difference in `innerWidth` measurements is the scrollbar). At 600×360 the starts are 79/347px; at 667×375, 106/386px; at 932×430, 234/522px. The 1024px four-column layout remains unchanged.
