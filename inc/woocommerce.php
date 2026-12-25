@@ -34,6 +34,7 @@ function alice_theme_account_form_switch() {
 }
 add_action( 'woocommerce_before_customer_login_form', 'alice_theme_account_form_switch' );
 
+
 /**
  * Shorten the address action labels while the native address template renders.
  *

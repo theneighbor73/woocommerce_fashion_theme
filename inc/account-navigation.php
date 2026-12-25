@@ -53,5 +53,3 @@ function alice_theme_mobile_account_navigation() {
 	<?php
 }
 add_action( 'woocommerce_before_account_navigation', 'alice_theme_mobile_account_navigation' );
-
-
