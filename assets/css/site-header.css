@@ -74,6 +74,27 @@
   display: none;
 }
 
+@media (min-width: 600px) {
+  /* The native disclosure stays usable if the interactivity module fails. */
+  .site-header__categories:not(.is-enhanced) > .site-header__categories-toggle {
+    display: inline-flex;
+    min-height: var(--md-sys-layout-target-min);
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .site-header__categories:not(.is-enhanced) > .site-header__categories-toggle .screen-reader-text {
+    position: static !important;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    clip-path: none;
+  }
+}
+
 .site-header__categories-block {
   position: static;
   margin: 0;
@@ -822,6 +843,22 @@
   }
 }
 
+/* Phone artwork is quieter while the account and cart keep 44px targets. */
+@media (max-width: 599px), (min-width: 600px) and (max-width: 1023px) and (max-height: 479px) and (orientation: landscape) {
+  .site-header :is(.site-header__account, .wp-block-woocommerce-customer-account)
+    .wc-block-customer-account__account-icon,
+  .site-header :is(.site-header__cart, .wp-block-woocommerce-mini-cart)
+    .wc-block-mini-cart__icon,
+  .site-header .site-header__account .wc-block-customer-account__visual:has(.wc-block-customer-account__avatar)::before {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .site-header .site-header__account .wc-block-customer-account__link svg {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .site-header,
   .site-header__categories-toggle::before,
@@ -1444,6 +1481,38 @@
   display: inline;
   margin: 0;
   white-space: nowrap;
+}
+
+/* Keep variable-product actions beside the thumbnail, even with a sale total. */
+.wc-block-mini-cart__drawer .wc-block-mini-cart__items table.wc-block-cart-items .wc-block-cart-items__row {
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__product,
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__total {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__total {
+  justify-self: end;
+  align-self: start;
+  width: auto;
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__wrap > :is(.wc-block-components-product-name, .wc-block-cart-item__prices, .wc-block-components-product-metadata) {
+  max-width: calc(100% - 4.5rem);
+}
+
+.wc-block-mini-cart__drawer table.wc-block-cart-items .wc-block-cart-items__row .wc-block-cart-item__quantity {
+  flex-wrap: nowrap;
+}
+
+@media (max-width: 339px) {
+  .wc-block-mini-cart__drawer .wc-block-mini-cart__items table.wc-block-cart-items .wc-block-cart-items__row {
+    grid-template-columns: 5rem minmax(0, 1fr);
+    margin-inline-start: 0;
+  }
 }
 
 

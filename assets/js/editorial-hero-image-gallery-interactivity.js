@@ -5,7 +5,7 @@ const reducedMotionQuery = window.matchMedia
 	? window.matchMedia( '(prefers-reduced-motion: reduce)' )
 	: null;
 const chapterSnapQuery = window.matchMedia
-	? window.matchMedia( '(min-width: 740px) and (max-width: 1439px) and (min-height: 360px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference)' )
+	? window.matchMedia( '(min-width: 740px) and (max-width: 1439px) and (min-height: 501px) and (orientation: landscape) and (prefers-reduced-motion: no-preference), (min-width: 1440px) and (min-height: 592px) and (prefers-reduced-motion: no-preference)' )
 	: null;
 let frameRequested = false;
 let resizeFrameRequested = false;
@@ -263,11 +263,40 @@ function disableHeroEnhancements() {
 	} );
 }
 
+// Keep the image at least 15% taller than the supporting copy as fonts and content change.
+function initializeBrandImageBalance() {
+	const copies = document.querySelectorAll( '.homepage-brand-editorial .homepage-brand-editorial__copy' );
+	if ( ! copies.length ) {
+		return;
+	}
+
+	const update = ( copy ) => {
+		const section = copy.closest( '.homepage-brand-editorial' );
+		if ( section ) {
+			section.style.setProperty( '--homepage-brand-editorial-min-image-height', `${ Math.ceil( copy.getBoundingClientRect().height / 0.85 ) }px` );
+		}
+	};
+
+	if ( 'ResizeObserver' in window ) {
+		const observer = new ResizeObserver( ( entries ) => {
+			entries.forEach( ( entry ) => update( entry.target ) );
+		} );
+		copies.forEach( ( copy ) => observer.observe( copy ) );
+	} else {
+		copies.forEach( update );
+		window.addEventListener( 'resize', () => copies.forEach( update ), { passive: true } );
+	}
+}
+
 // Brand sections can appear on a page without a hero gallery.
 if ( document.readyState === 'loading' ) {
-	document.addEventListener( 'DOMContentLoaded', initializeImmersiveChapters, { once: true } );
+	document.addEventListener( 'DOMContentLoaded', () => {
+		initializeImmersiveChapters();
+		initializeBrandImageBalance();
+	}, { once: true } );
 } else {
 	initializeImmersiveChapters();
+	initializeBrandImageBalance();
 }
 
 if ( reducedMotionQuery ) {
