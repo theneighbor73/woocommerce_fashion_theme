@@ -118,7 +118,7 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
 
 .site-main--checkout .woocommerce-checkout-review-order-table .variation {
   display: grid;
-  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  grid-template-columns: fit-content(65%) minmax(0, 1fr);
   gap: var(--md-sys-space-xs) var(--md-sys-space-sm);
   margin: var(--md-sys-space-xs) 0 0;
   color: var(--md-sys-color-on-surface-variant);
@@ -558,6 +558,11 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
 }
 
 @media (max-width: 599px) {
+  body.woocommerce-checkout .site-header__cart-link::before {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
   .site-main--checkout,
   .site-main--order-confirmation {
     padding-block: var(--md-sys-space-md);
@@ -574,6 +579,13 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
 
   .site-main--checkout #order_review {
     padding: var(--md-sys-space-sm);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1023px) and (max-height: 479px) and (orientation: landscape) {
+  body.woocommerce-checkout .site-header__cart-link::before {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }
 
