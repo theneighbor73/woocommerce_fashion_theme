@@ -74,6 +74,27 @@
   display: none;
 }
 
+@media (min-width: 600px) {
+  /* The native disclosure stays usable if the interactivity module fails. */
+  .site-header__categories:not(.is-enhanced) > .site-header__categories-toggle {
+    display: inline-flex;
+    min-height: var(--md-sys-layout-target-min);
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .site-header__categories:not(.is-enhanced) > .site-header__categories-toggle .screen-reader-text {
+    position: static !important;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    clip-path: none;
+  }
+}
+
 .site-header__categories-block {
   position: static;
   margin: 0;

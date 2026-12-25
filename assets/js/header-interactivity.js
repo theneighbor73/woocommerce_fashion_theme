@@ -62,11 +62,9 @@ store('alice/header-categories', {
 			const menu = getCategoryMenu();
 			menu.classList.add('is-enhanced');
 
-			// Keep the full tree visible as a no-script fallback; collapse it only
-			// after the native compact disclosure is ready to control it.
-			if (compactViewport.matches) {
-				menu.open = false;
-			}
+			// The disclosure starts closed in markup so compact pages never
+			// briefly paint an open panel before this module initializes.
+			menu.open = !compactViewport.matches;
 		},
 	},
 	actions: {

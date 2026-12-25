@@ -315,7 +315,7 @@ function alice_theme_wrap_header_navigation( $content ) {
 	$label    = esc_html__( 'Site navigation', 'linciel' );
 
 	return sprintf(
-		'<details class="site-header__categories" open data-wp-interactive="alice/header-categories" ' .
+		'<details class="site-header__categories" data-wp-interactive="alice/header-categories" ' .
 			'data-wp-context="%1$s" data-wp-init="callbacks.initialize" ' .
 			'data-wp-on--pointerdown="actions.handlePointerDown" data-wp-on--click="actions.handleClick" ' .
 			'data-wp-on--focusout="actions.handleFocusOut" data-wp-on--pointerover="actions.handlePointerOver" ' .
