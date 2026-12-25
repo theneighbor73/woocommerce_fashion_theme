@@ -816,12 +816,7 @@
   :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial .homepage-brand-editorial__image {
     height: auto;
     min-height: var(--homepage-brand-editorial-min-image-height, 0px);
-    aspect-ratio: 27 / 25;
-  }
-
-  :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) {
-    --homepage-composition-columns: 2;
-    --homepage-composition-image-span: 1;
+    aspect-ratio: 5 / 4;
   }
 
   :is(body.home, body:has(.homepage-brand-editorial)).is-immersive-enhanced :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
@@ -835,7 +830,7 @@
   }
 
   :is(body.home, body:has(.homepage-brand-editorial)) :is(.wp-block-group, .wp-block-post-content):has(> .homepage-collection-features):has(> .homepage-brand-editorial) > .homepage-brand-editorial > .homepage-brand-editorial__inner {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    grid-template-columns: repeat(var(--homepage-composition-columns), minmax(0, 1fr));
     align-items: center;
   }
 
