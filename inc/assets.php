@@ -423,6 +423,39 @@ function alice_theme_enqueue_editorial_chapter_styles() {
 add_action( 'enqueue_block_editor_assets', 'alice_theme_enqueue_editorial_chapter_styles' );
 
 /**
+ * Keep shared Global Styles variations out of regular post editing.
+ *
+ * @return void
+ */
+function alice_theme_enqueue_global_styles_editor_curation() {
+	if ( ! function_exists( 'get_current_screen' ) ) {
+		return;
+	}
+
+	$screen = get_current_screen();
+	if ( ! $screen || ! in_array( $screen->base, array( 'post', 'site-editor' ), true ) ) {
+		return;
+	}
+
+	$script = 'assets/js/global-styles-editor-curation.js';
+	$handle = 'alice-theme-global-styles-editor-curation';
+
+	wp_enqueue_script(
+		$handle,
+		get_theme_file_uri( '/' . $script ),
+		array( 'wp-blocks', 'wp-data', 'wp-dom-ready' ),
+		alice_theme_get_asset_version( $script ),
+		true
+	);
+	wp_localize_script(
+		$handle,
+		'aliceThemeGlobalStylesCuration',
+		array( 'siteEditor' => 'site-editor' === $screen->base )
+	);
+}
+add_action( 'enqueue_block_editor_assets', 'alice_theme_enqueue_global_styles_editor_curation' );
+
+/**
  * Share saved Title appearance styles with existing and saved templates.
  */
 function alice_theme_enqueue_appearance_metrics() {
