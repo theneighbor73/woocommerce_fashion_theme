@@ -28,12 +28,6 @@
   animation: alice-product-success-notice-dismiss 5s both;
 }
 
-/* Keep errors visible until the next navigation so they can be read and fixed. */
-.single-product .wp-block-woocommerce-store-notices:has(
-  :is(.wc-block-components-notice-banner.is-error, .woocommerce-error)
-) {
-  animation: none;
-}
 
 .single-product .wp-block-woocommerce-store-notices .woocommerce-error {
   margin: 0;
