@@ -20,7 +20,8 @@ Use an isolated worktree preview. Check a regular page editor and the Site Edito
 
 ## Worktree and coordination
 - Issue: [#255](https://github.com/theneighbor73/woocommerce_fashion_theme/issues/255), linked to Wire merchant Global Styles.
-- Branch: `codex/255-sitewide-style-variation-curation`.
+- Branch: `codex/255-sitewide-style-variation-curation` at `cd1fc93`.
+- Draft PR: [#256](https://github.com/theneighbor73/woocommerce_fashion_theme/pull/256) into `dev`.
 - Worktree: `/home/theneighbor73/.codex/worktrees/255-sitewide-style-variation-curation/alice`.
 - Isolated preview: http://localhost:8084/
 - Site Editor: http://localhost:8084/wp-admin/site-editor.php?p=%2Fstyles
