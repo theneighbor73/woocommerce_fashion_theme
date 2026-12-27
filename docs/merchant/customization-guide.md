@@ -87,6 +87,16 @@ Both Sub styles use Canvas labels and light gold on focus and press. Sub-seconda
 
 Style selection changes the button appearance. Set the surrounding section’s background separately. Edit the label and link on the Button block. The theme palette and body typeface supply the shared colors and typography. Use the native block reset to remove local overrides when needed.
 
+## Show only products on sale on a page
+
+1. Open the page in **Appearance → Editor → Pages**, or create a page and open it in the editor.
+2. Add a **Product Collection** block, or select the Product Collection block already on the page.
+3. In the block settings, set **Query type** to **Custom**. With **Default** selected, the product filters are hidden.
+4. Under **Filters**, turn on **Show only products on sale**.
+5. Save the page and view it on the storefront. The collection displays products that are currently on sale; its layout and pagination come from the block settings and page template.
+
+This setting belongs to the Product Collection block on the page. It does not change the product archive template or other product collections.
+
 
 ## Add links to the header navigation
 
