@@ -129,13 +129,11 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/editorial-story.css' )
 	);
 
-	$assigned_page_template = is_page() ? get_page_template_slug() : '';
-	$is_sales_catalog_page  = is_page( 'sales' )
-		|| ( is_string( $assigned_page_template ) && 'page-sales' === basename( $assigned_page_template, '.html' ) );
+	$is_sales_catalog_archive = function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' );
 
 	$is_blog_breadcrumb_route = is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' );
 	$is_product_breadcrumb_route = is_search()
-		|| $is_sales_catalog_page
+		|| $is_sales_catalog_archive
 		|| ( function_exists( 'is_product' ) && is_product() )
 		|| ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) );
 
@@ -243,7 +241,7 @@ function alice_theme_enqueue_assets() {
 		);
 	}
 
-	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || $is_sales_catalog_page ) ) {
+	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || $is_sales_catalog_archive ) ) {
 		wp_enqueue_script_module(
 			'alice-theme-catalog-drawer',
 			get_theme_file_uri( '/assets/js/catalog-drawer.js' ),

@@ -10,6 +10,115 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Resolve the Sales page URL as a WooCommerce product archive request.
+ *
+ * This keeps the existing public URL while letting WooCommerce's main product
+ * query and archive template power the sale catalog and its native toolbar.
+ *
+ * @param array $query_vars Parsed request query variables.
+ * @return array
+ */
+function alice_theme_sales_archive_request( $query_vars ) {
+	if (
+		! is_array( $query_vars ) ||
+		empty( $query_vars['pagename'] ) ||
+		! function_exists( 'wc_get_product_ids_on_sale' )
+	) {
+		return $query_vars;
+	}
+
+	$sales_page = get_page_by_path( $query_vars['pagename'], OBJECT, 'page' );
+	if ( ! $sales_page instanceof WP_Post || 'sales' !== $sales_page->post_name ) {
+		return $query_vars;
+	}
+
+	unset( $query_vars['pagename'], $query_vars['page_id'] );
+	$query_vars['post_type']           = 'product';
+	$query_vars['alice_sales_catalog'] = '1';
+
+	return $query_vars;
+}
+add_filter( 'request', 'alice_theme_sales_archive_request' );
+
+/**
+ * Register the sales route flag as a public query variable.
+ *
+ * @param array $query_vars Public query variables.
+ * @return array
+ */
+function alice_theme_sales_archive_query_var( $query_vars ) {
+	$query_vars[] = 'alice_sales_catalog';
+	return $query_vars;
+}
+add_filter( 'query_vars', 'alice_theme_sales_archive_query_var' );
+
+/**
+ * Restrict the Sales archive's main WooCommerce query to sale products.
+ *
+ * @param WP_Query $query Main WooCommerce product query.
+ */
+function alice_theme_sales_archive_products( $query ) {
+	if (
+		! $query instanceof WP_Query ||
+		! $query->is_main_query() ||
+		'1' !== (string) $query->get( 'alice_sales_catalog' ) ||
+		! function_exists( 'wc_get_product_ids_on_sale' )
+	) {
+		return;
+	}
+
+	$sale_product_ids = wc_get_product_ids_on_sale();
+	$query->set( 'post__in', $sale_product_ids ? $sale_product_ids : array( 0 ) );
+}
+add_action( 'woocommerce_product_query', 'alice_theme_sales_archive_products', 20 );
+
+/**
+ * Give the Sales archive its own catalog heading.
+ *
+ * @param string $title Archive title.
+ * @return string
+ */
+function alice_theme_sales_archive_title( $title ) {
+	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) ) {
+		return __( 'Sales', 'linciel' );
+	}
+
+	return $title;
+}
+add_filter( 'get_the_archive_title', 'alice_theme_sales_archive_title' );
+
+/**
+ * Give the Sales archive a matching browser document title.
+ *
+ * @param array $title_parts Document title parts.
+ * @return array
+ */
+function alice_theme_sales_document_title_parts( $title_parts ) {
+	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) ) {
+		$title_parts['title'] = __( 'Sales', 'linciel' );
+	}
+
+	return $title_parts;
+}
+add_filter( 'document_title_parts', 'alice_theme_sales_document_title_parts' );
+
+/**
+ * Label the current WooCommerce breadcrumb as Sales on the Sales archive.
+ *
+ * @param array $crumbs WooCommerce breadcrumb items.
+ * @return array
+ */
+function alice_theme_sales_archive_breadcrumb( $crumbs ) {
+	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) && ! empty( $crumbs ) ) {
+		$last_crumb = count( $crumbs ) - 1;
+		$crumbs[ $last_crumb ][0] = __( 'Sales', 'linciel' );
+	}
+
+	return $crumbs;
+}
+add_filter( 'woocommerce_get_breadcrumb', 'alice_theme_sales_archive_breadcrumb' );
+
+/**
  * Add a presentation switch for the native My Account forms.
  *
  * Native radio controls let visitors switch views with a keyboard, even when

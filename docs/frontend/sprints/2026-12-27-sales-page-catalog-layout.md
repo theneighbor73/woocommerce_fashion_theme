@@ -1,27 +1,27 @@
-# Sales page catalog presentation — temporary sprint record
+# Sales catalog archive — temporary sprint record
 
-**State:** Building
-**Scope:** Reusable custom Page template for a Sales Catalog, assigned to regular pages through their native Template setting. Preserve the shared WooCommerce Product Catalog archive template and its existing behavior.
-**Problem:** The owner enabled the WooCommerce sale-only Product Collection on the Sales page. The query returns sale products, but the page still renders through the generic single-page template with a basic three-column collection. The intended result is the existing Alice Product Catalog presentation with the collection limited to on-sale products.
+**State:** Building; implementation and browser behavior verified, owner acceptance pending
+**Scope:** Serve the existing Sales URL through WooCommerce's main product archive query and the existing Alice Product Catalog archive template.
+**Problem:** The original regular Sales page used a custom Product Collection query. It showed sale products, but its filters did not constrain that custom collection on the installed WooCommerce 11.3.2, and the archive results-count and sorting blocks read the global WooCommerce loop. The user asked to preserve the full archive toolbar and chose a dedicated archive route.
 
 ## Direction
 
-Copy the current Product Catalog block composition and reuse its catalog product-card pattern/styles in `templates/page-sales.html`. Register that template as **Sales Catalog** for Pages in `theme.json`; WordPress also applies it by slug to the existing `sales` page. Display the page title in the catalog introduction and set the collection query to custom/on-sale. Keep archive query inheritance and the shared archive template unchanged.
+Resolve the existing `sales` page path to a product archive query, constrain that main query with WooCommerce's `wc_get_product_ids_on_sale()`, and let `archive-product.html` provide the shared catalog presentation. This keeps filters, result count, sorting, and pagination in WooCommerce's native archive context. Preserve filter and sorting query vars when routing. The page path remains `/home/sales/`; it is no longer a selectable Page template.
 
-## Reproduction and expected outcome
-
-1. Open `http://localhost:8080/home/sales/`.
-2. The current route returns a generic page layout (`site-main--single`) and a three-column Product Collection. Its query includes `woocommerceOnSale: true`.
-3. Expected: the route uses the Alice catalog layout, including its catalog introduction, toolbar, card treatment, four-column collection, and pagination, while listing sale products only.
-
-## Rendered review
+## Rendered verification
 
 Dedicated worktree preview: `http://localhost:8084/home/sales/`.
 
-Initial route evidence came from the owner-provided URL and a read-only HTML response. The template uses the catalog title treatment, product-card pattern, four-column grid, toolbar, and pagination with the sale-only query. **Sales Catalog** is registered as a reusable Page template and also applies automatically to the existing `sales` page by slug. In the rendered preview at 390px, the grid uses two columns and the loaded product images cover their rendered boxes. A merchant-saved assignment to a differently named page still needs isolated Site Editor verification.
+- At 1280px, the page uses the existing four-column Product Catalog layout. At 390px, it uses two columns with no horizontal overflow.
+- The initial archive query shows 11 products; all 11 are sale products. The native count reports “Showing all 11 results.” The heading and document title say “Sales.”
+- Operated the toolbar: selecting Size → Medium updates the URL and returns three matching sale products; the count updates to three.
+- Operated sorting: choosing price high-to-low updates the URL and displays the sale products in that order; the count remains 11.
+- The shared archive template includes pagination. This local fixture has fewer products than the configured per-page limit, so a second page was not available to exercise.
 
-**Needs owner decision:** The WooCommerce Product Filters block works visually inside the custom Product Collection, but selecting Size → Medium changes the filter URL without reducing the nine displayed products on this regular page. The Product Results Count block also has no count in this context. On the Shop archive, the same Medium filter reduces results to three. Clarify whether the Sales page needs functional filter/sort controls and a result count in addition to the catalog presentation before choosing how to handle these toolbar elements.
+## WooCommerce compatibility finding
+
+The project's minimum remains WooCommerce 10.8.1. Version 11.4 adds support for nested Product Filters inside custom collections on regular pages, but its Product Results Count and Catalog Sorting blocks still use the global loop. The archive route uses the main product query, so the native toolbar works without depending on that newer custom-collection behavior.
 
 ## Outcome
 
-Pending implementation and owner review.
+Implementation is in draft PR #267. Await owner review of the rendered Sales route. After acceptance, update #262 / PR #263 so merchant guidance describes the archive route and its use, then complete permanent documentation closeout.

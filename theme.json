@@ -175,8 +175,7 @@
 	},
 	"customTemplates": [
 		{ "name": "editorial-content", "title": "Editorial Content", "postTypes": ["page"] },
-		{ "name": "portable-editorial", "title": "Editorial Landing Page", "postTypes": ["page"] },
-		{ "name": "page-sales", "title": "Sales Catalog", "postTypes": ["page"] }
+		{ "name": "portable-editorial", "title": "Editorial Landing Page", "postTypes": ["page"] }
 	],
 	"templateParts": [
 		{ "name": "header", "title": "Header", "area": "header" },
