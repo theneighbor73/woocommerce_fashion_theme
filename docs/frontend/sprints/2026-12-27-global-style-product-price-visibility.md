@@ -9,7 +9,7 @@ Extend #255’s accepted Global Styles-only block style curation to the WooComme
 - Storefront: saved values, local classes already present in content, default typography and visible product-price output remain unchanged.
 
 ## Initial technical decision
-Add the existing registered variation names `alice-theme-card-price` and `alice-theme-detail-price` to `assets/js/global-styles-editor-curation.js`. Keep server registrations in `inc/block-styles.php`; use the same editor-context curation already accepted in PR #256. Update the UI Implementation Guide mapping. Do not edit the Merchant Customization Guide.
+Keep all variation registrations intact. Scope an editor-only class to local post/page and Site Editor entity editing, then hide the local picker items by stable variation IDs in `assets/css/global-styles-editor-curation.css`. This preserves the shared registrations the Global Styles panel needs. Update the UI Implementation Guide mapping. Do not edit the Merchant Customization Guide.
 
 ## Verification plan
 Use a fresh isolated preview. Check both variations in Global Styles and their absence in regular page/post, template, and pattern local Styles panels. Confirm default and saved price presentation remains intact in representative storefront views. Record owner-confirmed editor observations separately from agent-verified rendering.
@@ -25,3 +25,7 @@ Use a fresh isolated preview. Check both variations in Global Styles and their a
 - Regular page editor: http://localhost:8086/wp-admin/post-new.php?post_type=page
 - Template and pattern routes use the same preview at port 8086.
 - Separate PR: pending. Tracker coordination remains pending release of #264 / PR #267.
+
+## Owner feedback and implementation revision
+
+The first follow-up draft used `wp.blocks.unregisterBlockStyle()` and re-registered the captured choices when returning to Global Styles. The owner confirmed local choices were hidden, but Product Price Card price and Detail price also disappeared from the Global Styles list. The implementation now leaves block style registration untouched and uses a body class plus narrow CSS selectors on local variation picker items. Corrected Global Styles visibility is pending owner confirmation.
