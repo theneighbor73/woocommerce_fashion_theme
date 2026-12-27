@@ -117,7 +117,7 @@ Use these storefront routes in a campaign or navigation link:
 - **Sale products in one category:** `/product-category/{category}/sales/`, for example `/product-category/dresses/sales/`
 - **Sale products with one tag:** `/product-tag/{tag}/sales/`, for example `/product-tag/summer/sales/`
 
-Replace `{category}` or `{tag}` with the product term's URL slug. Each route uses the matching Product Catalog archive layout and keeps its filters, result count, sorting and pagination scoped to products on sale within that archive. These are storefront routes, not Page templates to assign in the Site Editor. The existing `/home/sales/` URL remains an alias for all sale products.
+Replace `{category}` or `{tag}` with the product term's URL slug. Each route uses the matching Product Catalog archive layout and keeps its filters, result count, sorting and pagination scoped to products on sale within that archive. These are storefront routes, not Page templates to assign in the Site Editor.
 
 
 ## Create an editorial page

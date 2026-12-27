@@ -92,15 +92,6 @@ function alice_theme_sales_archive_request( $query_vars ) {
 		return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path );
 	}
 
-	// Keep the original Sales page URL working as an alias for the shop sale archive.
-	$sales_page_path = $query_vars['pagename'] ?? '';
-	$sales_page      = is_string( $sales_page_path ) && '' !== $sales_page_path
-		? get_page_by_path( $sales_page_path, OBJECT, 'page' )
-		: null;
-	if ( $sales_page instanceof WP_Post && 'sales' === $sales_page->post_name ) {
-		return alice_theme_sales_archive_query( $query_vars );
-	}
-
 	return $query_vars;
 }
 add_filter( 'request', 'alice_theme_sales_archive_request' );
