@@ -61,6 +61,26 @@ Keep text and its background sufficiently distinct. In particular, check the lab
 3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.
 
 
+## Add product cards to a page
+
+1. Open the page in **Appearance → Editor → Pages**, or create a page and open it in the editor.
+2. Add a **Product Collection** block and choose the collection you want, such as Featured Products, New Arrivals, On Sale Products, or Hand-Picked Products.
+3. Keep the collection's **Product Template** with the native Product Image, Product Title, and Product Price blocks. Alice applies its shared card design to Product Collection cards across the storefront.
+4. Set the collection query and pagination for the page. For a simple collection, Alice works best with **Products per page: 4**, **Columns: 4**, **Responsive: on**, and **Max pages to show: 0**. These settings are recommendations; choose the values that fit your page.
+5. Save and view the page at phone and desktop widths. Product links, prices, and collection results remain managed by WooCommerce.
+
+The shared **Card titles** and **Card price** settings in **Appearance → Editor → Styles → Blocks & Elements** control typography across product cards. Individual block typography choices can take precedence. The block's saved collection settings continue to control its query and page layout.
+
+## Show only products on sale on a page
+
+1. Select the Product Collection block on the page.
+2. In the block settings, set **Query type** to **Custom**. With **Default** selected, the product filters are hidden.
+3. Under **Filters**, turn on **Show only products on sale**.
+4. Save the page and view it on the storefront. This setting applies to this Product Collection block; it does not change the product archive or other collections.
+
+You can place this collection in regular page content and keep the regular page template. For a dedicated page composition, create and assign a custom Page template. The WooCommerce **Product Catalog** template is an archive template for the shop and product listings, not a template for a regular page.
+
+
 ## Insert an Action Text Link
 
 1. Open the page or template in the Site Editor.
