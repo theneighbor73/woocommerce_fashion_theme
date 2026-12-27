@@ -37,6 +37,11 @@
 		--alice-legacy-product-columns: 2;
 	}
 }
+@media (max-width: 839px) {
+	.wp-block-woocommerce-product-collection .wc-block-product-template:not(.columns-1) {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+}
 
 /* Native Product Collection cards follow the same anatomy as Alice's homepage and archive cards. */
 .wp-block-woocommerce-product-collection .wc-block-product-template :is(.wp-block-woocommerce-product-button, .wc-block-components-product-button, .wp-block-woocommerce-product-rating, .wc-block-components-product-rating) {
