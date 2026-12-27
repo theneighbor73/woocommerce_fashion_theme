@@ -14,7 +14,7 @@ Dedicated worktree preview: `http://localhost:8084/`.
 - `/shop/sales/` shows 11 sale products and a matching count. The toolbar works, and the page uses the existing four-column desktop and two-column mobile catalog layout.
 - `/product-category/men/sales/` shows 7 sale products and the category heading/breadcrumb. Size → Medium narrows this route to 2 sale products and updates the count.
 - `/product-tag/summer/sales/` shows 2 sale products and the tag heading/breadcrumb. Price high-to-low sorting keeps those 2 sale products and updates the selected sort label.
-- The archive template includes pagination. The local fixture has fewer products than the configured per-page limit, so a second page was not available to exercise.
+- `/shop/sales/` paginates 28 sale products at 26 per page: page 1 shows 1–26 and links to page 2; `/shop/sales/page/2/` shows 27–28 and its Previous and page 1 links return to the first page.
 
 ## WooCommerce compatibility finding
 

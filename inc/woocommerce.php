@@ -31,6 +31,12 @@ function alice_theme_sales_archive_request( $query_vars ) {
 		return $query_vars;
 	}
 
+	$paged = 0;
+	if ( preg_match( '#^(.+)/page/([1-9][0-9]*)$#', $route_path, $pagination_match ) ) {
+		$route_path = $pagination_match[1];
+		$paged      = (int) $pagination_match[2];
+	}
+
 	$shop_paths = array( 'shop' );
 	$shop_page  = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'shop' ) : 0;
 	if ( $shop_page > 0 ) {
@@ -50,7 +56,7 @@ function alice_theme_sales_archive_request( $query_vars ) {
 				substr( $route_path, -strlen( $sales_route_suffix ) ) === $sales_route_suffix
 			);
 		if ( $is_shop_sale_route ) {
-			return alice_theme_sales_archive_query( $query_vars );
+			return alice_theme_sales_archive_query( $query_vars, '', '', $paged );
 		}
 	}
 
@@ -75,21 +81,21 @@ function alice_theme_sales_archive_request( $query_vars ) {
 	foreach ( $category_bases as $category_base ) {
 		$term_path = alice_theme_sales_archive_term_path( $route_path, $category_base );
 		if ( $term_path ) {
-			return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path );
+			return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path, $paged );
 		}
 	}
 
 	foreach ( $tag_bases as $tag_base ) {
 		$term_path = alice_theme_sales_archive_term_path( $route_path, $tag_base );
 		if ( $term_path ) {
-			return alice_theme_sales_archive_query( $query_vars, 'product_tag', $term_path );
+			return alice_theme_sales_archive_query( $query_vars, 'product_tag', $term_path, $paged );
 		}
 	}
 
 	// Also support product categories whose configured permalink has no base.
 	$term_path = alice_theme_sales_archive_term_path( $route_path, '' );
 	if ( $term_path && get_term_by( 'slug', basename( $term_path ), 'product_cat' ) ) {
-		return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path );
+		return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path, $paged );
 	}
 
 	return $query_vars;
@@ -128,9 +134,10 @@ function alice_theme_sales_archive_request_path() {
  * @param array  $query_vars Parsed request query variables.
  * @param string $taxonomy   Product taxonomy to preserve, when applicable.
  * @param string $term_path  Product category or tag path, when applicable.
+ * @param int    $paged      Requested archive page, when present in the route.
  * @return array
  */
-function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_path = '' ) {
+function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_path = '', $paged = 0 ) {
 	unset(
 		$query_vars['error'],
 		$query_vars['pagename'],
@@ -143,6 +150,9 @@ function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_pat
 	);
 	$query_vars['post_type']           = 'product';
 	$query_vars['alice_sales_catalog'] = '1';
+	if ( $paged > 0 ) {
+		$query_vars['paged'] = $paged;
+	}
 	if ( in_array( $taxonomy, array( 'product_cat', 'product_tag' ), true ) && '' !== $term_path ) {
 		$query_vars[ $taxonomy ] = $term_path;
 	}
