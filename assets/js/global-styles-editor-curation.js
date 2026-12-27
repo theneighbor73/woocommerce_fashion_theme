@@ -20,6 +20,7 @@
 		'core/navigation': [ 'alice-theme-header-navigation' ],
 		'core/group': [ 'alice-theme-section-spacing', 'alice-theme-page-margins' ],
 		'core/paragraph': [ 'alice-theme-supporting-copy', 'alice-theme-eyebrow' ],
+		'woocommerce/product-price': [ 'alice-theme-card-price', 'alice-theme-detail-price' ],
 	};
 	var originalStyles = {};
 	var isCurated = false;
