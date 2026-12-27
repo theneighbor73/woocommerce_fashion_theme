@@ -1,51 +1,35 @@
 /**
- * Keep shared Global Styles variations out of local content editing panels.
+ * Hide shared Global Styles variation choices from local editing panels.
  *
  * @package Linciel
  */
 ( function ( wp, settings ) {
 	'use strict';
 
-	if ( ! wp || ! wp.blocks || ! wp.data || ! wp.domReady ) {
+	if ( ! wp || ! wp.data || ! wp.domReady || ! document.currentScript ) {
 		return;
 	}
 
-	var styles = {
-		'core/post-title': [
-			'alice-theme-card-title',
-			'alice-theme-page-title',
-			'alice-theme-search-title',
-			'alice-theme-editorial-title',
-		],
-		'core/navigation': [ 'alice-theme-header-navigation' ],
-		'core/group': [ 'alice-theme-section-spacing', 'alice-theme-page-margins' ],
-		'core/paragraph': [ 'alice-theme-supporting-copy', 'alice-theme-eyebrow' ],
-	};
-	var originalStyles = {};
-	var isCurated = false;
+	var hiddenClass = 'alice-local-global-style-variations-hidden';
 	var isSiteEditor = settings && settings.siteEditor;
+	var scriptUrl = new URL( document.currentScript.src, window.location.href );
+	var stylesheetUrl = new URL( '../css/global-styles-editor-curation.css', scriptUrl );
+	stylesheetUrl.search = scriptUrl.search;
 
-	function captureRegisteredStyles() {
-		Object.keys( styles ).forEach( function ( blockName ) {
-			var blockType = wp.blocks.getBlockType( blockName );
-			var registered = blockType && Array.isArray( blockType.styles ) ? blockType.styles : [];
+	function loadCurationStyles() {
+		if ( document.getElementById( 'alice-global-styles-editor-curation-css' ) ) {
+			return;
+		}
 
-			originalStyles[ blockName ] = {};
-			styles[ blockName ].forEach( function ( styleName ) {
-				registered.some( function ( style ) {
-					if ( style.name !== styleName ) {
-						return false;
-					}
-
-					originalStyles[ blockName ][ styleName ] = Object.assign( {}, style );
-					return true;
-				} );
-			} );
-		} );
+		var stylesheet = document.createElement( 'link' );
+		stylesheet.id = 'alice-global-styles-editor-curation-css';
+		stylesheet.rel = 'stylesheet';
+		stylesheet.href = stylesheetUrl.toString();
+		document.head.appendChild( stylesheet );
 	}
 
 	function isTemplateOrPatternEditor() {
-		if ( ! settings || ! settings.siteEditor ) {
+		if ( ! isSiteEditor ) {
 			return false;
 		}
 
@@ -56,30 +40,13 @@
 	}
 
 	function updateStyleVisibility() {
-		var shouldCurate = ! isSiteEditor || isTemplateOrPatternEditor();
-		if ( shouldCurate === isCurated ) {
-			return;
-		}
-
-		Object.keys( styles ).forEach( function ( blockName ) {
-			styles[ blockName ].forEach( function ( styleName ) {
-				if ( shouldCurate ) {
-					wp.blocks.unregisterBlockStyle( blockName, styleName );
-					return;
-				}
-
-				var style = originalStyles[ blockName ] && originalStyles[ blockName ][ styleName ];
-				if ( style ) {
-					wp.blocks.registerBlockStyle( blockName, style );
-				}
-			} );
-		} );
-
-		isCurated = shouldCurate;
+		var shouldHideLocalStyles = ! isSiteEditor || isTemplateOrPatternEditor();
+		document.body.classList.toggle( hiddenClass, shouldHideLocalStyles );
 	}
 
+	loadCurationStyles();
+
 	wp.domReady( function () {
-		captureRegisteredStyles();
 		updateStyleVisibility();
 
 		if ( isSiteEditor ) {
