@@ -61,6 +61,14 @@ Keep text and its background sufficiently distinct. In particular, check the lab
 3. To restore the default background, use the reset control in **Background**, then save and refresh. Reset the palette separately if you also want its original colors.
 
 
+## Add product cards to a page
+
+1. Open the page in **Appearance → Editor → Pages**, or create a page and open it in the editor.
+2. Add a **Product Collection** block and choose the collection you want, such as Featured Products, New Arrivals, On Sale Products, or Hand-Picked Products.
+3. Keep the collection's **Product Template** with the native Product Image, Product Title, and Product Price blocks. Alice applies its shared card design to Product Collection cards across the storefront.
+4. Set the collection query and pagination for the page. For a simple collection, Alice works best with **Products per page: 4**, **Columns: 4**, **Responsive: on**, and **Max pages to show: 0**. These settings are recommendations; choose the values that fit your page.
+5. Save and view the page at phone and desktop widths. Product links, prices, and collection results remain managed by WooCommerce.
+
 ## Insert an Action Text Link
 
 1. Open the page or template in the Site Editor.
