@@ -95,7 +95,9 @@ Style selection changes the button appearance. Set the surrounding section’s b
 4. Under **Filters**, turn on **Show only products on sale**.
 5. Save the page and view it on the storefront. The collection displays products that are currently on sale; its layout and pagination come from the block settings and page template.
 
-This setting belongs to the Product Collection block on the page. It does not change the product archive template or other product collections.
+This setting belongs to the Product Collection block on the page. It does not change the product archive template or other product collections. You can put the block in the page content and keep the regular page template.
+
+If the sale page needs its own full-page layout, create a custom template from that page’s **Template** setting and assign it to the sale page. The WooCommerce **Product Catalog** template is an archive template for the shop and product listings; it cannot be assigned directly to a regular page. Build the page template with the layout blocks you need and configure its Product Collection as described above. This keeps the shared Product Catalog template unchanged.
 
 
 ## Add links to the header navigation
