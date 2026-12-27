@@ -38,6 +38,25 @@
 	}
 }
 
+/* Native Product Collection cards follow the same anatomy as Alice's homepage and archive cards. */
+.wp-block-woocommerce-product-collection .wc-block-product-template :is(.wp-block-woocommerce-product-button, .wc-block-components-product-button, .wp-block-woocommerce-product-rating, .wc-block-components-product-rating) {
+	display: none;
+}
+
+.wp-block-woocommerce-product-collection .wc-block-product-template .wp-block-post-title {
+	margin: var(--md-sys-space-alice-compact) 0 0 !important;
+	font-family: var(--alice-merchant-card-title-font, var(--md-sys-typescale-title-medium-font));
+	font-style: var(--alice-merchant-card-title-style, normal);
+	font-size: var(--alice-merchant-card-title-size, var(--md-sys-typescale-title-medium-size));
+	line-height: var(--alice-merchant-card-title-line-height, var(--md-sys-typescale-title-medium-line-height));
+	font-weight: var(--alice-merchant-card-title-weight, var(--md-sys-typescale-title-medium-weight));
+	letter-spacing: var(--alice-merchant-card-title-tracking, var(--md-sys-typescale-title-medium-tracking));
+}
+
+.wp-block-woocommerce-product-collection .wc-block-product-template .wp-block-woocommerce-product-price .wc-block-components-product-price {
+	text-align: left;
+}
+
 /* The shared card uses its product link for navigation and has no card CTA or rating row. */
 .wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.alice-product-card-grid) :is(.wc-block-grid__product-add-to-cart, .wc-block-grid__product-rating) {
 	display: none;
