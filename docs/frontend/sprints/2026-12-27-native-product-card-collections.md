@@ -1,6 +1,6 @@
 # Native product card collections — temporary sprint record
 
-**State:** Building
+**State:** Owner review
 **Scope:** Native WooCommerce product collection blocks on merchant-created pages and templates, including grid and carousel presentation. Preserve WooCommerce query, navigation, variation, price, availability, and cart behavior.
 **Problem:** Alice's shared product card styles apply to the native Product Collection template markup and selected theme contexts. Merchants report other native collection blocks render inconsistently. The legacy `.wc-block-grid__products` markup was scoped to the empty Cart, leaving other legacy native collection blocks without the shared card treatment.
 
@@ -16,4 +16,4 @@ The first draft applied the shared grid gap to legacy flex grids, which could ch
 
 ## Outcome
 
-Pending implementation and owner review.
+Draft implementation is in PR #266. Owner rendered review and acceptance are pending. A merchant-authored legacy collection page and carousel remain unverified in this preview; the browser-only legacy grid reproduction verifies the shared card CSS independently of Alice-specific classes.
