@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alice native product card review</title>
+<style>
+body { margin: 0; background: #faf9f7; }
+.review-shell { max-width: 1200px; margin: 0 auto; padding: 32px 16px 80px; }
+.review-shell h1 { margin: 0 0 8px; font: 500 clamp(1.5rem, 4vw, 2.5rem)/1.2 Georgia, serif; }
+.review-shell > p { margin: 0 0 32px; max-width: 70ch; }
+.review-shell .wc-block-grid { width: 100%; }
+</style>
+</head>
+<body>
+<main class="review-shell">
+<h1>Native WooCommerce product cards</h1>
+<p>This review page uses the Product New block rendered by WooCommerce on this preview’s Cart page. Alice-specific grid classes are removed so it shows how a merchant-inserted native block receives the shared card design.</p>
+<div id="native-grid" aria-live="polite">Loading native product cards…</div>
+</main>
+<script>
+(async () => {
+  const target = document.getElementById('native-grid');
+  try {
+    const response = await fetch('/cart/', { credentials: 'same-origin' });
+    if (!response.ok) throw new Error('Cart response: ' + response.status);
+    const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+    for (const style of page.head.querySelectorAll('link[rel="stylesheet"], style')) {
+      document.head.append(style.cloneNode(true));
+    }
+    const source = page.querySelector('.wp-block-product-new.wc-block-grid');
+    if (!source) throw new Error('Native Product New grid is unavailable');
+    const grid = source.cloneNode(true);
+    grid.querySelector('.wc-block-grid__products')?.classList.remove('alice-product-card-grid', 'alice-scroll-card-list');
+    target.replaceWith(grid);
+  } catch (error) {
+    target.textContent = 'Preview unavailable: ' + error.message;
+  }
+})();
+</script>
+</body>
+</html>

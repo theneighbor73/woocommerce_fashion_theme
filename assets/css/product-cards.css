@@ -22,9 +22,14 @@
 .wc-block-grid.has-6-columns { --alice-legacy-product-columns: 6; }
 
 .wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.alice-product-card-grid) > .wc-block-grid__product {
-	width: auto;
+	width: 100%;
 	max-width: none;
 	padding: 0;
+	border: 0;
+}
+
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.alice-product-card-grid) .wc-block-grid__product-link {
+	width: 100%;
 }
 
 @media (max-width: 839px) {
