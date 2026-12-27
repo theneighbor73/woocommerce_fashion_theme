@@ -23,4 +23,4 @@ The project's minimum remains WooCommerce 10.8.1. The route family uses the main
 
 ## Outcome
 
-Implementation is in draft PR #267. Await owner review of the route family, then complete permanent documentation closeout in this sprint.
+Implementation and a brief merchant-guide route note are in draft PR #267. Await owner review of the route family, then complete permanent documentation closeout in this sprint.
