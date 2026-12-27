@@ -29,3 +29,7 @@ Use a fresh isolated preview. Check both variations in Global Styles and their a
 ## Owner feedback and implementation revision
 
 The first follow-up draft used `wp.blocks.unregisterBlockStyle()` and re-registered the captured choices when returning to Global Styles. The owner confirmed local choices were hidden, but Product Price Card price and Detail price also disappeared from the Global Styles list. The implementation now leaves block style registration untouched and uses a body class plus narrow CSS selectors on local variation picker items. Corrected Global Styles visibility is pending owner confirmation.
+
+## Revision update
+
+The owner checked the first follow-up preview: Card price and Detail price were hidden locally, but were also missing from Global Styles. The script no longer unregisters or re-registers any block style. It now toggles only the editor-context body class and loads `assets/css/global-styles-editor-curation.css`, whose selectors target the local picker items by style ID. Both updated preview assets returned HTTP 200. The owner is rechecking the corrected Global Styles list. `php -l inc/assets.php`, `node --check assets/js/global-styles-editor-curation.js`, `git diff --check`, and GitHub Theme checks passed for this revision.
