@@ -986,11 +986,29 @@ body.woocommerce-account .site-main .wc-block-components-notice-banner.is-info .
     content: none !important;
   }
 
+  /* Action text names each link; reclaim the label's width so the two controls stay together. */
+  .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td.woocommerce-customer-stock-notifications-table__cell-actions::before {
+    display: none !important;
+    content: none !important;
+  }
+
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-table__cell-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--md-sys-space-xs);
+  }
+
   .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td:is(.woocommerce-orders-table__cell-order-actions, .payment-method-actions) {
     text-align: end !important;
   }
 
   .site-main .woocommerce .woocommerce-MyAccount-content table.shop_table_responsive td:is(.woocommerce-orders-table__cell-order-actions, .payment-method-actions) .button {
+    margin: 0;
+  }
+
+  .site-main .woocommerce .woocommerce-MyAccount-content .woocommerce-customer-stock-notifications-table__cell-actions .button {
     margin: 0;
   }
 
