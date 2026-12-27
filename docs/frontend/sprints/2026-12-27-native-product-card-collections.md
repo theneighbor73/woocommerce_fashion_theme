@@ -14,6 +14,12 @@ Preview: http://localhost:8085/. Browser-only legacy grid reproduction screensho
 
 The first draft applied the shared grid gap to legacy flex grids, which could change WooCommerce column wrapping. The rule was narrowed to Product Collection and Alice grids; the legacy collection keeps WooCommerce layout spacing. No merchant-authored carousel page is available in this preview, so carousel layout behavior remains unverified. Shared card styling applies to legacy grids inside such a layout, but carousel controls and sizing remain owned by its block or plugin.
 
+## Owner feedback and alignment
+
+The owner asked for a direct comparison with the front page and product archive. At 390px, the [homepage reference](2026-12-27-home-card-reference.png) uses two 171px cards, 16px column gap, 32px row gap, 3:4 images, and no card CTA. The initial [legacy grid draft](2026-12-27-native-legacy-grid-preview.png) wrapped into one narrow column and exposed WooCommerce's Select options button. The product archive at desktop width used four 288px cards with the same 16px/32px gaps.
+
+The revised legacy grid uses two columns below 840px, the block's selected column count above that width, and the shared gaps. It removes legacy card padding and omits the CTA and rating row to match the approved card anatomy; product links remain. The [revised phone capture](2026-12-27-legacy-card-aligned.png) shows two 171px cards with matching image, title, and price rhythm. At a 1280px viewport, the same legacy grid kept four columns with 16px/32px gaps; its first selected image reported 320 natural CSS pixels for a 178px slot in the narrow Cart content container. A browser clone was used because no merchant-authored legacy grid page exists in the preview.
+
 ## Outcome
 
 Draft implementation is in PR #266. Owner rendered review and acceptance are pending. A merchant-authored legacy collection page and carousel remain unverified in this preview; the browser-only legacy grid reproduction verifies the shared card CSS independently of Alice-specific classes.

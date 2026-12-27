@@ -4,6 +4,40 @@
 	row-gap: var(--md-sys-layout-product-grid-row-gap);
 }
 
+/* Native legacy collection blocks use a flex grid with padded cards by default.
+ * Match Alice's product grids while retaining the block's chosen desktop count. */
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.alice-product-card-grid) {
+	display: grid;
+	grid-template-columns: repeat(var(--alice-legacy-product-columns, 4), minmax(0, 1fr));
+	column-gap: var(--md-sys-layout-product-grid-column-gap);
+	row-gap: var(--md-sys-layout-product-grid-row-gap);
+	margin: 0;
+}
+
+.wc-block-grid.has-1-columns { --alice-legacy-product-columns: 1; }
+.wc-block-grid.has-2-columns { --alice-legacy-product-columns: 2; }
+.wc-block-grid.has-3-columns { --alice-legacy-product-columns: 3; }
+.wc-block-grid.has-4-columns { --alice-legacy-product-columns: 4; }
+.wc-block-grid.has-5-columns { --alice-legacy-product-columns: 5; }
+.wc-block-grid.has-6-columns { --alice-legacy-product-columns: 6; }
+
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.alice-product-card-grid) > .wc-block-grid__product {
+	width: auto;
+	max-width: none;
+	padding: 0;
+}
+
+@media (max-width: 839px) {
+	.wc-block-grid[class*="wp-block-product-"]:not(.has-1-columns) > .wc-block-grid__products:not(.alice-product-card-grid) {
+		--alice-legacy-product-columns: 2;
+	}
+}
+
+/* The shared card uses its product link for navigation and has no card CTA or rating row. */
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.alice-product-card-grid) :is(.wc-block-grid__product-add-to-cart, .wc-block-grid__product-rating) {
+	display: none;
+}
+
 :is(.wc-block-product-template, .alice-product-card-grid, .wc-block-grid__products) > * {
 	min-width: 0;
 	display: flex;
