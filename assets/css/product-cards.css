@@ -1,5 +1,5 @@
 /* Shared WooCommerce product-card presentation. */
-:is(.wp-block-woocommerce-product-collection .wc-block-product-template, .wc-block-grid__products, .alice-product-card-grid) {
+:is(.wp-block-woocommerce-product-collection .wc-block-product-template, .alice-product-card-grid) {
 	column-gap: var(--md-sys-layout-product-grid-column-gap);
 	row-gap: var(--md-sys-layout-product-grid-row-gap);
 }
