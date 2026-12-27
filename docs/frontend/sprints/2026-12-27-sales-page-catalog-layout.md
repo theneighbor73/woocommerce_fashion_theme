@@ -1,27 +1,26 @@
-# Sales catalog archive — temporary sprint record
+# Sale-only catalog routes — temporary sprint record
 
-**State:** Building; implementation and browser behavior verified, owner acceptance pending
-**Scope:** Serve the existing Sales URL through WooCommerce's main product archive query and the existing Alice Product Catalog archive template.
-**Problem:** The original regular Sales page used a custom Product Collection query. It showed sale products, but its filters did not constrain that custom collection on the installed WooCommerce 11.3.2, and the archive results-count and sorting blocks read the global WooCommerce loop. The user asked to preserve the full archive toolbar and chose a dedicated archive route.
+**State:** Building; route family implemented and browser checked, owner acceptance pending
+**Scope:** Reuse WooCommerce's existing product archive query and Alice Product Catalog template for the shop, product category, and product tag sale routes.
 
 ## Direction
 
-Resolve the existing `sales` page path to a product archive query, constrain that main query with WooCommerce's `wc_get_product_ids_on_sale()`, and let `archive-product.html` provide the shared catalog presentation. This keeps filters, result count, sorting, and pagination in WooCommerce's native archive context. Preserve filter and sorting query vars when routing. The page path remains `/home/sales/`; it is no longer a selectable Page template.
+Use `/shop/sales/`, `/product-category/{category}/sales/`, and `/product-tag/{tag}/sales/`. Each route keeps its archive context and constrains the main WooCommerce product query to current sale product IDs. The existing archive template supplies the layout and native toolbar. Preserve `/home/sales/` as an alias for the shop-wide sale route.
 
 ## Rendered verification
 
-Dedicated worktree preview: `http://localhost:8084/home/sales/`.
+Dedicated worktree preview: `http://localhost:8084/`.
 
-- At 1280px, the page uses the existing four-column Product Catalog layout. At 390px, it uses two columns with no horizontal overflow.
-- The initial archive query shows 11 products; all 11 are sale products. The native count reports “Showing all 11 results.” The heading and document title say “Sales.”
-- Operated the toolbar: selecting Size → Medium updates the URL and returns three matching sale products; the count updates to three.
-- Operated sorting: choosing price high-to-low updates the URL and displays the sale products in that order; the count remains 11.
-- The shared archive template includes pagination. This local fixture has fewer products than the configured per-page limit, so a second page was not available to exercise.
+- `/shop/sales/` shows 11 sale products and a matching count. The toolbar works, and the page uses the existing four-column desktop and two-column mobile catalog layout.
+- `/product-category/men/sales/` shows 7 sale products and the category heading/breadcrumb. Size → Medium narrows this route to 2 sale products and updates the count.
+- `/product-tag/summer/sales/` shows 2 sale products and the tag heading/breadcrumb. Price high-to-low sorting keeps those 2 sale products and updates the selected sort label.
+- The existing `/home/sales/` route remains an alias for the shop-wide sale archive.
+- The archive template includes pagination. The local fixture has fewer products than the configured per-page limit, so a second page was not available to exercise.
 
 ## WooCommerce compatibility finding
 
-The project's minimum remains WooCommerce 10.8.1. Version 11.4 adds support for nested Product Filters inside custom collections on regular pages, but its Product Results Count and Catalog Sorting blocks still use the global loop. The archive route uses the main product query, so the native toolbar works without depending on that newer custom-collection behavior.
+The project's minimum remains WooCommerce 10.8.1. The route family uses the main product archive query, so filters, result count, sorting, and pagination stay in the native archive context without relying on newer custom-collection behavior.
 
 ## Outcome
 
-Implementation is in draft PR #267. Await owner review of the rendered Sales route. After acceptance, update #262 / PR #263 so merchant guidance describes the archive route and its use, then complete permanent documentation closeout.
+Implementation is in draft PR #267. Await owner review of the route family. After acceptance, update #262 / PR #263 so merchant guidance describes the final route pattern and use, then complete permanent documentation closeout.

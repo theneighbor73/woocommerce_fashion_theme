@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Resolve the Sales page URL as a WooCommerce product archive request.
+ * Resolve sale catalog URLs as WooCommerce product archive requests.
  *
  * This keeps the existing public URL while letting WooCommerce's main product
  * query and archive template power the sale catalog and its native toolbar.
@@ -21,24 +21,205 @@ if ( ! defined( 'ABSPATH' ) ) {
 function alice_theme_sales_archive_request( $query_vars ) {
 	if (
 		! is_array( $query_vars ) ||
-		empty( $query_vars['pagename'] ) ||
 		! function_exists( 'wc_get_product_ids_on_sale' )
 	) {
 		return $query_vars;
 	}
 
-	$sales_page = get_page_by_path( $query_vars['pagename'], OBJECT, 'page' );
-	if ( ! $sales_page instanceof WP_Post || 'sales' !== $sales_page->post_name ) {
+	$route_path = alice_theme_sales_archive_request_path();
+	if ( '' === $route_path ) {
 		return $query_vars;
 	}
 
-	unset( $query_vars['pagename'], $query_vars['page_id'] );
-	$query_vars['post_type']           = 'product';
-	$query_vars['alice_sales_catalog'] = '1';
+	$shop_paths = array( 'shop' );
+	$shop_page  = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'shop' ) : 0;
+	if ( $shop_page > 0 ) {
+		$shop_page_path = get_page_uri( $shop_page );
+		if ( is_string( $shop_page_path ) && '' !== $shop_page_path ) {
+			$shop_paths[] = trim( $shop_page_path, '/' );
+		}
+	}
+
+	$shop_paths = array_unique( $shop_paths );
+	foreach ( $shop_paths as $shop_path ) {
+		$shop_sale_path     = trim( $shop_path, '/' ) . '/sales';
+		$sales_route_suffix = '/' . $shop_sale_path;
+		$is_shop_sale_route = $route_path === $shop_sale_path
+			|| (
+				strlen( $route_path ) > strlen( $sales_route_suffix ) &&
+				substr( $route_path, -strlen( $sales_route_suffix ) ) === $sales_route_suffix
+			);
+		if ( $is_shop_sale_route ) {
+			return alice_theme_sales_archive_query( $query_vars );
+		}
+	}
+
+	$permalink_structure = wc_get_permalink_structure();
+	$category_bases      = array_unique(
+		array_filter(
+			array(
+				'product-category',
+				$permalink_structure['category_rewrite_slug'] ?? '',
+			)
+		)
+	);
+	$tag_bases           = array_unique(
+		array_filter(
+			array(
+				'product-tag',
+				$permalink_structure['tag_rewrite_slug'] ?? '',
+			)
+		)
+	);
+
+	foreach ( $category_bases as $category_base ) {
+		$term_path = alice_theme_sales_archive_term_path( $route_path, $category_base );
+		if ( $term_path ) {
+			return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path );
+		}
+	}
+
+	foreach ( $tag_bases as $tag_base ) {
+		$term_path = alice_theme_sales_archive_term_path( $route_path, $tag_base );
+		if ( $term_path ) {
+			return alice_theme_sales_archive_query( $query_vars, 'product_tag', $term_path );
+		}
+	}
+
+	// Also support product categories whose configured permalink has no base.
+	$term_path = alice_theme_sales_archive_term_path( $route_path, '' );
+	if ( $term_path && get_term_by( 'slug', basename( $term_path ), 'product_cat' ) ) {
+		return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path );
+	}
+
+	// Keep the original Sales page URL working as an alias for the shop sale archive.
+	$sales_page_path = $query_vars['pagename'] ?? '';
+	$sales_page      = is_string( $sales_page_path ) && '' !== $sales_page_path
+		? get_page_by_path( $sales_page_path, OBJECT, 'page' )
+		: null;
+	if ( $sales_page instanceof WP_Post && 'sales' === $sales_page->post_name ) {
+		return alice_theme_sales_archive_query( $query_vars );
+	}
 
 	return $query_vars;
 }
 add_filter( 'request', 'alice_theme_sales_archive_request' );
+
+/**
+ * Get the current route path without the site's home URL prefix.
+ *
+ * @return string
+ */
+function alice_theme_sales_archive_request_path() {
+	if ( empty( $_SERVER['REQUEST_URI'] ) ) {
+		return '';
+	}
+
+	$request_uri  = wp_unslash( $_SERVER['REQUEST_URI'] );
+	$request_path = wp_parse_url( $request_uri, PHP_URL_PATH );
+	$home_path    = wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( ! is_string( $request_path ) ) {
+		return '';
+	}
+
+	$request_path = trim( rawurldecode( $request_path ), '/' );
+	$home_path    = is_string( $home_path ) ? trim( $home_path, '/' ) : '';
+	if ( '' !== $home_path && ( $request_path === $home_path || 0 === strpos( $request_path, $home_path . '/' ) ) ) {
+		$request_path = ltrim( substr( $request_path, strlen( $home_path ) ), '/' );
+	}
+
+	return $request_path;
+}
+
+/**
+ * Build the main WooCommerce archive query for a Sales route.
+ *
+ * @param array  $query_vars Parsed request query variables.
+ * @param string $taxonomy   Product taxonomy to preserve, when applicable.
+ * @param string $term_path  Product category or tag path, when applicable.
+ * @return array
+ */
+function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_path = '' ) {
+	unset(
+		$query_vars['error'],
+		$query_vars['pagename'],
+		$query_vars['page_id'],
+		$query_vars['name'],
+		$query_vars['attachment'],
+		$query_vars['attachment_id'],
+		$query_vars['product_cat'],
+		$query_vars['product_tag']
+	);
+	$query_vars['post_type']           = 'product';
+	$query_vars['alice_sales_catalog'] = '1';
+	if ( in_array( $taxonomy, array( 'product_cat', 'product_tag' ), true ) && '' !== $term_path ) {
+		$query_vars[ $taxonomy ] = $term_path;
+	}
+
+	return $query_vars;
+}
+
+/**
+ * Extract a taxonomy term path from a route ending in `/sales/`.
+ *
+ * @param string $route_path Route path without leading or trailing slashes.
+ * @param string $base       Taxonomy route base, or an empty string for root category routes.
+ * @return string
+ */
+function alice_theme_sales_archive_term_path( $route_path, $base ) {
+	$suffix = '/sales';
+	if ( strlen( $route_path ) <= strlen( $suffix ) || substr( $route_path, -strlen( $suffix ) ) !== $suffix ) {
+		return '';
+	}
+
+	$term_path = substr( $route_path, 0, -strlen( $suffix ) );
+	if ( '' !== $base ) {
+		$base_prefix = trim( $base, '/' ) . '/';
+		$base_position = strrpos( $term_path, $base_prefix );
+		if ( false === $base_position ) {
+			return '';
+		}
+		$term_path = substr( $term_path, $base_position + strlen( $base_prefix ) );
+	}
+
+	return trim( $term_path, '/' );
+}
+
+/**
+ * Get the product category or tag represented by the current Sales route.
+ *
+ * @return WP_Term|null
+ */
+function alice_theme_sales_archive_route_term() {
+	$route_path = alice_theme_sales_archive_request_path();
+	if ( '' === $route_path || ! function_exists( 'wc_get_permalink_structure' ) ) {
+		return null;
+	}
+
+	$permalink_structure = wc_get_permalink_structure();
+	$routes              = array(
+		'product_cat' => array( 'product-category', $permalink_structure['category_rewrite_slug'] ?? '' ),
+		'product_tag' => array( 'product-tag', $permalink_structure['tag_rewrite_slug'] ?? '' ),
+	);
+
+	foreach ( $routes as $taxonomy => $bases ) {
+		foreach ( array_unique( array_filter( $bases ) ) as $base ) {
+			$term_path = alice_theme_sales_archive_term_path( $route_path, $base );
+			if ( $term_path ) {
+				$term = get_term_by( 'slug', basename( $term_path ), $taxonomy );
+				return $term instanceof WP_Term ? $term : null;
+			}
+		}
+	}
+
+	$term_path = alice_theme_sales_archive_term_path( $route_path, '' );
+	if ( $term_path ) {
+		$term = get_term_by( 'slug', basename( $term_path ), 'product_cat' );
+		return $term instanceof WP_Term ? $term : null;
+	}
+
+	return null;
+}
 
 /**
  * Register the sales route flag as a public query variable.
@@ -80,6 +261,11 @@ add_action( 'woocommerce_product_query', 'alice_theme_sales_archive_products', 2
  */
 function alice_theme_sales_archive_title( $title ) {
 	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) ) {
+		$route_term = alice_theme_sales_archive_route_term();
+		if ( $route_term instanceof WP_Term ) {
+			return $route_term->name;
+		}
+
 		return __( 'Sales', 'linciel' );
 	}
 
@@ -95,7 +281,8 @@ add_filter( 'get_the_archive_title', 'alice_theme_sales_archive_title' );
  */
 function alice_theme_sales_document_title_parts( $title_parts ) {
 	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) ) {
-		$title_parts['title'] = __( 'Sales', 'linciel' );
+		$route_term           = alice_theme_sales_archive_route_term();
+		$title_parts['title'] = $route_term instanceof WP_Term ? $route_term->name : __( 'Sales', 'linciel' );
 	}
 
 	return $title_parts;
@@ -110,8 +297,7 @@ add_filter( 'document_title_parts', 'alice_theme_sales_document_title_parts' );
  */
 function alice_theme_sales_archive_breadcrumb( $crumbs ) {
 	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) && ! empty( $crumbs ) ) {
-		$last_crumb = count( $crumbs ) - 1;
-		$crumbs[ $last_crumb ][0] = __( 'Sales', 'linciel' );
+		$crumbs[] = array( __( 'Sales', 'linciel' ), '' );
 	}
 
 	return $crumbs;
