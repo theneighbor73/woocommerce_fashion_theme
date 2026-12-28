@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Catalog Filter Controls
- * Slug: alice-theme/catalog-filter-controls
+ * Slug: linciel-theme/catalog-filter-controls
  * Categories: woocommerce
  * Description: Shared native controls inside the catalog filter drawer.
  * Inserter: no
@@ -25,8 +25,8 @@
 		<!-- wp:woocommerce/product-filter-clear-button -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
-				<!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-alice-secondary"} -->
-				<div class="wp-block-button wc-block-product-filter-clear-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'linciel' ); ?></a></div>
+				<!-- wp:button {"className":"wc-block-product-filter-clear-button is-style-linciel-secondary"} -->
+				<div class="wp-block-button wc-block-product-filter-clear-button is-style-linciel-secondary"><a class="wp-block-button__link wp-element-button"><?php esc_html_e( 'Clear filters', 'linciel' ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

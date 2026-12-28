@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Product Search No Results
- * Slug: alice-theme/product-search-no-results
+ * Slug: linciel-theme/product-search-no-results
  * Categories: woocommerce
  * Description: Product-search empty state with a native retry form and inline Shop link.
  * Inserter: no

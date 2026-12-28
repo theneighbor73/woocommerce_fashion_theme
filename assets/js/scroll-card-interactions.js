@@ -1,12 +1,12 @@
 /**
  * Distinguish touch scrolling from taps on large content cards.
  *
- * @package Alice
+ * @package Linciel
  */
 
 const cardSelector = [
-	'.alice-scroll-card',
-	'.alice-scroll-card-list > *',
+	'.linciel-scroll-card',
+	'.linciel-scroll-card-list > *',
 	'.site-main--cart .wp-block-product-new .wc-block-grid__products > *',
 ].join( ', ' );
 const scrollThreshold = 8;

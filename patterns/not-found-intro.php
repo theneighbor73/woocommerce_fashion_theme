@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Not Found Introduction
- * Slug: alice-theme/not-found-intro
+ * Slug: linciel-theme/not-found-intro
  * Categories: posts
  * Description: Localized heading and guidance for the not-found page.
  * Inserter: no

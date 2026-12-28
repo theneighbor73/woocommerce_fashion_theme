@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Editorial Ordinary Content Example
- * Slug: alice-theme/editorial-ordinary-content
+ * Slug: linciel-theme/editorial-ordinary-content
  * Categories: featured
  * Description: Editable heading, paragraph, image and list showing ordinary editorial content.
  * Keywords: editorial, text, image, list
@@ -9,8 +9,8 @@
  */
 $editorial_example_image = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-2.jpg' ) );
 ?>
-<!-- wp:group {"align":"full","className":"alice-editorial-ordinary-content","layout":{"type":"default"}} -->
-<div class="wp-block-group alignfull alice-editorial-ordinary-content">
+<!-- wp:group {"align":"full","className":"linciel-editorial-ordinary-content","layout":{"type":"default"}} -->
+<div class="wp-block-group alignfull linciel-editorial-ordinary-content">
 	<!-- wp:heading -->
 	<h2 class="wp-block-heading"><?php esc_html_e( 'The story continues', 'linciel' ); ?></h2>
 	<!-- /wp:heading -->

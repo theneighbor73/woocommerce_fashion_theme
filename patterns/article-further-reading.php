@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Article Further Reading
- * Slug: alice-theme/article-further-reading
+ * Slug: linciel-theme/article-further-reading
  * Categories: text
  * Description: An optional closing note for author-selected story and product links. Replace the guidance with your own linked text.
  * Post Types: post

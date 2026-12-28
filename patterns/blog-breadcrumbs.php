@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Blog breadcrumbs
- * Slug: alice-theme/blog-breadcrumbs
+ * Slug: linciel-theme/blog-breadcrumbs
  * Categories: text
  * Inserter: no
  *

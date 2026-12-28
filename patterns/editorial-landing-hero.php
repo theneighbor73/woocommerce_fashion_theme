@@ -2,7 +2,7 @@
 
 /**
  * Title: Editorial Landing Hero
- * Slug: alice-theme/editorial-landing-hero
+ * Slug: linciel-theme/editorial-landing-hero
  * Categories: banner, call-to-action
  * Description: A full-width fashion image hero with an H2 section heading and shop call to action.
  * Viewport Width: 1600
@@ -47,8 +47,8 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
 
       <!-- wp:buttons {"className":"editorial-hero-image-gallery__actions","layout":{"type":"flex"}} -->
       <div class="wp-block-buttons editorial-hero-image-gallery__actions">
-        <!-- wp:button {"className":"is-style-alice-theme-primary-light"} -->
-        <div class="wp-block-button is-style-alice-theme-primary-light">
+        <!-- wp:button {"className":"is-style-linciel-theme-primary-light"} -->
+        <div class="wp-block-button is-style-linciel-theme-primary-light">
           <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'linciel' ); ?></a>
         </div>
         <!-- /wp:button -->

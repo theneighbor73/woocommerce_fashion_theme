@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Catalog No Results
- * Slug: alice-theme/catalog-no-results
+ * Slug: linciel-theme/catalog-no-results
  * Categories: woocommerce
  * Description: Empty product results with recovery through the native filters above.
  * Inserter: no

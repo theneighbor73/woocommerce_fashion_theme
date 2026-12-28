@@ -310,7 +310,7 @@ if ( reducedMotionQuery ) {
 	} );
 }
 
-store( 'alice/editorial-hero-image-gallery', {
+store( 'linciel/editorial-hero-image-gallery', {
 	callbacks: {
 		initialize: initializeHeroes,
 	},

@@ -10,19 +10,19 @@
 		return;
 	}
 
-	var hiddenClass = 'alice-local-global-style-variations-hidden';
+	var hiddenClass = 'linciel-local-global-style-variations-hidden';
 	var isSiteEditor = settings && settings.siteEditor;
 	var scriptUrl = new URL( document.currentScript.src, window.location.href );
 	var stylesheetUrl = new URL( '../css/global-styles-editor-curation.css', scriptUrl );
 	stylesheetUrl.search = scriptUrl.search;
 
 	function loadCurationStyles() {
-		if ( document.getElementById( 'alice-global-styles-editor-curation-css' ) ) {
+		if ( document.getElementById( 'linciel-global-styles-editor-curation-css' ) ) {
 			return;
 		}
 
 		var stylesheet = document.createElement( 'link' );
-		stylesheet.id = 'alice-global-styles-editor-curation-css';
+		stylesheet.id = 'linciel-global-styles-editor-curation-css';
 		stylesheet.rel = 'stylesheet';
 		stylesheet.href = stylesheetUrl.toString();
 		document.head.appendChild( stylesheet );
@@ -54,4 +54,4 @@
 			window.addEventListener( 'popstate', updateStyleVisibility );
 		}
 	} );
-} )( window.wp, window.aliceThemeGlobalStylesCuration );
+} )( window.wp, window.lincielThemeGlobalStylesCuration );

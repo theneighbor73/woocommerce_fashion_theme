@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Editorial Story — Portrait Chapter
- * Slug: alice-theme/editorial-story-perspective
+ * Slug: linciel-theme/editorial-story-perspective
  * Categories: featured
  * Description: A portrait photograph beside a narrow editorial text column.
  * Viewport Width: 1600
@@ -10,8 +10,8 @@
  */
 $editorial_portrait_image = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-2.jpg' ) );
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"editorial-story editorial-story--perspective is-style-alice-theme-image-left","layout":{"type":"default"}} -->
-<section class="wp-block-group alignfull editorial-story editorial-story--perspective is-style-alice-theme-image-left">
+<!-- wp:group {"tagName":"section","align":"full","className":"editorial-story editorial-story--perspective is-style-linciel-theme-image-left","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull editorial-story editorial-story--perspective is-style-linciel-theme-image-left">
 	<!-- wp:group {"className":"editorial-story__perspective-inner","layout":{"type":"default"}} -->
 	<div class="wp-block-group editorial-story__perspective-inner">
 		<!-- wp:image {"url":"<?php echo $editorial_portrait_image; ?>","alt":"<?php echo esc_attr__( 'Model in a dark look seated against a warm neutral backdrop', 'linciel' ); ?>","sizeSlug":"full","className":"editorial-story__portrait"} -->
