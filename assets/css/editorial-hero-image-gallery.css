@@ -317,11 +317,11 @@
   }
 
   .editorial-hero-image-gallery__overlay {
-    inset-block-end: 2rem;
+    inset-block-end: 6rem;
   }
 
   .editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__title {
-    font-size: clamp(3rem, 4vw, 3.5rem);
-    line-height: 1.08;
+    font-size: clamp(2.75rem, 3.5vw, 3rem);
+    line-height: 1.05;
   }
 }
