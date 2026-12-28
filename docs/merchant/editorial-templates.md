@@ -12,7 +12,7 @@ The example demonstrates a heading, paragraph, image, list and a longer paragrap
 
 ## Customize one page
 
-Alice provides **Editorial Content** and **Editorial Landing Page** as starting designs. Pages assigned to the same template share its layout and template sections. Each page can still have its own title and ordinary page content. If one page needs different sections, images or introductory wording, create a separate template from an Alice preset and assign it only to that page.
+Linciel provides **Editorial Content** and **Editorial Landing Page** as starting designs. Pages assigned to the same template share its layout and template sections. Each page can still have its own title and ordinary page content. If one page needs different sections, images or introductory wording, create a separate template from an Linciel preset and assign it only to that page.
 
 ### Create your own template
 
@@ -28,7 +28,7 @@ Alice provides **Editorial Content** and **Editorial Landing Page** as starting 
 2. In the **Page settings** sidebar, open **Template** and select your new template, such as **Summer Campaign**.
 3. Save or update the page, then preview it to confirm the layout.
 
-Other pages can continue using the original Alice templates or their own custom templates. Any pages assigned to **Summer Campaign** will share changes made to that template. To give another page a different layout, create another template from a preset and assign it to that page.
+Other pages can continue using the original Linciel templates or their own custom templates. Any pages assigned to **Summer Campaign** will share changes made to that template. To give another page a different layout, create another template from a preset and assign it to that page.
 
 If your WordPress version offers **Duplicate** in the template actions, you can also use it to copy an already customized template and give the copy a new name.
 

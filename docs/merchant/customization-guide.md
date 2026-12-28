@@ -1,6 +1,6 @@
-# Customize Alice in the Site Editor
+# Customize Linciel in the Site Editor
 
-Alice uses WordPress's native Styles controls. Save a change in the Site Editor, then refresh the storefront to see it. A font choice made for one block takes precedence over the sitewide choice for that block.
+Linciel uses WordPress's native Styles controls. Save a change in the Site Editor, then refresh the storefront to see it. A font choice made for one block takes precedence over the sitewide choice for that block.
 
 ## Adjust typography by appearance
 
@@ -31,11 +31,11 @@ Save and check the homepage and shop at desktop and mobile widths. Product grid 
 
 1. Open **Appearance → Editor → Styles** in your WordPress dashboard.
 2. To use a font of your own, open **Typography → Manage fonts** and upload its font file through the WordPress Font Library. Add each available style, such as regular and italic, that you want WordPress to use. The font then appears in the Font picker.
-3. For Alice's display typeface, open **Blocks & Elements → All headings → Typography → Font**. Choose the font for prominent headings.
-4. For Alice's body typeface, return to **Styles → Typography → Text → Font**. Choose the font for reading text, labels, product titles, and smaller headings.
+3. For Linciel's display typeface, open **Blocks & Elements → All headings → Typography → Font**. Choose the font for prominent headings.
+4. For Linciel's body typeface, return to **Styles → Typography → Text → Font**. Choose the font for reading text, labels, product titles, and smaller headings.
 5. Choose **Review changes**, then **Save**. Refresh the storefront. Check the homepage heading and introductory text, plus a product page or the shop, to see both choices together.
 
-Alice includes Cormorant Garamond and Plus Jakarta Sans as its default fonts. Your uploaded fonts belong to the WordPress site and are not added to the Alice theme files.
+Linciel includes Cormorant Garamond and Plus Jakarta Sans as its default fonts. Your uploaded fonts belong to the WordPress site and are not added to the Linciel theme files.
 
 ### Change one block
 
@@ -65,8 +65,8 @@ Keep text and its background sufficiently distinct. In particular, check the lab
 
 1. Open the page in **Appearance → Editor → Pages**, or create a page and open it in the editor.
 2. Add a **Product Collection** block and choose the collection you want, such as Featured Products, New Arrivals, On Sale Products, or Hand-Picked Products.
-3. Keep the collection's **Product Template** with the native Product Image, Product Title, and Product Price blocks. Alice applies its shared card design to Product Collection cards across the storefront.
-4. Set the collection query and pagination for the page. For a simple collection, Alice works best with **Products per page: 4**, **Columns: 4**, **Responsive: on**, and **Max pages to show: 0**. These settings are recommendations; choose the values that fit your page.
+3. Keep the collection's **Product Template** with the native Product Image, Product Title, and Product Price blocks. Linciel applies its shared card design to Product Collection cards across the storefront.
+4. Set the collection query and pagination for the page. For a simple collection, Linciel works best with **Products per page: 4**, **Columns: 4**, **Responsive: on**, and **Max pages to show: 0**. These settings are recommendations; choose the values that fit your page.
 5. Save and view the page at phone and desktop widths. Product links, prices, and collection results remain managed by WooCommerce.
 
 ## Insert an Action Text Link
@@ -101,9 +101,9 @@ Style selection changes the button appearance. Set the surrounding section’s b
 1. Open **Appearance → Editor → Navigation**.
 2. Create a menu named exactly **Header Navigation Menu**, or open the existing menu with that name.
 3. Add and reorder links. Nest a link under a parent to show it in the dropdown.
-4. Save the menu and refresh the storefront. Alice adds these links after the automatic WooCommerce product categories.
+4. Save the menu and refresh the storefront. Linciel adds these links after the automatic WooCommerce product categories.
 
-The default header finds the published menu by its exact name. You do not need to edit or save the Header template. Renaming the menu, removing it, or leaving it empty returns the header to categories only. Restore the exact name and save a menu with links to bring them back. Avoid duplicate menus with this name because Alice uses the oldest published match.
+The default header finds the published menu by its exact name. You do not need to edit or save the Header template. Renaming the menu, removing it, or leaving it empty returns the header to categories only. Restore the exact name and save a menu with links to bring them back. Avoid duplicate menus with this name because Linciel uses the oldest published match.
 
 Product categories remain managed in WooCommerce. To change their names or hierarchy, edit **Products → Categories**.
 
