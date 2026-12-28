@@ -1,4 +1,10 @@
 /* Shared WooCommerce product-card presentation. */
+.styled-product-collection .wp-block-woocommerce-product-collection {
+	width: 100%;
+	max-width: var(--md-sys-layout-media-section-max);
+	margin-inline: auto;
+}
+
 :is(.wp-block-woocommerce-product-collection .wc-block-product-template, .alice-product-card-grid) {
 	column-gap: var(--md-sys-layout-product-grid-column-gap);
 	row-gap: var(--md-sys-layout-product-grid-row-gap);
@@ -41,6 +47,16 @@
 	.wp-block-woocommerce-product-collection .wc-block-product-template:not(.columns-1) {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
+}
+
+/* Collection presets can insert their own section heading. The reusable pattern
+ * already owns the section title, so keep one heading when merchants switch type. */
+.styled-product-collection .wp-block-woocommerce-product-collection > .wp-block-heading {
+	display: none;
+}
+
+.wc-block-product-template > .instock > .wc-block-components-product-stock-indicator {
+	display: none;
 }
 
 /* Native Product Collection cards follow the same anatomy as Alice's homepage and archive cards. */
