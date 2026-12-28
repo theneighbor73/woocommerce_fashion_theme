@@ -274,6 +274,8 @@
 .site-header__search .wp-block-search__inside-wrapper {
   min-width: 0;
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
+  /* The header search is a quiet exception; retain the shared dark focus treatment. */
+  border-color: color-mix(in srgb, var(--md-sys-color-outline) 75%, var(--md-sys-color-outline-variant));
   border-radius: var(--md-sys-shape-corner-none);
   padding: 0;
 }
