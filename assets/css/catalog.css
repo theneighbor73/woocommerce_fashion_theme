@@ -10,6 +10,11 @@
 	margin-block: 0 var(--md-sys-space-md);
 }
 
+/* Keep archive titles separated from the breadcrumb even when its block margin resets to zero. */
+.site-main--catalog:not(.site-main--product-search) > .catalog-breadcrumbs + .catalog-introduction {
+	margin-block-start: var(--md-sys-space-md);
+}
+
 .catalog-introduction h1 {
 	margin: 0;
 }
