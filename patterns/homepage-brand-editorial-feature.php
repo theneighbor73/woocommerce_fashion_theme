@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Title: Homepage Brand Editorial Feature
+ * Title: Brand Editorial Feature
  * Slug: alice-theme/homepage-brand-editorial-feature
  * Categories: featured
  * Description: An image-led brand story feature for the homepage.
