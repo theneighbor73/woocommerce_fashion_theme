@@ -32,13 +32,13 @@ function linciel_theme_mobile_account_navigation() {
 	}
 
 	if ( '' === $current_label ) {
-		$current_label = isset( $items['dashboard'] ) ? $items['dashboard'] : __( 'My account', 'linciel-theme' );
+		$current_label = isset( $items['dashboard'] ) ? $items['dashboard'] : __( 'My account', 'linciel' );
 	}
 	?>
-	<nav class="linciel-account-mobile-navigation" aria-label="<?php esc_attr_e( 'Account pages', 'linciel-theme' ); ?>">
+	<nav class="linciel-account-mobile-navigation" aria-label="<?php esc_attr_e( 'Account pages', 'linciel' ); ?>">
 		<details class="linciel-account-mobile-navigation__disclosure">
 			<summary>
-				<span class="linciel-account-mobile-navigation__eyebrow"><?php esc_html_e( 'Account sections', 'linciel-theme' ); ?></span>
+				<span class="linciel-account-mobile-navigation__eyebrow"><?php esc_html_e( 'Account sections', 'linciel' ); ?></span>
 				<span class="linciel-account-mobile-navigation__current"><?php echo esc_html( $current_label ); ?></span>
 			</summary>
 			<ul>
