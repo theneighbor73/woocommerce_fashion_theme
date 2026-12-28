@@ -16,5 +16,7 @@ The theme author supplied these images, generated with Google Gemini (Nano Banan
 
 ## SVG Icons (`assets/svg/icons/`)
 
+The icon set was created with OpenAI Codex for Linciel and supplied by the theme author. See `readme.txt` for credits.
+
 - `light/` — light icon variants; use where the design calls for light icons.
 - `dark/` — dark icon variants; use where the design calls for dark icons.
