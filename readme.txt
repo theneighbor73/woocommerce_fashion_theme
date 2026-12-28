@@ -24,6 +24,11 @@ require the plugin to be active.
 3. Configure your store pages and products in WooCommerce.
 4. Open Appearance > Editor to customize templates and styles.
 
+== License ==
+
+Linciel is licensed under the GNU General Public License v2 or later.
+See https://www.gnu.org/licenses/gpl-2.0.html.
+
 == Resources ==
 
 * Cormorant Garamond: Copyright 2015 the Cormorant Project Authors
