@@ -98,7 +98,7 @@ docker inspect --format '{{range .Mounts}}{{println .Source .Destination}}{{end}
 curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}\n' http://localhost:8080/
 ```
 
-The WordPress root bind should be the original folder above, with no additional mount at or inside `/var/www/html/wp-content/themes/alice`. Confirm the actual storefront returns HTTP 200, not a setup or error page. If the mount is wrong, 8080 is unhealthy, or a container still references the worktree, preserve the worktree and report the blocker. Recheck the storefront after cleanup.
+The WordPress root bind should be the original folder above, with no additional mount at or inside the active theme directory (now `/var/www/html/wp-content/themes/linciel` after local migration). The dedicated preview helper derives the theme mount from the primary Git checkout, not the task worktree name; use the latest helper from local `dev` for older worktrees. Existing isolated databases retain their registered theme slug so saved Site Editor customizations are preserved. Confirm the actual storefront returns HTTP 200, not a setup or error page. If the mount is wrong, 8080 is unhealthy, or a container still references the worktree, preserve the worktree and report the blocker. Recheck the storefront after cleanup.
 
 Restoring the shared site is separate from normal preview cleanup and needs owner approval. If the original container has a stale sprint mount, use the original Compose file with **no preview override**. From the shared WordPress Compose directory in WSL, recreate only the original web service:
 
