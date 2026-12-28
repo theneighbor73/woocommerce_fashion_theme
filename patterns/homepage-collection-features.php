@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Homepage Collection Features
+ * Title: Collection Features
  * Slug: alice-theme/homepage-collection-features
  * Categories: featured
  * Description: Three image-led routes into the Alice collection.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Title: Homepage Collection and Brand Editorial
+ * Title: Collection and Brand Editorial
  * Slug: alice-theme/homepage-collection-editorial
  * Categories: featured
  * Description: Collection cards and a brand story with aligned photography. Reorder the two sections in List View.
