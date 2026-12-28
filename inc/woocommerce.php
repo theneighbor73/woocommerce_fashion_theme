@@ -340,11 +340,11 @@ add_action( 'woocommerce_before_customer_login_form', 'linciel_theme_account_for
  */
 function linciel_theme_account_address_action_label( $translation, $text ) {
 	if ( 'Edit %s' === $text ) {
-		return __( 'Edit', 'woocommerce' );
+		return __( 'Edit', 'linciel' );
 	}
 
 	if ( 'Add %s' === $text ) {
-		return __( 'Add', 'woocommerce' );
+		return __( 'Add', 'linciel' );
 	}
 
 	return $translation;
@@ -568,8 +568,8 @@ function linciel_theme_catalog_drawer_labels( $block_content, $block ) {
 	}
 	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'linciel-theme/catalog-drawer::actions.open', 'linciel-theme/catalog-drawer::actions.escape', 'linciel-theme/catalog-drawer::actions.close' ), $block_content );
 	$block_content = str_replace( 'class="wc-block-product-filters__overlay-wrapper"', 'class="wc-block-product-filters__overlay-wrapper" data-wp-on--click="linciel-theme/catalog-drawer::actions.closeOnBackdrop"', $block_content );
-	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'linciel' ), $block_content );
-	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'linciel' ), $block_content );
+	$block_content = str_replace( esc_html__( 'Filter products', 'linciel' ), esc_html__( 'Filter & sort', 'linciel' ), $block_content );
+	$block_content = str_replace( esc_html__( 'Apply', 'linciel' ), esc_html__( 'Show results', 'linciel' ), $block_content );
 	return $block_content;
 }
 add_filter( 'render_block_woocommerce/product-filters', 'linciel_theme_catalog_drawer_labels', 10, 2 );
