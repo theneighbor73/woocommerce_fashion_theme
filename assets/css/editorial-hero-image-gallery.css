@@ -312,11 +312,8 @@
 
 /* Keep the full hero message visible in the 1200×900 publication screenshot. */
 @media (min-width: 64rem) and (min-height: 48rem) and (max-height: 60rem) {
-  .editorial-hero-image-gallery__stage {
-    min-height: calc(100svh - 11.5rem);
-  }
-
-  .editorial-hero-image-gallery__overlay {
+  .editorial-hero-image-gallery.is-style-hero-overlay-bottom-left
+    .editorial-hero-image-gallery__overlay {
     inset-block-end: 9rem;
   }
 
