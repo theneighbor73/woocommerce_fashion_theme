@@ -14,7 +14,7 @@ inc/product-swatches.php adds selected-term captions and loads their Interactivi
 
 The quantity block adds an outer border around the shared stepper. quantity-stepper.css removes it, retaining the single shared control border. Quantity buttons use :active and :focus-visible for pressed and keyboard feedback. Pointer focus alone does not retain the pressed fill.
 
-The newer purchase button and Mini-Cart outline button require scoped state rules to preserve Alice's primary and secondary treatments over WooCommerce defaults.
+The newer purchase button and Mini-Cart outline button require scoped state rules to preserve Linciel's primary and secondary treatments over WooCommerce defaults.
 
 Mini-Cart image cells use definite crop dimensions and absolutely positioned images. Intrinsic source proportions cannot expand them. Names and supporting metadata truncate visually to one line while preserving the full text in markup. The existing responsive image hint remains 88px, or 80px below 340px. The normal rendered crop is 104px wide.
 
