@@ -38,3 +38,7 @@ Rendered checks through the isolated Playwright bridge:
 - Blog page 2 and general search page 2 each show exactly one arrow span on both navigation links after the global filter; existing native arrows are not duplicated.
 
 The normal Playwright MCP browser was occupied by another session; the project's isolated local bridge worked. `php -l inc/block-rendering.php`, `git diff --check`, and Theme checks passed on commit `84f7ccb`. No tests were added or run.
+
+## Documentation closeout
+
+Added a shared Pagination implementation mapping to `docs/frontend/09.ui-implementation-guide.md`, covering the global stylesheet, native template arrow settings, render-time arrow fallback, and native query/navigation ownership. The owner accepted the rendered result; implementation documentation review is pending.
