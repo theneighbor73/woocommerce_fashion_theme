@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Cart and checkout journey
- * Slug: alice-theme/cart-checkout-journey
+ * Slug: linciel-theme/cart-checkout-journey
  * Categories: woocommerce
  * Description: Icon-led orientation for the cart, checkout, and order confirmation steps.
  * Inserter: no

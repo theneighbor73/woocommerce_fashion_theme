@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: General Site Search
- * Slug: alice-theme/general-search-form
+ * Slug: linciel-theme/general-search-form
  * Categories: posts
  * Description: A native search form for finding content across the site.
  * Inserter: no

@@ -1,14 +1,14 @@
 /* Hide shared variations from a block's local Styles panel only. */
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-card-title"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-page-title"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-search-title"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-editorial-title"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-header-navigation"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-section-spacing"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-page-margins"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-supporting-copy"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-eyebrow"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-card-price"],
-body.alice-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-alice-theme-detail-price"] {
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-card-title"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-page-title"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-search-title"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-editorial-title"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-header-navigation"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-section-spacing"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-page-margins"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-supporting-copy"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-eyebrow"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-card-price"],
+body.linciel-local-global-style-variations-hidden .block-editor-block-styles__variants [id$="-linciel-theme-detail-price"] {
 	display: none !important;
 }

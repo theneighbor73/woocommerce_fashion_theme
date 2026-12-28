@@ -20,7 +20,7 @@ const updateSurface = () => {
 const updateOffset = () => {
 	updateSurface();
 	const height = header && !header.classList.contains('is-hidden') ? header.offsetHeight : 0;
-	document.documentElement.style.setProperty('--alice-catalog-header-offset', `${height}px`);
+	document.documentElement.style.setProperty('--linciel-catalog-header-offset', `${height}px`);
 };
 if (header) {
 	new MutationObserver(updateOffset).observe(header, { attributes: true, attributeFilter: ['class'] });
@@ -31,7 +31,7 @@ window.addEventListener('scroll', updateSurface, { passive: true });
 updateOffset();
 
 const native = store('woocommerce/product-filters');
-const { actions } = store('alice-theme/catalog-drawer', {
+const { actions } = store('linciel-theme/catalog-drawer', {
 	actions: {
 		open() { native.actions.openOverlay(); actions.sync(); },
 		close() { native.actions.closeOverlay(); actions.sync(); },

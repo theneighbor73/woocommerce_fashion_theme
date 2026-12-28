@@ -2,15 +2,15 @@
 
 /**
  * Title: Editorial Landing Hero
- * Slug: alice-theme/editorial-landing-hero
+ * Slug: linciel-theme/editorial-landing-hero
  * Categories: banner, call-to-action
  * Description: A full-width fashion image hero with an H2 section heading and shop call to action.
  * Viewport Width: 1600
  * Keywords: hero, fashion, editorial, gallery, landing, banner
  * Text Domain: linciel
  */
-$hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png'));
-$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image2.png'));
+$hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/hero-image-1.png'));
+$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/hero-image-2.png'));
 ?>
 <!-- wp:group {"align":"full","tagName":"section","className":"editorial-hero-image-gallery is-style-hero-overlay-bottom-left","layout":{"type":"default"}} -->
 <section class="wp-block-group alignfull editorial-hero-image-gallery is-style-hero-overlay-bottom-left">
@@ -18,14 +18,14 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
   <div class="wp-block-group editorial-hero-image-gallery__stage">
     <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides"} -->
     <figure class="wp-block-gallery has-nested-images columns-1 is-cropped editorial-hero-image-gallery__slides">
-      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Woman in a white shirt beside a sunlit window', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>" />
+        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Woman in a white shirt beside a sunlit window', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
-      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Woman in a white dress under a clear blue sky', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>" />
+        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Woman in a white dress under a clear blue sky', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
     </figure>
@@ -47,8 +47,8 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
 
       <!-- wp:buttons {"className":"editorial-hero-image-gallery__actions","layout":{"type":"flex"}} -->
       <div class="wp-block-buttons editorial-hero-image-gallery__actions">
-        <!-- wp:button {"className":"is-style-alice-theme-primary-light"} -->
-        <div class="wp-block-button is-style-alice-theme-primary-light">
+        <!-- wp:button {"className":"is-style-linciel-theme-primary-light"} -->
+        <div class="wp-block-button is-style-linciel-theme-primary-light">
           <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'linciel' ); ?></a>
         </div>
         <!-- /wp:button -->

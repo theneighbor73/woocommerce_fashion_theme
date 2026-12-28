@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Not Found Home Link
- * Slug: alice-theme/not-found-home-link
+ * Slug: linciel-theme/not-found-home-link
  * Categories: text
  * Description: A prose link back to the site's home page.
  * Inserter: no

@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $blocks Parsed block list.
  * @return bool
  */
-function alice_theme_blocks_contain_editorial_hero_image_gallery( $blocks ) {
+function linciel_theme_blocks_contain_editorial_hero_image_gallery( $blocks ) {
 	foreach ( $blocks as $block ) {
 		$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 
@@ -23,7 +23,7 @@ function alice_theme_blocks_contain_editorial_hero_image_gallery( $blocks ) {
 			return true;
 		}
 
-		if ( ! empty( $block['innerBlocks'] ) && alice_theme_blocks_contain_editorial_hero_image_gallery( $block['innerBlocks'] ) ) {
+		if ( ! empty( $block['innerBlocks'] ) && linciel_theme_blocks_contain_editorial_hero_image_gallery( $block['innerBlocks'] ) ) {
 			return true;
 		}
 	}
@@ -36,7 +36,7 @@ function alice_theme_blocks_contain_editorial_hero_image_gallery( $blocks ) {
  *
  * @return bool
  */
-function alice_theme_view_contains_editorial_hero_image_gallery() {
+function linciel_theme_view_contains_editorial_hero_image_gallery() {
 	if ( is_front_page() ) {
 		return true;
 	}
@@ -47,7 +47,7 @@ function alice_theme_view_contains_editorial_hero_image_gallery() {
 
 	$post = get_queried_object();
 
-	return $post instanceof WP_Post && alice_theme_blocks_contain_editorial_hero_image_gallery( parse_blocks( $post->post_content ) );
+	return $post instanceof WP_Post && linciel_theme_blocks_contain_editorial_hero_image_gallery( parse_blocks( $post->post_content ) );
 }
 
 /**
@@ -57,7 +57,7 @@ function alice_theme_view_contains_editorial_hero_image_gallery() {
  * @param string $block_name Block name.
  * @return array
  */
-function alice_theme_interactivity_block_support( $args, $block_name ) {
+function linciel_theme_interactivity_block_support( $args, $block_name ) {
 	if ( in_array( $block_name, array( 'core/template-part', 'core/group' ), true ) ) {
 		$interactivity_support = isset( $args['supports']['interactivity'] ) ? (array) $args['supports']['interactivity'] : array();
 		$args['supports']['interactivity'] = array_merge( $interactivity_support, array( 'interactive' => true ) );
@@ -65,7 +65,7 @@ function alice_theme_interactivity_block_support( $args, $block_name ) {
 
 	return $args;
 }
-add_filter( 'register_block_type_args', 'alice_theme_interactivity_block_support', 10, 2 );
+add_filter( 'register_block_type_args', 'linciel_theme_interactivity_block_support', 10, 2 );
 
 /**
  * Add scroll-driven slide directives to hero pattern instances.
@@ -74,7 +74,7 @@ add_filter( 'register_block_type_args', 'alice_theme_interactivity_block_support
  * @param array  $block         Parsed block.
  * @return string
  */
-function alice_theme_add_editorial_hero_image_gallery_interactivity( $block_content, $block ) {
+function linciel_theme_add_editorial_hero_image_gallery_interactivity( $block_content, $block ) {
 	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $block_content;
 	}
@@ -89,7 +89,7 @@ function alice_theme_add_editorial_hero_image_gallery_interactivity( $block_cont
 			return $block_content;
 		}
 
-		$processor->set_attribute( 'data-wp-interactive', 'alice/editorial-hero-image-gallery' );
+		$processor->set_attribute( 'data-wp-interactive', 'linciel/editorial-hero-image-gallery' );
 		$processor->set_attribute( 'data-wp-init', 'callbacks.initialize' );
 		$processor->set_attribute( 'data-wp-on-window--scroll', 'actions.queueUpdate' );
 		$processor->set_attribute( 'data-wp-on-window--resize', 'actions.resizeHeroes' );
@@ -98,7 +98,7 @@ function alice_theme_add_editorial_hero_image_gallery_interactivity( $block_cont
 
 	return $block_content;
 }
-add_filter( 'render_block', 'alice_theme_add_editorial_hero_image_gallery_interactivity', 10, 2 );
+add_filter( 'render_block', 'linciel_theme_add_editorial_hero_image_gallery_interactivity', 10, 2 );
 
 /**
  * Add scoped directives to the shared header template part.
@@ -107,7 +107,7 @@ add_filter( 'render_block', 'alice_theme_add_editorial_hero_image_gallery_intera
  * @param array  $block         Parsed template-part block.
  * @return string
  */
-function alice_theme_add_header_interactivity( $block_content, $block ) {
+function linciel_theme_add_header_interactivity( $block_content, $block ) {
 	if (
 		'header' !== ( $block['attrs']['slug'] ?? '' ) ||
 		! function_exists( 'wp_interactivity_state' ) ||
@@ -117,7 +117,7 @@ function alice_theme_add_header_interactivity( $block_content, $block ) {
 	}
 
 	wp_interactivity_state(
-		'alice/header',
+		'linciel/header',
 		array(
 			'isHidden'    => false,
 			'lastScrollY' => 0,
@@ -126,7 +126,7 @@ function alice_theme_add_header_interactivity( $block_content, $block ) {
 
 	$processor = new WP_HTML_Tag_Processor( $block_content );
 	if ( $processor->next_tag( array( 'tag_name' => 'header', 'class_name' => 'site-header' ) ) ) {
-		$processor->set_attribute( 'data-wp-interactive', 'alice/header' );
+		$processor->set_attribute( 'data-wp-interactive', 'linciel/header' );
 		$processor->set_attribute( 'data-wp-class--is-hidden', 'state.isHidden' );
 		$processor->set_attribute( 'data-wp-on-window--scroll', 'actions.queueHeaderUpdate' );
 		$processor->set_attribute( 'data-wp-on-window--resize', 'actions.queueHeaderUpdate' );
@@ -135,7 +135,7 @@ function alice_theme_add_header_interactivity( $block_content, $block ) {
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_core/template-part', 'alice_theme_add_header_interactivity', 10, 2 );
+add_filter( 'render_block_core/template-part', 'linciel_theme_add_header_interactivity', 10, 2 );
 
 /**
  * Find the published menu reserved for the default header.
@@ -145,7 +145,7 @@ add_filter( 'render_block_core/template-part', 'alice_theme_add_header_interacti
  *
  * @return int Navigation post ID, or zero when no menu is available.
  */
-function alice_theme_get_header_navigation_menu_id() {
+function linciel_theme_get_header_navigation_menu_id() {
 	static $menu_id = null;
 
 	if ( null !== $menu_id ) {
@@ -184,15 +184,15 @@ function alice_theme_get_header_navigation_menu_id() {
  * @param array $block Parsed block.
  * @return array
  */
-function alice_theme_resolve_header_navigation_block( $block ) {
-	if ( 'core/navigation' !== $block['blockName'] || ! alice_theme_is_header_navigation_block( $block ) ) {
+function linciel_theme_resolve_header_navigation_block( $block ) {
+	if ( 'core/navigation' !== $block['blockName'] || ! linciel_theme_is_header_navigation_block( $block ) ) {
 		return $block;
 	}
 
-	$block['attrs']['ref'] = alice_theme_get_header_navigation_menu_id();
+	$block['attrs']['ref'] = linciel_theme_get_header_navigation_menu_id();
 	return $block;
 }
-add_filter( 'render_block_data', 'alice_theme_resolve_header_navigation_block' );
+add_filter( 'render_block_data', 'linciel_theme_resolve_header_navigation_block' );
 
 /**
  * Check whether a block represents the header's named menu.
@@ -200,7 +200,7 @@ add_filter( 'render_block_data', 'alice_theme_resolve_header_navigation_block' )
  * @param array $block Parsed block.
  * @return bool
  */
-function alice_theme_is_header_navigation_block( $block ) {
+function linciel_theme_is_header_navigation_block( $block ) {
 	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 	return in_array( 'site-header__merchant-navigation', $class_names, true );
 }
@@ -212,14 +212,14 @@ function alice_theme_is_header_navigation_block( $block ) {
  * @param array       $block      Parsed block.
  * @return string|null
  */
-function alice_theme_skip_missing_header_navigation( $pre_render, $block ) {
-	if ( null !== $pre_render || 'core/navigation' !== $block['blockName'] || ! alice_theme_is_header_navigation_block( $block ) ) {
+function linciel_theme_skip_missing_header_navigation( $pre_render, $block ) {
+	if ( null !== $pre_render || 'core/navigation' !== $block['blockName'] || ! linciel_theme_is_header_navigation_block( $block ) ) {
 		return $pre_render;
 	}
 
-	return alice_theme_get_header_navigation_menu_id() ? $pre_render : '';
+	return linciel_theme_get_header_navigation_menu_id() ? $pre_render : '';
 }
-add_filter( 'pre_render_block', 'alice_theme_skip_missing_header_navigation', 10, 2 );
+add_filter( 'pre_render_block', 'linciel_theme_skip_missing_header_navigation', 10, 2 );
 
 /**
  * Supply the site's menu reference to the header editor canvas.
@@ -232,14 +232,14 @@ add_filter( 'pre_render_block', 'alice_theme_skip_missing_header_navigation', 10
  * @param bool  $changed Whether a reference was added.
  * @return array
  */
-function alice_theme_bind_header_editor_navigation( $blocks, $menu_id, &$changed ) {
+function linciel_theme_bind_header_editor_navigation( $blocks, $menu_id, &$changed ) {
 	foreach ( $blocks as &$block ) {
-		if ( 'core/navigation' === $block['blockName'] && alice_theme_is_header_navigation_block( $block ) && empty( $block['attrs']['ref'] ) && empty( $block['innerBlocks'] ) ) {
+		if ( 'core/navigation' === $block['blockName'] && linciel_theme_is_header_navigation_block( $block ) && empty( $block['attrs']['ref'] ) && empty( $block['innerBlocks'] ) ) {
 			$block['attrs']['ref'] = $menu_id;
 			$changed               = true;
 		}
 		if ( ! empty( $block['innerBlocks'] ) ) {
-			$block['innerBlocks'] = alice_theme_bind_header_editor_navigation( $block['innerBlocks'], $menu_id, $changed );
+			$block['innerBlocks'] = linciel_theme_bind_header_editor_navigation( $block['innerBlocks'], $menu_id, $changed );
 		}
 	}
 	unset( $block );
@@ -255,7 +255,7 @@ function alice_theme_bind_header_editor_navigation( $blocks, $menu_id, &$changed
  * @param WP_REST_Request  $request  REST request.
  * @return WP_REST_Response
  */
-function alice_theme_header_editor_template_response( $response, $handler, $request ) {
+function linciel_theme_header_editor_template_response( $response, $handler, $request ) {
 	if ( ! $response instanceof WP_REST_Response || 'edit' !== $request->get_param( 'context' ) || ! current_user_can( 'edit_theme_options' ) || ! preg_match( '#^/wp/v2/template-parts(?:/|$)#', $request->get_route() ) ) {
 		return $response;
 	}
@@ -271,12 +271,12 @@ function alice_theme_header_editor_template_response( $response, $handler, $requ
 		if ( ! is_array( $item ) || 'header' !== ( $item['slug'] ?? '' ) || empty( $item['content']['raw'] ) ) {
 			continue;
 		}
-		$menu_id = alice_theme_get_header_navigation_menu_id();
+		$menu_id = linciel_theme_get_header_navigation_menu_id();
 		if ( ! $menu_id ) {
 			continue;
 		}
 		$changed = false;
-		$blocks  = alice_theme_bind_header_editor_navigation( parse_blocks( $item['content']['raw'] ), $menu_id, $changed );
+		$blocks  = linciel_theme_bind_header_editor_navigation( parse_blocks( $item['content']['raw'] ), $menu_id, $changed );
 		if ( $changed ) {
 			$item['content']['raw'] = serialize_blocks( $blocks );
 			$updated                = true;
@@ -289,7 +289,7 @@ function alice_theme_header_editor_template_response( $response, $handler, $requ
 	}
 	return $response;
 }
-add_filter( 'rest_request_after_callbacks', 'alice_theme_header_editor_template_response', 10, 3 );
+add_filter( 'rest_request_after_callbacks', 'linciel_theme_header_editor_template_response', 10, 3 );
 
 /**
  * Wrap the header navigation composition in its disclosure.
@@ -297,7 +297,7 @@ add_filter( 'rest_request_after_callbacks', 'alice_theme_header_editor_template_
  * @param string $content Navigation sources.
  * @return string
  */
-function alice_theme_wrap_header_navigation( $content ) {
+function linciel_theme_wrap_header_navigation( $content ) {
 	if ( ! preg_match( '/<li[\s>]/i', $content ) ) {
 		return '';
 	}
@@ -315,7 +315,7 @@ function alice_theme_wrap_header_navigation( $content ) {
 	$label    = esc_html__( 'Site navigation', 'linciel' );
 
 	return sprintf(
-		'<details class="site-header__categories" data-wp-interactive="alice/header-categories" ' .
+		'<details class="site-header__categories" data-wp-interactive="linciel/header-categories" ' .
 			'data-wp-context="%1$s" data-wp-init="callbacks.initialize" ' .
 			'data-wp-on--pointerdown="actions.handlePointerDown" data-wp-on--click="actions.handleClick" ' .
 			'data-wp-on--focusout="actions.handleFocusOut" data-wp-on--pointerover="actions.handlePointerOver" ' .
@@ -338,11 +338,11 @@ function alice_theme_wrap_header_navigation( $content ) {
  * @param array  $block   Parsed block.
  * @return string
  */
-function alice_theme_wrap_header_navigation_sources( $content, $block ) {
+function linciel_theme_wrap_header_navigation_sources( $content, $block ) {
 	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 
 	if ( 'core/group' === $block['blockName'] && in_array( 'site-header__navigation-sources', $class_names, true ) ) {
-		return alice_theme_wrap_header_navigation( $content );
+		return linciel_theme_wrap_header_navigation( $content );
 	}
 
 	if ( 'woocommerce/product-categories' !== $block['blockName'] || ! in_array( 'site-header__categories-block', $class_names, true ) ) {
@@ -353,7 +353,7 @@ function alice_theme_wrap_header_navigation_sources( $content, $block ) {
 	if ( ! preg_match( '/<li[\s>]/i', $content ) ) {
 		$content = '';
 	}
-	$menu_id = alice_theme_get_header_navigation_menu_id();
+	$menu_id = linciel_theme_get_header_navigation_menu_id();
 	if ( $menu_id ) {
 		$content .= render_block(
 			array(
@@ -372,9 +372,9 @@ function alice_theme_wrap_header_navigation_sources( $content, $block ) {
 		);
 	}
 
-	return alice_theme_wrap_header_navigation( $content );
+	return linciel_theme_wrap_header_navigation( $content );
 }
-add_filter( 'render_block', 'alice_theme_wrap_header_navigation_sources', 10, 2 );
+add_filter( 'render_block', 'linciel_theme_wrap_header_navigation_sources', 10, 2 );
 
 /**
  * Adapt the default header Navigation block to the header's list presentation.
@@ -384,7 +384,7 @@ add_filter( 'render_block', 'alice_theme_wrap_header_navigation_sources', 10, 2 
  * @param array  $block Parsed block.
  * @return string
  */
-function alice_theme_adapt_header_navigation( $content, $block ) {
+function linciel_theme_adapt_header_navigation( $content, $block ) {
 	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 	if ( ! in_array( 'site-header__merchant-navigation', $class_names, true ) ) {
 		return $content;
@@ -404,7 +404,7 @@ function alice_theme_adapt_header_navigation( $content, $block ) {
 	}
 
 	while ( $processor->next_tag() ) {
-		// Alice controls the disclosure for this block.
+		// Linciel controls the disclosure for this block.
 		foreach ( $processor->get_attribute_names_with_prefix( 'data-wp-' ) as $attribute ) {
 			$processor->remove_attribute( $attribute );
 		}
@@ -444,4 +444,4 @@ function alice_theme_adapt_header_navigation( $content, $block ) {
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_core/navigation', 'alice_theme_adapt_header_navigation', 10, 2 );
+add_filter( 'render_block_core/navigation', 'linciel_theme_adapt_header_navigation', 10, 2 );

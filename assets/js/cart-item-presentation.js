@@ -2,7 +2,7 @@
  * Match responsive Cart images and mark Cart and Mini-Cart titles that overflow.
  * The full product name remains in the native link for assistive technology.
  *
- * @package Alice
+ * @package Linciel
  */
 
 const titleSelector =

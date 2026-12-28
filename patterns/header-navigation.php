@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Header Navigation
- * Slug: alice-theme/header-navigation
+ * Slug: linciel-theme/header-navigation
  * Categories: header
  * Description: Automatic product categories followed by the Header Navigation Menu.
  * Inserter: no

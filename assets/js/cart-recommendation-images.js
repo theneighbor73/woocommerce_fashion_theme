@@ -2,7 +2,7 @@
  * Use portrait product images when the empty Cart recommendations receive
  * WooCommerce's square catalog thumbnails after a client-side Cart update.
  *
- * @package Alice
+ * @package Linciel
  */
 
 const recommendationSelector = '.site-main--cart .wp-block-product-new';
@@ -76,7 +76,7 @@ async function updateCartRecommendationColorPreviews( root ) {
 		return;
 	}
 
-	const cards = [ ...recommendation.querySelectorAll( '.wc-block-grid__product' ) ].filter( ( card ) => ! card.querySelector( '.alice-product-card__alternate, .alice-product-card__swatches' ) && ! card.dataset.lincielPreviewRequested );
+	const cards = [ ...recommendation.querySelectorAll( '.wc-block-grid__product' ) ].filter( ( card ) => ! card.querySelector( '.linciel-product-card__alternate, .linciel-product-card__swatches' ) && ! card.dataset.lincielPreviewRequested );
 	const productIds = cards.map( ( card ) => {
 		const addToCart = card.querySelector( '.wc-block-grid__product-add-to-cart [data-product_id]' );
 		const productId = Number( addToCart?.dataset.product_id );

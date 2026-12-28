@@ -1,5 +1,5 @@
 .site-header {
-  --alice-header-category-hover-bridge: calc((5.5rem - var(--md-sys-layout-target-min)) / 2);
+  --linciel-header-category-hover-bridge: calc((5.5rem - var(--md-sys-layout-target-min)) / 2);
   position: sticky;
   inset-block-start: 0;
   z-index: var(--md-sys-layer-sticky);
@@ -128,12 +128,12 @@
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
   color: var(--md-sys-color-primary);
-  font-family: var(--alice-merchant-header-navigation-font, var(--md-sys-typescale-label-large-font));
-  font-style: var(--alice-merchant-header-navigation-style, normal);
-  font-size: var(--alice-merchant-header-navigation-size, var(--md-sys-typescale-label-large-size));
-  line-height: var(--alice-merchant-header-navigation-line-height, var(--md-sys-typescale-label-large-line-height));
-  font-weight: var(--alice-merchant-header-navigation-weight, var(--md-sys-typescale-label-large-weight));
-  letter-spacing: var(--alice-merchant-header-navigation-tracking, var(--md-sys-typescale-label-large-tracking));
+  font-family: var(--linciel-merchant-header-navigation-font, var(--md-sys-typescale-label-large-font));
+  font-style: var(--linciel-merchant-header-navigation-style, normal);
+  font-size: var(--linciel-merchant-header-navigation-size, var(--md-sys-typescale-label-large-size));
+  line-height: var(--linciel-merchant-header-navigation-line-height, var(--md-sys-typescale-label-large-line-height));
+  font-weight: var(--linciel-merchant-header-navigation-weight, var(--md-sys-typescale-label-large-weight));
+  letter-spacing: var(--linciel-merchant-header-navigation-tracking, var(--md-sys-typescale-label-large-tracking));
   text-decoration: none;
   touch-action: manipulation;
 }
@@ -216,7 +216,7 @@
     position: absolute;
     inset-block-start: 100%;
     inset-inline: 0;
-    height: var(--alice-header-category-hover-bridge);
+    height: var(--linciel-header-category-hover-bridge);
     content: "";
     transform: translateY(-100%);
   }
@@ -247,12 +247,12 @@
   min-height: var(--md-sys-layout-target-min);
   align-items: center;
   color: var(--md-sys-color-primary);
-  font-family: var(--alice-merchant-header-navigation-font, var(--md-sys-typescale-label-large-font));
-  font-style: var(--alice-merchant-header-navigation-style, normal);
-  font-size: var(--alice-merchant-header-navigation-size, var(--md-sys-typescale-label-large-size));
-  line-height: var(--alice-merchant-header-navigation-line-height, var(--md-sys-typescale-label-large-line-height));
-  font-weight: var(--alice-merchant-header-navigation-weight, var(--md-sys-typescale-label-large-weight));
-  letter-spacing: var(--alice-merchant-header-navigation-tracking, var(--md-sys-typescale-label-large-tracking));
+  font-family: var(--linciel-merchant-header-navigation-font, var(--md-sys-typescale-label-large-font));
+  font-style: var(--linciel-merchant-header-navigation-style, normal);
+  font-size: var(--linciel-merchant-header-navigation-size, var(--md-sys-typescale-label-large-size));
+  line-height: var(--linciel-merchant-header-navigation-line-height, var(--md-sys-typescale-label-large-line-height));
+  font-weight: var(--linciel-merchant-header-navigation-weight, var(--md-sys-typescale-label-large-weight));
+  letter-spacing: var(--linciel-merchant-header-navigation-tracking, var(--md-sys-typescale-label-large-tracking));
   text-decoration: none;
 }
 
@@ -274,6 +274,8 @@
 .site-header__search .wp-block-search__inside-wrapper {
   min-width: 0;
   border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline);
+  /* The header search is a quiet exception; retain the shared dark focus treatment. */
+  border-color: color-mix(in srgb, var(--md-sys-color-outline) 68%, var(--md-sys-color-outline-variant));
   border-radius: var(--md-sys-shape-corner-none);
   padding: 0;
 }
@@ -352,7 +354,7 @@
   mask-image: url("../svg/icons/light/user.svg");
 }
 
-/* WooCommerce swaps the icon for an avatar after login. Keep Alice's icon in both states. */
+/* WooCommerce swaps the icon for an avatar after login. Keep Linciel's icon in both states. */
 .site-header .site-header__account .wc-block-customer-account__visual:has(.wc-block-customer-account__avatar) {
   display: grid;
   place-items: center;
@@ -463,7 +465,7 @@
     calc(var(--md-sys-space-md) + var(--md-sys-layout-safe-area-left));
   background: var(--md-sys-color-surface);
   box-shadow: var(--md-sys-elevation-shadow-overlay);
-  animation: alice-menu-enter var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard) both;
+  animation: linciel-menu-enter var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard) both;
 }
 
 .site-header__navigation
@@ -495,7 +497,7 @@
   width: 100%;
   align-items: flex-start;
   flex-direction: column;
-  gap: var(--md-sys-space-alice-compact);
+  gap: var(--md-sys-space-linciel-compact);
 }
 
 .site-header__navigation .wp-block-navigation__responsive-container-close,
@@ -504,7 +506,7 @@
   min-height: var(--md-sys-layout-target-min);
 }
 
-@keyframes alice-menu-enter {
+@keyframes linciel-menu-enter {
   from {
     transform: translateX(-100%);
   }
@@ -517,7 +519,7 @@
 /* Keep tablet navigation inline while the product search stays in the same row. */
 @media (max-width: 839px) {
   .site-header {
-    --alice-header-category-hover-bridge: calc((4.75rem - var(--md-sys-layout-target-min)) / 2);
+    --linciel-header-category-hover-bridge: calc((4.75rem - var(--md-sys-layout-target-min)) / 2);
   }
 
   .site-header .site-header__inner {
@@ -825,7 +827,7 @@
 /* A short landscape viewport uses the balanced horizontal header composition. */
 @media (min-width: 600px) and (orientation: landscape) and (max-height: 479px) {
   .site-header {
-    --alice-header-category-hover-bridge: calc((4.75rem - var(--md-sys-layout-target-min)) / 2);
+    --linciel-header-category-hover-bridge: calc((4.75rem - var(--md-sys-layout-target-min)) / 2);
   }
 
   .site-header .site-header__inner {
@@ -896,7 +898,7 @@
   }
 }
 
-/* Keep the native WooCommerce Mini-Cart aligned with Alice's surface system. */
+/* Keep the native WooCommerce Mini-Cart aligned with Linciel's surface system. */
 .wc-block-mini-cart__drawer.wc-block-components-drawer {
   border: 0;
   border-inline-start: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
@@ -1196,7 +1198,7 @@
 }
 
 .wc-block-mini-cart__drawer .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
-  background: var(--md-sys-color-alice-button-pressed);
+  background: var(--md-sys-color-linciel-button-pressed);
   opacity: 1;
   outline: none;
   box-shadow: none;
@@ -1270,7 +1272,7 @@
   .wc-block-cart-items__row
   .wc-block-cart-item__quantity
   .wc-block-cart-item__remove-link:is(:active, :focus) {
-  background: var(--md-sys-color-alice-button-pressed);
+  background: var(--md-sys-color-linciel-button-pressed);
   outline: none;
   box-shadow: none;
 }
@@ -1358,7 +1360,7 @@
 
 .wc-block-mini-cart__drawer .wc-block-mini-cart__shopping-button:is(:active, :focus-visible) {
   border-color: transparent;
-  background: var(--md-sys-color-alice-button-pressed);
+  background: var(--md-sys-color-linciel-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   box-shadow: none;
@@ -1459,7 +1461,7 @@
 .wc-block-mini-cart__drawer .wc-block-mini-cart__footer-actions
   > .wc-block-components-button:is(.wc-block-mini-cart__footer-cart, .wc-block-mini-cart__footer-checkout):not(.is-link):not(:disabled):not([aria-disabled="true"]):is(:active, :focus-visible) {
   border-color: transparent;
-  background: var(--md-sys-color-alice-button-pressed);
+  background: var(--md-sys-color-linciel-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;

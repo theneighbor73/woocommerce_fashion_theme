@@ -1,6 +1,6 @@
 <?php
 /**
- * Alice theme bootstrap.
+ * Linciel theme bootstrap.
  *
  * @package Linciel
  */

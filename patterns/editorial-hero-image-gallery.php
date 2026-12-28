@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: Editorial Hero Image Gallery
- * Slug: alice/editorial-hero-image-gallery
+ * Slug: linciel/editorial-hero-image-gallery
  * Inserter: no
  * Categories: banner, call-to-action
  * Description: Compatibility pattern for saved Editorial Hero Image Gallery references.

@@ -1,6 +1,6 @@
 # WordPress Theme Check — 2026-12-28
 
-Theme Check ran against the installed `linciel` theme through WP-CLI.
+Theme Check ran against the installed `linciel` theme through WP-CLI before the asset replacement in PR #292. Image-size findings below describe the previous assets; rerun against the proposed package before release.
 
 Command: `wp theme-check run linciel`
 

@@ -1,6 +1,6 @@
 import { getContext, store } from '@wordpress/interactivity';
 
-store( 'alice-theme/product-swatches', {
+store( 'linciel-theme/product-swatches', {
 	state: {
 		get selectedLabel() {
 			const caption = getContext();

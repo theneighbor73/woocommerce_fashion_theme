@@ -2,7 +2,7 @@ import { getContext, getElement, store } from '@wordpress/interactivity';
 
 let frameRequested = false;
 
-const { state, actions } = store('alice/header', {
+const { state, actions } = store('linciel/header', {
 	state: {
 		isHidden: false,
 		lastScrollY: 0,
@@ -56,7 +56,7 @@ function getCategoryMenu() {
 	return getElement().ref;
 }
 
-store('alice/header-categories', {
+store('linciel/header-categories', {
 	callbacks: {
 		initialize() {
 			const menu = getCategoryMenu();
