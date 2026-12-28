@@ -37,4 +37,4 @@ Rendered checks through the isolated Playwright bridge:
 - The owner-added homepage Product Collection pager at `/?query-12-page=3` initially had no arrow spans even though link targets measured 44px. The final rendered-markup filter now supplies one `aria-hidden="true"` left arrow on Previous Page and one right arrow on Next Page. Clicking Next Page navigates to page 4 and keeps the arrows.
 - Blog page 2 and general search page 2 each show exactly one arrow span on both navigation links after the global filter; existing native arrows are not duplicated.
 
-The normal Playwright MCP browser was occupied by another session; the project's isolated local bridge worked. `php -l inc/block-rendering.php` and `git diff --check` passed. No tests were added or run.
+The normal Playwright MCP browser was occupied by another session; the project's isolated local bridge worked. `php -l inc/block-rendering.php`, `git diff --check`, and Theme checks passed on commit `84f7ccb`. No tests were added or run.
