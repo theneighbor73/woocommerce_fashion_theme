@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Title: Homepage Recent Posts
+ * Title: Recent Posts
  * Slug: alice-theme/homepage-recent-posts
  * Categories: featured
  * Description: A compact native Query Loop for recent journal posts.
