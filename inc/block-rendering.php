@@ -283,6 +283,52 @@ function alice_theme_limit_pagination_number_links( $block_content, $block, $ins
 add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pagination_number_links', 20, 3 );
 
 /**
+ * Ensure every rendered Query Pagination block has Alice's decorative arrows.
+ *
+ * Product Collection supplies its own pagination markup and sets the native
+ * paginationArrow attribute to none, so this adds the arrow spans after both
+ * core and WooCommerce have rendered their final previous/next links.
+ *
+ * @param string   $block_content Rendered pagination markup.
+ * @param array    $block         Parsed block data.
+ * @param WP_Block $instance      Rendered block instance.
+ * @return string
+ */
+function alice_theme_add_query_pagination_arrows( $block_content, $block, $instance ) {
+	$previous_arrow_class = 'wp-block-query-pagination-previous-arrow';
+	$next_arrow_class     = 'wp-block-query-pagination-next-arrow';
+
+	$block_content = preg_replace_callback(
+		'#(<a\b(?=[^>]*\bclass="[^"]*\bwp-block-query-pagination-previous\b[^"]*")[^>]*>)(.*?)(</a>)#s',
+		static function ( $matches ) use ( $previous_arrow_class ) {
+			if ( false !== strpos( $matches[2], $previous_arrow_class ) ) {
+				return $matches[0];
+			}
+
+			$arrow = '<span class="' . esc_attr( $previous_arrow_class ) . '" aria-hidden="true">←</span>';
+			return $matches[1] . $arrow . $matches[2] . $matches[3];
+		},
+		$block_content,
+		1
+	);
+
+	return preg_replace_callback(
+		'#(<a\b(?=[^>]*\bclass="[^"]*\bwp-block-query-pagination-next\b[^"]*")[^>]*>)(.*?)(</a>)#s',
+		static function ( $matches ) use ( $next_arrow_class ) {
+			if ( false !== strpos( $matches[2], $next_arrow_class ) ) {
+				return $matches[0];
+			}
+
+			$arrow = '<span class="' . esc_attr( $next_arrow_class ) . '" aria-hidden="true">→</span>';
+			return $matches[1] . $matches[2] . $arrow . $matches[3];
+		},
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/query-pagination', 'alice_theme_add_query_pagination_arrows', 99, 3 );
+
+/**
  * Check whether the page starts with the editorial introduction.
  *
  * The introduction uses the page title as its H1. Templates retain their title
