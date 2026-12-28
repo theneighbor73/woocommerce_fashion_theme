@@ -129,22 +129,12 @@ function alice_theme_enqueue_assets() {
 		alice_theme_get_asset_version( 'assets/css/editorial-story.css' )
 	);
 
-	$is_sales_catalog_archive = function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' );
-
-	$is_blog_breadcrumb_route = is_home() || is_category() || is_tag() || is_date() || is_author() || is_singular( 'post' );
-	$is_product_breadcrumb_route = is_search()
-		|| $is_sales_catalog_archive
-		|| ( function_exists( 'is_product' ) && is_product() )
-		|| ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() ) );
-
-	if ( $is_blog_breadcrumb_route || $is_product_breadcrumb_route ) {
-		wp_enqueue_style(
-			'alice-theme-breadcrumbs',
-			get_theme_file_uri( '/assets/css/breadcrumbs.css' ),
-			array( 'alice-theme-content' ),
-			alice_theme_get_asset_version( 'assets/css/breadcrumbs.css' )
-		);
-	}
+	wp_enqueue_style(
+		'alice-theme-breadcrumbs',
+		get_theme_file_uri( '/assets/css/breadcrumbs.css' ),
+		array( 'alice-theme-content' ),
+		alice_theme_get_asset_version( 'assets/css/breadcrumbs.css' )
+	);
 
 	wp_enqueue_style(
 		'alice-theme-site-footer',
@@ -398,6 +388,7 @@ add_action( 'enqueue_block_assets', 'alice_theme_enqueue_merchant_text_metrics' 
  */
 function alice_theme_add_single_product_editor_style() {
 	add_editor_style( 'assets/css/single-product.css' );
+	add_editor_style( 'assets/css/breadcrumbs.css' );
 }
 add_action( 'after_setup_theme', 'alice_theme_add_single_product_editor_style', 20 );
 
