@@ -894,6 +894,48 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 add_filter( 'render_block_woocommerce/product-image', 'alice_theme_render_product_card_previews', 10, 2 );
 
 /**
+ * Show WooCommerce availability on collection presets that omit its native block.
+ *
+ * @param string $block_content Rendered product template.
+ * @return string
+ */
+function alice_theme_render_product_template_stock_indicator( $block_content ) {
+	if ( ! function_exists( 'wc_get_product' ) || false === strpos( $block_content, 'outofstock' ) ) {
+		return $block_content;
+	}
+
+	return preg_replace_callback(
+		'~(<li\\b[^>]*class="([^"]*\\boutofstock\\b[^"]*)"[^>]*>)(.*?)(</li>)~s',
+		static function ( $matches ) {
+			if ( false !== strpos( $matches[3], 'wc-block-components-product-stock-indicator' ) ) {
+				return $matches[0];
+			}
+
+			$product_id = 0;
+			if ( preg_match( '/\\bpost-([0-9]+)\\b/', $matches[2], $id_match ) ) {
+				$product_id = absint( $id_match[1] );
+			}
+
+			$product = $product_id ? wc_get_product( $product_id ) : false;
+			if ( ! $product || $product->is_in_stock() ) {
+				return $matches[0];
+			}
+
+			$product_availability = $product->get_availability();
+			$availability         = $product_availability['availability'] ?? '';
+			if ( '' === $availability ) {
+				return $matches[0];
+			}
+
+			$indicator = '<div class="wc-block-components-product-stock-indicator wp-block-woocommerce-product-stock-indicator wc-block-components-product-stock-indicator--out-of-stock">' . esc_html( $availability ) . '</div>';
+			return $matches[1] . $indicator . $matches[3] . $matches[4];
+		},
+		$block_content
+	);
+}
+add_filter( 'render_block_woocommerce/product-template', 'alice_theme_render_product_template_stock_indicator', 20 );
+
+/**
  * Resolve the drawer's global attributes by slug on each render.
  *
  * Attribute IDs belong to the store and can differ between installations.

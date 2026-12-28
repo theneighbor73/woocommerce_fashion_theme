@@ -1,17 +1,17 @@
 <?php
 
 /**
- * Title: Homepage Featured Products
- * Slug: alice-theme/homepage-featured-products
+ * Title: Styled Product Collection
+ * Slug: alice-theme/styled-product-collection
  * Categories: featured
- * Description: A native WooCommerce product collection for the homepage.
+ * Description: A reusable WooCommerce product collection with Alice product cards.
  * Viewport Width: 1600
- * Keywords: homepage, products, shop
+ * Keywords: products, collection, cards, shop
  * Text Domain: linciel
  */
 ?>
-<!-- wp:group {"tagName":"section","align":"full","className":"homepage-section homepage-featured-products","layout":{"type":"constrained"}} -->
-<section class="wp-block-group alignfull homepage-section homepage-featured-products">
+<!-- wp:group {"tagName":"section","align":"full","className":"styled-product-collection homepage-section homepage-featured-products","layout":{"type":"constrained"}} -->
+<section class="wp-block-group alignfull styled-product-collection homepage-section homepage-featured-products">
 	<!-- wp:group {"align":"wide","className":"homepage-section__inner","layout":{"type":"constrained"}} -->
 	<div class="wp-block-group alignwide homepage-section__inner">
 		<!-- wp:group {"className":"homepage-section__heading-row","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
@@ -41,6 +41,7 @@
 			<div class="is-loading"></div>
 			<!-- /wp:woocommerce/product-price -->
 			<!-- wp:post-title {"textAlign":"left","level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+			<!-- wp:woocommerce/product-stock-indicator /-->
 			<!-- /wp:woocommerce/product-template -->
 		</div>
 		<!-- /wp:woocommerce/product-collection -->

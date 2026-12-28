@@ -6,7 +6,7 @@ Create or edit a Page. In **Page settings → Template**, choose **Editorial Con
 
 **Editorial Content** includes the Editorial Page Introduction, Editorial Story — Wide Opening, Editorial Story — Portrait Chapter, and an ordinary content example.
 
-**Editorial Landing Page** includes the Editorial Page Introduction, Editorial Landing Hero, Homepage Collection and Brand Editorial, Homepage Featured Products, Homepage Recent Posts, and the ordinary content example. Recent Posts displays published blog posts. Products use the WooCommerce product collection.
+**Editorial Landing Page** includes the Editorial Page Introduction, Editorial Landing Hero, Homepage Collection and Brand Editorial, Styled Product Collection, Homepage Recent Posts, and the ordinary content example. Recent Posts displays published blog posts. Products use the WooCommerce product collection.
 
 The example demonstrates a heading, paragraph, image, list and a longer paragraph. Ordinary page blocks and the example use the single-post reading width. Add your own ordinary blocks in the Page editor as well. Remove or replace the example in a custom template when it is no longer needed.
 
