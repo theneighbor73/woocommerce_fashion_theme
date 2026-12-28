@@ -405,7 +405,7 @@ body.woocommerce-checkout main.site-main--checkout .woocommerce {
 
 .site-main--checkout .woocommerce #payment #place_order:is(:active, :focus):not(:disabled) {
   border-color: transparent;
-  background: var(--md-sys-color-alice-button-pressed);
+  background: var(--md-sys-color-linciel-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;

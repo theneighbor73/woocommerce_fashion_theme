@@ -2,7 +2,7 @@
 
 /**
  * Title: Brand Editorial Feature
- * Slug: alice-theme/homepage-brand-editorial-feature
+ * Slug: linciel-theme/homepage-brand-editorial-feature
  * Categories: featured
  * Description: An image-led brand story feature for the homepage.
  * Viewport Width: 1600
@@ -31,8 +31,8 @@ $brand_feature_image = esc_url(get_theme_file_uri('/assets/images/homepage-brand
 			<!-- /wp:paragraph -->
 			<!-- wp:buttons -->
 			<div class="wp-block-buttons">
-				<!-- wp:button {"className":"is-style-alice-secondary"} -->
-				<div class="wp-block-button is-style-alice-secondary"><a class="wp-block-button__link wp-element-button" href="/about/"><?php esc_html_e('Our story', 'linciel'); ?></a></div>
+				<!-- wp:button {"className":"is-style-linciel-secondary"} -->
+				<div class="wp-block-button is-style-linciel-secondary"><a class="wp-block-button__link wp-element-button" href="/about/"><?php esc_html_e('Our story', 'linciel'); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

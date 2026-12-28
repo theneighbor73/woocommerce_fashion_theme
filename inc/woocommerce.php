@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param array $query_vars Parsed request query variables.
  * @return array
  */
-function alice_theme_sales_archive_request( $query_vars ) {
+function linciel_theme_sales_archive_request( $query_vars ) {
 	if (
 		! is_array( $query_vars ) ||
 		! function_exists( 'wc_get_product_ids_on_sale' )
@@ -26,7 +26,7 @@ function alice_theme_sales_archive_request( $query_vars ) {
 		return $query_vars;
 	}
 
-	$route_path = alice_theme_sales_archive_request_path();
+	$route_path = linciel_theme_sales_archive_request_path();
 	if ( '' === $route_path ) {
 		return $query_vars;
 	}
@@ -56,7 +56,7 @@ function alice_theme_sales_archive_request( $query_vars ) {
 				substr( $route_path, -strlen( $sales_route_suffix ) ) === $sales_route_suffix
 			);
 		if ( $is_shop_sale_route ) {
-			return alice_theme_sales_archive_query( $query_vars, '', '', $paged );
+			return linciel_theme_sales_archive_query( $query_vars, '', '', $paged );
 		}
 	}
 
@@ -79,35 +79,35 @@ function alice_theme_sales_archive_request( $query_vars ) {
 	);
 
 	foreach ( $category_bases as $category_base ) {
-		$term_path = alice_theme_sales_archive_term_path( $route_path, $category_base );
+		$term_path = linciel_theme_sales_archive_term_path( $route_path, $category_base );
 		if ( $term_path ) {
-			return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path, $paged );
+			return linciel_theme_sales_archive_query( $query_vars, 'product_cat', $term_path, $paged );
 		}
 	}
 
 	foreach ( $tag_bases as $tag_base ) {
-		$term_path = alice_theme_sales_archive_term_path( $route_path, $tag_base );
+		$term_path = linciel_theme_sales_archive_term_path( $route_path, $tag_base );
 		if ( $term_path ) {
-			return alice_theme_sales_archive_query( $query_vars, 'product_tag', $term_path, $paged );
+			return linciel_theme_sales_archive_query( $query_vars, 'product_tag', $term_path, $paged );
 		}
 	}
 
 	// Also support product categories whose configured permalink has no base.
-	$term_path = alice_theme_sales_archive_term_path( $route_path, '' );
+	$term_path = linciel_theme_sales_archive_term_path( $route_path, '' );
 	if ( $term_path && get_term_by( 'slug', basename( $term_path ), 'product_cat' ) ) {
-		return alice_theme_sales_archive_query( $query_vars, 'product_cat', $term_path, $paged );
+		return linciel_theme_sales_archive_query( $query_vars, 'product_cat', $term_path, $paged );
 	}
 
 	return $query_vars;
 }
-add_filter( 'request', 'alice_theme_sales_archive_request' );
+add_filter( 'request', 'linciel_theme_sales_archive_request' );
 
 /**
  * Get the current route path without the site's home URL prefix.
  *
  * @return string
  */
-function alice_theme_sales_archive_request_path() {
+function linciel_theme_sales_archive_request_path() {
 	if ( empty( $_SERVER['REQUEST_URI'] ) ) {
 		return '';
 	}
@@ -137,7 +137,7 @@ function alice_theme_sales_archive_request_path() {
  * @param int    $paged      Requested archive page, when present in the route.
  * @return array
  */
-function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_path = '', $paged = 0 ) {
+function linciel_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_path = '', $paged = 0 ) {
 	unset(
 		$query_vars['error'],
 		$query_vars['pagename'],
@@ -149,7 +149,7 @@ function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_pat
 		$query_vars['product_tag']
 	);
 	$query_vars['post_type']           = 'product';
-	$query_vars['alice_sales_catalog'] = '1';
+	$query_vars['linciel_sales_catalog'] = '1';
 	if ( $paged > 0 ) {
 		$query_vars['paged'] = $paged;
 	}
@@ -167,7 +167,7 @@ function alice_theme_sales_archive_query( $query_vars, $taxonomy = '', $term_pat
  * @param string $base       Taxonomy route base, or an empty string for root category routes.
  * @return string
  */
-function alice_theme_sales_archive_term_path( $route_path, $base ) {
+function linciel_theme_sales_archive_term_path( $route_path, $base ) {
 	$suffix = '/sales';
 	if ( strlen( $route_path ) <= strlen( $suffix ) || substr( $route_path, -strlen( $suffix ) ) !== $suffix ) {
 		return '';
@@ -191,8 +191,8 @@ function alice_theme_sales_archive_term_path( $route_path, $base ) {
  *
  * @return WP_Term|null
  */
-function alice_theme_sales_archive_route_term() {
-	$route_path = alice_theme_sales_archive_request_path();
+function linciel_theme_sales_archive_route_term() {
+	$route_path = linciel_theme_sales_archive_request_path();
 	if ( '' === $route_path || ! function_exists( 'wc_get_permalink_structure' ) ) {
 		return null;
 	}
@@ -205,7 +205,7 @@ function alice_theme_sales_archive_route_term() {
 
 	foreach ( $routes as $taxonomy => $bases ) {
 		foreach ( array_unique( array_filter( $bases ) ) as $base ) {
-			$term_path = alice_theme_sales_archive_term_path( $route_path, $base );
+			$term_path = linciel_theme_sales_archive_term_path( $route_path, $base );
 			if ( $term_path ) {
 				$term = get_term_by( 'slug', basename( $term_path ), $taxonomy );
 				return $term instanceof WP_Term ? $term : null;
@@ -213,7 +213,7 @@ function alice_theme_sales_archive_route_term() {
 		}
 	}
 
-	$term_path = alice_theme_sales_archive_term_path( $route_path, '' );
+	$term_path = linciel_theme_sales_archive_term_path( $route_path, '' );
 	if ( $term_path ) {
 		$term = get_term_by( 'slug', basename( $term_path ), 'product_cat' );
 		return $term instanceof WP_Term ? $term : null;
@@ -228,22 +228,22 @@ function alice_theme_sales_archive_route_term() {
  * @param array $query_vars Public query variables.
  * @return array
  */
-function alice_theme_sales_archive_query_var( $query_vars ) {
-	$query_vars[] = 'alice_sales_catalog';
+function linciel_theme_sales_archive_query_var( $query_vars ) {
+	$query_vars[] = 'linciel_sales_catalog';
 	return $query_vars;
 }
-add_filter( 'query_vars', 'alice_theme_sales_archive_query_var' );
+add_filter( 'query_vars', 'linciel_theme_sales_archive_query_var' );
 
 /**
  * Restrict the Sales archive's main WooCommerce query to sale products.
  *
  * @param WP_Query $query Main WooCommerce product query.
  */
-function alice_theme_sales_archive_products( $query ) {
+function linciel_theme_sales_archive_products( $query ) {
 	if (
 		! $query instanceof WP_Query ||
 		! $query->is_main_query() ||
-		'1' !== (string) $query->get( 'alice_sales_catalog' ) ||
+		'1' !== (string) $query->get( 'linciel_sales_catalog' ) ||
 		! function_exists( 'wc_get_product_ids_on_sale' )
 	) {
 		return;
@@ -252,7 +252,7 @@ function alice_theme_sales_archive_products( $query ) {
 	$sale_product_ids = wc_get_product_ids_on_sale();
 	$query->set( 'post__in', $sale_product_ids ? $sale_product_ids : array( 0 ) );
 }
-add_action( 'woocommerce_product_query', 'alice_theme_sales_archive_products', 20 );
+add_action( 'woocommerce_product_query', 'linciel_theme_sales_archive_products', 20 );
 
 /**
  * Give the Sales archive its own catalog heading.
@@ -260,9 +260,9 @@ add_action( 'woocommerce_product_query', 'alice_theme_sales_archive_products', 2
  * @param string $title Archive title.
  * @return string
  */
-function alice_theme_sales_archive_title( $title ) {
-	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) ) {
-		$route_term = alice_theme_sales_archive_route_term();
+function linciel_theme_sales_archive_title( $title ) {
+	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'linciel_sales_catalog' ) ) {
+		$route_term = linciel_theme_sales_archive_route_term();
 		if ( $route_term instanceof WP_Term ) {
 			return $route_term->name;
 		}
@@ -272,7 +272,7 @@ function alice_theme_sales_archive_title( $title ) {
 
 	return $title;
 }
-add_filter( 'get_the_archive_title', 'alice_theme_sales_archive_title' );
+add_filter( 'get_the_archive_title', 'linciel_theme_sales_archive_title' );
 
 /**
  * Give the Sales archive a matching browser document title.
@@ -280,15 +280,15 @@ add_filter( 'get_the_archive_title', 'alice_theme_sales_archive_title' );
  * @param array $title_parts Document title parts.
  * @return array
  */
-function alice_theme_sales_document_title_parts( $title_parts ) {
-	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) ) {
-		$route_term           = alice_theme_sales_archive_route_term();
+function linciel_theme_sales_document_title_parts( $title_parts ) {
+	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'linciel_sales_catalog' ) ) {
+		$route_term           = linciel_theme_sales_archive_route_term();
 		$title_parts['title'] = $route_term instanceof WP_Term ? $route_term->name : __( 'Sales', 'linciel' );
 	}
 
 	return $title_parts;
 }
-add_filter( 'document_title_parts', 'alice_theme_sales_document_title_parts' );
+add_filter( 'document_title_parts', 'linciel_theme_sales_document_title_parts' );
 
 /**
  * Label the current WooCommerce breadcrumb as Sales on the Sales archive.
@@ -296,14 +296,14 @@ add_filter( 'document_title_parts', 'alice_theme_sales_document_title_parts' );
  * @param array $crumbs WooCommerce breadcrumb items.
  * @return array
  */
-function alice_theme_sales_archive_breadcrumb( $crumbs ) {
-	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' ) && ! empty( $crumbs ) ) {
+function linciel_theme_sales_archive_breadcrumb( $crumbs ) {
+	if ( function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'linciel_sales_catalog' ) && ! empty( $crumbs ) ) {
 		$crumbs[] = array( __( 'Sales', 'linciel' ), '' );
 	}
 
 	return $crumbs;
 }
-add_filter( 'woocommerce_get_breadcrumb', 'alice_theme_sales_archive_breadcrumb' );
+add_filter( 'woocommerce_get_breadcrumb', 'linciel_theme_sales_archive_breadcrumb' );
 
 /**
  * Add a presentation switch for the native My Account forms.
@@ -311,7 +311,7 @@ add_filter( 'woocommerce_get_breadcrumb', 'alice_theme_sales_archive_breadcrumb'
  * Native radio controls let visitors switch views with a keyboard, even when
  * JavaScript is unavailable. WooCommerce continues to process both forms.
  */
-function alice_theme_account_form_switch() {
+function linciel_theme_account_form_switch() {
 	if ( ! function_exists( 'is_account_page' ) || ! is_account_page() || is_user_logged_in() || 'yes' !== get_option( 'woocommerce_enable_myaccount_registration' ) ) {
 		return;
 	}
@@ -319,16 +319,16 @@ function alice_theme_account_form_switch() {
 	// Keep the signup view open when WooCommerce redisplays a failed submission.
 	$is_registration = isset( $_POST['register'] ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Display state only.
 	?>
-	<fieldset class="alice-account-switch">
+	<fieldset class="linciel-account-switch">
 		<legend class="screen-reader-text"><?php esc_html_e( 'Account form', 'linciel' ); ?></legend>
-		<input type="radio" name="alice_account_view" id="alice-account-login" value="login" <?php checked( ! $is_registration ); ?>>
-		<label for="alice-account-login"><?php esc_html_e( 'Log in', 'linciel' ); ?></label>
-		<input type="radio" name="alice_account_view" id="alice-account-signup" value="signup" <?php checked( $is_registration ); ?>>
-		<label for="alice-account-signup"><?php esc_html_e( 'Sign up', 'linciel' ); ?></label>
+		<input type="radio" name="linciel_account_view" id="linciel-account-login" value="login" <?php checked( ! $is_registration ); ?>>
+		<label for="linciel-account-login"><?php esc_html_e( 'Log in', 'linciel' ); ?></label>
+		<input type="radio" name="linciel_account_view" id="linciel-account-signup" value="signup" <?php checked( $is_registration ); ?>>
+		<label for="linciel-account-signup"><?php esc_html_e( 'Sign up', 'linciel' ); ?></label>
 	</fieldset>
 	<?php
 }
-add_action( 'woocommerce_before_customer_login_form', 'alice_theme_account_form_switch' );
+add_action( 'woocommerce_before_customer_login_form', 'linciel_theme_account_form_switch' );
 
 
 /**
@@ -338,7 +338,7 @@ add_action( 'woocommerce_before_customer_login_form', 'alice_theme_account_form_
  * @param string $text        Original WooCommerce text.
  * @return string
  */
-function alice_theme_account_address_action_label( $translation, $text ) {
+function linciel_theme_account_address_action_label( $translation, $text ) {
 	if ( 'Edit %s' === $text ) {
 		return __( 'Edit', 'woocommerce' );
 	}
@@ -355,9 +355,9 @@ function alice_theme_account_address_action_label( $translation, $text ) {
  *
  * @param string $template_name WooCommerce template name.
  */
-function alice_theme_account_address_labels_start( $template_name ) {
+function linciel_theme_account_address_labels_start( $template_name ) {
 	if ( 'myaccount/my-address.php' === $template_name && function_exists( 'is_account_page' ) && is_account_page() ) {
-		add_filter( 'gettext_woocommerce', 'alice_theme_account_address_action_label', 10, 2 );
+		add_filter( 'gettext_woocommerce', 'linciel_theme_account_address_action_label', 10, 2 );
 	}
 }
 
@@ -366,13 +366,13 @@ function alice_theme_account_address_labels_start( $template_name ) {
  *
  * @param string $template_name WooCommerce template name.
  */
-function alice_theme_account_address_labels_end( $template_name ) {
+function linciel_theme_account_address_labels_end( $template_name ) {
 	if ( 'myaccount/my-address.php' === $template_name ) {
-		remove_filter( 'gettext_woocommerce', 'alice_theme_account_address_action_label', 10 );
+		remove_filter( 'gettext_woocommerce', 'linciel_theme_account_address_action_label', 10 );
 	}
 }
-add_action( 'woocommerce_before_template_part', 'alice_theme_account_address_labels_start' );
-add_action( 'woocommerce_after_template_part', 'alice_theme_account_address_labels_end' );
+add_action( 'woocommerce_before_template_part', 'linciel_theme_account_address_labels_start' );
+add_action( 'woocommerce_after_template_part', 'linciel_theme_account_address_labels_end' );
 
 
 /**
@@ -381,14 +381,14 @@ add_action( 'woocommerce_after_template_part', 'alice_theme_account_address_labe
  * @param array $actions Order actions keyed by action slug.
  * @return array
  */
-function alice_theme_account_order_actions( $actions ) {
+function linciel_theme_account_order_actions( $actions ) {
 	if ( ! is_array( $actions ) ) {
 		return array();
 	}
 
 	return array_intersect_key( $actions, array( 'view' => true ) );
 }
-add_filter( 'woocommerce_my_account_my_orders_actions', 'alice_theme_account_order_actions', 1000 );
+add_filter( 'woocommerce_my_account_my_orders_actions', 'linciel_theme_account_order_actions', 1000 );
 
 /**
  * Use the uncropped, responsive product image source in the native Cart block.
@@ -400,7 +400,7 @@ add_filter( 'woocommerce_my_account_my_orders_actions', 'alice_theme_account_ord
  * @param array $product_images Native Store API Cart item images.
  * @return array
  */
-function alice_theme_cart_item_image_sources( $product_images ) {
+function linciel_theme_cart_item_image_sources( $product_images ) {
 	if ( ! is_array( $product_images ) ) {
 		return $product_images;
 	}
@@ -421,13 +421,13 @@ function alice_theme_cart_item_image_sources( $product_images ) {
 
 	return $product_images;
 }
-add_filter( 'woocommerce_store_api_cart_item_images', 'alice_theme_cart_item_image_sources', 10, 1 );
+add_filter( 'woocommerce_store_api_cart_item_images', 'linciel_theme_cart_item_image_sources', 10, 1 );
 
 /**
  * Give native empty-Cart product recommendations uncropped responsive images.
  *
  * WooCommerce's Product New block uses square catalog thumbnails, while
- * Alice's product cards use a portrait frame. Keep the native product markup
+ * Linciel's product cards use a portrait frame. Keep the native product markup
  * and use its uncropped responsive image source only in the empty Cart loop.
  *
  * @param string     $image_markup    Native product image markup.
@@ -438,7 +438,7 @@ add_filter( 'woocommerce_store_api_cart_item_images', 'alice_theme_cart_item_ima
  * @param string     $original_markup Native image markup before filtering.
  * @return string
  */
-function alice_theme_empty_cart_recommendation_product_image( $image_markup, $product, $size, $attr, $placeholder, $original_markup ) {
+function linciel_theme_empty_cart_recommendation_product_image( $image_markup, $product, $size, $attr, $placeholder, $original_markup ) {
 	if ( ! function_exists( 'is_cart' ) || ! is_cart() || ! function_exists( 'WC' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $image_markup;
 	}
@@ -470,13 +470,13 @@ function alice_theme_empty_cart_recommendation_product_image( $image_markup, $pr
 	$processor->set_attribute( 'width', (string) $image[1] );
 	$processor->set_attribute( 'height', (string) $image[2] );
 
-	$card_previews = alice_theme_product_card_preview_markup( $product );
+	$card_previews = linciel_theme_product_card_preview_markup( $product );
 	return $processor->get_updated_html() . $card_previews['alternate_image'] . $card_previews['variation_images'] . $card_previews['swatches'];
 }
-add_filter( 'woocommerce_product_get_image', 'alice_theme_empty_cart_recommendation_product_image', 10, 6 );
+add_filter( 'woocommerce_product_get_image', 'linciel_theme_empty_cart_recommendation_product_image', 10, 6 );
 
 /**
- * Enable Alice's shared card styling and touch feedback on empty-Cart recommendations.
+ * Enable Linciel's shared card styling and touch feedback on empty-Cart recommendations.
  *
  * The Product New block uses a legacy product grid rather than Product
  * Collection markup, so add the existing scroll-card list marker to its list.
@@ -485,7 +485,7 @@ add_filter( 'woocommerce_product_get_image', 'alice_theme_empty_cart_recommendat
  * @param array  $block         Parsed block data.
  * @return string
  */
-function alice_theme_empty_cart_recommendation_scroll_cards( $block_content, $block ) {
+function linciel_theme_empty_cart_recommendation_scroll_cards( $block_content, $block ) {
 	if ( ! function_exists( 'is_cart' ) || ! is_cart() || ! function_exists( 'WC' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $block_content;
 	}
@@ -502,30 +502,30 @@ function alice_theme_empty_cart_recommendation_scroll_cards( $block_content, $bl
 			continue;
 		}
 
-		$processor->set_attribute( 'class', trim( $classes . ' alice-scroll-card-list alice-product-card-grid' ) );
+		$processor->set_attribute( 'class', trim( $classes . ' linciel-scroll-card-list linciel-product-card-grid' ) );
 		break;
 	}
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_woocommerce/product-new', 'alice_theme_empty_cart_recommendation_scroll_cards', 10, 2 );
+add_filter( 'render_block_woocommerce/product-new', 'linciel_theme_empty_cart_recommendation_scroll_cards', 10, 2 );
 
 /**
  * Let administrators know when store features are unavailable.
  *
  * @return void
  */
-function alice_theme_woocommerce_admin_notice() {
+function linciel_theme_woocommerce_admin_notice() {
 	if ( class_exists( 'WooCommerce' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	?>
 	<div class="notice notice-warning">
-		<p><?php echo esc_html__( 'Alice provides the general WordPress theme layout without WooCommerce. Install and activate WooCommerce to use the store features.', 'linciel' ); ?></p>
+		<p><?php echo esc_html__( 'Linciel provides the general WordPress theme layout without WooCommerce. Install and activate WooCommerce to use the store features.', 'linciel' ); ?></p>
 	</div>
 	<?php
 }
-add_action( 'admin_notices', 'alice_theme_woocommerce_admin_notice' );
+add_action( 'admin_notices', 'linciel_theme_woocommerce_admin_notice' );
 
 /**
  * Set the product page size for catalog archives.
@@ -536,43 +536,43 @@ add_action( 'admin_notices', 'alice_theme_woocommerce_admin_notice' );
  * @param int $products_per_page Products per archive page.
  * @return int
  */
-function alice_theme_catalog_products_per_page( $products_per_page ) {
+function linciel_theme_catalog_products_per_page( $products_per_page ) {
 	if ( ( function_exists( 'is_shop' ) && is_shop() ) || ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) ) {
 		return 26;
 	}
 
 	return $products_per_page;
 }
-add_filter( 'loop_shop_per_page', 'alice_theme_catalog_products_per_page', 20 );
+add_filter( 'loop_shop_per_page', 'linciel_theme_catalog_products_per_page', 20 );
 
 /**
  * Use a larger source for the product gallery's selectable image previews.
  *
  * WooCommerce's default gallery thumbnail is typically 100px square, while
- * Alice renders previews up to 128px wide in a portrait ratio.
+ * Linciel renders previews up to 128px wide in a portrait ratio.
  *
  * @param string|array $size Gallery thumbnail image size.
  * @return string|array
  */
-function alice_theme_product_gallery_thumbnail_size( $size ) {
+function linciel_theme_product_gallery_thumbnail_size( $size ) {
 	return 'woocommerce_single';
 }
-add_filter( 'woocommerce_gallery_thumbnail_size', 'alice_theme_product_gallery_thumbnail_size' );
+add_filter( 'woocommerce_gallery_thumbnail_size', 'linciel_theme_product_gallery_thumbnail_size' );
 
 /**
  * Label the native catalog drawer without changing its shopping actions.
  */
-function alice_theme_catalog_drawer_labels( $block_content, $block ) {
+function linciel_theme_catalog_drawer_labels( $block_content, $block ) {
 	if ( ! in_array( 'catalog-filters--drawer', explode( ' ', $block['attrs']['className'] ?? '' ), true ) ) {
 		return $block_content;
 	}
-	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'alice-theme/catalog-drawer::actions.open', 'alice-theme/catalog-drawer::actions.escape', 'alice-theme/catalog-drawer::actions.close' ), $block_content );
-	$block_content = str_replace( 'class="wc-block-product-filters__overlay-wrapper"', 'class="wc-block-product-filters__overlay-wrapper" data-wp-on--click="alice-theme/catalog-drawer::actions.closeOnBackdrop"', $block_content );
+	$block_content = str_replace( array( 'actions.openOverlay', 'actions.closeOverlayOnEscape', 'actions.closeOverlay' ), array( 'linciel-theme/catalog-drawer::actions.open', 'linciel-theme/catalog-drawer::actions.escape', 'linciel-theme/catalog-drawer::actions.close' ), $block_content );
+	$block_content = str_replace( 'class="wc-block-product-filters__overlay-wrapper"', 'class="wc-block-product-filters__overlay-wrapper" data-wp-on--click="linciel-theme/catalog-drawer::actions.closeOnBackdrop"', $block_content );
 	$block_content = str_replace( esc_html__( 'Filter products', 'woocommerce' ), esc_html__( 'Filter & sort', 'linciel' ), $block_content );
 	$block_content = str_replace( esc_html__( 'Apply', 'woocommerce' ), esc_html__( 'Show results', 'linciel' ), $block_content );
 	return $block_content;
 }
-add_filter( 'render_block_woocommerce/product-filters', 'alice_theme_catalog_drawer_labels', 10, 2 );
+add_filter( 'render_block_woocommerce/product-filters', 'linciel_theme_catalog_drawer_labels', 10, 2 );
 
 /**
  * Refresh native toolbar forms and empty states during archive filter navigation.
@@ -585,7 +585,7 @@ add_filter( 'render_block_woocommerce/product-filters', 'alice_theme_catalog_dra
  * @param array  $block         Parsed block data.
  * @return string
  */
-function alice_theme_catalog_toolbar_region( $block_content, $block ) {
+function linciel_theme_catalog_toolbar_region( $block_content, $block ) {
 	$regions = array(
 		'woocommerce/catalog-sorting'       => 'catalog-sorting',
 		'woocommerce/product-results-count' => 'catalog-results-count',
@@ -595,10 +595,10 @@ function alice_theme_catalog_toolbar_region( $block_content, $block ) {
 		return $block_content;
 	}
 
-	return '<div class="catalog-toolbar__control" data-wp-interactive="alice-theme/catalog-toolbar" data-wp-router-region="alice-theme-' . esc_attr( $marker ) . '">' . $block_content . '</div>';
+	return '<div class="catalog-toolbar__control" data-wp-interactive="linciel-theme/catalog-toolbar" data-wp-router-region="linciel-theme-' . esc_attr( $marker ) . '">' . $block_content . '</div>';
 }
-add_filter( 'render_block_woocommerce/catalog-sorting', 'alice_theme_catalog_toolbar_region', 10, 2 );
-add_filter( 'render_block_woocommerce/product-results-count', 'alice_theme_catalog_toolbar_region', 10, 2 );
+add_filter( 'render_block_woocommerce/catalog-sorting', 'linciel_theme_catalog_toolbar_region', 10, 2 );
+add_filter( 'render_block_woocommerce/product-results-count', 'linciel_theme_catalog_toolbar_region', 10, 2 );
 
 /**
  * Get a merchant-configured WooCommerce visual color for a global attribute term.
@@ -607,7 +607,7 @@ add_filter( 'render_block_woocommerce/product-results-count', 'alice_theme_catal
  * @param string $slug     Attribute term slug.
  * @return string|null
  */
-function alice_theme_product_card_color_value( $taxonomy, $slug ) {
+function linciel_theme_product_card_color_value( $taxonomy, $slug ) {
 	$visual_attribute_meta = '\\Automattic\\WooCommerce\\Internal\\ProductAttributes\\VisualAttributeTermMeta';
 	if ( ! class_exists( $visual_attribute_meta ) || ! is_callable( array( $visual_attribute_meta, 'is_visual_attribute_taxonomy' ) ) || ! is_callable( array( $visual_attribute_meta, 'get_term_visual' ) ) || ! $visual_attribute_meta::is_visual_attribute_taxonomy( $taxonomy ) ) {
 		return null;
@@ -632,7 +632,7 @@ function alice_theme_product_card_color_value( $taxonomy, $slug ) {
  * @param WC_Product $product Product to inspect.
  * @return array Alternate gallery image, swatch and variation-preview markup.
  */
-function alice_theme_product_card_preview_markup( $product ) {
+function linciel_theme_product_card_preview_markup( $product ) {
 	$alternate_image_markup  = '';
 	$swatches_markup         = '';
 	$variation_images_markup = '';
@@ -664,7 +664,7 @@ function alice_theme_product_card_preview_markup( $product ) {
 				'woocommerce_single',
 				false,
 				array(
-					'class'       => 'alice-product-card__alternate',
+					'class'       => 'linciel-product-card__alternate',
 					'alt'         => '',
 					'aria-hidden' => 'true',
 					'loading'     => 'lazy',
@@ -742,7 +742,7 @@ function alice_theme_product_card_preview_markup( $product ) {
 			}
 		}
 
-		$color = alice_theme_product_card_color_value( $color_attribute_name, $option );
+		$color = linciel_theme_product_card_color_value( $color_attribute_name, $option );
 		if ( ! $color ) {
 			continue;
 		}
@@ -752,10 +752,10 @@ function alice_theme_product_card_preview_markup( $product ) {
 			? wp_get_attachment_image_url( $variation_image_ids[ strtolower( $option ) ], 'woocommerce_single' )
 			: false;
 		$has_preview  = $variation_src && $variation_src !== wp_get_attachment_image_url( $featured_image_id, 'woocommerce_single' );
-		$swatch_class = $has_preview ? 'alice-product-card__swatch-item has-preview' : 'alice-product-card__swatch-item';
+		$swatch_class = $has_preview ? 'linciel-product-card__swatch-item has-preview' : 'linciel-product-card__swatch-item';
 
 		$swatches .= sprintf(
-			'<li class="%1$s"%2$s><span class="alice-product-card__swatch" style="--alice-product-card-swatch-color:%3$s" title="%4$s"><span class="screen-reader-text">%5$s</span></span></li>',
+			'<li class="%1$s"%2$s><span class="linciel-product-card__swatch" style="--linciel-product-card-swatch-color:%3$s" title="%4$s"><span class="screen-reader-text">%5$s</span></span></li>',
 			esc_attr( $swatch_class ),
 			$has_preview ? ' data-preview-index="' . esc_attr( $preview_index ) . '"' : '',
 			esc_attr( $color ),
@@ -769,7 +769,7 @@ function alice_theme_product_card_preview_markup( $product ) {
 				'woocommerce_single',
 				false,
 				array(
-					'class'              => 'alice-product-card__variation-preview',
+					'class'              => 'linciel-product-card__variation-preview',
 					'data-preview-index' => $preview_index,
 					'alt'                => '',
 					'aria-hidden'        => 'true',
@@ -785,10 +785,10 @@ function alice_theme_product_card_preview_markup( $product ) {
 	}
 
 	if ( '' !== $swatches ) {
-		$swatches_markup = '<ul class="alice-product-card__swatches" aria-label="' . esc_attr__( 'Available colors', 'linciel' ) . '">' . $swatches . '</ul>';
+		$swatches_markup = '<ul class="linciel-product-card__swatches" aria-label="' . esc_attr__( 'Available colors', 'linciel' ) . '">' . $swatches . '</ul>';
 	}
 	if ( '' !== $variation_images ) {
-		$variation_images_markup = '<div class="alice-product-card__variation-images" aria-hidden="true">' . $variation_images . '</div>';
+		$variation_images_markup = '<div class="linciel-product-card__variation-images" aria-hidden="true">' . $variation_images . '</div>';
 	}
 
 	return array(
@@ -804,8 +804,8 @@ function alice_theme_product_card_preview_markup( $product ) {
  * @param WC_Product $product Product included in a Store API response.
  * @return array Public card-preview markup for this product.
  */
-function alice_theme_product_card_store_api_data( $product ) {
-	$color_previews = alice_theme_product_card_preview_markup( $product );
+function linciel_theme_product_card_store_api_data( $product ) {
+	$color_previews = linciel_theme_product_card_preview_markup( $product );
 
 	return array(
 		'preview_markup' => $color_previews['alternate_image'] . $color_previews['variation_images'] . $color_previews['swatches'],
@@ -817,7 +817,7 @@ function alice_theme_product_card_store_api_data( $product ) {
  *
  * @return array Product card-preview response schema.
  */
-function alice_theme_product_card_store_api_schema() {
+function linciel_theme_product_card_store_api_schema() {
 	return array(
 		'properties' => array(
 			'preview_markup' => array(
@@ -828,7 +828,7 @@ function alice_theme_product_card_store_api_schema() {
 }
 
 /** Register visual card-preview data with WooCommerce's native Store API. */
-function alice_theme_register_product_card_store_api_data() {
+function linciel_theme_register_product_card_store_api_data() {
 	$schema_class = '\\Automattic\\WooCommerce\\StoreApi\\Schemas\\V1\\ProductSchema';
 	if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) || ! class_exists( $schema_class ) ) {
 		return;
@@ -838,13 +838,13 @@ function alice_theme_register_product_card_store_api_data() {
 		array(
 			'endpoint'        => constant( $schema_class . '::IDENTIFIER' ),
 			'namespace'       => 'linciel-product-card',
-			'data_callback'   => 'alice_theme_product_card_store_api_data',
-			'schema_callback' => 'alice_theme_product_card_store_api_schema',
+			'data_callback'   => 'linciel_theme_product_card_store_api_data',
+			'schema_callback' => 'linciel_theme_product_card_store_api_schema',
 			'schema_type'     => ARRAY_A,
 		)
 	);
 }
-add_action( 'init', 'alice_theme_register_product_card_store_api_data', 20 );
+add_action( 'init', 'linciel_theme_register_product_card_store_api_data', 20 );
 
 /**
  * Add visual-only product gallery and color previews to native product images.
@@ -856,7 +856,7 @@ add_action( 'init', 'alice_theme_register_product_card_store_api_data', 20 );
  * @param array  $block         Parsed block data and inherited query context.
  * @return string
  */
-function alice_theme_render_product_card_previews( $block_content, $block ) {
+function linciel_theme_render_product_card_previews( $block_content, $block ) {
 	if ( ! class_exists( 'WooCommerce' ) ) {
 		return $block_content;
 	}
@@ -872,7 +872,7 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$color_previews          = alice_theme_product_card_preview_markup( $product );
+	$color_previews          = linciel_theme_product_card_preview_markup( $product );
 	$alternate_image_markup  = $color_previews['alternate_image'];
 	$swatches_markup         = $color_previews['swatches'];
 	$variation_images_markup = $color_previews['variation_images'];
@@ -891,7 +891,7 @@ function alice_theme_render_product_card_previews( $block_content, $block ) {
 
 	return $block_content;
 }
-add_filter( 'render_block_woocommerce/product-image', 'alice_theme_render_product_card_previews', 10, 2 );
+add_filter( 'render_block_woocommerce/product-image', 'linciel_theme_render_product_card_previews', 10, 2 );
 
 /**
  * Show WooCommerce availability on collection presets that omit its native block.
@@ -899,7 +899,7 @@ add_filter( 'render_block_woocommerce/product-image', 'alice_theme_render_produc
  * @param string $block_content Rendered product template.
  * @return string
  */
-function alice_theme_render_product_template_stock_indicator( $block_content ) {
+function linciel_theme_render_product_template_stock_indicator( $block_content ) {
 	if ( ! function_exists( 'wc_get_product' ) || false === strpos( $block_content, 'outofstock' ) ) {
 		return $block_content;
 	}
@@ -933,7 +933,7 @@ function alice_theme_render_product_template_stock_indicator( $block_content ) {
 		$block_content
 	);
 }
-add_filter( 'render_block_woocommerce/product-template', 'alice_theme_render_product_template_stock_indicator', 20 );
+add_filter( 'render_block_woocommerce/product-template', 'linciel_theme_render_product_template_stock_indicator', 20 );
 
 /**
  * Resolve the drawer's global attributes by slug on each render.
@@ -945,7 +945,7 @@ add_filter( 'render_block_woocommerce/product-template', 'alice_theme_render_pro
  * @param array $block      Parsed block.
  * @return mixed
  */
-function alice_theme_catalog_attribute_filter_render( $pre_render, $block ) {
+function linciel_theme_catalog_attribute_filter_render( $pre_render, $block ) {
 	if ( null !== $pre_render || 'woocommerce/product-filter-attribute' !== ( $block['blockName'] ?? '' ) ) {
 		return $pre_render;
 	}
@@ -961,7 +961,7 @@ function alice_theme_catalog_attribute_filter_render( $pre_render, $block ) {
 
 	return $pre_render;
 }
-add_filter( 'pre_render_block', 'alice_theme_catalog_attribute_filter_render', 10, 2 );
+add_filter( 'pre_render_block', 'linciel_theme_catalog_attribute_filter_render', 10, 2 );
 
 /**
  * Supply the store's attribute ID to the native WooCommerce filter block.
@@ -969,7 +969,7 @@ add_filter( 'pre_render_block', 'alice_theme_catalog_attribute_filter_render', 1
  * @param array $block Parsed block.
  * @return array
  */
-function alice_theme_catalog_attribute_filter_data( $block ) {
+function linciel_theme_catalog_attribute_filter_data( $block ) {
 	if ( 'woocommerce/product-filter-attribute' !== ( $block['blockName'] ?? '' ) || ! function_exists( 'wc_attribute_taxonomy_id_by_name' ) ) {
 		return $block;
 	}
@@ -981,7 +981,7 @@ function alice_theme_catalog_attribute_filter_data( $block ) {
 
 	return $block;
 }
-add_filter( 'render_block_data', 'alice_theme_catalog_attribute_filter_data' );
+add_filter( 'render_block_data', 'linciel_theme_catalog_attribute_filter_data' );
 
 /**
  * Show selected terms beside each catalog attribute label.
@@ -993,7 +993,7 @@ add_filter( 'render_block_data', 'alice_theme_catalog_attribute_filter_data' );
  * @param array  $block   Parsed block.
  * @return string
  */
-function alice_theme_catalog_filter_caption( $content, $block ) {
+function linciel_theme_catalog_filter_caption( $content, $block ) {
 	$class_name = $block['attrs']['className'] ?? '';
 	if ( ! preg_match( '/(?:^|\s)catalog-filter-attribute--(size|color|material)(?:\s|$)/', $class_name ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $content;
@@ -1014,11 +1014,11 @@ function alice_theme_catalog_filter_caption( $content, $block ) {
 		return $content;
 	}
 
-	$caption = '<span class="alice-catalog-filter-caption">' . esc_html( implode( ', ', $selected ) ) . '</span>';
+	$caption = '<span class="linciel-catalog-filter-caption">' . esc_html( implode( ', ', $selected ) ) . '</span>';
 	$summary_end = strpos( $content, '</summary>' );
 	return false === $summary_end ? $content : substr_replace( $content, $caption, $summary_end, 0 );
 }
-add_filter( 'render_block_woocommerce/product-filter-attribute', 'alice_theme_catalog_filter_caption', 10, 2 );
+add_filter( 'render_block_woocommerce/product-filter-attribute', 'linciel_theme_catalog_filter_caption', 10, 2 );
 
 /**
  * Expose native typography controls on the catalog count and filter blocks.
@@ -1027,7 +1027,7 @@ add_filter( 'render_block_woocommerce/product-filter-attribute', 'alice_theme_ca
  * @param string $name Block name.
  * @return array
  */
-function alice_theme_catalog_typography_support( $args, $name ) {
+function linciel_theme_catalog_typography_support( $args, $name ) {
 	if ( ! in_array( $name, array( 'woocommerce/product-results-count', 'woocommerce/product-filters' ), true ) ) {
 		return $args;
 	}
@@ -1047,12 +1047,12 @@ function alice_theme_catalog_typography_support( $args, $name ) {
 
 	return $args;
 }
-add_filter( 'register_block_type_args', 'alice_theme_catalog_typography_support', 10, 2 );
+add_filter( 'register_block_type_args', 'linciel_theme_catalog_typography_support', 10, 2 );
 
 /**
  * Install the editor filter before WooCommerce registers its blocks.
  */
-function alice_theme_catalog_typography_editor_script() {
+function linciel_theme_catalog_typography_editor_script() {
 	$script = get_theme_file_path( '/assets/js/catalog-typography-editor.js' );
 	if ( ! is_readable( $script ) ) {
 		return;
@@ -1063,7 +1063,7 @@ function alice_theme_catalog_typography_editor_script() {
 		wp_add_inline_script( 'wp-blocks', $contents, 'after' );
 	}
 }
-add_action( 'enqueue_block_editor_assets', 'alice_theme_catalog_typography_editor_script', 0 );
+add_action( 'enqueue_block_editor_assets', 'linciel_theme_catalog_typography_editor_script', 0 );
 
 /**
  * Render the shared filter controls as children of Product Filters.
@@ -1074,7 +1074,7 @@ add_action( 'enqueue_block_editor_assets', 'alice_theme_catalog_typography_edito
  * @param array $block Parsed block.
  * @return array
  */
-function alice_theme_catalog_filter_controls_context( $block ) {
+function linciel_theme_catalog_filter_controls_context( $block ) {
 	if ( 'woocommerce/product-filters' !== ( $block['blockName'] ?? '' ) ) {
 		return $block;
 	}
@@ -1089,8 +1089,8 @@ function alice_theme_catalog_filter_controls_context( $block ) {
 		}
 
 		$child = $block['innerBlocks'][ $index++ ];
-		if ( 'core/pattern' === $child['blockName'] && 'alice-theme/catalog-filter-controls' === ( $child['attrs']['slug'] ?? '' ) ) {
-			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'alice-theme/catalog-filter-controls' );
+		if ( 'core/pattern' === $child['blockName'] && 'linciel-theme/catalog-filter-controls' === ( $child['attrs']['slug'] ?? '' ) ) {
+			$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'linciel-theme/catalog-filter-controls' );
 			if ( ! empty( $pattern['content'] ) ) {
 				foreach ( parse_blocks( $pattern['content'] ) as $control ) {
 					$children[] = $control;
@@ -1108,4 +1108,4 @@ function alice_theme_catalog_filter_controls_context( $block ) {
 	$block['innerContent'] = $content;
 	return $block;
 }
-add_filter( 'render_block_data', 'alice_theme_catalog_filter_controls_context' );
+add_filter( 'render_block_data', 'linciel_theme_catalog_filter_controls_context' );

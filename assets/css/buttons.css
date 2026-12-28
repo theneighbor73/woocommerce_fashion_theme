@@ -29,18 +29,18 @@
 }
 
 /* Leave the filled supporting styles' colors to WordPress Global Styles. */
-.wp-block-button:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link {
+.wp-block-button:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link {
   background-color: var(--md-sys-color-primary);
   color: var(--md-sys-color-on-primary);
 }
 
 /* Primary and secondary swap their default treatments on pointer hover. */
-.wp-block-button.is-style-alice-primary:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link {
+.wp-block-button.is-style-linciel-primary:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link {
   border-radius: var(--md-sys-shape-corner-none);
 }
 
 /* Secondary: outlined at rest, with a quieter boundary than primary. */
-.wp-block-button:is(.is-style-alice-secondary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark):not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link {
+.wp-block-button:is(.is-style-linciel-secondary, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-secondary-dark):not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link {
   background-color: transparent;
   border-color: var(--md-sys-color-outline);
   color: var(--md-sys-color-on-surface);
@@ -56,18 +56,18 @@
 }
 
 @media (hover: hover) {
-  .wp-block-button.is-style-alice-primary:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:hover,
-  .wp-block-button.is-style-fill:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:hover,
-  .wp-block-button:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)):not(.is-style-alice-primary):not(
-      :is(.is-style-alice-secondary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark)
-    ):not(.is-style-outline):not(.is-style-alice-theme-primary-dark)
+  .wp-block-button.is-style-linciel-primary:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:hover,
+  .wp-block-button.is-style-fill:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:hover,
+  .wp-block-button:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)):not(.is-style-linciel-primary):not(
+      :is(.is-style-linciel-secondary, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-secondary-dark)
+    ):not(.is-style-outline):not(.is-style-linciel-theme-primary-dark)
     .wp-block-button__link:hover {
     background-color: transparent;
     border-color: var(--md-sys-color-outline);
     color: var(--md-sys-color-on-surface);
   }
 
-  .wp-block-button:is(.is-style-alice-secondary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark):not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:hover,
+  .wp-block-button:is(.is-style-linciel-secondary, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-secondary-dark):not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:hover,
   .wp-block-button.is-style-outline .wp-block-button__link:hover,
   .wp-block-button .wp-block-button__link.is-style-outline:hover {
     background-color: var(--md-sys-color-primary);
@@ -77,13 +77,13 @@
 }
 
 /* Light-surface buttons use light gold for press and focus. */
-.wp-block-button.is-style-alice-primary:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
-.wp-block-button.is-style-fill:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
-.wp-block-button:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)):not(.is-style-alice-primary):not(
-    :is(.is-style-alice-secondary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark)
-  ):not(.is-style-outline):not(.is-style-alice-theme-primary-dark)
+.wp-block-button.is-style-linciel-primary:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
+.wp-block-button.is-style-fill:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
+.wp-block-button:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)):not(.is-style-linciel-primary):not(
+    :is(.is-style-linciel-secondary, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-secondary-dark)
+  ):not(.is-style-outline):not(.is-style-linciel-theme-primary-dark)
   .wp-block-button__link:is(:active, :focus) {
-  background-color: var(--md-sys-color-alice-button-pressed);
+  background-color: var(--md-sys-color-linciel-button-pressed);
   border-color: transparent;
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
@@ -91,10 +91,10 @@
   box-shadow: none;
 }
 
-.wp-block-button:is(.is-style-alice-secondary, .is-style-alice-theme-secondary-light, .is-style-alice-theme-secondary-dark):not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
+.wp-block-button:is(.is-style-linciel-secondary, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-secondary-dark):not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
 .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus),
 .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus) {
-  background-color: var(--md-sys-color-alice-button-pressed);
+  background-color: var(--md-sys-color-linciel-button-pressed);
   border-color: transparent;
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
@@ -108,42 +108,42 @@
 }
 
 /* Button hierarchy for explicitly marked inverse (dark) surfaces. */
-.alice-theme-inverse-surface .wp-block-button:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)):not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link {
+.linciel-theme-inverse-surface .wp-block-button:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)):not(.is-style-linciel-secondary):not(.is-style-outline):not(:where(.is-style-linciel-theme-primary-light, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-primary-dark, .is-style-linciel-theme-secondary-dark)) .wp-block-button__link {
   border-color: transparent;
   background-color: var(--md-sys-color-inverse-on-surface);
   color: var(--md-sys-color-inverse-surface);
 }
 
-.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link,
-.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link,
-.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline {
+.linciel-theme-inverse-surface .wp-block-button.is-style-linciel-secondary:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link,
+.linciel-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link,
+.linciel-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline {
   border-color: var(--md-sys-color-inverse-on-surface);
   background-color: transparent;
   color: var(--md-sys-color-inverse-on-surface);
 }
 
 @media (hover: hover) {
-  .alice-theme-inverse-surface .wp-block-button:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)):not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link:hover {
+  .linciel-theme-inverse-surface .wp-block-button:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)):not(.is-style-linciel-secondary):not(.is-style-outline):not(:where(.is-style-linciel-theme-primary-light, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-primary-dark, .is-style-linciel-theme-secondary-dark)) .wp-block-button__link:hover {
     border-color: var(--md-sys-color-inverse-on-surface);
     background-color: transparent;
     color: var(--md-sys-color-inverse-on-surface);
   }
 
-  .alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:hover,
-  .alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:hover,
-  .alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:hover {
+  .linciel-theme-inverse-surface .wp-block-button.is-style-linciel-secondary:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:hover,
+  .linciel-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:hover,
+  .linciel-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:hover {
     border-color: transparent;
     background-color: var(--md-sys-color-inverse-on-surface);
     color: var(--md-sys-color-inverse-surface);
   }
 }
 
-.alice-theme-inverse-surface .wp-block-button:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)):not(.is-style-alice-secondary):not(.is-style-outline):not(:where(.is-style-alice-theme-primary-light, .is-style-alice-theme-secondary-light, .is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark)) .wp-block-button__link:is(:active, :focus),
-.alice-theme-inverse-surface .wp-block-button.is-style-alice-secondary:not(:where(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
-.alice-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus),
-.alice-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus) {
+.linciel-theme-inverse-surface .wp-block-button:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)):not(.is-style-linciel-secondary):not(.is-style-outline):not(:where(.is-style-linciel-theme-primary-light, .is-style-linciel-theme-secondary-light, .is-style-linciel-theme-primary-dark, .is-style-linciel-theme-secondary-dark)) .wp-block-button__link:is(:active, :focus),
+.linciel-theme-inverse-surface .wp-block-button.is-style-linciel-secondary:not(:where(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary)) .wp-block-button__link:is(:active, :focus),
+.linciel-theme-inverse-surface .wp-block-button.is-style-outline .wp-block-button__link:is(:active, :focus),
+.linciel-theme-inverse-surface .wp-block-button .wp-block-button__link.is-style-outline:is(:active, :focus) {
   border-color: transparent;
-  background-color: var(--md-sys-color-alice-brand-accent);
+  background-color: var(--md-sys-color-linciel-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;
@@ -151,35 +151,35 @@
 }
 
 /* Explicit dark styles also work on an unmarked dark background. */
-.wp-block-button.is-style-alice-theme-primary-dark .wp-block-button__link {
+.wp-block-button.is-style-linciel-theme-primary-dark .wp-block-button__link {
   border-color: transparent;
   background-color: var(--md-sys-color-inverse-on-surface);
   color: var(--md-sys-color-inverse-surface);
 }
 
-.wp-block-button.is-style-alice-theme-secondary-dark .wp-block-button__link {
+.wp-block-button.is-style-linciel-theme-secondary-dark .wp-block-button__link {
   border-color: var(--md-sys-color-inverse-on-surface);
   background-color: transparent;
   color: var(--md-sys-color-inverse-on-surface);
 }
 
 @media (hover: hover) {
-  .wp-block-button.is-style-alice-theme-primary-dark .wp-block-button__link:hover {
+  .wp-block-button.is-style-linciel-theme-primary-dark .wp-block-button__link:hover {
     border-color: var(--md-sys-color-inverse-on-surface);
     background-color: transparent;
     color: var(--md-sys-color-inverse-on-surface);
   }
 
-  .wp-block-button.is-style-alice-theme-secondary-dark .wp-block-button__link:hover {
+  .wp-block-button.is-style-linciel-theme-secondary-dark .wp-block-button__link:hover {
     border-color: transparent;
     background-color: var(--md-sys-color-inverse-on-surface);
     color: var(--md-sys-color-inverse-surface);
   }
 }
 
-.wp-block-button:is(.is-style-alice-theme-primary-dark, .is-style-alice-theme-secondary-dark) .wp-block-button__link:is(:active, :focus) {
+.wp-block-button:is(.is-style-linciel-theme-primary-dark, .is-style-linciel-theme-secondary-dark) .wp-block-button__link:is(:active, :focus) {
   border-color: transparent;
-  background-color: var(--md-sys-color-alice-brand-accent);
+  background-color: var(--md-sys-color-linciel-brand-accent);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;
@@ -188,21 +188,21 @@
 
 /* Optional filled supporting buttons use editable defaults from their block styles. */
 @media (hover: hover) {
-  .wp-block-button.is-style-alice-theme-sub-primary .wp-block-button__link:hover {
+  .wp-block-button.is-style-linciel-theme-sub-primary .wp-block-button__link:hover {
     background-color: var(--md-sys-color-secondary);
     border-color: transparent;
     color: var(--md-sys-color-on-secondary);
   }
 
-  .wp-block-button.is-style-alice-theme-sub-secondary .wp-block-button__link:hover {
+  .wp-block-button.is-style-linciel-theme-sub-secondary .wp-block-button__link:hover {
     background-color: var(--md-sys-color-primary);
     border-color: transparent;
     color: var(--md-sys-color-on-primary);
   }
 }
 
-.wp-block-button:is(.is-style-alice-theme-sub-primary, .is-style-alice-theme-sub-secondary) .wp-block-button__link:is(:active, :focus) {
-  background-color: var(--md-sys-color-alice-button-pressed);
+.wp-block-button:is(.is-style-linciel-theme-sub-primary, .is-style-linciel-theme-sub-secondary) .wp-block-button__link:is(:active, :focus) {
+  background-color: var(--md-sys-color-linciel-button-pressed);
   border-color: transparent;
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
@@ -210,7 +210,7 @@
   box-shadow: none;
 }
 
-.wp-block-button.is-style-alice-theme-sub-secondary .wp-block-button__link:focus-visible {
+.wp-block-button.is-style-linciel-theme-sub-secondary .wp-block-button__link:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
   outline-offset: 3px;
 }
@@ -281,7 +281,7 @@
 .site-main .wc-block-components-button:not(.is-link, :disabled, [aria-disabled="true"]):is(:active, :focus),
 .site-main .woocommerce .button:not(.is-link, :disabled, .disabled, [aria-disabled="true"]):is(:active, :focus) {
   border-color: transparent;
-  background-color: var(--md-sys-color-alice-button-pressed);
+  background-color: var(--md-sys-color-linciel-button-pressed);
   color: var(--md-sys-color-primary);
   transform: translateY(1px);
   outline: none;
@@ -316,7 +316,7 @@
 }
 
 .site-main .woocommerce .password-input .show-password-input:is(:active, :focus) {
-  background-color: var(--md-sys-color-alice-button-pressed);
+  background-color: var(--md-sys-color-linciel-button-pressed);
   outline: none;
   box-shadow: none;
 }
@@ -335,9 +335,9 @@
 }
 
 /* Registration uses a more specific native form style. */
-.site-main .woocommerce:has(.alice-account-switch) .woocommerce-form-register__submit:is(:active, :focus):not(:disabled) {
+.site-main .woocommerce:has(.linciel-account-switch) .woocommerce-form-register__submit:is(:active, :focus):not(:disabled) {
   border-color: transparent;
-  background-color: var(--md-sys-color-alice-button-pressed);
+  background-color: var(--md-sys-color-linciel-button-pressed);
   color: var(--md-sys-color-primary);
   outline: none;
   box-shadow: none;

@@ -2,7 +2,7 @@
 
 /**
  * Title: Recent Posts
- * Slug: alice-theme/homepage-recent-posts
+ * Slug: linciel-theme/homepage-recent-posts
  * Categories: featured
  * Description: A compact native Query Loop for recent journal posts.
  * Viewport Width: 1600
@@ -26,16 +26,16 @@
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
-			<!-- wp:paragraph {"className":"homepage-section__action alice-action-text-link"} -->
-			<p class="homepage-section__action alice-action-text-link"><a href="/blog/"><?php esc_html_e('Read all stories', 'linciel'); ?> →</a></p>
+			<!-- wp:paragraph {"className":"homepage-section__action linciel-action-text-link"} -->
+			<p class="homepage-section__action linciel-action-text-link"><a href="/blog/"><?php esc_html_e('Read all stories', 'linciel'); ?> →</a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
 		<!-- wp:query {"queryId":0,"query":{"perPage":3,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false}} -->
 		<div class="wp-block-query">
-			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3},"className":"alice-scroll-card-list"} -->
-				<!-- wp:group {"tagName":"article","className":"blog-post-card alice-scroll-card","layout":{"type":"constrained"}} -->
-				<article class="wp-block-group blog-post-card alice-scroll-card">
+			<!-- wp:post-template {"layout":{"type":"grid","columnCount":3},"className":"linciel-scroll-card-list"} -->
+				<!-- wp:group {"tagName":"article","className":"blog-post-card linciel-scroll-card","layout":{"type":"constrained"}} -->
+				<article class="wp-block-group blog-post-card linciel-scroll-card">
 					<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","scale":"cover"} /-->
 					<!-- wp:post-title {"isLink":true,"level":3} /-->
 					<!-- wp:group {"className":"blog-post-card__meta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"flex-start"}} -->

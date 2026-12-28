@@ -101,7 +101,7 @@
 }
 
 .editorial-hero-image-gallery__eyebrow {
-  margin-block: 0 var(--md-sys-space-alice-compact);
+  margin-block: 0 var(--md-sys-space-linciel-compact);
   font-family: var(--md-sys-typescale-label-small-font);
   font-size: var(--md-sys-typescale-label-small-size);
   line-height: var(--md-sys-typescale-label-small-line-height);
@@ -113,7 +113,7 @@
 .editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__title {
   color: inherit;
   max-width: 14ch;
-  margin-block: 0 var(--md-sys-space-alice-compact);
+  margin-block: 0 var(--md-sys-space-linciel-compact);
   font-family: var(--md-sys-typescale-display-large-font);
   font-size: var(--md-sys-typescale-display-large-size);
   line-height: var(--md-sys-typescale-display-large-line-height);

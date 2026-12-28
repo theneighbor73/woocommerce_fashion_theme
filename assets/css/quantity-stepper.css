@@ -103,7 +103,7 @@
 :is(body.woocommerce, body.woocommerce-cart)
   .wc-block-components-quantity-selector
   .wc-block-components-quantity-selector__button:not(:disabled):is(:active, :focus-visible) {
-  background: var(--md-sys-color-alice-button-pressed);
+  background: var(--md-sys-color-linciel-button-pressed);
   opacity: 1;
   outline: none;
   box-shadow: none;
@@ -162,7 +162,7 @@
 }
 
 /* Add to Cart + Options wraps the shared stepper in its own bordered block. */
-.alice-product-detail__purchase .wp-block-woocommerce-add-to-cart-with-options-quantity-selector {
+.linciel-product-detail__purchase .wp-block-woocommerce-add-to-cart-with-options-quantity-selector {
   border: 0;
   border-radius: 0;
   padding: 0;

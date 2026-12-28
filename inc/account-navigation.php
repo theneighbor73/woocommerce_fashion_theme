@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * mobile list uses the same endpoint, URL, and current-item helpers, so store
  * extensions and configured destinations remain available.
  */
-function alice_theme_mobile_account_navigation() {
+function linciel_theme_mobile_account_navigation() {
 	if ( ! function_exists( 'wc_get_account_menu_items' ) || ! function_exists( 'wc_is_current_account_menu_item' ) || ! function_exists( 'wc_get_account_endpoint_url' ) ) {
 		return;
 	}
@@ -32,18 +32,18 @@ function alice_theme_mobile_account_navigation() {
 	}
 
 	if ( '' === $current_label ) {
-		$current_label = isset( $items['dashboard'] ) ? $items['dashboard'] : __( 'My account', 'alice-theme' );
+		$current_label = isset( $items['dashboard'] ) ? $items['dashboard'] : __( 'My account', 'linciel-theme' );
 	}
 	?>
-	<nav class="alice-account-mobile-navigation" aria-label="<?php esc_attr_e( 'Account pages', 'alice-theme' ); ?>">
-		<details class="alice-account-mobile-navigation__disclosure">
+	<nav class="linciel-account-mobile-navigation" aria-label="<?php esc_attr_e( 'Account pages', 'linciel-theme' ); ?>">
+		<details class="linciel-account-mobile-navigation__disclosure">
 			<summary>
-				<span class="alice-account-mobile-navigation__eyebrow"><?php esc_html_e( 'Account sections', 'alice-theme' ); ?></span>
-				<span class="alice-account-mobile-navigation__current"><?php echo esc_html( $current_label ); ?></span>
+				<span class="linciel-account-mobile-navigation__eyebrow"><?php esc_html_e( 'Account sections', 'linciel-theme' ); ?></span>
+				<span class="linciel-account-mobile-navigation__current"><?php echo esc_html( $current_label ); ?></span>
 			</summary>
 			<ul>
 				<?php foreach ( $items as $endpoint => $label ) : ?>
-					<li class="alice-account-mobile-navigation__item<?php echo 'customer-logout' === $endpoint ? ' alice-account-mobile-navigation__item--logout' : ''; ?>">
+					<li class="linciel-account-mobile-navigation__item<?php echo 'customer-logout' === $endpoint ? ' linciel-account-mobile-navigation__item--logout' : ''; ?>">
 						<a href="<?php echo esc_url( wc_get_account_endpoint_url( $endpoint ) ); ?>" <?php echo wc_is_current_account_menu_item( $endpoint ) ? 'aria-current="page"' : ''; ?>><?php echo esc_html( $label ); ?></a>
 					</li>
 				<?php endforeach; ?>
@@ -52,4 +52,4 @@ function alice_theme_mobile_account_navigation() {
 	</nav>
 	<?php
 }
-add_action( 'woocommerce_before_account_navigation', 'alice_theme_mobile_account_navigation' );
+add_action( 'woocommerce_before_account_navigation', 'linciel_theme_mobile_account_navigation' );

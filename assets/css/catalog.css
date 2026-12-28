@@ -345,7 +345,7 @@
 /* Reserve the utility's space; drawer opening never reflows the collection. */
 .catalog-toolbar {
 	position: sticky;
-	top: var(--alice-catalog-header-offset, 89px);
+	top: var(--linciel-catalog-header-offset, 89px);
 	z-index: var(--md-sys-layer-sticky);
 	transition: top var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard);
 	min-height: var(--md-sys-layout-target-min);
@@ -508,7 +508,7 @@
 }
 .catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus-visible) {
 	border-color: transparent;
-	background: var(--md-sys-color-alice-button-pressed);
+	background: var(--md-sys-color-linciel-button-pressed);
 	color: var(--md-sys-color-primary);
 	transform: translateY(1px);
 	outline: none;
@@ -580,7 +580,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
   border-color: var(--md-sys-color-focus);
 }
 
-/* Keep the archive utility visually continuous with Alice's returning header. */
+/* Keep the archive utility visually continuous with Linciel's returning header. */
 body:has(.catalog-toolbar) .site-header {
 	z-index: var(--md-sys-layer-pane-temp);
 	border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
@@ -663,7 +663,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 }
 
 /* Attribute filters share the product detail's native option presentation. */
-.catalog-filters--drawer .alice-catalog-filter-caption {
+.catalog-filters--drawer .linciel-catalog-filter-caption {
 	margin-inline-start: var(--md-sys-space-xs);
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--md-sys-typescale-body-small-size);
@@ -843,7 +843,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 .site-main--catalog:not(.site-main--product-search) .catalog-filters--drawer .wc-block-product-filters__overlay {
 	font-family: var(--md-sys-typescale-body-small-font);
 	font-size: var(--md-sys-typescale-body-small-size);
-	font-style: var(--alice-merchant-text-style, normal);
+	font-style: var(--linciel-merchant-text-style, normal);
 	font-weight: var(--md-sys-typescale-body-small-weight);
 	line-height: var(--md-sys-typescale-body-small-line-height);
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);

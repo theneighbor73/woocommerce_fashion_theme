@@ -1,7 +1,7 @@
 <?php
 /**
  * Title: General Search No Results
- * Slug: alice-theme/general-search-no-results
+ * Slug: linciel-theme/general-search-no-results
  * Categories: posts
  * Description: Recovery copy for an empty general site search.
  * Inserter: no
