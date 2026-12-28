@@ -22,7 +22,7 @@ Apply Alice’s documented Pagination component treatment to native Query Pagina
 
 ## Progress and verification
 
-Updated `assets/css/pagination.css` so layout, page-number links, current-page underline, arrows, hover, and pressed styles target `.wp-block-query-pagination` globally. Catalog, Blog, and general-search spacing remains context-specific.
+Updated `assets/css/pagination.css` so layout, page-number links, current-page underline, arrows, hover, and pressed styles target `.wp-block-query-pagination` globally. Catalog, Blog, and general-search spacing remains context-specific. Added the native `paginationArrow: "arrow"` setting to the general-search and fallback index templates; Blog and product pagination already used it.
 
 The dedicated preview is ready at `http://localhost:8084/` on branch `codex/270-global-query-pagination`, commit `e32a392` before the change. The worktree preview helper and container mount both confirmed the URL maps to this worktree.
 
@@ -32,6 +32,7 @@ Rendered checks through the isolated Playwright bridge:
 - Blog page 2 at 390px: pager wraps into two rows, links remain 44px high, and document width remains 375px with no horizontal overflow.
 - Blog page 2 at 1440px: pager fits on one row with the documented 8px gap and no horizontal overflow.
 - Product search `/?s=a&post_type=product`: shared treatment applied, 44px link targets, and catalog top spacing retained.
-- General search `/?s=alice`: no pagination rendered in the available fixture, so this route did not provide a rendered pagination example.
+- General search `/?s=a` and page 2: native left/right arrow spans appear on Previous Page and Next Page, each link remains 44px high, and page navigation works through the native Query Pagination block.
+- The fallback `templates/index.html` now opts into native arrows. The available preview routes use `templates/home.html` for the posts index, whose reusable Blog pattern already renders native arrows.
 
 The normal Playwright MCP browser was occupied by another session; the project's isolated local bridge worked. `git diff --check` passed. No tests were added or run.
