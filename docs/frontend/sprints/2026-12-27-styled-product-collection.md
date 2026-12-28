@@ -1,7 +1,7 @@
 # Styled Product Collection — temporary sprint record
 
 **State:** Building
-**Scope:** A sitewide native WooCommerce Product Collection pattern, replacing the homepage's existing Homepage Featured Products pattern reference. Merchants can change the collection/query while retaining Alice's section and product-card composition.
+**Scope:** One sitewide native WooCommerce Product Collection pattern, replacing the outdated Homepage Featured Products pattern in the front page and editorial landing page. Merchants can change the collection/query while retaining Alice's section and product-card composition.
 **Problem:** The homepage's current Featured Products pattern is a good visual standard, but merchants changing to another collection type may encounter a different card structure or responsive presentation.
 
 ## Direction
