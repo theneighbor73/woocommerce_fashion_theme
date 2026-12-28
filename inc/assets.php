@@ -231,6 +231,8 @@ function alice_theme_enqueue_assets() {
 		);
 	}
 
+	$is_sales_catalog_archive = function_exists( 'get_query_var' ) && '1' === (string) get_query_var( 'alice_sales_catalog' );
+
 	if ( function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || $is_sales_catalog_archive ) ) {
 		wp_enqueue_script_module(
 			'alice-theme-catalog-drawer',
