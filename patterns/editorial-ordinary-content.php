@@ -7,7 +7,7 @@
  * Keywords: editorial, text, image, list
  * Text Domain: linciel
  */
-$editorial_example_image = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-2.jpg' ) );
+$editorial_example_image = esc_url( get_theme_file_uri( '/assets/images/editorial-ordinary-content/editorial-content-example.png' ) );
 ?>
 <!-- wp:group {"align":"full","className":"linciel-editorial-ordinary-content","layout":{"type":"default"}} -->
 <div class="wp-block-group alignfull linciel-editorial-ordinary-content">
@@ -17,8 +17,8 @@ $editorial_example_image = esc_url( get_theme_file_uri( '/assets/images/homepage
 	<!-- wp:paragraph -->
 	<p><?php esc_html_e( 'Add your own editorial copy, images and lists here.', 'linciel' ); ?></p>
 	<!-- /wp:paragraph -->
-	<!-- wp:image {"url":"<?php echo $editorial_example_image; ?>","alt":"<?php esc_attr_e( 'Fashion collection detail', 'linciel' ); ?>","sizeSlug":"large"} -->
-	<figure class="wp-block-image size-large"><img src="<?php echo $editorial_example_image; ?>" alt="<?php esc_attr_e( 'Fashion collection detail', 'linciel' ); ?>" /></figure>
+	<!-- wp:image {"url":"<?php echo $editorial_example_image; ?>","alt":"<?php esc_attr_e( 'Fashion designer measuring a model in a sunlit studio', 'linciel' ); ?>","sizeSlug":"large"} -->
+	<figure class="wp-block-image size-large"><img src="<?php echo $editorial_example_image; ?>" alt="<?php esc_attr_e( 'Fashion designer measuring a model in a sunlit studio', 'linciel' ); ?>" /></figure>
 	<!-- /wp:image -->
 	<!-- wp:list -->
 	<ul class="wp-block-list"><!-- wp:list-item -->

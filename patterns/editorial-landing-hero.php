@@ -9,8 +9,8 @@
  * Keywords: hero, fashion, editorial, gallery, landing, banner
  * Text Domain: linciel
  */
-$hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image1.png'));
-$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/desktop-hero-image2.png'));
+$hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/hero-image-1.png'));
+$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/hero-image-2.png'));
 ?>
 <!-- wp:group {"align":"full","tagName":"section","className":"editorial-hero-image-gallery is-style-hero-overlay-bottom-left","layout":{"type":"default"}} -->
 <section class="wp-block-group alignfull editorial-hero-image-gallery is-style-hero-overlay-bottom-left">
@@ -18,14 +18,14 @@ $hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-imag
   <div class="wp-block-group editorial-hero-image-gallery__stage">
     <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides"} -->
     <figure class="wp-block-gallery has-nested-images columns-1 is-cropped editorial-hero-image-gallery__slides">
-      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Woman in a white shirt beside a sunlit window', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Fashion models wearing layered contemporary clothing outdoors', 'linciel'); ?>" />
+        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Woman in a white shirt beside a sunlit window', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
-      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Woman in a white dress under a clear blue sky', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
       <figure class="wp-block-image size-full">
-        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Fashion models walking through a city street in autumn clothing', 'linciel'); ?>" />
+        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Woman in a white dress under a clear blue sky', 'linciel'); ?>" />
       </figure>
       <!-- /wp:image -->
     </figure>

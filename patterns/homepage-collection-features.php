@@ -8,9 +8,9 @@
  * Keywords: homepage, collection, fashion
  * Text Domain: linciel
  */
-$collection_image_one = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-1.jpg' ) );
-$collection_image_two = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-2.jpg' ) );
-$collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-3.jpg' ) );
+$collection_image_one = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-portrait-1.png' ) );
+$collection_image_two = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-portrait-2.png' ) );
+$collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-portrait-3.png' ) );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"homepage-section homepage-collection-features","layout":{"type":"constrained"}} -->
 <section class="wp-block-group alignfull homepage-section homepage-collection-features">
@@ -37,8 +37,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 		<div class="wp-block-group homepage-collection-grid">
 			<!-- wp:group {"className":"homepage-collection-card homepage-collection-card--light-text","metadata":{"name":"Everyday layers card"},"layout":{"type":"default"}} -->
 			<div class="wp-block-group homepage-collection-card homepage-collection-card--light-text">
-				<!-- wp:image {"url":"<?php echo $collection_image_one; ?>","alt":"<?php echo esc_attr__( 'Two models wearing neutral knitwear', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
-				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_one; ?>" alt="<?php esc_attr_e( 'Two models wearing neutral knitwear', 'linciel' ); ?>" /></a></figure>
+				<!-- wp:image {"url":"<?php echo $collection_image_one; ?>","alt":"<?php echo esc_attr__( 'Woman in a white shirt seated on a sofa', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
+				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_one; ?>" alt="<?php esc_attr_e( 'Woman in a white shirt seated on a sofa', 'linciel' ); ?>" /></a></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"homepage-collection-title","textColor":"canvas"} -->
 				<h3 class="wp-block-heading homepage-collection-title has-canvas-color has-text-color"><?php esc_html_e( 'Everyday layers', 'linciel' ); ?></h3>
@@ -47,8 +47,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:group -->
 			<!-- wp:group {"className":"homepage-collection-card homepage-collection-card--light-text","metadata":{"name":"New season card"},"layout":{"type":"default"}} -->
 			<div class="wp-block-group homepage-collection-card homepage-collection-card--light-text">
-				<!-- wp:image {"url":"<?php echo $collection_image_two; ?>","alt":"<?php echo esc_attr__( 'Model wearing a dark knit top indoors', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
-				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_two; ?>" alt="<?php esc_attr_e( 'Model wearing a dark knit top indoors', 'linciel' ); ?>" /></a></figure>
+				<!-- wp:image {"url":"<?php echo $collection_image_two; ?>","alt":"<?php echo esc_attr__( 'Woman in a dark jacket standing at a cafe counter', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
+				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_two; ?>" alt="<?php esc_attr_e( 'Woman in a dark jacket standing at a cafe counter', 'linciel' ); ?>" /></a></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"homepage-collection-title","textColor":"canvas"} -->
 				<h3 class="wp-block-heading homepage-collection-title has-canvas-color has-text-color"><?php esc_html_e( 'New season', 'linciel' ); ?></h3>
@@ -57,8 +57,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 			<!-- /wp:group -->
 			<!-- wp:group {"className":"homepage-collection-card","metadata":{"name":"Made for every day card"},"layout":{"type":"default"}} -->
 			<div class="wp-block-group homepage-collection-card">
-				<!-- wp:image {"url":"<?php echo $collection_image_three; ?>","alt":"<?php echo esc_attr__( 'Model wearing a teal jacket and sunglasses', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
-				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_three; ?>" alt="<?php esc_attr_e( 'Model wearing a teal jacket and sunglasses', 'linciel' ); ?>" /></a></figure>
+				<!-- wp:image {"url":"<?php echo $collection_image_three; ?>","alt":"<?php echo esc_attr__( 'Man in a light sweatshirt seated outdoors', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
+				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_three; ?>" alt="<?php esc_attr_e( 'Man in a light sweatshirt seated outdoors', 'linciel' ); ?>" /></a></figure>
 				<!-- /wp:image -->
 				<!-- wp:heading {"level":3,"className":"homepage-collection-title"} -->
 				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'Made for every day', 'linciel' ); ?></h3>

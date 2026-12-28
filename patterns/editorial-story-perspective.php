@@ -8,14 +8,14 @@
  * Keywords: story, editorial, photography
  * Text Domain: linciel
  */
-$editorial_portrait_image = esc_url( get_theme_file_uri( '/assets/images/homepage-collection-feature/collection-feature-2.jpg' ) );
+$editorial_portrait_image = esc_url( get_theme_file_uri( '/assets/images/editorial-story/editorial-portrait.png' ) );
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"editorial-story editorial-story--perspective is-style-linciel-theme-image-left","layout":{"type":"default"}} -->
 <section class="wp-block-group alignfull editorial-story editorial-story--perspective is-style-linciel-theme-image-left">
 	<!-- wp:group {"className":"editorial-story__perspective-inner","layout":{"type":"default"}} -->
 	<div class="wp-block-group editorial-story__perspective-inner">
-		<!-- wp:image {"url":"<?php echo $editorial_portrait_image; ?>","alt":"<?php echo esc_attr__( 'Model in a dark look seated against a warm neutral backdrop', 'linciel' ); ?>","sizeSlug":"full","className":"editorial-story__portrait"} -->
-		<figure class="wp-block-image size-full editorial-story__portrait"><img src="<?php echo $editorial_portrait_image; ?>" alt="<?php esc_attr_e( 'Model in a dark look seated against a warm neutral backdrop', 'linciel' ); ?>" /></figure>
+		<!-- wp:image {"url":"<?php echo $editorial_portrait_image; ?>","alt":"<?php echo esc_attr__( 'Fashion sketches and fabric swatches on a design board', 'linciel' ); ?>","sizeSlug":"full","className":"editorial-story__portrait"} -->
+		<figure class="wp-block-image size-full editorial-story__portrait"><img src="<?php echo $editorial_portrait_image; ?>" alt="<?php esc_attr_e( 'Fashion sketches and fabric swatches on a design board', 'linciel' ); ?>" /></figure>
 		<!-- /wp:image -->
 		<!-- wp:group {"className":"editorial-story__perspective-copy","layout":{"type":"default"}} -->
 		<div class="wp-block-group editorial-story__perspective-copy">
