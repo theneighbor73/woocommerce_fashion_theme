@@ -1620,7 +1620,7 @@
         min-width: 80px;
         height: 42px;
         padding: 0.55rem;
-        border: 1px solid #666;
+        border: 1px solid #8f8f8f;
         color: var(--muted);
       }
       .shell-links {
@@ -4867,6 +4867,13 @@
               <li>
                 Group identity, navigation, search, account, and cart with clear
                 alignment.
+              </li>
+              <li>
+                Header search alone uses a quieter default boundary: 68% outline
+                plus 32% outline-variant (approximately #8f8f8f in the default
+                palette). This keeps the header visually light but maintains a
+                visible field boundary. Focus retains the shared dark focus
+                color; all other search fields keep their usual outline.
               </li>
               <li>
                 Compact feedback: hamburger before logo; search remains on the
