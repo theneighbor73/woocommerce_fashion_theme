@@ -18,7 +18,7 @@ import urllib.request
 
 STATE_ROOT = Path.home() / '.codex' / 'alice-previews'
 OWNER = 'dev.alice.preview'
-THEME_TARGET = '/var/www/html/wp-content/themes/alice'
+LEGACY_THEME_TARGET = '/var/www/html/wp-content/themes/alice'
 BOOTSTRAP = Path(__file__).with_name('preview-bootstrap.php')
 
 
@@ -45,6 +45,17 @@ def git(tree, *args):
     return command(['git', '-C', str(tree), *args]).stdout.strip()
 
 
+def active_theme_target(tree):
+    # The primary checkout lives under the shared WordPress themes directory.
+    # Linked worktrees may have different directory names.
+    common = Path(git(tree, 'rev-parse', '--path-format=absolute', '--git-common-dir'))
+    return '/var/www/html/wp-content/themes/' + common.parent.name
+
+
+def registered_target(record):
+    return record.get('theme_target', LEGACY_THEME_TARGET)
+
+
 def validate_tree(tree):
     if git(tree, 'rev-parse', '--show-toplevel') != str(tree):
         raise RuntimeError('Specify the Alice worktree root')
@@ -66,7 +77,7 @@ def owned(container, record):
     if labels.get(OWNER) != record['id'] or labels.get(OWNER + '.worktree') != record['worktree']:
         raise RuntimeError('Container ownership mismatch; refusing to change it')
     mounts = {m['Destination']: m for m in container['Mounts']}
-    mount = mounts.get(THEME_TARGET, {})
+    mount = mounts.get(registered_target(record), {})
     if mount.get('Source') != record['worktree'] or mount.get('RW') is not False:
         raise RuntimeError('Preview theme mount differs from its registered read-only worktree')
     if container['HostConfig']['PortBindings'].get('80/tcp') != [{'HostIp': '127.0.0.1', 'HostPort': str(record['port'])}]:
@@ -168,8 +179,19 @@ def start_database(record, source_web):
     record['database_ready'] = True
 
 
-def start(record, source_name):
+def start(record, source_name, records):
     container = inspect(record['container'])
+    # An initialized private DB retains the slug under which its customizations
+    # were saved. Shared DB previews and new clones follow the primary checkout.
+    target = registered_target(record) if record.get('database_ready') else active_theme_target(Path(record['worktree']))
+    if container and registered_target(record) != target:
+        owned(container, record)
+        if container['State']['Running']:
+            raise RuntimeError('Stop this preview before migrating its theme mount')
+        command(['docker', 'rm', record['container']])
+        container = None
+    record['theme_target'] = target
+    save(records)
     if container:
         owned(container, record)
         if not container['State']['Running']:
@@ -210,7 +232,7 @@ def start(record, source_name):
             args += ['--label', f'{OWNER}.issue={issue[1]}']
         for key in inherited:
             args += ['--env', key]  # Values travel in subprocess environment, never CLI arguments/files.
-        for source_path, destination in [(roots[0]['Source'], '/var/www/html'), (record['worktree'], THEME_TARGET), (str(runtime / 'bootstrap.php'), '/opt/alice-preview/bootstrap.php'), (str(runtime / 'preview.ini'), '/usr/local/etc/php/conf.d/zz-alice-preview.ini')]:
+        for source_path, destination in [(roots[0]['Source'], '/var/www/html'), (record['worktree'], registered_target(record)), (str(runtime / 'bootstrap.php'), '/opt/alice-preview/bootstrap.php'), (str(runtime / 'preview.ini'), '/usr/local/etc/php/conf.d/zz-alice-preview.ini')]:
             if ',' in source_path:
                 raise RuntimeError('Docker bind source paths containing commas are unsupported')
             args += ['--mount', f'type=bind,src={source_path},dst={destination},readonly']
@@ -260,7 +282,7 @@ def main():
                     record.update(isolated_db=True, database_container=f'alice-preview-db-{identifier}', database_volume=f'alice-preview-db-{identifier}-data')
                 records[key] = record
                 save(records)  # Retain ownership/port even when creation/readiness fails.
-            start(record, args.source_container)
+            start(record, args.source_container, records)
             save(records)
         elif args.action == 'stop' and record:
             container = inspect(record['container'])
