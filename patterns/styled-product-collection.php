@@ -41,6 +41,7 @@
 			<div class="is-loading"></div>
 			<!-- /wp:woocommerce/product-price -->
 			<!-- wp:post-title {"textAlign":"left","level":3,"isLink":true,"__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+			<!-- wp:woocommerce/product-stock-indicator /-->
 			<!-- /wp:woocommerce/product-template -->
 		</div>
 		<!-- /wp:woocommerce/product-collection -->

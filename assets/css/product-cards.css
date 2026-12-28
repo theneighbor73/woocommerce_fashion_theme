@@ -55,6 +55,10 @@
 	display: none;
 }
 
+.wc-block-product-template > .instock > .wc-block-components-product-stock-indicator {
+	display: none;
+}
+
 /* Native Product Collection cards follow the same anatomy as Alice's homepage and archive cards. */
 .wp-block-woocommerce-product-collection .wc-block-product-template :is(.wp-block-woocommerce-product-button, .wc-block-components-product-button, .wp-block-woocommerce-product-rating, .wc-block-components-product-rating) {
 	display: none;
