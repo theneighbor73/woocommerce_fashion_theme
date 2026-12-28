@@ -96,8 +96,8 @@
 }
 
 .linciel-product-detail__intro {
-  /* 36px at the default root size: separate the breadcrumb from the product gallery and purchase panel. */
-  margin-block-start: calc(var(--md-sys-space-md) + var(--md-sys-space-linciel-compact));
+  /* Match the 48px header-to-breadcrumb spacing at the default root size. */
+  margin-block-start: calc(var(--md-sys-space-md) + var(--md-sys-space-md));
   display: grid;
   gap: var(--md-sys-space-lg) var(--md-sys-layout-gutter);
   align-items: start;
