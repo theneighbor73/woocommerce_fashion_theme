@@ -434,3 +434,14 @@
     letter-spacing: 0.025rem;
   }
 }
+
+@media (max-width: 599px) {
+  :is(.wc-block-product-template, .linciel-product-card-grid, .wc-block-grid__products)
+    :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale),
+  .catalog-products .wc-block-product-template > :nth-child(9n)
+    .wc-block-components-product-sale-badge {
+    padding: 0.1rem 0.3rem;
+    font-size: 0.5rem;
+    letter-spacing: 0.02rem;
+  }
+}
