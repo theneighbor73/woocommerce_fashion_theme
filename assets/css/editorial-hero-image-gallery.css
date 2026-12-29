@@ -317,19 +317,6 @@
     inset-block-end: 9rem;
   }
 
-  .editorial-hero-image-gallery__stage::after {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: radial-gradient(
-      ellipse 70% 50% at 0% 85%,
-      color-mix(in srgb, var(--md-sys-color-scrim) 58%, transparent),
-      transparent 85%
-    );
-    content: "";
-    pointer-events: none;
-  }
-
   .editorial-hero-image-gallery__overlay .editorial-hero-image-gallery__title {
     font-size: 2.75rem;
     line-height: 1.05;
