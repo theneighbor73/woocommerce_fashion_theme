@@ -167,83 +167,42 @@ function linciel_theme_set_variation_gallery_image_sizes( $variation_data, $prod
 add_filter( 'woocommerce_available_variation', 'linciel_theme_set_variation_gallery_image_sizes', 10, 2 );
 
 /**
- * Get the configured posts page URL when rendering the posts index.
+ * Resolve pretty pagination for the configured posts page before WP_Query.
  *
- * @return string Posts page URL, or an empty string outside that context.
+ * Restrict this correction to the exact assigned posts page and pagination base.
+ *
+ * @param array $query_vars Parsed request variables.
+ * @return array
  */
-function linciel_theme_blog_posts_page_url() {
-	if ( is_admin() || ! is_home() ) {
-		return '';
+function linciel_theme_blog_pagination_request( $query_vars ) {
+	if ( is_admin() || ! is_array( $query_vars ) || 'page' !== get_option( 'show_on_front' ) || empty( $_SERVER['REQUEST_URI'] ) ) {
+		return $query_vars;
 	}
 
 	$posts_page_id = absint( get_option( 'page_for_posts' ) );
 	if ( ! $posts_page_id ) {
-		return '';
-	}
-
-	$posts_page_url = get_permalink( $posts_page_id );
-	return $posts_page_url ? $posts_page_url : '';
-}
-
-/**
- * Use query-string pagination URLs for the configured posts index.
- *
- * @param string $link        Generated pagination URL.
- * @param int    $page_number Requested page number.
- * @return string
- */
-function linciel_theme_blog_pagination_link( $link, $page_number ) {
-	$posts_page_url = linciel_theme_blog_posts_page_url();
-	if ( '' === $posts_page_url ) {
-		return $link;
-	}
-
-	$page_number = absint( $page_number );
-	return 1 >= $page_number ? $posts_page_url : add_query_arg( 'paged', $page_number, $posts_page_url );
-}
-add_filter( 'get_pagenum_link', 'linciel_theme_blog_pagination_link', 10, 2 );
-
-/**
- * Rewrite numbered inherited-query pagination links for the posts index.
- *
- * Core builds numbered links by appending its pretty-permalink format to the
- * page-one URL, so those links need a block-scoped correction as well.
- *
- * @param string   $block_content Rendered pagination links.
- * @param array    $block         Parsed block data.
- * @param WP_Block $instance      Rendered block instance.
- * @return string
- */
-function linciel_theme_blog_pagination_number_links( $block_content, $block, $instance ) {
-	if ( empty( $instance->context['query']['inherit'] ) ) {
-		return $block_content;
-	}
-
-	$posts_page_url = linciel_theme_blog_posts_page_url();
-	if ( '' === $posts_page_url || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
-		return $block_content;
+		return $query_vars;
 	}
 
 	global $wp_rewrite;
-	if ( ! isset( $wp_rewrite->pagination_base ) ) {
-		return $block_content;
+	$posts_page_url = get_permalink( $posts_page_id );
+	$posts_path     = $posts_page_url ? wp_parse_url( $posts_page_url, PHP_URL_PATH ) : false;
+	$request_path   = wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH );
+	if ( ! is_string( $posts_path ) || ! is_string( $request_path ) || ! isset( $wp_rewrite->pagination_base ) || wp_parse_url( $posts_page_url, PHP_URL_QUERY ) ) {
+		return $query_vars;
 	}
 
-	$pagination_base = preg_quote( $wp_rewrite->pagination_base, '#' );
-	$processor       = new WP_HTML_Tag_Processor( $block_content );
-	while ( $processor->next_tag( array( 'tag_name' => 'A' ) ) ) {
-		$href = $processor->get_attribute( 'href' );
-		$path = is_string( $href ) ? wp_parse_url( $href, PHP_URL_PATH ) : false;
-		if ( ! is_string( $path ) || ! preg_match( '#/' . $pagination_base . '/([0-9]+)/?$#', $path, $matches ) ) {
-			continue;
-		}
-
-		$processor->set_attribute( 'href', esc_url( add_query_arg( 'paged', absint( $matches[1] ), $posts_page_url ) ) );
+	$pattern = '#^' . preg_quote( untrailingslashit( $posts_path ), '#' ) . '/' . preg_quote( $wp_rewrite->pagination_base, '#' ) . '/([1-9][0-9]*)/?$#';
+	if ( ! preg_match( $pattern, $request_path, $matches ) ) {
+		return $query_vars;
 	}
 
-	return $processor->get_updated_html();
+	return array(
+		'page_id' => $posts_page_id,
+		'paged'   => absint( $matches[1] ),
+	);
 }
-add_filter( 'render_block_core/query-pagination-numbers', 'linciel_theme_blog_pagination_number_links', 10, 3 );
+add_filter( 'request', 'linciel_theme_blog_pagination_request', 99 );
 
 /**
  * Limit native pagination numbers to a three-page window around the current page.

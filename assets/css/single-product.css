@@ -934,10 +934,12 @@ body.single-product .site-main .linciel-product-detail__purchase .wc-block-add-t
   width: var(--md-sys-space-md);
   height: var(--md-sys-space-md);
   background-color: currentColor;
+  -webkit-mask: url("../svg/icons/light/next.svg") center / contain no-repeat;
   mask: url("../svg/icons/light/next.svg") center / contain no-repeat;
 }
 
 .linciel-product-detail__gallery .wc-block-next-previous-buttons__button:has(.wc-block-next-previous-buttons__icon--left)::before {
+  -webkit-mask-image: url("../svg/icons/light/previous.svg");
   mask-image: url("../svg/icons/light/previous.svg");
 }
 
@@ -949,6 +951,7 @@ body.single-product .site-main .linciel-product-detail__purchase .wc-block-add-t
 }
 
 .linciel-product-detail__gallery .linciel-product-gallery-zoom span {
+  -webkit-mask-image: url("../svg/icons/light/plus-light.svg");
   mask-image: url("../svg/icons/light/plus-light.svg");
 }
 
@@ -960,6 +963,14 @@ body.single-product .site-main .linciel-product-detail__purchase .wc-block-add-t
 .linciel-product-detail__gallery :is(.wc-block-next-previous-buttons__button, .linciel-product-gallery-zoom):focus-visible {
   outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
   outline-offset: 2px;
+}
+
+/* WooCommerce hides these controls below 600px. Keep the native gallery's
+   previous/next controls available when it has multiple images. */
+@media (max-width: 600px) {
+  .linciel-product-detail__gallery .wc-block-product-gallery .wc-block-next-previous-buttons:not([hidden]) {
+    display: flex;
+  }
 }
 
 /* Keep the default thumbnail strip horizontal after WooCommerce applies gallery styles. */

@@ -536,6 +536,20 @@
       .pagination-specimen .pagination-arrow {
         display: inline;
       }
+      @media (max-width: 600px) {
+        .pagination-specimen--responsive {
+          flex-wrap: nowrap;
+          gap: min(0.5rem, 1vw);
+        }
+        .pagination-specimen--responsive :is(.pagination-previous, .pagination-next) {
+          font-size: 0;
+          line-height: 1;
+          letter-spacing: 0;
+        }
+        .pagination-specimen--responsive .pagination-arrow {
+          font-size: 1rem;
+        }
+      }
       .pagination-specimen .pagination-link.is-hovered,
       .pagination-specimen .pagination-link.is-pressed {
         text-decoration: underline;
@@ -1124,7 +1138,7 @@
       .product-card.is-touch-scroll-hover {
         box-shadow: 4px 5px 12px -4px rgb(17 17 17 / 14%);
       }
-      .product-card:focus-within {
+      .product-card:has(:focus-visible) {
         border-color: var(--strong);
       }
       .product-card:active,
@@ -2909,8 +2923,9 @@
               <li>Other page numbers and the Previous Page / Next Page links use the standalone text-link treatment: regular weight, no underline at rest, and underline on hover or press. Touch keeps the default; keyboard focus adds the visible outline.</li>
               <li>Place a left arrow before Previous Page and a right arrow after Next Page. Keep arrows decorative and within each link’s underlined text on interaction.</li>
               <li>Keep each clickable target at least 44px by 44px. Preserve visible keyboard focus and native pagination destinations.</li>
+              <li>At 600px and below, show only the arrows for Previous Page and Next Page while retaining their accessible link text; keep the controls and page numbers on a single row.</li>
             </ul>
-            <nav class="pagination-specimen" aria-label="Pagination example">
+            <nav class="pagination-specimen pagination-specimen--responsive" aria-label="Pagination example">
               <a class="pagination-link pagination-previous" href="#">
                 <span class="pagination-arrow" aria-hidden="true">←</span>&nbsp;Previous Page
               </a>
@@ -4213,7 +4228,7 @@
               <li>
                 Default is flat and quiet. Pointer hover and touch-scroll hover
                 add a restrained shadow offset to the right and bottom, leaving
-                the left edge quiet. Keyboard focus remains visible; a
+                the left edge quiet. Keyboard focus remains visible; do not show a persistent focus outline on the first product after touch pagination. A
                 deliberate tap uses a thin 1px outline in the quiet
                 outline-variant tone. A touch drag beyond the movement threshold
                 uses that same hover treatment on the card beneath the finger,
@@ -4469,7 +4484,7 @@
         <article class="card">
           <h3>Product gallery and purchase panel</h3>
           <p>The product introduction pairs a 7:5 gallery and purchase panel from 1024px. Below that width the gallery comes first in a single column. Extended product information sits in its own row beneath both.</p>
-          <p>Use a 4:5 main image with no sale badge and an 8px gap before the portrait thumbnail strip. Previous, next and zoom controls use 24px light icons on transparent 44px targets. Their surface stays transparent on hover and press, with a visible keyboard focus indicator. The full-screen image feed has no surrounding border.</p>
+          <p>Use a 4:5 main image with no sale badge and an 8px gap before the portrait thumbnail strip. Previous, next and zoom controls use 24px light icons on transparent 44px targets. Their surface stays transparent on hover and press, with a visible keyboard focus indicator. Previous and next remain visible on phone portrait when multiple images are available. The full-screen image feed has no surrounding border.</p>
           <div class="gallery-layout-example">
             <figure>
               <div class="gallery-stage-example">
