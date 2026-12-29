@@ -109,6 +109,12 @@ Product categories remain managed in WooCommerce. To change their names or hiera
 
 The **Custom HTML** block in the Header provides the cart link on checkout. The Mini-Cart is hidden there. Keep the HTML block in the header so the checkout cart link remains available.
 
+## Plan for a full product archive
+
+Shop, product category and product tag archives show up to **26 products per page**. Every **ninth product card** (the 9th, 18th and so on) uses Linciel’s larger editorial presentation. This placement is part of the theme’s archive layout and has no merchant setting to customize it.
+
+The archive design looks best with a substantial catalog. Aim for **at least 26 published products** in the archive you want to feature so its first page can fill the intended layout. With only about 1–10 products in an archive, the page can look sparse and may never show an editorial card.
+
 ## Promote sale products
 
 Use these storefront routes in a campaign or navigation link:
