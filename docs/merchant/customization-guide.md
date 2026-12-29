@@ -143,17 +143,16 @@ Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left
 
 Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
 
-## Restore a saved template revision
+## Restore an earlier page revision
 
-Use this when a template has saved changes and its editor does not offer a reset control:
+If a page such as Cart has no reset button for a saved change, use its revision history:
 
-1. Open **Appearance → Editor → Templates** and select the template you changed.
-2. In the template details panel, open **Revisions**. If that link is missing, WordPress has no saved revisions for the template yet.
-3. Review the dated versions and choose one from before the unwanted changes.
-4. Select **Restore This Revision**, then save if WordPress asks you to confirm the template update.
-5. Refresh a page that uses the template and check the result.
+1. Open **Appearance → Editor → Pages** and select the page, such as **Cart**.
+2. Click the **⋮** menu for that page and choose **Review revisions**.
+3. Move the revision slider to the saved version you want. Review the changes shown for that version before restoring it.
+4. Choose **Restore This Revision**, then save if WordPress prompts you. Refresh the page on the storefront to check the result.
 
-Restoring a revision replaces the template with that earlier saved version, including its content and layout. Choose the revision carefully. To return all the way to Linciel’s original template instead, use the template’s **⋮ → Reset** control when available.
+This restores the selected earlier version of the page, including its blocks and layout. The revision history appears only after WordPress has saved earlier versions of that page.
 
 ## Keep header navigation within three levels
 
