@@ -143,6 +143,18 @@ Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left
 
 Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
 
+## Restore a saved template revision
+
+Use this when a template has saved changes and its editor does not offer a reset control:
+
+1. Open **Appearance → Editor → Templates** and select the template you changed.
+2. In the template details panel, open **Revisions**. If that link is missing, WordPress has no saved revisions for the template yet.
+3. Review the dated versions and choose one from before the unwanted changes.
+4. Select **Restore This Revision**, then save if WordPress asks you to confirm the template update.
+5. Refresh a page that uses the template and check the result.
+
+Restoring a revision replaces the template with that earlier saved version, including its content and layout. Choose the revision carefully. To return all the way to Linciel’s original template instead, use the template’s **⋮ → Reset** control when available.
+
 ## Keep header navigation within three levels
 
 Product category nesting and Header Navigation menu nesting share the header navigation layout. Keep the combined hierarchy to **three levels total** (top level plus up to two nested levels). Deeper hierarchies may display or behave incorrectly.
