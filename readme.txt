@@ -1,5 +1,5 @@
 === Linciel ===
-Contributors: theneighbor73
+Contributors: ngtran73
 Requires at least: 7.1.4
 Requires PHP: 8.3.30
 Version: 0.1.4
