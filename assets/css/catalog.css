@@ -99,9 +99,39 @@
 	font-size: var(--md-sys-typescale-body-small-size);
 }
 
-.catalog-filters .wc-block-product-filter-removable-chips__remove {
+/* Compact applied chips: the native remove button covers the whole badge. */
+.catalog-filters .wc-block-product-filter-removable-chips__items .wc-block-product-filter-removable-chips__item {
+	position: relative;
+	max-width: 100%;
+	min-height: var(--md-sys-layout-target-min);
+	align-items: center;
+	justify-content: flex-start;
+	padding: var(--md-sys-space-xs) var(--md-sys-space-xs);
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__item .wc-block-product-filter-removable-chips__label {
+	min-width: 0;
+	padding-inline-end: calc(var(--md-sys-space-md) + var(--md-sys-space-xs) / 2);
+	overflow-wrap: anywhere;
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__item .wc-block-product-filter-removable-chips__remove {
+	position: absolute;
+	inset: calc(-1 * var(--md-sys-border-width-thin));
 	min-width: var(--md-sys-layout-target-min);
 	min-height: var(--md-sys-layout-target-min);
+	justify-content: flex-end;
+	padding-inline: var(--md-sys-space-xs);
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__remove .wc-block-product-filter-removable-chips__remove-icon {
+	width: var(--md-sys-space-md);
+	height: var(--md-sys-space-md);
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__remove:focus-visible {
+	outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+	outline-offset: 2px;
 }
 
 .catalog-filters__choices {
