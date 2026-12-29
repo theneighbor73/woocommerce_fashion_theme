@@ -1,5 +1,9 @@
 /* Shared WooCommerce product-card presentation. */
-.styled-product-collection .wp-block-woocommerce-product-collection {
+/* Shared recommendation ruler for native Product Collection and the empty
+ * Cart legacy Product New block, including its adjacent section heading. */
+:is(.styled-product-collection .wp-block-woocommerce-product-collection,
+	.site-main--cart .wp-block-woocommerce-empty-cart-block > .wp-block-product-new,
+	.site-main--cart .wp-block-woocommerce-empty-cart-block > .wp-block-heading:has(+ .wp-block-product-new)) {
 	width: 100%;
 	max-width: var(--md-sys-layout-media-section-max);
 	margin-inline: auto;
@@ -12,12 +16,15 @@
 
 /* Native legacy collection blocks use a flex grid with padded cards by default.
  * Match Linciel's product grids while retaining the block's chosen desktop count. */
-.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.linciel-product-card-grid) {
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products {
 	display: grid;
 	grid-template-columns: repeat(var(--linciel-legacy-product-columns, 4), minmax(0, 1fr));
 	column-gap: var(--md-sys-layout-product-grid-column-gap);
 	row-gap: var(--md-sys-layout-product-grid-row-gap);
+	width: 100%;
 	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 .wc-block-grid.has-1-columns { --linciel-legacy-product-columns: 1; }
@@ -27,19 +34,21 @@
 .wc-block-grid.has-5-columns { --linciel-legacy-product-columns: 5; }
 .wc-block-grid.has-6-columns { --linciel-legacy-product-columns: 6; }
 
-.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.linciel-product-card-grid) > .wc-block-grid__product {
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products > .wc-block-grid__product {
 	width: 100%;
+	min-width: 0;
 	max-width: none;
+	margin: 0;
 	padding: 0;
 	border: 0;
 }
 
-.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.linciel-product-card-grid) .wc-block-grid__product-link {
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products .wc-block-grid__product-link {
 	width: 100%;
 }
 
 @media (max-width: 839px) {
-	.wc-block-grid[class*="wp-block-product-"]:not(.has-1-columns) > .wc-block-grid__products:not(.linciel-product-card-grid) {
+	.wc-block-grid[class*="wp-block-product-"]:not(.has-1-columns) > .wc-block-grid__products {
 		--linciel-legacy-product-columns: 2;
 	}
 }
@@ -79,7 +88,7 @@
 }
 
 /* The shared card uses its product link for navigation and has no card CTA or rating row. */
-.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products:not(.linciel-product-card-grid) :is(.wc-block-grid__product-add-to-cart, .wc-block-grid__product-rating) {
+.wc-block-grid[class*="wp-block-product-"] > .wc-block-grid__products :is(.wc-block-grid__product-add-to-cart, .wc-block-grid__product-rating) {
 	display: none;
 }
 
