@@ -4,7 +4,7 @@
 
 	wp.hooks.addFilter(
 		'blocks.registerBlockType',
-		'alice-theme/catalog-typography',
+		'linciel-theme/catalog-typography',
 		function (settings, name) {
 			if (!['woocommerce/product-results-count', 'woocommerce/product-filters'].includes(name)) {
 				return settings;

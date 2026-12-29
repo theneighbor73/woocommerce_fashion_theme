@@ -1,17 +1,17 @@
 <?php
 /**
  * Title: Catalog Filters
- * Slug: alice-theme/catalog-filters
+ * Slug: linciel-theme/catalog-filters
  * Categories: woocommerce
  * Description: Native price and attribute filters for product archives.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: linciel
  *
- * @package Alice
+ * @package Linciel
  */
 ?>
 <!-- wp:woocommerce/product-filters {"className":"catalog-filters catalog-filters--drawer"} -->
 <div class="wp-block-woocommerce-product-filters wc-block-product-filters catalog-filters catalog-filters--drawer">
-	<!-- wp:pattern {"slug":"alice-theme/catalog-filter-controls"} /-->
+	<!-- wp:pattern {"slug":"linciel-theme/catalog-filter-controls"} /-->
 </div>
 <!-- /wp:woocommerce/product-filters -->

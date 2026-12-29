@@ -2,20 +2,20 @@
 (function (blocks, data, i18n) {
   const choices = {
     hero: [
-      ['hero-overlay-top-left', i18n.__('Top left', 'alice-theme')],
-      ['hero-overlay-top-right', i18n.__('Top right', 'alice-theme')],
-      ['hero-overlay-center-left', i18n.__('Center left', 'alice-theme')],
-      ['hero-overlay-center-right', i18n.__('Center right', 'alice-theme')],
-      ['hero-overlay-bottom-left', i18n.__('Bottom left', 'alice-theme')],
-      ['hero-overlay-bottom-right', i18n.__('Bottom right', 'alice-theme')],
+      ['hero-overlay-top-left', i18n.__('Top left', 'linciel')],
+      ['hero-overlay-top-right', i18n.__('Top right', 'linciel')],
+      ['hero-overlay-center-left', i18n.__('Center left', 'linciel')],
+      ['hero-overlay-center-right', i18n.__('Center right', 'linciel')],
+      ['hero-overlay-bottom-left', i18n.__('Bottom left', 'linciel')],
+      ['hero-overlay-bottom-right', i18n.__('Bottom right', 'linciel')],
     ],
     portrait: [
-      ['alice-theme-image-left', i18n.__('Image left', 'alice-theme')],
-      ['alice-theme-image-right', i18n.__('Image right', 'alice-theme')],
+      ['linciel-theme-image-left', i18n.__('Image left', 'linciel')],
+      ['linciel-theme-image-right', i18n.__('Image right', 'linciel')],
     ],
     opening: [
-      ['alice-theme-heading-left', i18n.__('Heading left', 'alice-theme')],
-      ['alice-theme-heading-right', i18n.__('Heading right', 'alice-theme')],
+      ['linciel-theme-heading-left', i18n.__('Heading left', 'linciel')],
+      ['linciel-theme-heading-right', i18n.__('Heading right', 'linciel')],
     ],
   };
 

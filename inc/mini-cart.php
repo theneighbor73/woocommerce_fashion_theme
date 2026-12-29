@@ -2,7 +2,7 @@
 /**
  * Focused Mini-Cart presentation integration.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Size native Mini-Cart product images for the Alice thumbnail slot.
+ * Size native Mini-Cart product images for the Linciel thumbnail slot.
  *
  * WooCommerce's Interactivity state hard-codes a 64px `sizes` value whenever
  * a responsive thumbnail source is present. The drawer displays an 88px
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $block_content Rendered filled Mini-Cart contents.
  * @return string
  */
-function alice_theme_mini_cart_image_sizes( $block_content ) {
+function linciel_theme_mini_cart_image_sizes( $block_content ) {
 	$processor = new WP_HTML_Tag_Processor( $block_content );
 
 	while ( $processor->next_tag( 'img' ) ) {
@@ -30,7 +30,7 @@ function alice_theme_mini_cart_image_sizes( $block_content ) {
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_woocommerce/filled-mini-cart-contents-block', 'alice_theme_mini_cart_image_sizes' );
+add_filter( 'render_block_woocommerce/filled-mini-cart-contents-block', 'linciel_theme_mini_cart_image_sizes' );
 
 /**
  * Add the native cart quantity to the checkout header's Cart link.
@@ -38,7 +38,7 @@ add_filter( 'render_block_woocommerce/filled-mini-cart-contents-block', 'alice_t
  * @param string $content Rendered HTML block.
  * @return string
  */
-function alice_theme_checkout_cart_link_count( $content ) {
+function linciel_theme_checkout_cart_link_count( $content ) {
 	if ( ! function_exists( 'is_checkout' ) || ! is_checkout() || ! function_exists( 'WC' ) || ! WC()->cart ) {
 		return $content;
 	}
@@ -54,7 +54,7 @@ function alice_theme_checkout_cart_link_count( $content ) {
 		'aria-label',
 		sprintf(
 			/* translators: %d: quantity of items in the cart. */
-			_n( 'Cart, %d item', 'Cart, %d items', $count, 'alice-theme' ),
+			_n( 'Cart, %d item', 'Cart, %d items', $count, 'linciel' ),
 			$count
 		)
 	);
@@ -67,4 +67,4 @@ function alice_theme_checkout_cart_link_count( $content ) {
 
 	return $content;
 }
-add_filter( 'render_block_core/html', 'alice_theme_checkout_cart_link_count' );
+add_filter( 'render_block_core/html', 'linciel_theme_checkout_cart_link_count' );

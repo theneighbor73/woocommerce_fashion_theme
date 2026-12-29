@@ -2,7 +2,7 @@
 /**
  * Theme-owned block rendering compatibility.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -10,16 +10,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Return the current URL for a saved Alice theme asset URL.
+ * Return the current URL for a saved Linciel theme asset URL.
  *
  * Unsynced patterns store absolute image URLs in the page content when inserted.
- * Rebuild only Alice's bundled image and icon URLs so saved content follows the active
+ * Rebuild only Linciel's bundled image and icon URLs so saved content follows the active
  * site URL after a local or tunnel hostname changes.
  *
  * @param string $url Saved theme asset URL.
  * @return string
  */
-function alice_theme_get_current_asset_url( $url ) {
+function linciel_theme_get_current_asset_url( $url ) {
 	if ( ! is_string( $url ) || '' === $url ) {
 		return $url;
 	}
@@ -53,12 +53,12 @@ function alice_theme_get_current_asset_url( $url ) {
 }
 
 /**
- * Correct stale absolute URLs for Alice bundled images and SVG icons in saved Image blocks.
+ * Correct stale absolute URLs for Linciel bundled images and SVG icons in saved Image blocks.
  *
  * @param string $block_content Rendered block markup.
  * @return string
  */
-function alice_theme_normalize_saved_image_urls( $block_content ) {
+function linciel_theme_normalize_saved_image_urls( $block_content ) {
 	if ( ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $block_content;
 	}
@@ -67,7 +67,7 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 	while ( $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
 		$src = $processor->get_attribute( 'src' );
 		if ( is_string( $src ) ) {
-			$current_src = alice_theme_get_current_asset_url( $src );
+			$current_src = linciel_theme_get_current_asset_url( $src );
 			if ( $current_src !== $src ) {
 				$processor->set_attribute( 'src', esc_url( $current_src ) );
 			}
@@ -85,7 +85,7 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 					continue;
 				}
 
-				$current_src = alice_theme_get_current_asset_url( $parts[0] );
+				$current_src = linciel_theme_get_current_asset_url( $parts[0] );
 				if ( $current_src !== $parts[0] ) {
 					$parts[0]        = esc_url( $current_src );
 					$srcset_modified = true;
@@ -102,31 +102,53 @@ function alice_theme_normalize_saved_image_urls( $block_content ) {
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_core/image', 'alice_theme_normalize_saved_image_urls', 10, 1 );
+add_filter( 'render_block_core/image', 'linciel_theme_normalize_saved_image_urls', 10, 1 );
+
+/**
+ * Account for the portrait viewport crop when selecting editorial hero sources.
+ * These slides use cover, so their landscape source must fill the stage height.
+ *
+ * @param string $block_content Rendered hero Group markup.
+ * @param array  $block         Parsed block.
+ * @return string
+ */
+function linciel_set_editorial_hero_image_sizes( $block_content, $block ) {
+	if ( false === strpos( $block_content, 'editorial-hero-image-gallery__slides' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $block_content;
+	}
+
+	$processor = new WP_HTML_Tag_Processor( $block_content );
+	while ( $processor->next_tag( array( 'tag_name' => 'img' ) ) ) {
+		$processor->set_attribute( 'sizes', '(orientation: portrait) 178svh, 100vw' );
+	}
+
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block_core/gallery', 'linciel_set_editorial_hero_image_sizes', 20, 2 );
 
 /**
  * Match the image slot to the Single Product grid and its outer margins.
  *
  * @return string Responsive sizes attribute for a product gallery image.
  */
-function alice_theme_product_gallery_sizes() {
+function linciel_theme_product_gallery_sizes() {
 	return '(min-width: 1424px) 775px, (min-width: 1024px) calc((100vw - 96px) * 7 / 12), (min-width: 840px) calc(100vw - 64px), (min-width: 600px) calc(100vw - 48px), calc(100vw - 32px)';
 }
 
 /**
- * Let the browser pick a source for Alice's wider product gallery.
+ * Let the browser pick a source for Linciel's wider product gallery.
  *
  * @param array $attributes WooCommerce gallery image attributes.
  * @return array
  */
-function alice_theme_set_product_gallery_image_sizes( $attributes ) {
+function linciel_theme_set_product_gallery_image_sizes( $attributes ) {
 	if ( is_singular( 'product' ) ) {
-		$attributes['sizes'] = alice_theme_product_gallery_sizes();
+		$attributes['sizes'] = linciel_theme_product_gallery_sizes();
 	}
 
 	return $attributes;
 }
-add_filter( 'woocommerce_gallery_image_html_attachment_image_params', 'alice_theme_set_product_gallery_image_sizes' );
+add_filter( 'woocommerce_gallery_image_html_attachment_image_params', 'linciel_theme_set_product_gallery_image_sizes' );
 
 /**
  * Keep the same image slot when the selected variation changes the gallery.
@@ -135,21 +157,21 @@ add_filter( 'woocommerce_gallery_image_html_attachment_image_params', 'alice_the
  * @param WC_Product $product        Parent product.
  * @return array
  */
-function alice_theme_set_variation_gallery_image_sizes( $variation_data, $product ) {
+function linciel_theme_set_variation_gallery_image_sizes( $variation_data, $product ) {
 	if ( is_singular( 'product' ) && get_queried_object_id() === $product->get_id() && ! empty( $variation_data['image']['srcset'] ) ) {
-		$variation_data['image']['sizes'] = alice_theme_product_gallery_sizes();
+		$variation_data['image']['sizes'] = linciel_theme_product_gallery_sizes();
 	}
 
 	return $variation_data;
 }
-add_filter( 'woocommerce_available_variation', 'alice_theme_set_variation_gallery_image_sizes', 10, 2 );
+add_filter( 'woocommerce_available_variation', 'linciel_theme_set_variation_gallery_image_sizes', 10, 2 );
 
 /**
  * Get the configured posts page URL when rendering the posts index.
  *
  * @return string Posts page URL, or an empty string outside that context.
  */
-function alice_theme_blog_posts_page_url() {
+function linciel_theme_blog_posts_page_url() {
 	if ( is_admin() || ! is_home() ) {
 		return '';
 	}
@@ -170,8 +192,8 @@ function alice_theme_blog_posts_page_url() {
  * @param int    $page_number Requested page number.
  * @return string
  */
-function alice_theme_blog_pagination_link( $link, $page_number ) {
-	$posts_page_url = alice_theme_blog_posts_page_url();
+function linciel_theme_blog_pagination_link( $link, $page_number ) {
+	$posts_page_url = linciel_theme_blog_posts_page_url();
 	if ( '' === $posts_page_url ) {
 		return $link;
 	}
@@ -179,7 +201,7 @@ function alice_theme_blog_pagination_link( $link, $page_number ) {
 	$page_number = absint( $page_number );
 	return 1 >= $page_number ? $posts_page_url : add_query_arg( 'paged', $page_number, $posts_page_url );
 }
-add_filter( 'get_pagenum_link', 'alice_theme_blog_pagination_link', 10, 2 );
+add_filter( 'get_pagenum_link', 'linciel_theme_blog_pagination_link', 10, 2 );
 
 /**
  * Rewrite numbered inherited-query pagination links for the posts index.
@@ -192,12 +214,12 @@ add_filter( 'get_pagenum_link', 'alice_theme_blog_pagination_link', 10, 2 );
  * @param WP_Block $instance      Rendered block instance.
  * @return string
  */
-function alice_theme_blog_pagination_number_links( $block_content, $block, $instance ) {
+function linciel_theme_blog_pagination_number_links( $block_content, $block, $instance ) {
 	if ( empty( $instance->context['query']['inherit'] ) ) {
 		return $block_content;
 	}
 
-	$posts_page_url = alice_theme_blog_posts_page_url();
+	$posts_page_url = linciel_theme_blog_posts_page_url();
 	if ( '' === $posts_page_url || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
 		return $block_content;
 	}
@@ -221,7 +243,7 @@ function alice_theme_blog_pagination_number_links( $block_content, $block, $inst
 
 	return $processor->get_updated_html();
 }
-add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_blog_pagination_number_links', 10, 3 );
+add_filter( 'render_block_core/query-pagination-numbers', 'linciel_theme_blog_pagination_number_links', 10, 3 );
 
 /**
  * Limit native pagination numbers to a three-page window around the current page.
@@ -231,7 +253,7 @@ add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_blog_pagi
  * @param WP_Block $instance      Rendered block instance.
  * @return string
  */
-function alice_theme_limit_pagination_number_links( $block_content, $block, $instance ) {
+function linciel_theme_limit_pagination_number_links( $block_content, $block, $instance ) {
 	if ( ! preg_match_all( '/<(?:a|span)\b[^>]*aria-label="Page ([0-9]+)"[^>]*>.*?<\/(?:a|span)>/s', $block_content, $matches, PREG_SET_ORDER ) ) {
 		return $block_content;
 	}
@@ -258,7 +280,53 @@ function alice_theme_limit_pagination_number_links( $block_content, $block, $ins
 		$block_content
 	);
 }
-add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pagination_number_links', 20, 3 );
+add_filter( 'render_block_core/query-pagination-numbers', 'linciel_theme_limit_pagination_number_links', 20, 3 );
+
+/**
+ * Ensure every rendered Query Pagination block has Linciel's decorative arrows.
+ *
+ * Product Collection supplies its own pagination markup and sets the native
+ * paginationArrow attribute to none, so this adds the arrow spans after both
+ * core and WooCommerce have rendered their final previous/next links.
+ *
+ * @param string   $block_content Rendered pagination markup.
+ * @param array    $block         Parsed block data.
+ * @param WP_Block $instance      Rendered block instance.
+ * @return string
+ */
+function linciel_theme_add_query_pagination_arrows( $block_content, $block, $instance ) {
+	$previous_arrow_class = 'wp-block-query-pagination-previous-arrow';
+	$next_arrow_class     = 'wp-block-query-pagination-next-arrow';
+
+	$block_content = preg_replace_callback(
+		'#(<a\b(?=[^>]*\bclass="[^"]*\bwp-block-query-pagination-previous\b[^"]*")[^>]*>)(.*?)(</a>)#s',
+		static function ( $matches ) use ( $previous_arrow_class ) {
+			if ( false !== strpos( $matches[2], $previous_arrow_class ) ) {
+				return $matches[0];
+			}
+
+			$arrow = '<span class="' . esc_attr( $previous_arrow_class ) . '" aria-hidden="true">←</span>';
+			return $matches[1] . $arrow . $matches[2] . $matches[3];
+		},
+		$block_content,
+		1
+	);
+
+	return preg_replace_callback(
+		'#(<a\b(?=[^>]*\bclass="[^"]*\bwp-block-query-pagination-next\b[^"]*")[^>]*>)(.*?)(</a>)#s',
+		static function ( $matches ) use ( $next_arrow_class ) {
+			if ( false !== strpos( $matches[2], $next_arrow_class ) ) {
+				return $matches[0];
+			}
+
+			$arrow = '<span class="' . esc_attr( $next_arrow_class ) . '" aria-hidden="true">→</span>';
+			return $matches[1] . $matches[2] . $arrow . $matches[3];
+		},
+		$block_content,
+		1
+	);
+}
+add_filter( 'render_block_core/query-pagination', 'linciel_theme_add_query_pagination_arrows', 99, 3 );
 
 /**
  * Check whether the page starts with the editorial introduction.
@@ -268,7 +336,7 @@ add_filter( 'render_block_core/query-pagination-numbers', 'alice_theme_limit_pag
  *
  * @return bool
  */
-function alice_theme_page_starts_with_editorial_intro() {
+function linciel_theme_page_starts_with_editorial_intro() {
 	$page = get_queried_object();
 	if ( ! $page instanceof WP_Post ) {
 		return false;
@@ -280,7 +348,7 @@ function alice_theme_page_starts_with_editorial_intro() {
 		}
 
 		$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
-		return 'core/group' === $block['blockName'] && in_array( 'alice-editorial-intro', $classes, true );
+		return 'core/group' === $block['blockName'] && in_array( 'linciel-editorial-intro', $classes, true );
 	}
 
 	return false;
@@ -293,15 +361,15 @@ function alice_theme_page_starts_with_editorial_intro() {
  * @param array  $block   Parsed block.
  * @return string
  */
-function alice_theme_editorial_intro_template_group( $content, $block ) {
+function linciel_theme_editorial_intro_template_group( $content, $block ) {
 	$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
-	if ( array_intersect( array( 'editorial-story__intro', 'alice-editorial-template-intro' ), $classes ) && alice_theme_page_starts_with_editorial_intro() ) {
+	if ( array_intersect( array( 'editorial-story__intro', 'linciel-editorial-template-intro' ), $classes ) && linciel_theme_page_starts_with_editorial_intro() ) {
 		return '';
 	}
 
 	return $content;
 }
-add_filter( 'render_block_core/group', 'alice_theme_editorial_intro_template_group', 10, 2 );
+add_filter( 'render_block_core/group', 'linciel_theme_editorial_intro_template_group', 10, 2 );
 
 /**
  * Remove the landing template title when the page supplies an introduction.
@@ -310,12 +378,12 @@ add_filter( 'render_block_core/group', 'alice_theme_editorial_intro_template_gro
  * @param array  $block   Parsed block.
  * @return string
  */
-function alice_theme_editorial_intro_template_title( $content, $block ) {
+function linciel_theme_editorial_intro_template_title( $content, $block ) {
 	$classes = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
-	if ( in_array( 'portable-editorial__title', $classes, true ) && alice_theme_page_starts_with_editorial_intro() ) {
+	if ( in_array( 'portable-editorial__title', $classes, true ) && linciel_theme_page_starts_with_editorial_intro() ) {
 		return '';
 	}
 
 	return $content;
 }
-add_filter( 'render_block_core/post-title', 'alice_theme_editorial_intro_template_title', 10, 2 );
+add_filter( 'render_block_core/post-title', 'linciel_theme_editorial_intro_template_title', 10, 2 );

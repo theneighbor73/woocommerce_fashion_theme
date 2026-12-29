@@ -1,21 +1,62 @@
 <?php
+
 /**
  * Title: Editorial Landing Hero
- * Slug: alice-theme/editorial-landing-hero
+ * Slug: linciel-theme/editorial-landing-hero
  * Categories: banner, call-to-action
- * Description: The editorial gallery with a section heading below the page introduction.
+ * Description: A full-width fashion image hero with an H2 section heading and shop call to action.
  * Viewport Width: 1600
- * Keywords: editorial, hero, gallery, landing
- * Text Domain: alice-theme
+ * Keywords: hero, fashion, editorial, gallery, landing, banner
+ * Text Domain: linciel
  */
+$hero_image_two = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/hero-image-1.png'));
+$hero_image_one = esc_url(get_theme_file_uri('/assets/images/editorial-hero-image-gallery/hero-image-2.png'));
+?>
+<!-- wp:group {"align":"full","tagName":"section","className":"editorial-hero-image-gallery is-style-hero-overlay-bottom-left","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull editorial-hero-image-gallery is-style-hero-overlay-bottom-left">
+  <!-- wp:group {"className":"editorial-hero-image-gallery__stage","layout":{"type":"default"}} -->
+  <div class="wp-block-group editorial-hero-image-gallery__stage">
+    <!-- wp:gallery {"columns":1,"linkTo":"none","className":"editorial-hero-image-gallery__slides"} -->
+    <figure class="wp-block-gallery has-nested-images columns-1 is-cropped editorial-hero-image-gallery__slides">
+      <!-- wp:image {"url":"<?php echo $hero_image_two; ?>","alt":"<?php esc_attr_e('Woman in a white shirt beside a sunlit window', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <figure class="wp-block-image size-full">
+        <img src="<?php echo $hero_image_two; ?>" alt="<?php esc_attr_e('Woman in a white shirt beside a sunlit window', 'linciel'); ?>" />
+      </figure>
+      <!-- /wp:image -->
+      <!-- wp:image {"url":"<?php echo $hero_image_one; ?>","alt":"<?php esc_attr_e('Woman in a white dress under a clear blue sky', 'linciel'); ?>","sizeSlug":"full","linkDestination":"none"} -->
+      <figure class="wp-block-image size-full">
+        <img src="<?php echo $hero_image_one; ?>" alt="<?php esc_attr_e('Woman in a white dress under a clear blue sky', 'linciel'); ?>" />
+      </figure>
+      <!-- /wp:image -->
+    </figure>
+    <!-- /wp:gallery -->
 
-// Reuse the gallery composition with a section heading beneath the page H1.
-ob_start();
-include get_theme_file_path( '/patterns/editorial-hero-image-gallery.php' );
-$editorial_gallery = ob_get_clean();
+    <!-- wp:group {"className":"editorial-hero-image-gallery__overlay","layout":{"type":"constrained"}} -->
+    <div class="wp-block-group editorial-hero-image-gallery__overlay">
+      <!-- wp:paragraph {"className":"editorial-hero-image-gallery__eyebrow"} -->
+      <p class="editorial-hero-image-gallery__eyebrow"><?php esc_html_e('The new season', 'linciel'); ?></p>
+      <!-- /wp:paragraph -->
 
-echo str_replace(
-	array( '"level":1,"className":"editorial-hero-image-gallery__title"', '<h1 class="wp-block-heading editorial-hero-image-gallery__title">', '</h1>' ),
-	array( '"level":2,"className":"editorial-hero-image-gallery__title"', '<h2 class="wp-block-heading editorial-hero-image-gallery__title">', '</h2>' ),
-	$editorial_gallery
-); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Theme pattern markup.
+      <!-- wp:heading {"level":2,"className":"editorial-hero-image-gallery__title"} -->
+      <h2 class="wp-block-heading editorial-hero-image-gallery__title"><?php esc_html_e('A quieter kind of statement.', 'linciel'); ?></h2>
+      <!-- /wp:heading -->
+
+      <!-- wp:paragraph {"className":"editorial-hero-image-gallery__description"} -->
+      <p class="editorial-hero-image-gallery__description"><?php esc_html_e('Thoughtful silhouettes and considered details for everyday dressing.', 'linciel'); ?></p>
+      <!-- /wp:paragraph -->
+
+      <!-- wp:buttons {"className":"editorial-hero-image-gallery__actions","layout":{"type":"flex"}} -->
+      <div class="wp-block-buttons editorial-hero-image-gallery__actions">
+        <!-- wp:button {"className":"is-style-linciel-theme-primary-light"} -->
+        <div class="wp-block-button is-style-linciel-theme-primary-light">
+          <a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/shop/' ) ); ?>"><?php esc_html_e( 'Shop the collection', 'linciel' ); ?></a>
+        </div>
+        <!-- /wp:button -->
+      </div>
+      <!-- /wp:buttons -->
+    </div>
+    <!-- /wp:group -->
+  </div>
+  <!-- /wp:group -->
+</section>
+<!-- /wp:group -->

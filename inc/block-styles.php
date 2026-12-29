@@ -2,7 +2,7 @@
 /**
  * Curated styles for native WordPress blocks.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -14,12 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * @return void
  */
-function alice_theme_register_button_styles() {
+function linciel_theme_register_button_styles() {
 	$styles = array(
-		'alice-theme-primary-light'   => __( 'Primary — Light', 'alice-theme' ),
-		'alice-theme-secondary-light' => __( 'Secondary — Light', 'alice-theme' ),
-		'alice-theme-primary-dark'    => __( 'Primary — Dark', 'alice-theme' ),
-		'alice-theme-secondary-dark'  => __( 'Secondary — Dark', 'alice-theme' ),
+		'linciel-theme-primary-light'   => __( 'Primary — Light', 'linciel' ),
+		'linciel-theme-secondary-light' => __( 'Secondary — Light', 'linciel' ),
+		'linciel-theme-primary-dark'    => __( 'Primary — Dark', 'linciel' ),
+		'linciel-theme-secondary-dark'  => __( 'Secondary — Dark', 'linciel' ),
 	);
 
 	foreach ( $styles as $name => $label ) {
@@ -33,12 +33,12 @@ function alice_theme_register_button_styles() {
 	}
 
 	$filled_styles = array(
-		'alice-theme-sub-primary'   => array(
-			'label'      => __( 'Sub-primary', 'alice-theme' ),
+		'linciel-theme-sub-primary'   => array(
+			'label'      => __( 'Sub-primary', 'linciel' ),
 			'background' => 'primary',
 		),
-		'alice-theme-sub-secondary' => array(
-			'label'      => __( 'Sub-secondary', 'alice-theme' ),
+		'linciel-theme-sub-secondary' => array(
+			'label'      => __( 'Sub-secondary', 'linciel' ),
 			'background' => 'muted',
 		),
 	);
@@ -59,40 +59,40 @@ function alice_theme_register_button_styles() {
 		);
 	}
 }
-add_action( 'init', 'alice_theme_register_button_styles' );
+add_action( 'init', 'linciel_theme_register_button_styles' );
 
 /**
  * Register distinct merchant-editable typography styles for Title blocks.
  * The style names are persistent identifiers for saved merchant choices.
  */
-function alice_theme_register_title_styles() {
+function linciel_theme_register_title_styles() {
 	$styles = array(
-		'alice-theme-card-title' => array(
-			'label' => __( 'Card titles', 'alice-theme' ),
+		'linciel-theme-card-title' => array(
+			'label' => __( 'Card titles', 'linciel' ),
 			'font' => 'sans',
 			'size' => '1rem',
 			'weight' => '500',
 			'line' => '1.5',
 			'tracking' => '0.009375rem',
 		),
-		'alice-theme-page-title' => array(
-			'label' => __( 'Page titles', 'alice-theme' ),
+		'linciel-theme-page-title' => array(
+			'label' => __( 'Page titles', 'linciel' ),
 			'font' => 'serif',
 			'size' => '2rem',
 			'weight' => '400',
 			'line' => '1.25',
 			'tracking' => '0',
 		),
-		'alice-theme-search-title' => array(
-			'label' => __( 'Search result titles', 'alice-theme' ),
+		'linciel-theme-search-title' => array(
+			'label' => __( 'Search result titles', 'linciel' ),
 			'font' => 'serif',
 			'size' => '1.5rem',
 			'weight' => '400',
 			'line' => '1.333333',
 			'tracking' => '0',
 		),
-		'alice-theme-editorial-title' => array(
-			'label' => __( 'Editorial titles', 'alice-theme' ),
+		'linciel-theme-editorial-title' => array(
+			'label' => __( 'Editorial titles', 'linciel' ),
 			'font' => 'serif',
 			'size' => '3.5625rem',
 			'weight' => '400',
@@ -120,23 +120,23 @@ function alice_theme_register_title_styles() {
 		);
 	}
 }
-add_action( 'init', 'alice_theme_register_title_styles' );
+add_action( 'init', 'linciel_theme_register_title_styles' );
 
 /**
  * Register shared typography appearances for native and WooCommerce blocks.
  */
-function alice_theme_register_typography_appearance_styles() {
+function linciel_theme_register_typography_appearance_styles() {
 	$groups = array(
 		'core/navigation' => array(
-			'alice-theme-header-navigation' => array( __( 'Header navigation', 'alice-theme' ), 'sans', '0.875rem', '500', '1.428571', '0.00625rem' ),
+			'linciel-theme-header-navigation' => array( __( 'Header navigation', 'linciel' ), 'sans', '0.875rem', '500', '1.428571', '0.00625rem' ),
 		),
 		'core/paragraph' => array(
-			'alice-theme-supporting-copy' => array( __( 'Supporting copy', 'alice-theme' ), 'sans', '0.875rem', '400', '1.428571', '0.015625rem' ),
-			'alice-theme-eyebrow' => array( __( 'Eyebrow', 'alice-theme' ), 'sans', '0.6875rem', '700', '1.454545', '0.03125rem' ),
+			'linciel-theme-supporting-copy' => array( __( 'Supporting copy', 'linciel' ), 'sans', '0.875rem', '400', '1.428571', '0.015625rem' ),
+			'linciel-theme-eyebrow' => array( __( 'Eyebrow', 'linciel' ), 'sans', '0.6875rem', '700', '1.454545', '0.03125rem' ),
 		),
 		'woocommerce/product-price' => array(
-			'alice-theme-card-price' => array( __( 'Card price', 'alice-theme' ), 'sans', '0.75rem', '400', '1.333333', '0.025rem' ),
-			'alice-theme-detail-price' => array( __( 'Detail price', 'alice-theme' ), 'sans', '1.375rem', '400', '1.272727', '0' ),
+			'linciel-theme-card-price' => array( __( 'Card price', 'linciel' ), 'sans', '0.75rem', '400', '1.333333', '0.025rem' ),
+			'linciel-theme-detail-price' => array( __( 'Detail price', 'linciel' ), 'sans', '1.375rem', '400', '1.272727', '0' ),
 		),
 	);
 	foreach ( $groups as $block => $styles ) {
@@ -161,4 +161,4 @@ function alice_theme_register_typography_appearance_styles() {
 		}
 	}
 }
-add_action( 'init', 'alice_theme_register_typography_appearance_styles' );
+add_action( 'init', 'linciel_theme_register_typography_appearance_styles' );

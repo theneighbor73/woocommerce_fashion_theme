@@ -1,13 +1,13 @@
 <?php
 /**
  * Title: Catalog product card
- * Slug: alice-theme/catalog-product-card
+ * Slug: linciel-theme/catalog-product-card
  * Categories: woocommerce
  * Description: Shared native product-card blocks for archive collections.
  * Inserter: no
- * Text Domain: alice-theme
+ * Text Domain: linciel
  *
- * @package Alice
+ * @package Linciel
  */
 ?>
 <!-- wp:woocommerce/product-image {"showSaleBadge":true,"imageSizing":"single"} -->

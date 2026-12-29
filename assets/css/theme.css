@@ -1,174 +1,174 @@
-/* Alice semantic tokens and shared presentation. */
+/* Linciel semantic tokens and shared presentation. */
 :root {
   /* Native palette presets carry saved merchant colors; references retain theme defaults. */
-  --md-sys-color-surface: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-on-surface: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
-  --md-sys-color-primary: var(--wp--preset--color--primary, var(--md-ref-palette-alice-neutral-ink));
-  --md-sys-color-on-primary: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-secondary: var(--wp--preset--color--muted, var(--md-ref-palette-alice-neutral-muted));
-  --md-sys-color-on-secondary: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-tertiary: var(--md-ref-palette-alice-brand-gold-dark);
-  --md-sys-color-on-tertiary: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-primary-container: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-alice-brand-gold-soft));
-  --md-sys-color-on-primary-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
-  --md-sys-color-secondary-container: var(--wp--preset--color--border, var(--md-ref-palette-alice-neutral-outline));
-  --md-sys-color-on-secondary-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
-  --md-sys-color-tertiary-container: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-alice-brand-gold-soft));
-  --md-sys-color-on-tertiary-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
-  --md-sys-color-error: var(--wp--preset--color--alert, var(--md-ref-palette-alice-error));
-  --md-sys-color-on-error: var(--md-ref-palette-alice-neutral-white);
-  --md-sys-color-error-container: var(--md-ref-palette-alice-error-soft);
-  --md-sys-color-on-error-container: var(--wp--preset--color--body, var(--md-ref-palette-alice-neutral-body));
-  --md-sys-color-surface-variant: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-alice-brand-gold-soft));
-  --md-sys-color-on-surface-variant: var(--wp--preset--color--muted, var(--md-ref-palette-alice-neutral-muted));
-  --md-sys-color-surface-container-lowest: var(--md-ref-palette-alice-neutral-white);
-  --md-sys-color-surface-container-low: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-surface-container: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-outline: var(--wp--preset--color--muted, var(--md-ref-palette-alice-neutral-muted));
-  --md-sys-color-outline-variant: var(--wp--preset--color--border, var(--md-ref-palette-alice-neutral-outline));
-  --md-sys-color-alice-brand-accent: var(--wp--preset--color--accent, var(--md-ref-palette-alice-brand-gold));
-  --md-sys-color-alice-button-pressed: var(--md-ref-palette-alice-brand-gold-light);
-  --md-sys-color-inverse-surface: var(--wp--preset--color--primary, var(--md-ref-palette-alice-neutral-ink));
-  --md-sys-color-inverse-on-surface: var(--wp--preset--color--canvas, var(--md-ref-palette-alice-neutral-canvas));
-  --md-sys-color-inverse-primary: var(--md-ref-palette-alice-brand-gold-light);
-  --md-sys-color-scrim: var(--md-ref-palette-alice-neutral-ink);
-  --md-sys-color-shadow: var(--md-ref-palette-alice-neutral-ink);
-  --md-sys-color-focus: var(--wp--preset--color--primary, var(--md-ref-palette-alice-neutral-ink));
-  --md-sys-color-success: var(--wp--preset--color--success, var(--md-ref-palette-alice-success));
-  --md-sys-typescale-display-large-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
-  --md-sys-typescale-display-large-size: var(--md-ref-alice-typescale-display-large-size);
-  --md-sys-typescale-display-large-line-height: var(--md-ref-alice-typescale-display-large-line-height);
-  --md-sys-typescale-display-large-weight: var(--md-ref-alice-typescale-display-large-weight);
-  --md-sys-typescale-display-large-tracking: var(--md-ref-alice-typescale-display-large-tracking);
-  --md-sys-typescale-headline-large-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
-  --md-sys-typescale-headline-large-size: var(--md-ref-alice-typescale-headline-large-size);
-  --md-sys-typescale-headline-large-line-height: var(--md-ref-alice-typescale-headline-large-line-height);
-  --md-sys-typescale-headline-large-weight: var(--md-ref-alice-typescale-headline-large-weight);
-  --md-sys-typescale-headline-large-tracking: var(--md-ref-alice-typescale-headline-large-tracking);
-  --md-sys-typescale-headline-medium-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
-  --md-sys-typescale-headline-medium-size: var(--md-ref-alice-typescale-headline-medium-size);
-  --md-sys-typescale-headline-medium-line-height: var(--md-ref-alice-typescale-headline-medium-line-height);
-  --md-sys-typescale-headline-medium-weight: var(--md-ref-alice-typescale-headline-medium-weight);
-  --md-sys-typescale-headline-medium-tracking: var(--md-ref-alice-typescale-headline-medium-tracking);
-  --md-sys-typescale-headline-small-font: var(--alice-merchant-display-font, var(--md-ref-typeface-brand));
-  --md-sys-typescale-headline-small-size: var(--md-ref-alice-typescale-headline-small-size);
-  --md-sys-typescale-headline-small-line-height: var(--md-ref-alice-typescale-headline-small-line-height);
-  --md-sys-typescale-headline-small-weight: var(--md-ref-alice-typescale-headline-small-weight);
-  --md-sys-typescale-headline-small-tracking: var(--md-ref-alice-typescale-headline-small-tracking);
-  --md-sys-typescale-title-small-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-title-small-size: var(--md-ref-alice-typescale-title-small-size);
-  --md-sys-typescale-title-small-line-height: var(--md-ref-alice-typescale-title-small-line-height);
-  --md-sys-typescale-title-small-weight: var(--md-ref-alice-typescale-title-small-weight);
-  --md-sys-typescale-title-small-tracking: var(--md-ref-alice-typescale-title-small-tracking);
-  --md-sys-typescale-title-small-emphasized-weight: var(--md-ref-alice-typescale-title-small-emphasized-weight);
-  --md-sys-typescale-title-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-title-large-size: var(--md-ref-alice-typescale-title-large-size);
-  --md-sys-typescale-title-large-line-height: var(--md-ref-alice-typescale-title-large-line-height);
-  --md-sys-typescale-title-large-weight: var(--md-ref-alice-typescale-title-large-weight);
-  --md-sys-typescale-title-large-tracking: var(--md-ref-alice-typescale-title-large-tracking);
-  --md-sys-typescale-title-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-title-medium-size: var(--md-ref-alice-typescale-title-medium-size);
-  --md-sys-typescale-title-medium-line-height: var(--md-ref-alice-typescale-title-medium-line-height);
-  --md-sys-typescale-title-medium-weight: var(--md-ref-alice-typescale-title-medium-weight);
-  --md-sys-typescale-title-medium-tracking: var(--md-ref-alice-typescale-title-medium-tracking);
-  --md-sys-typescale-body-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-body-large-size: var(--alice-merchant-text-size, var(--md-ref-alice-typescale-body-large-size));
-  --md-sys-typescale-body-large-line-height: var(--alice-merchant-text-line-height, var(--md-ref-alice-typescale-body-large-line-height));
-  --md-sys-typescale-body-large-weight: var(--alice-merchant-text-weight, var(--md-ref-alice-typescale-body-large-weight));
-  --md-sys-typescale-body-large-tracking: var(--alice-merchant-text-tracking, var(--md-ref-alice-typescale-body-large-tracking));
-  --md-sys-typescale-body-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-body-medium-size: var(--md-ref-alice-typescale-body-medium-size);
-  --md-sys-typescale-body-medium-line-height: var(--md-ref-alice-typescale-body-medium-line-height);
-  --md-sys-typescale-body-medium-weight: var(--md-ref-alice-typescale-body-medium-weight);
-  --md-sys-typescale-body-medium-tracking: var(--md-ref-alice-typescale-body-medium-tracking);
-  --md-sys-typescale-body-small-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-body-small-size: var(--md-ref-alice-typescale-body-small-size);
-  --md-sys-typescale-body-small-line-height: var(--md-ref-alice-typescale-body-small-line-height);
-  --md-sys-typescale-body-small-weight: var(--md-ref-alice-typescale-body-small-weight);
-  --md-sys-typescale-body-small-tracking: var(--md-ref-alice-typescale-body-small-tracking);
-  --md-sys-typescale-label-large-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-label-large-size: var(--md-ref-alice-typescale-label-large-size);
-  --md-sys-typescale-label-large-line-height: var(--md-ref-alice-typescale-label-large-line-height);
-  --md-sys-typescale-label-large-weight: var(--md-ref-alice-typescale-label-large-weight);
-  --md-sys-typescale-label-large-tracking: var(--md-ref-alice-typescale-label-large-tracking);
-  --md-sys-typescale-label-medium-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-label-medium-size: var(--md-ref-alice-typescale-label-medium-size);
-  --md-sys-typescale-label-medium-line-height: var(--md-ref-alice-typescale-label-medium-line-height);
-  --md-sys-typescale-label-medium-weight: var(--md-ref-alice-typescale-label-medium-weight);
-  --md-sys-typescale-label-medium-tracking: var(--md-ref-alice-typescale-label-medium-tracking);
-  --md-sys-typescale-label-small-font: var(--alice-merchant-body-font, var(--md-ref-typeface-plain));
-  --md-sys-typescale-label-small-size: var(--md-ref-alice-typescale-label-small-size);
-  --md-sys-typescale-label-small-line-height: var(--md-ref-alice-typescale-label-small-line-height);
-  --md-sys-typescale-label-small-weight: var(--md-ref-alice-typescale-label-small-weight);
-  --md-sys-typescale-label-small-tracking: var(--md-ref-alice-typescale-label-small-tracking);
-  --md-sys-space-xs: var(--md-ref-alice-space-xs);
-  --md-sys-space-alice-compact: var(--md-ref-alice-space-compact);
-  --md-sys-space-sm: var(--md-ref-alice-space-sm);
-  --md-sys-space-md: var(--md-ref-alice-space-md);
-  --md-sys-space-lg: var(--md-ref-alice-space-lg);
-  --md-sys-space-xl: var(--md-ref-alice-space-xl);
-  --md-sys-space-2xl: var(--md-ref-alice-space-2xl);
-  --md-sys-space-section-y-compact: var(--md-ref-alice-space-section-y-compact);
-  --md-sys-space-section-y-medium: var(--md-ref-alice-space-section-y-medium);
-  --md-sys-space-section-y-expanded: var(--md-ref-alice-space-section-y-expanded);
+  --md-sys-color-surface: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-on-surface: var(--wp--preset--color--body, var(--md-ref-palette-linciel-neutral-body));
+  --md-sys-color-primary: var(--wp--preset--color--primary, var(--md-ref-palette-linciel-neutral-ink));
+  --md-sys-color-on-primary: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-secondary: var(--wp--preset--color--muted, var(--md-ref-palette-linciel-neutral-muted));
+  --md-sys-color-on-secondary: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-tertiary: var(--md-ref-palette-linciel-brand-gold-dark);
+  --md-sys-color-on-tertiary: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-primary-container: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-linciel-brand-gold-soft));
+  --md-sys-color-on-primary-container: var(--wp--preset--color--body, var(--md-ref-palette-linciel-neutral-body));
+  --md-sys-color-secondary-container: var(--wp--preset--color--border, var(--md-ref-palette-linciel-neutral-outline));
+  --md-sys-color-on-secondary-container: var(--wp--preset--color--body, var(--md-ref-palette-linciel-neutral-body));
+  --md-sys-color-tertiary-container: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-linciel-brand-gold-soft));
+  --md-sys-color-on-tertiary-container: var(--wp--preset--color--body, var(--md-ref-palette-linciel-neutral-body));
+  --md-sys-color-error: var(--wp--preset--color--alert, var(--md-ref-palette-linciel-error));
+  --md-sys-color-on-error: var(--md-ref-palette-linciel-neutral-white);
+  --md-sys-color-error-container: var(--md-ref-palette-linciel-error-soft);
+  --md-sys-color-on-error-container: var(--wp--preset--color--body, var(--md-ref-palette-linciel-neutral-body));
+  --md-sys-color-surface-variant: var(--wp--preset--color--accent-subtle, var(--md-ref-palette-linciel-brand-gold-soft));
+  --md-sys-color-on-surface-variant: var(--wp--preset--color--muted, var(--md-ref-palette-linciel-neutral-muted));
+  --md-sys-color-surface-container-lowest: var(--md-ref-palette-linciel-neutral-white);
+  --md-sys-color-surface-container-low: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-surface-container: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-outline: var(--wp--preset--color--muted, var(--md-ref-palette-linciel-neutral-muted));
+  --md-sys-color-outline-variant: var(--wp--preset--color--border, var(--md-ref-palette-linciel-neutral-outline));
+  --md-sys-color-linciel-brand-accent: var(--wp--preset--color--accent, var(--md-ref-palette-linciel-brand-gold));
+  --md-sys-color-linciel-button-pressed: var(--md-ref-palette-linciel-brand-gold-light);
+  --md-sys-color-inverse-surface: var(--wp--preset--color--primary, var(--md-ref-palette-linciel-neutral-ink));
+  --md-sys-color-inverse-on-surface: var(--wp--preset--color--canvas, var(--md-ref-palette-linciel-neutral-canvas));
+  --md-sys-color-inverse-primary: var(--md-ref-palette-linciel-brand-gold-light);
+  --md-sys-color-scrim: var(--md-ref-palette-linciel-neutral-ink);
+  --md-sys-color-shadow: var(--md-ref-palette-linciel-neutral-ink);
+  --md-sys-color-focus: var(--wp--preset--color--primary, var(--md-ref-palette-linciel-neutral-ink));
+  --md-sys-color-success: var(--wp--preset--color--success, var(--md-ref-palette-linciel-success));
+  --md-sys-typescale-display-large-font: var(--linciel-merchant-display-font, var(--md-ref-typeface-brand));
+  --md-sys-typescale-display-large-size: var(--md-ref-linciel-typescale-display-large-size);
+  --md-sys-typescale-display-large-line-height: var(--md-ref-linciel-typescale-display-large-line-height);
+  --md-sys-typescale-display-large-weight: var(--md-ref-linciel-typescale-display-large-weight);
+  --md-sys-typescale-display-large-tracking: var(--md-ref-linciel-typescale-display-large-tracking);
+  --md-sys-typescale-headline-large-font: var(--linciel-merchant-display-font, var(--md-ref-typeface-brand));
+  --md-sys-typescale-headline-large-size: var(--md-ref-linciel-typescale-headline-large-size);
+  --md-sys-typescale-headline-large-line-height: var(--md-ref-linciel-typescale-headline-large-line-height);
+  --md-sys-typescale-headline-large-weight: var(--md-ref-linciel-typescale-headline-large-weight);
+  --md-sys-typescale-headline-large-tracking: var(--md-ref-linciel-typescale-headline-large-tracking);
+  --md-sys-typescale-headline-medium-font: var(--linciel-merchant-display-font, var(--md-ref-typeface-brand));
+  --md-sys-typescale-headline-medium-size: var(--md-ref-linciel-typescale-headline-medium-size);
+  --md-sys-typescale-headline-medium-line-height: var(--md-ref-linciel-typescale-headline-medium-line-height);
+  --md-sys-typescale-headline-medium-weight: var(--md-ref-linciel-typescale-headline-medium-weight);
+  --md-sys-typescale-headline-medium-tracking: var(--md-ref-linciel-typescale-headline-medium-tracking);
+  --md-sys-typescale-headline-small-font: var(--linciel-merchant-display-font, var(--md-ref-typeface-brand));
+  --md-sys-typescale-headline-small-size: var(--md-ref-linciel-typescale-headline-small-size);
+  --md-sys-typescale-headline-small-line-height: var(--md-ref-linciel-typescale-headline-small-line-height);
+  --md-sys-typescale-headline-small-weight: var(--md-ref-linciel-typescale-headline-small-weight);
+  --md-sys-typescale-headline-small-tracking: var(--md-ref-linciel-typescale-headline-small-tracking);
+  --md-sys-typescale-title-small-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-title-small-size: var(--md-ref-linciel-typescale-title-small-size);
+  --md-sys-typescale-title-small-line-height: var(--md-ref-linciel-typescale-title-small-line-height);
+  --md-sys-typescale-title-small-weight: var(--md-ref-linciel-typescale-title-small-weight);
+  --md-sys-typescale-title-small-tracking: var(--md-ref-linciel-typescale-title-small-tracking);
+  --md-sys-typescale-title-small-emphasized-weight: var(--md-ref-linciel-typescale-title-small-emphasized-weight);
+  --md-sys-typescale-title-large-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-title-large-size: var(--md-ref-linciel-typescale-title-large-size);
+  --md-sys-typescale-title-large-line-height: var(--md-ref-linciel-typescale-title-large-line-height);
+  --md-sys-typescale-title-large-weight: var(--md-ref-linciel-typescale-title-large-weight);
+  --md-sys-typescale-title-large-tracking: var(--md-ref-linciel-typescale-title-large-tracking);
+  --md-sys-typescale-title-medium-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-title-medium-size: var(--md-ref-linciel-typescale-title-medium-size);
+  --md-sys-typescale-title-medium-line-height: var(--md-ref-linciel-typescale-title-medium-line-height);
+  --md-sys-typescale-title-medium-weight: var(--md-ref-linciel-typescale-title-medium-weight);
+  --md-sys-typescale-title-medium-tracking: var(--md-ref-linciel-typescale-title-medium-tracking);
+  --md-sys-typescale-body-large-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-body-large-size: var(--linciel-merchant-text-size, var(--md-ref-linciel-typescale-body-large-size));
+  --md-sys-typescale-body-large-line-height: var(--linciel-merchant-text-line-height, var(--md-ref-linciel-typescale-body-large-line-height));
+  --md-sys-typescale-body-large-weight: var(--linciel-merchant-text-weight, var(--md-ref-linciel-typescale-body-large-weight));
+  --md-sys-typescale-body-large-tracking: var(--linciel-merchant-text-tracking, var(--md-ref-linciel-typescale-body-large-tracking));
+  --md-sys-typescale-body-medium-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-body-medium-size: var(--md-ref-linciel-typescale-body-medium-size);
+  --md-sys-typescale-body-medium-line-height: var(--md-ref-linciel-typescale-body-medium-line-height);
+  --md-sys-typescale-body-medium-weight: var(--md-ref-linciel-typescale-body-medium-weight);
+  --md-sys-typescale-body-medium-tracking: var(--md-ref-linciel-typescale-body-medium-tracking);
+  --md-sys-typescale-body-small-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-body-small-size: var(--md-ref-linciel-typescale-body-small-size);
+  --md-sys-typescale-body-small-line-height: var(--md-ref-linciel-typescale-body-small-line-height);
+  --md-sys-typescale-body-small-weight: var(--md-ref-linciel-typescale-body-small-weight);
+  --md-sys-typescale-body-small-tracking: var(--md-ref-linciel-typescale-body-small-tracking);
+  --md-sys-typescale-label-large-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-label-large-size: var(--md-ref-linciel-typescale-label-large-size);
+  --md-sys-typescale-label-large-line-height: var(--md-ref-linciel-typescale-label-large-line-height);
+  --md-sys-typescale-label-large-weight: var(--md-ref-linciel-typescale-label-large-weight);
+  --md-sys-typescale-label-large-tracking: var(--md-ref-linciel-typescale-label-large-tracking);
+  --md-sys-typescale-label-medium-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-label-medium-size: var(--md-ref-linciel-typescale-label-medium-size);
+  --md-sys-typescale-label-medium-line-height: var(--md-ref-linciel-typescale-label-medium-line-height);
+  --md-sys-typescale-label-medium-weight: var(--md-ref-linciel-typescale-label-medium-weight);
+  --md-sys-typescale-label-medium-tracking: var(--md-ref-linciel-typescale-label-medium-tracking);
+  --md-sys-typescale-label-small-font: var(--linciel-merchant-body-font, var(--md-ref-typeface-plain));
+  --md-sys-typescale-label-small-size: var(--md-ref-linciel-typescale-label-small-size);
+  --md-sys-typescale-label-small-line-height: var(--md-ref-linciel-typescale-label-small-line-height);
+  --md-sys-typescale-label-small-weight: var(--md-ref-linciel-typescale-label-small-weight);
+  --md-sys-typescale-label-small-tracking: var(--md-ref-linciel-typescale-label-small-tracking);
+  --md-sys-space-xs: var(--md-ref-linciel-space-xs);
+  --md-sys-space-linciel-compact: var(--md-ref-linciel-space-compact);
+  --md-sys-space-sm: var(--md-ref-linciel-space-sm);
+  --md-sys-space-md: var(--md-ref-linciel-space-md);
+  --md-sys-space-lg: var(--md-ref-linciel-space-lg);
+  --md-sys-space-xl: var(--md-ref-linciel-space-xl);
+  --md-sys-space-2xl: var(--md-ref-linciel-space-2xl);
+  --md-sys-space-section-y-compact: var(--md-ref-linciel-space-section-y-compact);
+  --md-sys-space-section-y-medium: var(--md-ref-linciel-space-section-y-medium);
+  --md-sys-space-section-y-expanded: var(--md-ref-linciel-space-section-y-expanded);
   --md-sys-space-section-y: var(--md-sys-space-section-y-compact);
-  --md-sys-layout-breakpoint-medium: var(--md-ref-alice-layout-breakpoint-medium);
-  --md-sys-layout-breakpoint-expanded: var(--md-ref-alice-layout-breakpoint-expanded);
-  --md-sys-layout-margin-compact: var(--md-ref-alice-layout-ruler-compact);
-  --md-sys-layout-margin-medium: var(--md-ref-alice-layout-ruler-medium);
-  --md-sys-layout-margin-expanded: var(--md-ref-alice-layout-ruler-expanded);
-  --md-sys-layout-gutter-compact: var(--md-ref-alice-layout-ruler-compact);
-  --md-sys-layout-gutter-medium: var(--md-ref-alice-layout-ruler-medium);
-  --md-sys-layout-gutter-expanded: var(--md-ref-alice-layout-ruler-expanded);
-  --md-sys-layout-margin: var(--alice-merchant-page-margin, var(--md-sys-layout-margin-compact));
+  --md-sys-layout-breakpoint-medium: var(--md-ref-linciel-layout-breakpoint-medium);
+  --md-sys-layout-breakpoint-expanded: var(--md-ref-linciel-layout-breakpoint-expanded);
+  --md-sys-layout-margin-compact: var(--md-ref-linciel-layout-ruler-compact);
+  --md-sys-layout-margin-medium: var(--md-ref-linciel-layout-ruler-medium);
+  --md-sys-layout-margin-expanded: var(--md-ref-linciel-layout-ruler-expanded);
+  --md-sys-layout-gutter-compact: var(--md-ref-linciel-layout-ruler-compact);
+  --md-sys-layout-gutter-medium: var(--md-ref-linciel-layout-ruler-medium);
+  --md-sys-layout-gutter-expanded: var(--md-ref-linciel-layout-ruler-expanded);
+  --md-sys-layout-margin: var(--linciel-merchant-page-margin, var(--md-sys-layout-margin-compact));
   --md-sys-layout-gutter: var(--md-sys-layout-gutter-compact);
-  --md-sys-layout-container-max: var(--alice-merchant-wide-width, var(--md-ref-alice-layout-container-max));
-  --md-sys-layout-media-section-max: var(--md-ref-alice-layout-media-section-max);
-  --md-sys-layout-product-grid-column-gap: var(--md-ref-alice-layout-product-grid-column-gap);
-  --md-sys-layout-product-grid-row-gap: var(--md-ref-alice-layout-product-grid-row-gap);
-  --md-sys-layout-measure-prose: var(--alice-merchant-content-width, var(--md-ref-alice-layout-measure-prose));
-  --md-sys-layout-target-min: var(--md-ref-alice-layout-target-min);
-  --md-sys-layout-safe-area-top: var(--md-ref-alice-layout-safe-area-top);
-  --md-sys-layout-safe-area-right: var(--md-ref-alice-layout-safe-area-right);
-  --md-sys-layout-safe-area-bottom: var(--md-ref-alice-layout-safe-area-bottom);
-  --md-sys-layout-safe-area-left: var(--md-ref-alice-layout-safe-area-left);
-  --md-sys-media-product-ratio: var(--md-ref-alice-media-product-ratio);
-  --md-sys-control-height: var(--md-ref-alice-control-height-base);
-  --md-sys-control-height-small: var(--md-ref-alice-control-height-small);
-  --md-sys-control-padding-button-inline: var(--md-ref-alice-button-padding-inline);
-  --md-sys-control-padding-input-inline: var(--md-ref-alice-input-padding-inline);
-  --md-sys-shape-corner-none: var(--md-ref-alice-shape-corner-none);
-  --md-sys-shape-corner-extra-small: var(--md-ref-alice-shape-corner-extra-small);
-  --md-sys-shape-corner-small: var(--md-ref-alice-shape-corner-m3-small);
-  --md-sys-shape-corner-medium: var(--md-ref-alice-shape-corner-medium);
-  --md-sys-shape-corner-large: var(--md-ref-alice-shape-corner-large);
-  --md-sys-shape-corner-extra-large: var(--md-ref-alice-shape-corner-extra-large);
-  --md-sys-shape-corner-alice-small: var(--md-ref-alice-shape-corner-button);
-  --md-sys-shape-corner-full: var(--md-ref-alice-shape-corner-full);
-  --md-sys-border-width-thin: var(--md-ref-alice-border-width-thin);
-  --md-sys-border-width-thick: var(--md-ref-alice-border-width-thick);
-  --md-sys-elevation-shadow-none: var(--md-ref-alice-shadow-none);
-  --md-sys-elevation-shadow-overlay: var(--md-ref-alice-shadow-overlay);
-  --md-sys-elevation-level0: var(--md-ref-alice-elevation-level0);
-  --md-sys-elevation-level1: var(--md-ref-alice-elevation-level1);
-  --md-sys-elevation-level2: var(--md-ref-alice-elevation-level2);
-  --md-sys-elevation-level3: var(--md-ref-alice-elevation-level3);
-  --md-sys-elevation-level4: var(--md-ref-alice-elevation-level4);
-  --md-sys-elevation-level5: var(--md-ref-alice-elevation-level5);
-  --md-sys-layer-base: var(--md-ref-alice-layer-base);
-  --md-sys-layer-sticky: var(--md-ref-alice-layer-sticky);
-  --md-sys-layer-backdrop: var(--md-ref-alice-layer-backdrop);
-  --md-sys-layer-pane-temp: var(--md-ref-alice-layer-pane-temp);
-  --md-sys-layer-toast: var(--md-ref-alice-layer-toast);
-  --md-sys-motion-duration-fast: var(--md-ref-alice-motion-duration-fast);
-  --md-sys-motion-duration-standard: var(--md-ref-alice-motion-duration-standard);
-  --md-sys-motion-duration-long: var(--md-ref-alice-motion-duration-long);
-  --md-sys-motion-easing-standard: var(--md-ref-alice-motion-easing-standard);
+  --md-sys-layout-container-max: var(--linciel-merchant-wide-width, var(--md-ref-linciel-layout-container-max));
+  --md-sys-layout-media-section-max: var(--md-ref-linciel-layout-media-section-max);
+  --md-sys-layout-product-grid-column-gap: var(--md-ref-linciel-layout-product-grid-column-gap);
+  --md-sys-layout-product-grid-row-gap: var(--md-ref-linciel-layout-product-grid-row-gap);
+  --md-sys-layout-measure-prose: var(--linciel-merchant-content-width, var(--md-ref-linciel-layout-measure-prose));
+  --md-sys-layout-target-min: var(--md-ref-linciel-layout-target-min);
+  --md-sys-layout-safe-area-top: var(--md-ref-linciel-layout-safe-area-top);
+  --md-sys-layout-safe-area-right: var(--md-ref-linciel-layout-safe-area-right);
+  --md-sys-layout-safe-area-bottom: var(--md-ref-linciel-layout-safe-area-bottom);
+  --md-sys-layout-safe-area-left: var(--md-ref-linciel-layout-safe-area-left);
+  --md-sys-media-product-ratio: var(--md-ref-linciel-media-product-ratio);
+  --md-sys-control-height: var(--md-ref-linciel-control-height-base);
+  --md-sys-control-height-small: var(--md-ref-linciel-control-height-small);
+  --md-sys-control-padding-button-inline: var(--md-ref-linciel-button-padding-inline);
+  --md-sys-control-padding-input-inline: var(--md-ref-linciel-input-padding-inline);
+  --md-sys-shape-corner-none: var(--md-ref-linciel-shape-corner-none);
+  --md-sys-shape-corner-extra-small: var(--md-ref-linciel-shape-corner-extra-small);
+  --md-sys-shape-corner-small: var(--md-ref-linciel-shape-corner-m3-small);
+  --md-sys-shape-corner-medium: var(--md-ref-linciel-shape-corner-medium);
+  --md-sys-shape-corner-large: var(--md-ref-linciel-shape-corner-large);
+  --md-sys-shape-corner-extra-large: var(--md-ref-linciel-shape-corner-extra-large);
+  --md-sys-shape-corner-linciel-small: var(--md-ref-linciel-shape-corner-button);
+  --md-sys-shape-corner-full: var(--md-ref-linciel-shape-corner-full);
+  --md-sys-border-width-thin: var(--md-ref-linciel-border-width-thin);
+  --md-sys-border-width-thick: var(--md-ref-linciel-border-width-thick);
+  --md-sys-elevation-shadow-none: var(--md-ref-linciel-shadow-none);
+  --md-sys-elevation-shadow-overlay: var(--md-ref-linciel-shadow-overlay);
+  --md-sys-elevation-level0: var(--md-ref-linciel-elevation-level0);
+  --md-sys-elevation-level1: var(--md-ref-linciel-elevation-level1);
+  --md-sys-elevation-level2: var(--md-ref-linciel-elevation-level2);
+  --md-sys-elevation-level3: var(--md-ref-linciel-elevation-level3);
+  --md-sys-elevation-level4: var(--md-ref-linciel-elevation-level4);
+  --md-sys-elevation-level5: var(--md-ref-linciel-elevation-level5);
+  --md-sys-layer-base: var(--md-ref-linciel-layer-base);
+  --md-sys-layer-sticky: var(--md-ref-linciel-layer-sticky);
+  --md-sys-layer-backdrop: var(--md-ref-linciel-layer-backdrop);
+  --md-sys-layer-pane-temp: var(--md-ref-linciel-layer-pane-temp);
+  --md-sys-layer-toast: var(--md-ref-linciel-layer-toast);
+  --md-sys-motion-duration-fast: var(--md-ref-linciel-motion-duration-fast);
+  --md-sys-motion-duration-standard: var(--md-ref-linciel-motion-duration-standard);
+  --md-sys-motion-duration-long: var(--md-ref-linciel-motion-duration-long);
+  --md-sys-motion-easing-standard: var(--md-ref-linciel-motion-easing-standard);
 }
 
 @media (min-width: 600px) {
   :root {
-    --md-sys-layout-margin: var(--alice-merchant-page-margin, var(--md-sys-layout-margin-medium));
+    --md-sys-layout-margin: var(--linciel-merchant-page-margin, var(--md-sys-layout-margin-medium));
     --md-sys-layout-gutter: var(--md-sys-layout-gutter-medium);
     --md-sys-space-section-y: var(--md-sys-space-section-y-medium);
   }
@@ -176,7 +176,7 @@
 
 @media (min-width: 840px) {
   :root {
-    --md-sys-layout-margin: var(--alice-merchant-page-margin, var(--md-sys-layout-margin-expanded));
+    --md-sys-layout-margin: var(--linciel-merchant-page-margin, var(--md-sys-layout-margin-expanded));
     --md-sys-layout-gutter: var(--md-sys-layout-gutter-expanded);
     --md-sys-space-section-y: var(--md-sys-space-section-y-expanded);
   }
@@ -202,7 +202,7 @@ body {
   font-size: var(--md-sys-typescale-body-large-size);
   line-height: var(--md-sys-typescale-body-large-line-height);
   font-weight: var(--md-sys-typescale-body-large-weight);
-  font-style: var(--alice-merchant-text-style, normal);
+  font-style: var(--linciel-merchant-text-style, normal);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
@@ -300,7 +300,7 @@ a {
 
 
 /* Standalone action links retain their underline on touch and at rest. */
-:is(.alice-action-text-link, .is-style-alice-action-text-link) a {
+:is(.linciel-action-text-link, .is-style-linciel-action-text-link) a {
   display: inline-block;
   min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-layout-target-min);
@@ -313,12 +313,12 @@ a {
 }
 
 @media (hover: hover) {
-  :is(.alice-action-text-link, .is-style-alice-action-text-link) a:is(:hover, :active) {
+  :is(.linciel-action-text-link, .is-style-linciel-action-text-link) a:is(:hover, :active) {
     text-decoration: none;
   }
 }
 
-:is(.alice-action-text-link, .is-style-alice-action-text-link) a:focus-visible {
+:is(.linciel-action-text-link, .is-style-linciel-action-text-link) a:focus-visible {
   text-decoration: underline;
   outline: var(--md-sys-border-width-thick) solid currentColor;
   outline-offset: 3px;
@@ -326,7 +326,7 @@ a {
 
 
 /* Preserve the appearance of Buttons saved with the former Action Text Link style. */
-:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
+:root .wp-block-buttons .wp-block-button.is-style-linciel-action-text-link > .wp-block-button__link:not(.is-style-outline) {
   display: inline-flex;
   min-width: var(--md-sys-layout-target-min);
   min-height: var(--md-sys-layout-target-min);
@@ -345,7 +345,7 @@ a {
   transition: none;
 }
 
-:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):is(:hover, :focus, :active) {
+:root .wp-block-buttons .wp-block-button.is-style-linciel-action-text-link > .wp-block-button__link:not(.is-style-outline):is(:hover, :focus, :active) {
   border: 0;
   background: transparent;
   color: inherit;
@@ -353,17 +353,17 @@ a {
   box-shadow: none;
 }
 
-:root .alice-theme-inverse-surface .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline) {
+:root .linciel-theme-inverse-surface .wp-block-buttons .wp-block-button.is-style-linciel-action-text-link > .wp-block-button__link:not(.is-style-outline) {
   color: var(--md-sys-color-inverse-on-surface);
 }
 
 @media (hover: hover) {
-  :root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):hover {
+  :root .wp-block-buttons .wp-block-button.is-style-linciel-action-text-link > .wp-block-button__link:not(.is-style-outline):hover {
     text-decoration: none;
   }
 }
 
-:root .wp-block-buttons .wp-block-button.is-style-alice-action-text-link > .wp-block-button__link:not(.is-style-outline):focus-visible {
+:root .wp-block-buttons .wp-block-button.is-style-linciel-action-text-link > .wp-block-button__link:not(.is-style-outline):focus-visible {
   text-decoration: underline;
   outline: var(--md-sys-border-width-thick) solid currentColor;
   outline-offset: 3px;

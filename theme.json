@@ -136,6 +136,19 @@
 		}
 	},
 	"styles": {
+		"blocks": {
+			"woocommerce/breadcrumbs": {
+				"spacing": {
+					"margin": {
+						"bottom": "var(--md-sys-space-md)"
+					}
+				},
+				"typography": {
+					"fontSize": "13px",
+					"lineHeight": "24px"
+				}
+			}
+		},
 		"color": {
 			"background": "var:preset|color|canvas",
 			"text": "var:preset|color|body"

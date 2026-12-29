@@ -2,7 +2,7 @@
 /**
  * Place the native stock signup after the purchase block.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $content Rendered purchase block.
  * @return string
  */
-function alice_theme_append_stock_signup( $content ) {
+function linciel_theme_append_stock_signup( $content ) {
 	global $wp_filter, $product;
 
 	if ( ! function_exists( 'is_product' ) || ! is_product() ||
@@ -37,13 +37,13 @@ function alice_theme_append_stock_signup( $content ) {
 			ob_start();
 			$handler();
 			$form = ob_get_clean();
-			$form = alice_theme_stock_signup_controls( $form );
+			$form = linciel_theme_stock_signup_controls( $form );
 			if ( '' === $form ) {
 				return $content;
 			}
 			if ( ! $product->is_type( 'variable' ) ) {
 				if ( str_contains( $form, 'wc_bis_email' ) ) {
-					$form = '<div data-wp-interactive="alice-theme/stock-signup" data-wp-context="{&quot;emailHasAt&quot;:false}">' . $form . '</div>';
+					$form = '<div data-wp-interactive="linciel-theme/stock-signup" data-wp-context="{&quot;emailHasAt&quot;:false}">' . $form . '</div>';
 				}
 				return $content . $form;
 			}
@@ -88,14 +88,14 @@ function alice_theme_append_stock_signup( $content ) {
 			if ( false === $end ) {
 				return $content;
 			}
-			$content = substr_replace( $content, '<span hidden data-wp-interactive="alice-theme/stock-signup" data-wp-watch="callbacks.syncAttributes"></span>', $end, 0 );
+			$content = substr_replace( $content, '<span hidden data-wp-interactive="linciel-theme/stock-signup" data-wp-watch="callbacks.syncAttributes"></span>', $end, 0 );
 			$end = strrpos( $tags->get_updated_html(), '</form>' );
 			$form = $tags->get_updated_html();
 			if ( false !== $end ) {
 				$form = substr_replace( $form, $attributes, $end, 0 );
 			}
 			return sprintf(
-				'<div data-wp-interactive="alice-theme/stock-signup" data-wp-context="%1$s"><div data-wp-context="%2$s">%3$s%4$s</div></div>',
+				'<div data-wp-interactive="linciel-theme/stock-signup" data-wp-context="%1$s"><div data-wp-context="%2$s">%3$s%4$s</div></div>',
 				esc_attr( $context ),
 				esc_attr( 'woocommerce/products::' . $products ),
 				$content,
@@ -106,7 +106,7 @@ function alice_theme_append_stock_signup( $content ) {
 
 	return $content;
 }
-add_filter( 'render_block_woocommerce/add-to-cart-with-options', 'alice_theme_append_stock_signup' );
+add_filter( 'render_block_woocommerce/add-to-cart-with-options', 'linciel_theme_append_stock_signup' );
 
 /**
  * Bind the signup button to the email field while leaving validation to WooCommerce.
@@ -114,7 +114,7 @@ add_filter( 'render_block_woocommerce/add-to-cart-with-options', 'alice_theme_ap
  * @param string $form Native signup markup.
  * @return string
  */
-function alice_theme_stock_signup_controls( $form ) {
+function linciel_theme_stock_signup_controls( $form ) {
 	$tags = new WP_HTML_Tag_Processor( $form );
 	$has_email = false;
 	while ( $tags->next_tag( 'INPUT' ) ) {
@@ -135,14 +135,14 @@ function alice_theme_stock_signup_controls( $form ) {
 /**
  * Load the presentation binding on product pages.
  */
-function alice_theme_enqueue_stock_signup() {
+function linciel_theme_enqueue_stock_signup() {
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		wp_enqueue_script_module(
-			'alice-theme/stock-signup',
+			'linciel-theme/stock-signup',
 			get_theme_file_uri( '/assets/js/stock-signup.js' ),
 			array( '@wordpress/interactivity' ),
-			alice_theme_get_asset_version( 'assets/js/stock-signup.js' )
+			linciel_theme_get_asset_version( 'assets/js/stock-signup.js' )
 		);
 	}
 }
-add_action( 'wp_enqueue_scripts', 'alice_theme_enqueue_stock_signup' );
+add_action( 'wp_enqueue_scripts', 'linciel_theme_enqueue_stock_signup' );

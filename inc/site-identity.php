@@ -2,7 +2,7 @@
 /**
  * Site icon and header logo fallbacks.
  *
- * @package Alice
+ * @package Linciel
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @param string $url Site Icon URL returned by WordPress.
  * @return string
  */
-function alice_theme_site_icon_fallback( $url ) {
+function linciel_theme_site_icon_fallback( $url ) {
 	if ( '' !== $url || get_option( 'site_icon' ) ) {
 		return $url;
 	}
@@ -28,7 +28,7 @@ function alice_theme_site_icon_fallback( $url ) {
 
 	return get_theme_file_uri( $icon_path );
 }
-add_filter( 'get_site_icon_url', 'alice_theme_site_icon_fallback' );
+add_filter( 'get_site_icon_url', 'linciel_theme_site_icon_fallback' );
 
 /**
  * Provide the theme logo when the header Site Logo block has no merchant logo.
@@ -37,7 +37,7 @@ add_filter( 'get_site_icon_url', 'alice_theme_site_icon_fallback' );
  * @param array  $block         Parsed block data.
  * @return string
  */
-function alice_theme_render_header_site_logo_fallback( $block_content, $block ) {
+function linciel_theme_render_header_site_logo_fallback( $block_content, $block ) {
 	$class_names = preg_split( '/\s+/', trim( $block['attrs']['className'] ?? '' ), -1, PREG_SPLIT_NO_EMPTY );
 
 	if ( ! in_array( 'site-header__logo', $class_names, true ) || has_custom_logo() ) {
@@ -50,7 +50,7 @@ function alice_theme_render_header_site_logo_fallback( $block_content, $block ) 
 	$site_name = get_bloginfo( 'name' );
 
 	if ( '' === $site_name ) {
-		$site_name = __( 'Home', 'alice-theme' );
+		$site_name = __( 'Home', 'linciel' );
 	}
 
 	return sprintf(
@@ -62,4 +62,4 @@ function alice_theme_render_header_site_logo_fallback( $block_content, $block ) 
 		$width
 	);
 }
-add_filter( 'render_block_core/site-logo', 'alice_theme_render_header_site_logo_fallback', 10, 2 );
+add_filter( 'render_block_core/site-logo', 'linciel_theme_render_header_site_logo_fallback', 10, 2 );

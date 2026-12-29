@@ -6,37 +6,13 @@
 	padding-block-start: var(--md-sys-space-md);
 }
 
-.catalog-breadcrumbs {
-	margin-block: 0 var(--md-sys-space-sm);
-	font-size: var(--md-sys-typescale-body-small-size);
-	line-height: var(--md-sys-typescale-body-small-line-height);
-}
-
-.catalog-breadcrumbs a {
-	display: inline-flex;
-	align-items: center;
-	min-height: var(--md-sys-layout-target-min);
-	min-width: var(--md-sys-layout-target-min);
-	color: var(--md-sys-color-on-surface);
-	text-decoration: underline;
-	text-decoration-color: currentColor;
-	text-underline-offset: 0.2em;
-}
-
-@media (hover: hover) {
-	.catalog-breadcrumbs a:is(:hover, :active) {
-		text-decoration: none;
-	}
-}
-
-.catalog-breadcrumbs a:focus-visible {
-	text-decoration: underline;
-	outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
-	outline-offset: 3px;
-}
-
 .catalog-introduction {
 	margin-block: 0 var(--md-sys-space-md);
+}
+
+/* Keep archive titles separated from the breadcrumb even when its block margin resets to zero. */
+.site-main--catalog:not(.site-main--product-search) > .catalog-breadcrumbs + .catalog-introduction {
+	margin-block-start: var(--md-sys-space-md);
 }
 
 .catalog-introduction h1 {
@@ -123,9 +99,39 @@
 	font-size: var(--md-sys-typescale-body-small-size);
 }
 
-.catalog-filters .wc-block-product-filter-removable-chips__remove {
+/* Compact applied chips: the native remove button covers the whole badge. */
+.catalog-filters .wc-block-product-filter-removable-chips__items .wc-block-product-filter-removable-chips__item {
+	position: relative;
+	max-width: 100%;
+	min-height: var(--md-sys-layout-target-min);
+	align-items: center;
+	justify-content: flex-start;
+	padding: var(--md-sys-space-xs) var(--md-sys-space-xs);
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__item .wc-block-product-filter-removable-chips__label {
+	min-width: 0;
+	padding-inline-end: calc(var(--md-sys-space-md) + var(--md-sys-space-xs) / 2);
+	overflow-wrap: anywhere;
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__item .wc-block-product-filter-removable-chips__remove {
+	position: absolute;
+	inset: calc(-1 * var(--md-sys-border-width-thin));
 	min-width: var(--md-sys-layout-target-min);
 	min-height: var(--md-sys-layout-target-min);
+	justify-content: flex-end;
+	padding-inline: var(--md-sys-space-xs);
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__remove .wc-block-product-filter-removable-chips__remove-icon {
+	width: var(--md-sys-space-md);
+	height: var(--md-sys-space-md);
+}
+
+.catalog-filters .wc-block-product-filter-removable-chips__remove:focus-visible {
+	outline: var(--md-sys-border-width-thick) solid var(--md-sys-color-focus);
+	outline-offset: 2px;
 }
 
 .catalog-filters__choices {
@@ -374,7 +380,7 @@
 /* Reserve the utility's space; drawer opening never reflows the collection. */
 .catalog-toolbar {
 	position: sticky;
-	top: var(--alice-catalog-header-offset, 89px);
+	top: var(--linciel-catalog-header-offset, 89px);
 	z-index: var(--md-sys-layer-sticky);
 	transition: top var(--md-sys-motion-duration-standard) var(--md-sys-motion-easing-standard);
 	min-height: var(--md-sys-layout-target-min);
@@ -537,7 +543,7 @@
 }
 .catalog-filters--drawer .wc-block-product-filters__apply:is(:active, :focus-visible) {
 	border-color: transparent;
-	background: var(--md-sys-color-alice-button-pressed);
+	background: var(--md-sys-color-linciel-button-pressed);
 	color: var(--md-sys-color-primary);
 	transform: translateY(1px);
 	outline: none;
@@ -609,7 +615,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header { z-index: 0; 
   border-color: var(--md-sys-color-focus);
 }
 
-/* Keep the archive utility visually continuous with Alice's returning header. */
+/* Keep the archive utility visually continuous with Linciel's returning header. */
 body:has(.catalog-toolbar) .site-header {
 	z-index: var(--md-sys-layer-pane-temp);
 	border-block-end: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
@@ -692,7 +698,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 }
 
 /* Attribute filters share the product detail's native option presentation. */
-.catalog-filters--drawer .alice-catalog-filter-caption {
+.catalog-filters--drawer .linciel-catalog-filter-caption {
 	margin-inline-start: var(--md-sys-space-xs);
 	color: var(--md-sys-color-on-surface-variant);
 	font-size: var(--md-sys-typescale-body-small-size);
@@ -703,121 +709,13 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	margin-block-start: var(--md-sys-space-xs);
 }
 
-.catalog-filters--drawer .wc-block-product-filter-chips__fieldset {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__items {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--md-sys-space-xs);
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item {
-	min-width: 2.75rem;
-	min-height: 2.75rem;
-	padding: 0 var(--md-sys-space-sm);
-	font-family: var(--md-sys-typescale-label-large-font);
-	font-size: var(--md-sys-typescale-label-large-size);
-	font-weight: var(--md-sys-typescale-label-large-weight);
-	line-height: var(--md-sys-typescale-label-large-line-height);
-	border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
-	border-radius: 0;
-	color: var(--md-sys-color-on-surface);
-	background: var(--md-sys-color-surface);
-	box-shadow: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item[aria-checked="true"] {
-	border-color: var(--md-sys-color-on-surface);
-	box-shadow: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:focus-visible {
-	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
-	outline-offset: 3px;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:disabled {
-	opacity: 0.45;
-	cursor: not-allowed;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)) {
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	padding: 0;
-	border-color: transparent;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item[aria-checked="true"] .wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color) {
-	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-on-surface);
-	outline-offset: 2px;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)):focus-visible {
-	outline-offset: 5px;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__swatch {
-	display: block;
-	width: 2rem;
-	height: 2rem;
-	margin: 0;
-	border: 0;
-	border-radius: 50%;
-	background-position: center;
-	background-size: cover;
-	box-shadow: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__swatch--no-color {
-	display: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__swatch[style*="background-image"] {
-	width: 3rem;
-	height: 2rem;
-	border-radius: 0;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
-	width: 3.625rem;
-}
-
-.catalog-filters--drawer .catalog-filter-attribute--size .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
-	width: 2.75rem;
-	height: 2.75rem;
-}
-
-.catalog-filters--drawer .catalog-filter-attribute--size .wc-block-product-filter-chips__swatch[style*="background-image"] {
-	width: 2rem;
-	height: 2rem;
-	background-size: contain;
-	background-repeat: no-repeat;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)) .wc-block-product-filter-chips__text {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-
-/* A term without a configured visual value remains a readable text option. */
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch--no-color) .wc-block-product-filter-chips__text {
-	position: static;
-	width: auto;
-	height: auto;
-	overflow: visible;
-	clip-path: none;
-	white-space: normal;
+/* Match WooCommerce's product-detail chip scale (80% of the body size), not the drawer's smaller utility text. */
+.catalog-filters--drawer .wp-block-woocommerce-product-filter-attribute .wc-block-product-filter-chips {
+	font-family: var(--md-sys-typescale-body-large-font);
+	font-size: calc(var(--md-sys-typescale-body-large-size) * 0.8);
+	font-weight: var(--md-sys-typescale-body-large-weight);
+	font-style: var(--linciel-merchant-text-style, normal);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
 /* Use the shared plus and minus icons for the drawer's native disclosures. */
@@ -872,7 +770,7 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 .site-main--catalog:not(.site-main--product-search) .catalog-filters--drawer .wc-block-product-filters__overlay {
 	font-family: var(--md-sys-typescale-body-small-font);
 	font-size: var(--md-sys-typescale-body-small-size);
-	font-style: var(--alice-merchant-text-style, normal);
+	font-style: var(--linciel-merchant-text-style, normal);
 	font-weight: var(--md-sys-typescale-body-small-weight);
 	line-height: var(--md-sys-typescale-body-small-line-height);
 	letter-spacing: var(--md-sys-typescale-body-small-tracking);
