@@ -422,9 +422,9 @@
     :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale),
   :is(.wc-block-product-template, .linciel-product-card-grid) > .outofstock
     > .wc-block-components-product-stock-indicator,
-  .catalog-products .wc-block-product-template > :nth-child(9n)
+  .catalog-products .wc-block-product-template > li:nth-child(9n)
     .wc-block-components-product-sale-badge,
-  .catalog-products .wc-block-product-template > :nth-child(9n).outofstock
+  .catalog-products .wc-block-product-template > li:nth-child(9n).outofstock
     > .wc-block-components-product-stock-indicator {
     top: var(--md-sys-space-xs);
     left: var(--md-sys-space-xs);
@@ -438,7 +438,7 @@
 @media (max-width: 599px) {
   :is(.wc-block-product-template, .linciel-product-card-grid, .wc-block-grid__products)
     :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale),
-  .catalog-products .wc-block-product-template > :nth-child(9n)
+  .catalog-products .wc-block-product-template > li:nth-child(9n)
     .wc-block-components-product-sale-badge {
     padding: 0.1rem 0.3rem;
     font-size: 0.5rem;
