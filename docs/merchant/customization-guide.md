@@ -115,7 +115,7 @@ Shop, product category and product tag archives show up to **26 products per pag
 
 The archive design looks best with a substantial catalog. Aim for **at least 26 published products** in the archive you want to feature so its first page can fill the intended layout. With only about 1–10 products in an archive, the page can look sparse and may never show an editorial card.
 
-The archive filter drawer supports **Price, Color, Size and Material** only. Other product attributes will not appear as archive filters. Where suitable for your products, configure attribute terms as **image or color swatches** in WooCommerce; visual choices make product options more engaging on the storefront. Text-only options remain available.
+The archive filter drawer supports **Price, Color, Size and Material** only. Other product attributes will not appear as archive filters. Use **color swatches for the Color attribute** where possible: Linciel shows those colors on product cards in the storefront. Image swatches can make other suitable product options more visual. Text-only options remain available.
 
 ## Promote sale products
 
