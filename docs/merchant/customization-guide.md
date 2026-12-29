@@ -158,12 +158,14 @@ This restores the selected earlier version of the page, including its blocks and
 
 Product category nesting and Header Navigation menu nesting share the header navigation layout. Keep the combined hierarchy to **three levels total** (top level plus up to two nested levels). Deeper hierarchies may display or behave incorrectly.
 
-## Edit the homepage collection and brand story
+## Edit the collection and brand editorial sections
 
-1. Open **Appearance → Editor → Templates → Home** and select the page content. Open the block inserter and select **Patterns**.
+Use these sections on the front page, on pages assigned the **Editorial Landing Page** template, or in a custom template copied from **Editorial Landing Page**. Changes to a template appear on every page assigned to it; use a custom copy when one page needs its own sections.
+
+1. Open **Appearance → Editor → Templates** and select **Home**, **Editorial Landing Page**, or the custom template copied from it. Select the section area, open the block inserter, and choose **Patterns**.
 2. Search for **Collection and Brand Editorial** to insert both sections together. Use **Collection Features** and **Brand Editorial Feature** when you want to insert either section separately. Avoid adding both the combined pattern and its individual sections unless you want duplicates.
 3. In **List View**, expand the combined Group to select or reorder its two sections. Edit the images, headings, links and copy using the native blocks. Keep the two sections under the same parent to share their image alignment.
-4. Save the template and review the homepage. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
+4. Save the template and review a page that uses it. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
 
 Keep the Collection Features pattern to **two, three or four pictures**. Its layout is designed for those counts; adding more can make the section look unbalanced.
 
