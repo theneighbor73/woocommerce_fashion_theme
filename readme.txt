@@ -13,9 +13,15 @@ Linciel brings a lifestyle-focused presentation to fashion collections, product
 pages, and brand stories. Use the WordPress Site Editor to customize templates
 and supported styles.
 
-For ecommerce, install and activate WooCommerce before activating Linciel.
-General WordPress pages remain available without WooCommerce. Store features
-require the plugin to be active.
+WooCommerce is required for the intended storefront. Install and activate
+WooCommerce before activating Linciel for a store.
+
+= Compatibility and limitations =
+
+* Language direction: Designed for left-to-right (LTR) languages. Theme strings
+  are translation-ready, but right-to-left (RTL) layouts are not supported.
+* Appearance: Light mode only; automatic and manual dark-mode switching are not
+  included.
 
 == Installation ==
 
