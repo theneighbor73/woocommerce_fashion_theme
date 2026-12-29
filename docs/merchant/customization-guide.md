@@ -125,33 +125,38 @@ Use these storefront routes in a campaign or navigation link:
 
 Replace `{category}` or `{tag}` with the product term's URL slug. Each route uses the matching Product Catalog archive layout and keeps its filters, result count, sorting and pagination scoped to products on sale within that archive. These are storefront routes, not Page templates to assign in the Site Editor.
 
-## Create an editorial page
+## Use the editorial templates
 
-Open **Pages → Add New** or edit an existing Page. In **Page settings → Template**, choose **Editorial Content** for the wide opening and portrait chapters or **Editorial Landing Page** for the hero, collections, products and recent posts. Enter the page title, save and preview.
+Create or edit a Page. In **Page settings → Template**, choose **Editorial Content** for editorial story chapters or **Editorial Landing Page** for the hero, collection and brand sections, products and recent posts. Enter the page title and preview the page; it appears as the introduction’s H1.
 
-Pages using the same template share its sections. To customize the design for one page, open **Appearance → Editor → Templates → Add template → Custom template**, name it and choose either editorial preset. Edit and save the new template, then select its name under **Page settings → Template** on the intended Page. Save the Page and preview it.
+**Editorial Content** includes the Editorial Page Introduction, Editorial Story — Wide Opening, Editorial Story — Portrait Chapter and an ordinary content example. **Editorial Landing Page** includes the Editorial Page Introduction, Editorial Landing Hero, Collection and Brand Editorial, Styled Product Collection, Recent Posts and the ordinary content example. Recent Posts shows published blog posts; products come from the WooCommerce product collection. The ordinary content example demonstrates a heading, paragraph, image, list and longer paragraph at the single-post reading width. Add ordinary page blocks in the Page editor; remove or replace the example in a custom template when it is no longer needed.
 
-See [Use the editorial templates](editorial-templates.md) for the full steps, including editing ordinary page content and assigning a separate template.
+Pages assigned to the same template share its layout and sections. To give one page a different design, create a custom template from an editorial preset:
 
-## Edit editorial chapter placement
+1. Open **Appearance → Editor → Templates → Add template → Custom template** and enter a name.
+2. In **Choose a pattern**, select **Editorial Content** or **Editorial Landing Page**. WordPress inserts the starting layout, including the header, footer and Post Content block.
+3. Edit the sections, images and text. Keep Post Content if you want ordinary blocks from the Page editor to appear.
+4. Save the template, then open the intended Page and select the new template under **Page settings → Template**. Save and preview.
 
-1. Open the Page in the block editor. Insert **Editorial Story — Portrait Chapter** or **Editorial Story — Wide Opening** if needed.
-2. In **List View**, select the chapter's outer **Group**. Open **Styles**.
-3. Choose **Image left** or **Image right** for Portrait, or **Heading left** or **Heading right** for Wide Opening. Save the Page.
-4. Use the native **Default** style to remove the local style selection. Check the storefront after saving.
+Pages assigned to that custom template share its changes. To use a different layout on another page, create another template from a preset. If WordPress offers **Duplicate** in template actions, you can also copy an already customized template.
+
+The introduction’s eyebrow and description are template content, so edit a custom template for page-specific wording. Product and post collections stay dynamic. Saved template customizations keep their own blocks when theme patterns change. To use an updated example, insert a fresh **Editorial Ordinary Content Example** in the copied template and remove the old example after preserving edits. Existing pages may show duplicate sections after switching templates; review their Page content and remove redundant blocks or use a custom template.
+
+## Edit editorial story chapters
+
+**Editorial Story — Portrait Chapter** and **Editorial Story — Wide Opening** work in pages using **Editorial Content** and custom templates copied from **Editorial Content**. Insert either pattern in the template or Page content as needed.
+
+1. In **List View**, select the chapter’s outer **Group** and open **Styles**.
+2. For Portrait, choose **Image left** or **Image right**. For Wide Opening, choose **Heading left** or **Heading right**.
+3. Save and preview. Use the native **Default** style to clear the placement choice.
 
 The placement style controls the desktop arrangement. The image and heading keep their reading order when the layout stacks.
 
-## Restore an earlier page revision
+## Align text in a block
 
-If a page such as Cart has no reset button for a saved change, use its revision history:
+Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left, center or right and save the Page or template. For right-aligned Portrait text, the label, heading and paragraphs share the copy column's right edge. Select the block's native reset control to clear its alignment where available.
 
-1. Open **Appearance → Editor → Pages** and select the page, such as **Cart**.
-2. Click the **⋮** menu for that page and choose **Review revisions**.
-3. Move the revision slider to the saved version you want. Review the changes shown for that version before restoring it.
-4. Choose **Restore This Revision**, then save if WordPress prompts you. Refresh the page on the storefront to check the result.
-
-This restores the selected earlier version of the page, including its blocks and layout. The revision history appears only after WordPress has saved earlier versions of that page.
+Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
 
 ## Keep header navigation within three levels
 
