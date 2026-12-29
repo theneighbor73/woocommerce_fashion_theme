@@ -143,11 +143,17 @@ Select a Heading or Paragraph and use **Align text** in its toolbar. Choose left
 
 Unsynced patterns in the Page and Post editor expose native block controls. Select the text block inside the pattern to change its alignment.
 
+## Keep header navigation within three levels
+
+Product category nesting and Header Navigation menu nesting share the header navigation layout. Keep the combined hierarchy to **three levels total** (top level plus up to two nested levels). Deeper hierarchies may display or behave incorrectly.
+
 ## Edit the homepage collection and brand story
 
 1. Open **Appearance → Editor → Templates → Home** and select the page content. Open the block inserter and select **Patterns**.
 2. Search for **Collection and Brand Editorial** to insert both sections together. Use **Collection Features** and **Brand Editorial Feature** when you want to insert either section separately. Avoid adding both the combined pattern and its individual sections unless you want duplicates.
 3. In **List View**, expand the combined Group to select or reorder its two sections. Edit the images, headings, links and copy using the native blocks. Keep the two sections under the same parent to share their image alignment.
 4. Save the template and review the homepage. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
+
+Keep the Collection Features pattern to **two, three or four pictures**. Its layout is designed for those counts; adding more can make the section look unbalanced.
 
 Pattern insertions are editable copies. Changes to one copy do not update other insertions.
