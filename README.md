@@ -23,12 +23,19 @@ Linciel is designed for brands that tell their story through photography. Elegan
 | Content and storytelling | Blog archives, single articles, editable editorial pages, general search, and standard WordPress content templates. |
 | Site customization | Native Site Editor controls for fonts, palette, background, layout, spacing, navigation, and reusable block patterns. |
 
-Linciel uses the WordPress block editor and WooCommerce's existing store features. No theme-specific companion plugin is required. WordPress content pages also work without WooCommerce; store functionality requires WooCommerce to be active.
+Linciel uses the WordPress block editor and WooCommerce's existing store features. WooCommerce is required for the intended storefront; no theme-specific companion plugin is needed.
+
+## Compatibility and known limitations
+
+- **Language direction:** Designed for left-to-right (LTR) languages. Theme strings are translation-ready, but right-to-left (RTL) layouts are not supported.
+- **Appearance:** Light mode only; automatic and manual dark-mode switching are not included.
+- **Storefront scope:** A presentation theme for native WordPress and WooCommerce features, not a replacement for commerce functionality. Custom commerce features and integrations are outside the theme's scope.
+- **Catalog and layout:** Archive filters are limited to Price, Color, Size, and Material. Collection Features supports two to four images, and header navigation supports up to three levels. For the intended editorial catalog layout, aim for at least 26 published products per archive.
 
 ## Getting started
 
-1. Install and activate Linciel in **Appearance > Themes**.
-2. For an online store, install and activate WooCommerce and configure your products and store pages.
+1. Install and activate WooCommerce.
+2. Install and activate Linciel in **Appearance > Themes**, then configure your products and store pages.
 3. Open **Appearance > Editor** to customize the site, templates, patterns, and global styles.
 
 Explore the [merchant customization guide](https://github.com/theneighbor73/woocommerce_fashion_theme/blob/dev/docs/merchant/customization-guide.md) for supported layout options and tips for making Linciel your own.
