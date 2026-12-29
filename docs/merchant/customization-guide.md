@@ -160,9 +160,9 @@ Product category nesting and Header Navigation menu nesting share the header nav
 
 ## Edit the collection and brand editorial sections
 
-Use these sections on the front page, on pages assigned the **Editorial Landing Page** template, or in a custom template copied from **Editorial Landing Page**. Changes to a template appear on every page assigned to it; use a custom copy when one page needs its own sections.
+Use these sections in the **Front Page** template, in the **Editorial Landing Page** template, or in a custom template copied from **Editorial Landing Page**. The Front Page template serves the site’s front page and is not assigned to other pages. Changes to an editorial template appear on every page assigned to it; use a custom copy when one page needs its own sections.
 
-1. Open **Appearance → Editor → Templates** and select **Home**, **Editorial Landing Page**, or the custom template copied from it. Select the section area, open the block inserter, and choose **Patterns**.
+1. Open **Appearance → Editor → Templates** and select **Front Page**, **Editorial Landing Page**, or the custom template copied from **Editorial Landing Page**. Select the section area, open the block inserter, and choose **Patterns**.
 2. Search for **Collection and Brand Editorial** to insert both sections together. Use **Collection Features** and **Brand Editorial Feature** when you want to insert either section separately. Avoid adding both the combined pattern and its individual sections unless you want duplicates.
 3. In **List View**, expand the combined Group to select or reorder its two sections. Edit the images, headings, links and copy using the native blocks. Keep the two sections under the same parent to share their image alignment.
 4. Save the template and review a page that uses it. Use the native reset control on a block setting to clear a local choice where available. The owner confirmed reset works in the Site Editor.
