@@ -415,3 +415,22 @@
 		transition: none;
 	}
 }
+
+/* Compact status labels leave more of narrow product thumbnails visible. */
+@media (max-width: 599px) {
+  :is(.wc-block-product-template, .linciel-product-card-grid, .wc-block-grid__products)
+    :is(.wc-block-components-product-sale-badge, .wc-block-grid__product-onsale),
+  :is(.wc-block-product-template, .linciel-product-card-grid) > .outofstock
+    > .wc-block-components-product-stock-indicator,
+  .catalog-products .wc-block-product-template > :nth-child(9n)
+    .wc-block-components-product-sale-badge,
+  .catalog-products .wc-block-product-template > :nth-child(9n).outofstock
+    > .wc-block-components-product-stock-indicator {
+    top: var(--md-sys-space-xs);
+    left: var(--md-sys-space-xs);
+    padding: 0.125rem 0.375rem;
+    font-size: 0.625rem;
+    line-height: 1.4;
+    letter-spacing: 0.025rem;
+  }
+}

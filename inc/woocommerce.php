@@ -908,7 +908,14 @@ function linciel_theme_render_product_template_stock_indicator( $block_content )
 		'~(<li\\b[^>]*class="([^"]*\\boutofstock\\b[^"]*)"[^>]*>)(.*?)(</li>)~s',
 		static function ( $matches ) {
 			if ( false !== strpos( $matches[3], 'wc-block-components-product-stock-indicator' ) ) {
-				return $matches[0];
+				$card_content = preg_replace_callback(
+					'~(<div\b[^>]*class="[^"]*\bwc-block-components-product-stock-indicator\b[^"]*"[^>]*>).*?(</div>)~s',
+					static function ( $indicator ) {
+						return $indicator[1] . esc_html__( 'Sold out', 'linciel' ) . $indicator[2];
+					},
+					$matches[3]
+				);
+				return $matches[1] . $card_content . $matches[4];
 			}
 
 			$product_id = 0;
@@ -927,7 +934,7 @@ function linciel_theme_render_product_template_stock_indicator( $block_content )
 				return $matches[0];
 			}
 
-			$indicator = '<div class="wc-block-components-product-stock-indicator wp-block-woocommerce-product-stock-indicator wc-block-components-product-stock-indicator--out-of-stock">' . esc_html( $availability ) . '</div>';
+			$indicator = '<div class="wc-block-components-product-stock-indicator wp-block-woocommerce-product-stock-indicator wc-block-components-product-stock-indicator--out-of-stock">' . esc_html__( 'Sold out', 'linciel' ) . '</div>';
 			return $matches[1] . $indicator . $matches[3] . $matches[4];
 		},
 		$block_content
