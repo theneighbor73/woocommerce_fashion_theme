@@ -334,36 +334,6 @@
   text-align: start;
 }
 
-.site-main--cart .wp-block-product-new .wc-block-grid__products {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: var(--md-sys-layout-product-grid-column-gap);
-  row-gap: var(--md-sys-layout-product-grid-row-gap);
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-main--cart .wp-block-product-new .wc-block-grid__product {
-  min-width: 0;
-  max-width: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-/* Match the shared Shop and homepage card anatomy; the full card links to product detail. */
-.site-main--cart .wp-block-product-new .wc-block-grid__product-add-to-cart {
-  display: none;
-}
-
-@media (max-width: 839px) {
-  .site-main--cart .wp-block-product-new .wc-block-grid__products {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 599px) {
   .site-main--cart {
     padding-block: var(--md-sys-space-md);
