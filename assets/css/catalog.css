@@ -679,121 +679,13 @@ body:has(.catalog-filters--drawer.is-overlay-opened) .site-header {
 	margin-block-start: var(--md-sys-space-xs);
 }
 
-.catalog-filters--drawer .wc-block-product-filter-chips__fieldset {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__items {
-	display: flex;
-	flex-wrap: wrap;
-	gap: var(--md-sys-space-xs);
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item {
-	min-width: 2.75rem;
-	min-height: 2.75rem;
-	padding: 0 var(--md-sys-space-sm);
-	font-family: var(--md-sys-typescale-label-large-font);
-	font-size: var(--md-sys-typescale-label-large-size);
-	font-weight: var(--md-sys-typescale-label-large-weight);
-	line-height: var(--md-sys-typescale-label-large-line-height);
-	border: var(--md-sys-border-width-thin) solid var(--md-sys-color-outline-variant);
-	border-radius: 0;
-	color: var(--md-sys-color-on-surface);
-	background: var(--md-sys-color-surface);
-	box-shadow: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item[aria-checked="true"] {
-	border-color: var(--md-sys-color-on-surface);
-	box-shadow: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:focus-visible {
-	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-focus);
-	outline-offset: 3px;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:disabled {
-	opacity: 0.45;
-	cursor: not-allowed;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)) {
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	padding: 0;
-	border-color: transparent;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item[aria-checked="true"] .wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color) {
-	outline: var(--md-sys-border-width-thin) solid var(--md-sys-color-on-surface);
-	outline-offset: 2px;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)):focus-visible {
-	outline-offset: 5px;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__swatch {
-	display: block;
-	width: 2rem;
-	height: 2rem;
-	margin: 0;
-	border: 0;
-	border-radius: 50%;
-	background-position: center;
-	background-size: cover;
-	box-shadow: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__swatch--no-color {
-	display: none;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__swatch[style*="background-image"] {
-	width: 3rem;
-	height: 2rem;
-	border-radius: 0;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
-	width: 3.625rem;
-}
-
-.catalog-filters--drawer .catalog-filter-attribute--size .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch[style*="background-image"]) {
-	width: 2.75rem;
-	height: 2.75rem;
-}
-
-.catalog-filters--drawer .catalog-filter-attribute--size .wc-block-product-filter-chips__swatch[style*="background-image"] {
-	width: 2rem;
-	height: 2rem;
-	background-size: contain;
-	background-repeat: no-repeat;
-}
-
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch:not(.wc-block-product-filter-chips__swatch--no-color)) .wc-block-product-filter-chips__text {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip-path: inset(50%);
-	white-space: nowrap;
-}
-
-/* A term without a configured visual value remains a readable text option. */
-.catalog-filters--drawer .wc-block-product-filter-chips__item:has(.wc-block-product-filter-chips__swatch--no-color) .wc-block-product-filter-chips__text {
-	position: static;
-	width: auto;
-	height: auto;
-	overflow: visible;
-	clip-path: none;
-	white-space: normal;
+/* Match WooCommerce's product-detail chip scale (80% of the body size), not the drawer's smaller utility text. */
+.catalog-filters--drawer .wp-block-woocommerce-product-filter-attribute .wc-block-product-filter-chips {
+	font-family: var(--md-sys-typescale-body-large-font);
+	font-size: calc(var(--md-sys-typescale-body-large-size) * 0.8);
+	font-weight: var(--md-sys-typescale-body-large-weight);
+	font-style: var(--linciel-merchant-text-style, normal);
+	letter-spacing: var(--md-sys-typescale-body-large-tracking);
 }
 
 /* Use the shared plus and minus icons for the drawer's native disclosures. */

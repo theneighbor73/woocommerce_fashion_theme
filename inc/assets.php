@@ -222,11 +222,18 @@ function linciel_theme_enqueue_assets() {
 		linciel_theme_get_asset_version( 'assets/js/cart-item-presentation.js' )
 	);
 
+	wp_register_style(
+		'linciel-theme-attribute-swatches',
+		get_theme_file_uri( '/assets/css/attribute-swatches.css' ),
+		array( 'linciel-theme-product-cards' ),
+		linciel_theme_get_asset_version( 'assets/css/attribute-swatches.css' )
+	);
+
 	if ( function_exists( 'is_product' ) && is_product() ) {
 		wp_enqueue_style(
 			'linciel-theme-single-product',
 			get_theme_file_uri( '/assets/css/single-product.css' ),
-			array( 'linciel-theme-product-cards', 'linciel-theme-quantity-stepper' ),
+			array( 'linciel-theme-product-cards', 'linciel-theme-quantity-stepper', 'linciel-theme-attribute-swatches' ),
 			linciel_theme_get_asset_version( 'assets/css/single-product.css' )
 		);
 	}
@@ -243,7 +250,7 @@ function linciel_theme_enqueue_assets() {
 		wp_enqueue_style(
 			'linciel-theme-catalog',
 			get_theme_file_uri( '/assets/css/catalog.css' ),
-			array( 'linciel-theme-pagination' ),
+			array( 'linciel-theme-pagination', 'linciel-theme-attribute-swatches' ),
 			linciel_theme_get_asset_version( 'assets/css/catalog.css' )
 		);
 	}
