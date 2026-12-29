@@ -40,8 +40,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 				<!-- wp:image {"url":"<?php echo $collection_image_one; ?>","alt":"<?php echo esc_attr__( 'Woman in a white shirt seated on a sofa', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
 				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_one; ?>" alt="<?php esc_attr_e( 'Woman in a white shirt seated on a sofa', 'linciel' ); ?>" /></a></figure>
 				<!-- /wp:image -->
-				<!-- wp:heading {"level":3,"className":"homepage-collection-title","textColor":"canvas"} -->
-				<h3 class="wp-block-heading homepage-collection-title has-canvas-color has-text-color"><?php esc_html_e( 'Everyday layers', 'linciel' ); ?></h3>
+				<!-- wp:heading {"level":3,"className":"homepage-collection-title","textColor":"primary"} -->
+				<h3 class="wp-block-heading homepage-collection-title has-primary-color has-text-color"><?php esc_html_e( 'Everyday layers', 'linciel' ); ?></h3>
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
@@ -60,8 +60,8 @@ $collection_image_three = esc_url( get_theme_file_uri( '/assets/images/homepage-
 				<!-- wp:image {"url":"<?php echo $collection_image_three; ?>","alt":"<?php echo esc_attr__( 'Man in a light sweatshirt seated outdoors', 'linciel' ); ?>","sizeSlug":"large","linkDestination":"custom","href":"/shop/","className":"homepage-collection-image linciel-scroll-card"} -->
 				<figure class="wp-block-image size-large homepage-collection-image linciel-scroll-card"><a href="/shop/"><img src="<?php echo $collection_image_three; ?>" alt="<?php esc_attr_e( 'Man in a light sweatshirt seated outdoors', 'linciel' ); ?>" /></a></figure>
 				<!-- /wp:image -->
-				<!-- wp:heading {"level":3,"className":"homepage-collection-title"} -->
-				<h3 class="wp-block-heading homepage-collection-title"><?php esc_html_e( 'Made for every day', 'linciel' ); ?></h3>
+				<!-- wp:heading {"level":3,"className":"homepage-collection-title","textColor":"canvas"} -->
+				<h3 class="wp-block-heading homepage-collection-title has-canvas-color has-text-color"><?php esc_html_e( 'Made for every day', 'linciel' ); ?></h3>
 				<!-- /wp:heading -->
 			</div>
 			<!-- /wp:group -->
