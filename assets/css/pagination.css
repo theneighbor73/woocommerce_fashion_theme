@@ -59,3 +59,26 @@
 .wp-block-query-pagination a:active {
 	text-decoration: underline;
 }
+
+/* Compact portrait controls: retain their accessible link text and 44px targets. */
+@media (max-width: 600px) {
+	.wp-block-query-pagination,
+	.wp-block-query-pagination .wp-block-query-pagination-numbers {
+		flex-wrap: nowrap;
+	}
+	.wp-block-query-pagination :is(.wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
+		display: inline-flex;
+		flex: 0 0 auto;
+		font-size: 0;
+		letter-spacing: 0;
+		line-height: 1;
+	}
+	.wp-block-query-pagination :is(.wp-block-query-pagination-previous-arrow, .wp-block-query-pagination-next-arrow) {
+		font-size: var(--md-sys-typescale-body-large-size);
+		line-height: 1;
+	}
+	.wp-block-query-pagination .wp-block-query-pagination-previous-arrow::after,
+	.wp-block-query-pagination .wp-block-query-pagination-next-arrow::before {
+		content: none;
+	}
+}

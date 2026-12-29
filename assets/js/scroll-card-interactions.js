@@ -13,6 +13,19 @@ const scrollThreshold = 8;
 
 let activeTouch = null;
 
+// WooCommerce may focus a new product programmatically after touch pagination.
+// Keep the focus ring for keyboard navigation, without moving or clearing focus.
+const markPointerInput = () => {
+	document.documentElement.dataset.lincielCardInput = 'pointer';
+};
+document.addEventListener( 'pointerdown', markPointerInput, { capture: true, passive: true } );
+document.addEventListener( 'touchstart', markPointerInput, { capture: true, passive: true } );
+document.addEventListener( 'keydown', ( event ) => {
+	if ( ! event.metaKey && ! event.altKey && ! event.ctrlKey ) {
+		document.documentElement.dataset.lincielCardInput = 'keyboard';
+	}
+}, { capture: true } );
+
 function findCardAtPoint( x, y ) {
 	const element = document.elementFromPoint( x, y );
 

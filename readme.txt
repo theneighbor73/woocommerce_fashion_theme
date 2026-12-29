@@ -18,6 +18,10 @@ WooCommerce before activating Linciel for a store.
 
 = Compatibility and limitations =
 
+* WooCommerce compatibility: Linciel is developed and tested with WooCommerce
+  11.3.2, the recommended version for this release. Older versions may render
+  storefront blocks and styles differently. Other versions have not been fully
+  verified; test WooCommerce upgrades on a staging site.
 * Language direction: Designed for left-to-right (LTR) languages. Theme strings
   are translation-ready, but right-to-left (RTL) layouts are not supported.
 * Appearance: Light mode only; automatic and manual dark-mode switching are not
